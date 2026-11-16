@@ -61,6 +61,28 @@
   đăng lại nội dung đài khác và kênh bình luận bị loại (bản quyền / không phải bản tin). Test = 2 video kênh mới + 6 video CHƯA DÙNG của kênh cũ
   (HYTV, ĐCSVN, LSTV; 2/kênh theo thứ tự tìm kiếm, thiếu thì bù từ kênh còn lại). Quyết định dùng cả 8 video; báo riêng nhóm kênh mới (độc lập)
   và nhóm kênh đã thấy (lạc quan hơn). Chỉ kênh chính thức (chủ sở hữu nội dung); trùng kênh lọc theo `channel_id`.
+- **Vòng 9 — thêm tin tức nhiều kênh (AI-32), đăng ký 2026-11-16 TRƯỚC khi tải video / chạy model.** User chọn: chỉ CC BY, 30 video
+  train/val + 10 video test, test = kênh giữ riêng.
+  *Chọn video (cố định, `select_r9.py`, kho = snapshot tìm kiếm CC `search.json` + `search_province.json` 2026-11-16, thứ tự = thứ tự tìm kiếm):*
+  đủ điều kiện khi 300–1500 s; metadata từng video `license` = "Creative Commons Attribution license (reuse allowed)"; tiêu đề tiếng Việt
+  (có dấu); kênh thuộc danh sách chính thức dưới đây (chủ sở hữu nội dung, lọc theo `channel_id`; kênh đăng lại VTV/HTV bị loại); ID chưa
+  từng dùng (99 nguồn `minigpt_real_video_20261015`, 8 video test AI-21).
+  - Kênh train/val (7): ĐCSVN, HYTV, LSTV, TTCS Phường Phú Lợi, Báo & PT-TH Lâm Đồng, Nghệ An TV, Truyền hình Công Thương — 30 video,
+    lần lượt xoay vòng theo kênh, tối đa 6/kênh.
+  - Kênh test GIỮ RIÊNG (không bao giờ vào train/val): SGGP + Sài Gòn Đầu tư Tài chính (cùng cơ quan, tối đa 3), VTV24, NinhBinhTV,
+    THVL 24News, VITV (tối đa 3/kênh) — 10 video xoay vòng. Thiếu video đủ điều kiện → test nhỏ hơn, ghi rõ; KHÔNG mượn kênh train.
+  *Nhãn:* train/val = đề xuất máy (CLAUDE_PROPOSED, recipe active) → user sửa/duyệt → HUMAN_VERIFIED; test = MÙ (không đề xuất, không điểm AI).
+  Chỉ video đã duyệt mới dùng; video bỏ qua bị loại (báo số). Gộp đoạn chồng như vòng 8.
+  *Chia:* tin tức 40 video (10 cũ + 30 mới) → val 8 video phân tầng theo kênh (seed 1337; 3 video val cũ giữ ở val), còn lại train. Bóng đá giữ split.
+  *Train:* kernel mới `traininghighlight/ai-core-fusion-r9`; công thức = vòng 8 (chuẩn hóa theo video + augment, d128/p0.3, lr 3e-4, wd 0.3,
+  4000 bước); biến thể lặp video tin tức train ×1, ×3, ×10; seed 1337/1338/1339 (9 run). Sanity bắt buộc: gradient check, AdamW parity,
+  overfit 1 batch thật (bóng đá + tin tức) < 0.05; FAIL → dừng.
+  *Chọn (chỉ val):* gộp 3 seed, stride 30 như vòng 8. Recipe **P2 "τ theo thể loại"**: k/τ bóng đá chọn trên val bóng đá, τ tin tức chọn trên
+  val tin tức (production biết thể loại qua ViT `tin_tuc`). Biến thể hợp lệ khi val bóng đá ≥ val bóng đá active − 0.01; chọn val tin tức cao nhất.
+  *Thay active chỉ khi CẢ BA (test chấm đúng MỘT lần):* (a) F1/giây test tin tức (10 video kênh giữ riêng) của ứng viên + P2 ≥ active như đang
+  triển khai (P1, τ chung) + 0.05; (b) F1 đó > mốc đoán-bừa (mọi giây = highlight) trên cùng test; (c) test bóng đá ≥ active − 0.01.
+  Báo kèm: CI95 bootstrap theo video của Δ; active + P2 (tách hiệu ứng τ khỏi hiệu ứng dữ liệu); test 8 video AI-21 (phụ, kênh đã thấy);
+  F1 theo kênh. P2 cần sửa inference (τ theo thể loại) — chỉ làm sau khi qua cổng và user duyệt.
 - **Báo cáo chất lượng weak label:** alignment coverage toàn 50 trận + số trận bị loại (< 60% coverage) + Cohen's kappa của 2 người gán test — bảng riêng trong chương thực nghiệm.
 - **Đánh giá cấp đoạn (sát nghiệp vụ):** ghép giây liên tiếp > τ thành đoạn; đoạn đúng khi IoU ≥ 0.5 với đoạn nhãn người → precision/recall cấp đoạn.
 - **Đánh giá cảm quan:** CMS hiển thị heatmap → biên tập viên chấm "dùng được/không" cho 20 video — số liệu human-in-the-loop đưa vào luận án.
