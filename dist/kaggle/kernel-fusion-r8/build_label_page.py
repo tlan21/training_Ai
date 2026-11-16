@@ -117,6 +117,7 @@ def main(out_dir, raw_rel, *flags):
     hint = ("<b>Gán nhãn MÙ (tập test):</b> không có đề xuất hay điểm AI — chọn hoàn toàn theo ý bạn." if blind else
             "Đoạn màu cam = AI đề xuất (CLAUDE_PROPOSED) — sửa/xóa/thêm cho đúng ý bạn.")
     key = "ai21-news-test-labels-v1" if blind else "ai19-news-labels-v1"
+    key = next((f.split("=", 1)[1] for f in flags if f.startswith("--key=")), key)  # AI-32: own localStorage slot per round
     page = (PAGE.replace("__DATA__", json.dumps(data, ensure_ascii=False)).replace("__RAW__", json.dumps(raw_rel))
             .replace("__AIHINT__", hint).replace("__KEY__", json.dumps(key)))
     if blind:

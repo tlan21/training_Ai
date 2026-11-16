@@ -1,0 +1,485 @@
+{
+ "rule": ".claude/evaluation_plan.md §2.1 Vòng 9 (2026-11-16)",
+ "selected_at": "2026-11-16T10:39:37Z",
+ "used_ids_excluded": 28,
+ "picked": [
+  {
+   "id": "xlOFLl177no",
+   "title": "BẢN TIN THỜI SỰ NGÀY 21/06/2020",
+   "channel": "BÁO ĐIỆN TỬ ĐẢNG CỘNG SẢN VIỆT NAM",
+   "channel_id": "UCy_UfqIh-ckEHHnSoabhBoA",
+   "duration": 733,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20200621",
+   "group": "train",
+   "org": "dcsvn"
+  },
+  {
+   "id": "HG2IjP5rLgs",
+   "title": "Năm 2026, đồng loạt tăng lương hưu, chế độ: \"Chốt\" chính sách bảo hiểm y tế mới có lợi cho người dân",
+   "channel": "Truyền hình Hưng Yên - HYTV",
+   "channel_id": "UCJLLK4X5smjNiB3TgBaxqRg",
+   "duration": 725,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20260117",
+   "group": "train",
+   "org": "hytv"
+  },
+  {
+   "id": "C0FdQDbuP8Q",
+   "title": "Bản tin sáng ngày 11/9/2025 | Tin tức thời sự Lạng Sơn hôm nay | LSTV",
+   "channel": "Truyền hình Lạng Sơn - LSTV",
+   "channel_id": "UCJcPERudmipXzapmx0qQxww",
+   "duration": 440,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20250911",
+   "group": "train",
+   "org": "lstv"
+  },
+  {
+   "id": "RWXQlxlUf6k",
+   "title": "Bản tin thời sự ngày 20/5/2023",
+   "channel": "Thông Tin Cơ Sở Phường Phú Lợi TP Cần Thơ",
+   "channel_id": "UCT_OjlUMg6DolhXZ7Q3jeyA",
+   "duration": 1191,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20230519",
+   "group": "train",
+   "org": "phuloi"
+  },
+  {
+   "id": "ODXpuq-BDvI",
+   "title": "Trang địa phương Bảo Lâm | Tin tức Lâm Đồng TV",
+   "channel": "Báo và Phát thanh, Truyền hình Lâm Đồng",
+   "channel_id": "UC3iYWq51SM1d0IJsijvjyUw",
+   "duration": 876,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20181107",
+   "group": "train",
+   "org": "lamdong"
+  },
+  {
+   "id": "LFf0MmrV8WY",
+   "title": "Trang địa phương ngày 09/07/2017",
+   "channel": "Nghệ An TV",
+   "channel_id": "UCgeQezjQQi43YaBFWD5vUyQ",
+   "duration": 792,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20170709",
+   "group": "train",
+   "org": "nghean"
+  },
+  {
+   "id": "sU2aPxHeqGQ",
+   "title": "Tăng liên kết vùng từ phát triển dịch vụ logistics ở Hải Phòng",
+   "channel": "Truyền Hình Công Thương",
+   "channel_id": "UCfJb13P1cwuuHs5osogpTIg",
+   "duration": 407,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20190722",
+   "group": "train",
+   "org": "congthuong"
+  },
+  {
+   "id": "5B7oSy6KKoY",
+   "title": "BẢN TIN THỜI SỰ NGÀY 18/02/2020",
+   "channel": "BÁO ĐIỆN TỬ ĐẢNG CỘNG SẢN VIỆT NAM",
+   "channel_id": "UCy_UfqIh-ckEHHnSoabhBoA",
+   "duration": 781,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20200218",
+   "group": "train",
+   "org": "dcsvn"
+  },
+  {
+   "id": "b0PaCZQY7h0",
+   "title": "Chính thức: Bảo hiểm y tế chi trả 100% trong năm 2026 cho 11 nhóm và 3 trường hợp",
+   "channel": "Truyền hình Hưng Yên - HYTV",
+   "channel_id": "UCJLLK4X5smjNiB3TgBaxqRg",
+   "duration": 738,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20251216",
+   "group": "train",
+   "org": "hytv"
+  },
+  {
+   "id": "pKZbFL72K5k",
+   "title": "Thời sự trưa ngày 22/10/2026 | Tin tức thời sự Lạng Sơn hôm nay | LSTV",
+   "channel": "Truyền hình Lạng Sơn - LSTV",
+   "channel_id": "UCJcPERudmipXzapmx0qQxww",
+   "duration": 897,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20261022",
+   "group": "train",
+   "org": "lstv"
+  },
+  {
+   "id": "BZPRwPZevnk",
+   "title": "Bản tin thời sự ngày 12/10/2021",
+   "channel": "Thông Tin Cơ Sở Phường Phú Lợi TP Cần Thơ",
+   "channel_id": "UCT_OjlUMg6DolhXZ7Q3jeyA",
+   "duration": 1163,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20211012",
+   "group": "train",
+   "org": "phuloi"
+  },
+  {
+   "id": "YCFWjWostFs",
+   "title": "Gần Thu Hoạch Tôm Chết Hàng Loạt Ở Hà Tĩnh | 365 Ngày Chuyển Động | Lâm Đồng TV",
+   "channel": "Báo và Phát thanh, Truyền hình Lâm Đồng",
+   "channel_id": "UC3iYWq51SM1d0IJsijvjyUw",
+   "duration": 887,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20190717",
+   "group": "train",
+   "org": "lamdong"
+  },
+  {
+   "id": "izxSZM_YZJw",
+   "title": "Phong tục đón tết của người Thái  Quỳ Hợp",
+   "channel": "Nghệ An TV",
+   "channel_id": "UCgeQezjQQi43YaBFWD5vUyQ",
+   "duration": 930,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20140206",
+   "group": "train",
+   "org": "nghean"
+  },
+  {
+   "id": "tP-KNZv5Rn8",
+   "title": "Góp phần phát triển thương mại, đầu tư thông qua hội chợ tại Đà Nẵng",
+   "channel": "Truyền Hình Công Thương",
+   "channel_id": "UCfJb13P1cwuuHs5osogpTIg",
+   "duration": 307,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20150810",
+   "group": "train",
+   "org": "congthuong"
+  },
+  {
+   "id": "M_p3mFoHCns",
+   "title": "BẢN TIN THỜI SỰ NGÀY 19/02/2020",
+   "channel": "BÁO ĐIỆN TỬ ĐẢNG CỘNG SẢN VIỆT NAM",
+   "channel_id": "UCy_UfqIh-ckEHHnSoabhBoA",
+   "duration": 1026,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20200219",
+   "group": "train",
+   "org": "dcsvn"
+  },
+  {
+   "id": "hziMWEunoMo",
+   "title": "Vì sao giữ lại tên Hưng Yên sau hợp nhất với tỉnh Thái Bình?",
+   "channel": "Truyền hình Hưng Yên - HYTV",
+   "channel_id": "UCJLLK4X5smjNiB3TgBaxqRg",
+   "duration": 1249,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20250422",
+   "group": "train",
+   "org": "hytv"
+  },
+  {
+   "id": "YODr7UVvEPs",
+   "title": "Thời sự trưa ngày 3/11/2026 | Tin tức thời sự Lạng Sơn hôm nay | LSTV",
+   "channel": "Truyền hình Lạng Sơn - LSTV",
+   "channel_id": "UCJcPERudmipXzapmx0qQxww",
+   "duration": 936,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20261106",
+   "group": "train",
+   "org": "lstv"
+  },
+  {
+   "id": "YSnCIOM1sEs",
+   "title": "Bản tin thời sự ngày 25/3/2021",
+   "channel": "Thông Tin Cơ Sở Phường Phú Lợi TP Cần Thơ",
+   "channel_id": "UCT_OjlUMg6DolhXZ7Q3jeyA",
+   "duration": 1179,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20210325",
+   "group": "train",
+   "org": "phuloi"
+  },
+  {
+   "id": "vteXHnCcHG8",
+   "title": "Mùa Thu Hoạch Thuốc Lá Đáng Buồn của Nông Dân GIA LAI, 09/04/2019 | 365 Ngày Chuyển Động,Lâm Đồng TV",
+   "channel": "Báo và Phát thanh, Truyền hình Lâm Đồng",
+   "channel_id": "UC3iYWq51SM1d0IJsijvjyUw",
+   "duration": 900,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20190410",
+   "group": "train",
+   "org": "lamdong"
+  },
+  {
+   "id": "E04QfwCXbkA",
+   "title": "Tâm tài Nghệ An 16/04/2014",
+   "channel": "Nghệ An TV",
+   "channel_id": "UCgeQezjQQi43YaBFWD5vUyQ",
+   "duration": 767,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20140416",
+   "group": "train",
+   "org": "nghean"
+  },
+  {
+   "id": "yWn9iYo5iVk",
+   "title": "Quảng Ninh tập trung xây dựng và phát triển những ngành công nghiệp nền tảng",
+   "channel": "Truyền Hình Công Thương",
+   "channel_id": "UCfJb13P1cwuuHs5osogpTIg",
+   "duration": 303,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20210702",
+   "group": "train",
+   "org": "congthuong"
+  },
+  {
+   "id": "MR6YZzrB9cs",
+   "title": "BẢN TIN THỜI SỰ NGÀY 19/12/2019",
+   "channel": "BÁO ĐIỆN TỬ ĐẢNG CỘNG SẢN VIỆT NAM",
+   "channel_id": "UCy_UfqIh-ckEHHnSoabhBoA",
+   "duration": 1266,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20191219",
+   "group": "train",
+   "org": "dcsvn"
+  },
+  {
+   "id": "DdfkXfQjtwY",
+   "title": "Bộ Nội vụ: Chính sách đối với cán bộ thôn, tổ dân phố nghỉ ngay khi có quyết định sắp xếp",
+   "channel": "Truyền hình Hưng Yên - HYTV",
+   "channel_id": "UCJLLK4X5smjNiB3TgBaxqRg",
+   "duration": 792,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20250910",
+   "group": "train",
+   "org": "hytv"
+  },
+  {
+   "id": "iutvx3rO-VU",
+   "title": "Thời sự trưa ngày 9/11/2026 | Tin tức thời sự Lạng Sơn hôm nay | LSTV",
+   "channel": "Truyền hình Lạng Sơn - LSTV",
+   "channel_id": "UCJcPERudmipXzapmx0qQxww",
+   "duration": 962,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20261109",
+   "group": "train",
+   "org": "lstv"
+  },
+  {
+   "id": "58UJ-5mYLzU",
+   "title": "Bản tin thời sự ngày 6/04/2023",
+   "channel": "Thông Tin Cơ Sở Phường Phú Lợi TP Cần Thơ",
+   "channel_id": "UCT_OjlUMg6DolhXZ7Q3jeyA",
+   "duration": 1173,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20230406",
+   "group": "train",
+   "org": "phuloi"
+  },
+  {
+   "id": "HnRUTDD1QpE",
+   "title": "Sâu Tấn Công Mía Ở Gia Lai Và Hậu Giang | 365 Ngày Chuyển Động | Lâm Đồng TV",
+   "channel": "Báo và Phát thanh, Truyền hình Lâm Đồng",
+   "channel_id": "UC3iYWq51SM1d0IJsijvjyUw",
+   "duration": 907,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20190712",
+   "group": "train",
+   "org": "lamdong"
+  },
+  {
+   "id": "2nCeJEsBC9Y",
+   "title": "Cải cách Hành chính - 27/06/2014",
+   "channel": "Nghệ An TV",
+   "channel_id": "UCgeQezjQQi43YaBFWD5vUyQ",
+   "duration": 832,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20140627",
+   "group": "train",
+   "org": "nghean"
+  },
+  {
+   "id": "Cl8Bmvn_hBY",
+   "title": "Chống thuốc lá giả, thuốc lá lậu ở Quảng Ninh",
+   "channel": "Truyền Hình Công Thương",
+   "channel_id": "UCfJb13P1cwuuHs5osogpTIg",
+   "duration": 366,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20160808",
+   "group": "train",
+   "org": "congthuong"
+  },
+  {
+   "id": "e6mRWXQztbA",
+   "title": "BẢN TIN THỜI SỰ NGÀY 17/06/2020",
+   "channel": "BÁO ĐIỆN TỬ ĐẢNG CỘNG SẢN VIỆT NAM",
+   "channel_id": "UCy_UfqIh-ckEHHnSoabhBoA",
+   "duration": 801,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20200617",
+   "group": "train",
+   "org": "dcsvn"
+  },
+  {
+   "id": "aArTJcMMmTw",
+   "title": "Chính thức:Quốc hội chốt điều chỉnh lương cơ sở 2026, điều chỉnh lương hưu, trợ cấp BHXH theo KL 206",
+   "channel": "Truyền hình Hưng Yên - HYTV",
+   "channel_id": "UCJLLK4X5smjNiB3TgBaxqRg",
+   "duration": 840,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20251212",
+   "group": "train",
+   "org": "hytv"
+  },
+  {
+   "id": "mi9pCoqipTo",
+   "title": "🔔18 GIỜ HÔM NAY: Quốc hội chốt giảm thuế GTGT đến hết năm 2026",
+   "channel": "Chuyên trang Sài Gòn Đầu tư Tài chính online",
+   "channel_id": "UCcYAUt0vaYYcFGU_KgM7UZg",
+   "duration": 701,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20250617",
+   "group": "test",
+   "org": "sggp"
+  },
+  {
+   "id": "L71IgKmcAYk",
+   "title": "Tiêu điểm: Elon Musk và hành trình vươn tới Mặt Trăng | VTV24",
+   "channel": "VTV24",
+   "channel_id": "UCabsTV34JwALXKGMqHpvUiA",
+   "duration": 624,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20180920",
+   "group": "test",
+   "org": "vtv24"
+  },
+  {
+   "id": "OV-dARKFXTc",
+   "title": "Thời sự Trưa NinhBinh TV - 02/01/2020",
+   "channel": "NinhBinhTV",
+   "channel_id": "UC5f8cTTrO3oXmQjjeIjtn_Q",
+   "duration": 960,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20200102",
+   "group": "test",
+   "org": "ninhbinh"
+  },
+  {
+   "id": "LA31R9rXYvo",
+   "title": "VITV - XDBDS cuối tuần - Bất động sản Đà Nẵng và những dấu hiệu chững lại?",
+   "channel": "VITV",
+   "channel_id": "UCdSofsgg8Vl6Q3MkVqV244g",
+   "duration": 847,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20180718",
+   "group": "test",
+   "org": "vitv"
+  },
+  {
+   "id": "9hv2izRR0gA",
+   "title": "🔔18 GIỜ HÔM NAY: Thẩm quyền của UBND cấp xã về quản lý đất đai",
+   "channel": "Chuyên trang Sài Gòn Đầu tư Tài chính online",
+   "channel_id": "UCcYAUt0vaYYcFGU_KgM7UZg",
+   "duration": 788,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20250715",
+   "group": "test",
+   "org": "sggp"
+  },
+  {
+   "id": "-eArfmE-Q5s",
+   "title": "Tiêu điểm: Công nghệ tận diệt hải sản | VTV24",
+   "channel": "VTV24",
+   "channel_id": "UCabsTV34JwALXKGMqHpvUiA",
+   "duration": 649,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20180921",
+   "group": "test",
+   "org": "vtv24"
+  },
+  {
+   "id": "MpfWAArw6tY",
+   "title": "Thời sự Trưa NinhBinh TV - 28/12/2019",
+   "channel": "NinhBinhTV",
+   "channel_id": "UC5f8cTTrO3oXmQjjeIjtn_Q",
+   "duration": 912,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20191229",
+   "group": "test",
+   "org": "ninhbinh"
+  },
+  {
+   "id": "6HX7HZZ97NI",
+   "title": "VITV - Tài chính thuế - Tăng cường kỷ luật, kỷ cương công vụ hải quan Đắk Lắk",
+   "channel": "VITV",
+   "channel_id": "UCdSofsgg8Vl6Q3MkVqV244g",
+   "duration": 903,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20181107",
+   "group": "test",
+   "org": "vitv"
+  },
+  {
+   "id": "-LzdDEaKSfY",
+   "title": "🔔18 GIỜ HÔM NAY: Việt Nam coi trọng mối quan hệ với Nga",
+   "channel": "Chuyên trang Sài Gòn Đầu tư Tài chính online",
+   "channel_id": "UCcYAUt0vaYYcFGU_KgM7UZg",
+   "duration": 655,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20250509",
+   "group": "test",
+   "org": "sggp"
+  },
+  {
+   "id": "-fMzzhjav6U",
+   "title": "Thể thao tổng hợp ngày 20/9: Màn ra mắt đáng quên của CR7 | VTV24",
+   "channel": "VTV24",
+   "channel_id": "UCabsTV34JwALXKGMqHpvUiA",
+   "duration": 314,
+   "license": "Creative Commons Attribution license (reuse allowed)",
+   "upload_date": "20180920",
+   "group": "test",
+   "org": "vtv24"
+  }
+ ],
+ "rejected": [
+  {
+   "id": "YOtZa3Vsjo0",
+   "group": "train",
+   "org": "dcsvn",
+   "reason": "metadata unavailable"
+  },
+  {
+   "id": "t_flxhtLJ2I",
+   "group": "train",
+   "org": "dcsvn",
+   "reason": "metadata unavailable"
+  },
+  {
+   "id": "sRR2QMsYf6U",
+   "group": "train",
+   "org": "dcsvn",
+   "reason": "metadata unavailable"
+  }
+ ],
+ "counts": {
+  "train": {
+   "dcsvn": 5,
+   "hytv": 5,
+   "lstv": 4,
+   "phuloi": 4,
+   "lamdong": 4,
+   "nghean": 4,
+   "congthuong": 4
+  },
+  "test": {
+   "sggp": 3,
+   "vtv24": 3,
+   "ninhbinh": 2,
+   "thvl": 0,
+   "vitv": 2
+  }
+ }
+}
