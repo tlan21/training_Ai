@@ -32,6 +32,20 @@ def sha256(path):
     return h.hexdigest()
 
 
+def extract(ingest, mp4, d):
+    """Production preprocess (frames 1 fps + audio features) + Siamese vision per second; d = scratch dir (caller removes)."""
+    d.mkdir(parents=True, exist_ok=True)
+    meta = ingest.preprocess(mp4, d)
+    frames = sorted(d.glob("[0-9]" * 8 + ".jpg"))
+    audio = json.loads((d / "audio_features.json").read_text(encoding="utf-8"))
+    vision, logit_sums = [], None
+    for i in range(0, len(frames), 64):
+        cat, emb, sums = worker.vision([p.read_bytes() for p in frames[i:i + 64]])
+        vision.extend(emb)
+        logit_sums = sums if logit_sums is None else {k: logit_sums[k] + v for k, v in sums.items()}
+    return vision, audio, max(logit_sums, key=logit_sums.get), meta
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", required=True)
@@ -52,17 +66,7 @@ def main():
     for mp4 in sorted(Path(args.raw).glob("*.mp4")):
         vid, t0 = mp4.stem, time.time()
         d = work / vid
-        d.mkdir(parents=True, exist_ok=True)
-        meta = ingest.preprocess(mp4, d)
-        frames = sorted(d.glob("[0-9]" * 8 + ".jpg"))
-        audio = json.loads((d / "audio_features.json").read_text(encoding="utf-8"))
-        vision, category = [], None
-        logit_sums = None
-        for i in range(0, len(frames), 64):
-            cat, emb, sums = worker.vision([p.read_bytes() for p in frames[i:i + 64]])
-            vision.extend(emb)
-            logit_sums = sums if logit_sums is None else {k: logit_sums[k] + v for k, v in sums.items()}
-        category = max(logit_sums, key=logit_sums.get)
+        vision, audio, category, meta = extract(ingest, mp4, d)
         n = min(len(vision), len(audio))
         if args.blind:
             hl, clips = {"scores": []}, []
