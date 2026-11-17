@@ -3,6 +3,11 @@
 Cập nhật + commit sau mỗi bước (`chore(claude-progress): ...`). Phiên mới đọc file này trước TASKS.md.
 
 ## Phiên đang chạy
+- **2026-11-17 (AI-32 bước 2–3 xong, CHỜ USER GÁN NHÃN):** feature đường production xong (lần 1 bị ngắt Ctrl+C 12:04 ở 25/30, chạy lại
+  task `AI32_prepare` 13:50 → train exit 0, test exit 0). Train 30 video, 54 đoạn CLAUDE_PROPOSED trên 15 video; test 10 video BLIND
+  (0 đề xuất, 0 điểm). Trang: `D:/data_training_ai/highlight_news_v2/label_news.html` (key `ai32-news-labels-v1`) và
+  `.../test/label_news.html` (mù, key `ai32-news-test-labels-v1`). SHA trong `evidence/AI-32_2026-11-16/proposals_summary.json`.
+  Tiếp: nhận 2 file export → intake gộp theo `split_r9.json` (val 8 cố định) → kernel r9.
 - **2026-11-16 (AI-08 đợt #3 DONE):** user duyệt A+B+C → xóa 2,543,409,173 byte trên D: (= manifest `CLEANUP_2026-11-16`); kiểm sau dọn PASS (SHA 6 ckpt, validate 6/6, ai-core 331, inference 65/6). V.League giữ. Không task nào IN_PROGRESS.
 - **2026-11-16 (AI-05 DONE):** user duyệt "duyệt Done, push và merge sau đó làm việc tiếp theo" → AI-05 DONE, push + merge master.
 - **2026-11-16 ~11:50 (AI-05 → REVIEW):** kernel A3 COMPLETE (sanity 5/5 PASS, 6 run ~7.8 phút/run). Output tải về

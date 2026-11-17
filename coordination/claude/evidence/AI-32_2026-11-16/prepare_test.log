@@ -1,0 +1,14 @@
+E:\traning_ai\inference-service\app\worker.py:30: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  return torch.from_numpy(np.asarray(img)).float().div(255.0).permute(2, 0, 1)
+-eArfmE-Q5s: 648 s, tin_tuc, 0 proposed segments (49s)
+-fMzzhjav6U: 313 s, tin_tuc, 0 proposed segments (19s)
+-LzdDEaKSfY: 654 s, tin_tuc, 0 proposed segments (36s)
+6HX7HZZ97NI: 902 s, tin_tuc, 0 proposed segments (90s)
+9hv2izRR0gA: 787 s, tin_tuc, 0 proposed segments (62s)
+L71IgKmcAYk: 623 s, tin_tuc, 0 proposed segments (35s)
+LA31R9rXYvo: 847 s, tin_tuc, 0 proposed segments (46s)
+mi9pCoqipTo: 700 s, tin_tuc, 0 proposed segments (30s)
+MpfWAArw6tY: 912 s, tin_tuc, 0 proposed segments (41s)
+OV-dARKFXTc: 959 s, tin_tuc, 0 proposed segments (42s)
+wrote D:\data_training_ai\highlight_news_v2\test\features_news.pt D:\data_training_ai\highlight_news_v2\test\proposals.json
+test exit 0 

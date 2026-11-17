@@ -226,6 +226,9 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
 - Bước: (1) chọn + tải + kiểm license từng video → (2) feature đường production, đề xuất train / mù test → (3) trang gán nhãn → user gán
   → (4) intake HUMAN_VERIFIED → (5) kernel r9 (sanity, 9 run) → (6) chọn trên val → (7) test 1 lần → (8) user duyệt mới sửa inference.
 - Hạn chế biết trước: train chỉ 7 kênh (nguồn CC hiếm); test 10 video → CI rộng; train dùng lại 5 kênh của v1.
+- 2026-11-17: bước 1–3 xong. 30 train/val (dcsvn 5, hytv 5, còn lại 4/kênh) + 10 test (sggp 3, vtv24 3, ninhbinh 2, vitv 2; THVL hết video
+  chưa dùng) = 541 phút. Feature production: train 54 đoạn đề xuất trên 15/30 video; test mù 0 đề xuất. 2 trang gán nhãn dựng xong
+  (`proposals_summary.json`, `prepare_*.log`). Chờ user gán nhãn + export.
 
 ### AI-31 — ASR football replay v3 (đăng ký trước 2026-11-11, trước khi train)
 - Status: DONE (2026-11-12) — FAIL, không promote (`evidence/AI-31_2026-11-12/README.md`). User chọn "C. Train ngay với 28 đoạn" (chép tay 176 đoạn quá lâu). Kỳ vọng thật: thay đổi nhỏ (bóng đá ~5% mẫu).
