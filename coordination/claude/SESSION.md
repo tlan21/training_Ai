@@ -3,6 +3,10 @@
 Cập nhật + commit sau mỗi bước (`chore(claude-progress): ...`). Phiên mới đọc file này trước TASKS.md.
 
 ## Phiên đang chạy
+- **2026-11-17 ~16:40 (AI-33 IN_PROGRESS, AI-32 BLOCKED chờ nhãn):** user "tìm dataset có sẵn thay vì thủ công" → chọn Mr.HiSum 1.000 video.
+  Đăng ký §2.1 "Vòng 10" (26af488) trước khi tải. Task `AI33_prepare` (`D:\tmp\ai33\prepare.cmd`) chạy ~5–6 h: tải 360p → trích production →
+  `D:/data_training_ai/mrhisum/feat/<id>.pt` → xóa mp4; resume theo `index.jsonl` (chạy lại task là tiếp). Xong → `D:\tmp\ai33\prepare.done`.
+  Tiếp: dataset Kaggle `mrhisum-features-1000` + kernel r10 (pha 1 pretrain, pha 2 = r9 × 2 nhánh); chờ nhãn test 10 + val 5 (trang AI-32).
 - **2026-11-17 (AI-32 bước 2–3 xong, CHỜ USER GÁN NHÃN):** feature đường production xong (lần 1 bị ngắt Ctrl+C 12:04 ở 25/30, chạy lại
   task `AI32_prepare` 13:50 → train exit 0, test exit 0). Train 30 video, 54 đoạn CLAUDE_PROPOSED trên 15 video; test 10 video BLIND
   (0 đề xuất, 0 điểm). Trang: `D:/data_training_ai/highlight_news_v2/label_news.html` (key `ai32-news-labels-v1`) và
