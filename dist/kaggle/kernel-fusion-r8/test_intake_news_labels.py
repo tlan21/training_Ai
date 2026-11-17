@@ -51,3 +51,22 @@ def test_merge_overlaps_keeps_every_marked_second_and_adds_none():
     assert [(m["start"], m["end"], m["n_merged"]) for m in merged] == [(79.8, 97.2, 2), (119.3, 139.3, 2)]
     covered = lambda ss: {t / 10 for s in ss for t in range(int(s["start"] * 10), int(s["end"] * 10))}
     assert covered(merged) == covered(segs)
+
+
+def test_fixed_split_file_sets_val_and_rejects_unknown_videos(tmp_path):
+    import json
+    vids = {f"v{i}": {"duration": 30, "source_sha256": f"s{i}"} for i in range(4)}
+    (tmp_path / "proposals.json").write_text(json.dumps({"videos": vids}))
+    torch.save({k: {"vision": torch.zeros(30, 2), "audio": torch.zeros(30, 2)} for k in vids}, tmp_path / "features_news.pt")
+    export = {"schema": "highlight-labels-v1", "rater": "k", "exported_at": "x", "videos": [
+        {"video_id": k, "source_sha256": v["source_sha256"], "status": "HUMAN_VERIFIED", "segments": [{"start": 5, "end": 12}]}
+        for k, v in vids.items()]}
+    (tmp_path / "export.json").write_text(json.dumps(export))
+    split = tmp_path / "split.json"
+    split.write_text(json.dumps({"val": ["v1", "v3", "other"], "train": ["v0", "v2"]}))
+    intake.main(str(tmp_path), str(tmp_path / "export.json"), f"--split={split}")
+    data = torch.load(tmp_path / "highlight_news_labeled.pt", weights_only=False)
+    assert [h["name"] for h in data["val"]] == ["v1", "v3"] and [h["name"] for h in data["train"]] == ["v0", "v2"]
+    split.write_text(json.dumps({"val": ["v1"], "train": ["v0", "v2"]}))
+    with pytest.raises(SystemExit, match="v3"):
+        intake.main(str(tmp_path), str(tmp_path / "export.json"), f"--split={split}")

@@ -96,7 +96,15 @@ def main(out_dir, export_path, *flags):
         data = {"test": halves}
         target = out / "highlight_news_test_labeled.pt"
     else:
-        val = set(random.Random(SPLIT_SEED).sample(names, min(N_VAL, max(0, len(names) - 1))))
+        split = next((f.split("=", 1)[1] for f in flags if f.startswith("--split=")), None)
+        if split:                                   # AI-32: val fixed in split_r9.json before any label existed
+            fixed = json.loads(Path(split).read_text(encoding="utf-8"))
+            unknown = set(names) - set(fixed["train"]) - set(fixed["val"])
+            if unknown:
+                raise SystemExit(f"REJECTED: videos not in {split}: {sorted(unknown)}")
+            val = set(names) & set(fixed["val"])
+        else:
+            val = set(random.Random(SPLIT_SEED).sample(names, min(N_VAL, max(0, len(names) - 1))))
         data = {"train": [h for h in halves if h["name"] not in val], "val": [h for h in halves if h["name"] in val]}
         target = out / "highlight_news_labeled.pt"
     torch.save(data, target)

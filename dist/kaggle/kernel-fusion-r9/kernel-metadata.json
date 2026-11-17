@@ -1,0 +1,18 @@
+{
+  "id": "traininghighlight/ai-core-fusion-r9",
+  "title": "ai-core-fusion-r9",
+  "code_file": "run_fusion_r9.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "dataset_sources": [
+    "traininghighlight/ai-core",
+    "traininghighlight/soccernet-highlight-features-140",
+    "traininghighlight/highlight-news-v1",
+    "traininghighlight/highlight-news-v2"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}
