@@ -83,6 +83,26 @@
   triển khai (P1, τ chung) + 0.05; (b) F1 đó > mốc đoán-bừa (mọi giây = highlight) trên cùng test; (c) test bóng đá ≥ active − 0.01.
   Báo kèm: CI95 bootstrap theo video của Δ; active + P2 (tách hiệu ứng τ khỏi hiệu ứng dữ liệu); test 8 video AI-21 (phụ, kênh đã thấy);
   F1 theo kênh. P2 cần sửa inference (τ theo thể loại) — chỉ làm sau khi qua cổng và user duyệt.
+- **Vòng 10 — pretrain trên dataset công khai Mr.HiSum (AI-33), đăng ký 2026-11-17 TRƯỚC khi tải video nào / chạy model.** User chọn
+  (2026-11-17): dùng dataset có sẵn thay cho gán tay, 1.000 video. Nguồn: Mr.HiSum (NeurIPS 2023, CC BY 4.0, `metadata.csv` sha256
+  `a925b3ef…`, 31.892 video YouTube-8M, ≥ 50k view, 121–300 s); nhãn = "Most Replayed" của YouTube (gộp hành vi xem của người, không phải
+  model) lấy lại bằng trường `heatmap` của yt-dlp (cùng tín hiệu với crawler của bộ dữ liệu; `mr_hisum.h5` không dùng vì đặc trưng
+  YouTube-8M khác đặc trưng production và quá lớn so với đĩa). Trạng thái nhãn `WEAK_PUBLIC` — CHỈ dùng cho pha 1, không bao giờ làm val/test.
+  *Chọn video (cố định, `select_mrhisum.py`):* nhóm "tin tức" = có nhãn YT8M Vertical1 ∈ {News, Law & Government, People & Society};
+  nhóm "bóng đá" = có nhãn tên chứa "association football"/"Association football"/"Indoor soccer" (video thuộc cả hai → bóng đá). Mỗi nhóm
+  xáo bằng seed 1337, lấy xen kẽ; video hợp lệ khi tải được, có `heatmap`, thời lượng 121–300 s; dừng khi đủ 500/nhóm (nhóm hết → bù
+  nhóm kia), tổng 1.000. Trích đặc trưng bằng đúng đường production (`prepare_news` preprocess + Siamese + audio), xóa mp4 ngay sau trích.
+  *Nhãn theo giây:* điểm giây t = giá trị bin heatmap chứa t; nhãn 1 khi ≥ phân vị 0,85 của video (top 15%, theo quy ước tóm tắt 15% của
+  Mr.HiSum), còn lại 0; các giây thuộc bin đầu = IGNORE (mọi người đều bắt đầu xem ở 0 s). Val pha 1 = 100 video (50/nhóm, seed 1337).
+  *Nhãn người cần thêm:* test 10 video kênh giữ riêng (mù, như Vòng 9) + 5 video val mới của `split_r9.json` (ODXpuq-BDvI, RWXQlxlUf6k,
+  iutvx3rO-VU, izxSZM_YZJw, tP-KNZv5Rn8); 25 video train mới tùy chọn — video train nào user đã duyệt lúc intake thì dùng.
+  *Train (kernel mới `traininghighlight/ai-core-fusion-r10`):* pha 1 = Fusion d128/p0.3, lr 3e-4, wd 0.3, 4000 bước, seed 1337 trên Mr.HiSum,
+  best theo F1 val Mr.HiSum. Pha 2 = công thức Vòng 9 (bóng đá + tin tức người, lặp tin tức ×1/×3/×10, seed 1337/1338/1339) chạy HAI nhánh:
+  khởi tạo từ pha 1 (pretrain) và khởi tạo ngẫu nhiên (đối chứng, cùng dữ liệu) → 18 run. Sanity bắt buộc như Vòng 9 + overfit 1 batch Mr.HiSum.
+  *Chọn (chỉ val) + cổng thay active:* y hệt Vòng 9 (P2 τ theo thể loại; hợp lệ khi val bóng đá ≥ active − 0.01; chọn val tin tức cao nhất
+  trong 18 run; test chấm MỘT lần; thay khi CẢ BA (a) test tin tức ứng viên + P2 ≥ active P1 + 0.05, (b) > mốc đoán-bừa, (c) test bóng đá
+  ≥ active − 0.01). Báo kèm: hiệu ứng pretrain = biến thể tốt nhất mỗi nhánh trên val và test, CI95 bootstrap theo video.
+  Hạn chế biết trước: video Mr.HiSum tiếng Anh, ngắn (≤ 5 phút), "xem lại nhiều" ≠ "đáng xem" (paper: khớp người 64,8%); một số video đã xóa.
 - **Báo cáo chất lượng weak label:** alignment coverage toàn 50 trận + số trận bị loại (< 60% coverage) + Cohen's kappa của 2 người gán test — bảng riêng trong chương thực nghiệm.
 - **Đánh giá cấp đoạn (sát nghiệp vụ):** ghép giây liên tiếp > τ thành đoạn; đoạn đúng khi IoU ≥ 0.5 với đoạn nhãn người → precision/recall cấp đoạn.
 - **Đánh giá cảm quan:** CMS hiển thị heatmap → biên tập viên chấm "dùng được/không" cho 20 video — số liệu human-in-the-loop đưa vào luận án.
