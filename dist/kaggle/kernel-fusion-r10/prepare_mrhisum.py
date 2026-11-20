@@ -88,6 +88,10 @@ def main():
                 try:
                     rec = one(ydl, ingest, vid, group, tmp, out)
                 except Exception as e:              # removed/private video, network error -> recorded, next one
+                    if shutil.disk_usage(tmp).free < 200 << 20:   # our disk, not the video: stop, do not record
+                        raise SystemExit(f"disk almost full while processing {vid} (not recorded) — free space, rerun: {e}")
+                    if "HTTP Error 403" in str(e):  # YouTube blocking us / stale yt-dlp, not the video: stop, do not record
+                        raise SystemExit(f"HTTP 403 on {vid} (not recorded) — update yt-dlp or wait, rerun: {e}")
                     rec = {"status": f"skip: {type(e).__name__}: {str(e)[:160]}"}
                 for p in tmp.glob(f"{vid}*"):       # our own download + scratch only
                     shutil.rmtree(p) if p.is_dir() else p.unlink()
