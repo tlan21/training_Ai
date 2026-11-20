@@ -6,6 +6,8 @@ Cập nhật + commit sau mỗi bước (`chore(claude-progress): ...`). Phiên 
 - **2026-11-17 ~16:40 (AI-33 IN_PROGRESS, AI-32 BLOCKED chờ nhãn):** user "tìm dataset có sẵn thay vì thủ công" → chọn Mr.HiSum 1.000 video.
   Đăng ký §2.1 "Vòng 10" (26af488) trước khi tải. Task `AI33_prepare` (`D:\tmp\ai33\prepare.cmd`) chạy ~5–6 h: tải 360p → trích production →
   `D:/data_training_ai/mrhisum/feat/<id>.pt` → xóa mp4; resume theo `index.jsonl` (chạy lại task là tiếp). Xong → `D:\tmp\ai33\prepare.done`.
+  2026-11-20: lần 1 bị Ctrl+C 17/11 16:45 ở 62 ok (cửa sổ console bị đóng — lần 2 sau AI-32) → task chạy ẩn qua
+  `wscript //B D:\tmp\ai33\run_hidden.vbs`, resume từ index. Kaggle: không kernel nào chạy (A3 COMPLETE 16/11 là lần cuối).
   Tiếp: dataset Kaggle `mrhisum-features-1000` + kernel r10 (pha 1 pretrain, pha 2 = r9 × 2 nhánh); chờ nhãn test 10 + val 5 (trang AI-32).
 - **2026-11-17 (AI-32 bước 2–3 xong, CHỜ USER GÁN NHÃN):** feature đường production xong (lần 1 bị ngắt Ctrl+C 12:04 ở 25/30, chạy lại
   task `AI32_prepare` 13:50 → train exit 0, test exit 0). Train 30 video, 54 đoạn CLAUDE_PROPOSED trên 15 video; test 10 video BLIND
