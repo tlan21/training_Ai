@@ -1,0 +1,1288 @@
+{
+ "root": "D:/data_training_ai",
+ "scanned_at": "2026-11-25T14:24:42",
+ "rows": [
+  {
+   "name": "data",
+   "bytes": 132246559519,
+   "files": 1669976,
+   "newest": "2026-10-12",
+   "git_refs": 927,
+   "ref_examples": [
+    ".agents/skills/reverse-engineer-anything/SKILL.md",
+    ".agents/skills/reverse-engineer-anything/references/evidence-workflows.md",
+    ".agents/skills/reverse-engineer-anything/references/javascript-applications.md",
+    ".agents/skills/reverse-engineer-anything/references/native-and-artifacts.md"
+   ]
+  },
+  {
+   "name": "asr_robust",
+   "bytes": 2082227392,
+   "files": 4231,
+   "newest": "2026-10-19",
+   "git_refs": 72,
+   "ref_examples": [
+    ".claude/TodoWrite.md",
+    "ai-core/ai_core/scripts/finetune_asr_robust.py",
+    "ai-core/ai_core/scripts/prepare_asr_english.py",
+    "ai-core/ai_core/scripts/prepare_asr_robust.py"
+   ]
+  },
+  {
+   "name": "kaggle_vivos_ds",
+   "bytes": 1810433972,
+   "files": 4,
+   "newest": "2026-09-25",
+   "git_refs": 5,
+   "ref_examples": [
+    "ai-core/ai_core/scripts/prepare_asr_robust.py",
+    "coordination/claude/cleanup/CLEANUP_2026-10-26.md",
+    "coordination/claude/cleanup/CLEANUP_2026-10-30.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-09_E.md"
+   ]
+  },
+  {
+   "name": "minigpt_news",
+   "bytes": 1753119956,
+   "files": 169,
+   "newest": "2026-10-27",
+   "git_refs": 46,
+   "ref_examples": [
+    ".claude/TodoWrite.md",
+    ".claude/plan/01_ai_core_plan.md",
+    "ai-core/ai_core/scripts/build_syllable_lm.py",
+    "coordination/claude/TASKS.md"
+   ]
+  },
+  {
+   "name": "highlight_news_v2",
+   "bytes": 1606660523,
+   "files": 93,
+   "newest": "2026-11-17",
+   "git_refs": 7,
+   "ref_examples": [
+    "coordination/claude/SESSION.md",
+    "coordination/claude/evidence/AI-32_2026-11-16/prepare_test.log",
+    "coordination/claude/evidence/AI-32_2026-11-16/prepare_train.log",
+    "coordination/claude/evidence/AI-32_2026-11-16/proposals_summary.json"
+   ]
+  },
+  {
+   "name": "asr_public_expand_v1_20261105",
+   "bytes": 1036093883,
+   "files": 19,
+   "newest": "2026-11-06",
+   "git_refs": 8,
+   "ref_examples": [
+    "coordination/claude/SESSION.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.json",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md",
+    "coordination/claude/cleanup/build_manifest_2026-11-16.py"
+   ]
+  },
+  {
+   "name": "football_asr_sources",
+   "bytes": 978620432,
+   "files": 890,
+   "newest": "2026-11-11",
+   "git_refs": 13,
+   "ref_examples": [
+    "coordination/claude/SESSION.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-09_E.md",
+    "coordination/claude/evidence/AI-05_2026-11-12/asr_rtf.py",
+    "coordination/claude/evidence/AI-28_2026-11-06/dl_subs.py"
+   ]
+  },
+  {
+   "name": "kaggle_fusion_140_ds",
+   "bytes": 967771167,
+   "files": 2,
+   "newest": "2026-09-26",
+   "git_refs": 14,
+   "ref_examples": [
+    "coordination/claude/cleanup/CLEANUP_2026-10-26.md",
+    "coordination/claude/cleanup/CLEANUP_2026-10-30.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.json",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md"
+   ]
+  },
+  {
+   "name": "asr_public_v1",
+   "bytes": 942701212,
+   "files": 9,
+   "newest": "2026-11-05",
+   "git_refs": 1,
+   "ref_examples": [
+    "dist/kaggle/kernel-asr-domain-replay/pack_public_v1.py"
+   ]
+  },
+  {
+   "name": "asr_english_v1_20261020",
+   "bytes": 941041277,
+   "files": 2616,
+   "newest": "2026-10-20",
+   "git_refs": 6,
+   "ref_examples": [
+    ".claude/TodoWrite.md",
+    ".claude/plan/01_ai_core_plan.md",
+    "ai-core/ai_core/scripts/prepare_asr_english.py",
+    "dist/kaggle/kernel-asr-three-source/pack.py"
+   ]
+  },
+  {
+   "name": "minigpt_real_video_20261015",
+   "bytes": 832198159,
+   "files": 127,
+   "newest": "2026-10-19",
+   "git_refs": 41,
+   "ref_examples": [
+    ".claude/TodoWrite.md",
+    ".claude/dataset_spec.md",
+    ".claude/evaluation_plan.md",
+    ".claude/plan/00_master_plan.md"
+   ]
+  },
+  {
+   "name": "a3_vit_halves",
+   "bytes": 769632220,
+   "files": 274,
+   "newest": "2026-11-16",
+   "git_refs": 3,
+   "ref_examples": [
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.json",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md",
+    "coordination/claude/cleanup/build_manifest_2026-11-16.py"
+   ]
+  },
+  {
+   "name": "kaggle_fusion_100_ds",
+   "bytes": 693047686,
+   "files": 2,
+   "newest": "2026-09-25",
+   "git_refs": 3,
+   "ref_examples": [
+    "coordination/claude/cleanup/CLEANUP_2026-10-26.md",
+    "coordination/claude/cleanup/CLEANUP_2026-10-30.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md"
+   ]
+  },
+  {
+   "name": "asr_scratch_v1_20261106",
+   "bytes": 652904748,
+   "files": 22,
+   "newest": "2026-11-09",
+   "git_refs": 4,
+   "ref_examples": [
+    "coordination/claude/SESSION.md",
+    "coordination/claude/evidence/AI-29_2026-11-06/test_eval_session2.json",
+    "dist/kaggle/kernel-asr-domain-replay/pack_scratch_v1.py",
+    "dist/kaggle/kernel-asr-domain-replay/pack_scratch_v2.py"
+   ]
+  },
+  {
+   "name": "minigpt_domain_v1_20261019",
+   "bytes": 623526947,
+   "files": 420,
+   "newest": "2026-10-27",
+   "git_refs": 49,
+   "ref_examples": [
+    ".claude/TodoWrite.md",
+    ".claude/plan/01_ai_core_plan.md",
+    "ai-core/ai_core/scripts/prepare_asr_english.py",
+    "coordination/claude/TASKS.md"
+   ]
+  },
+  {
+   "name": "asr_three_source_v1_20261020",
+   "bytes": 595938864,
+   "files": 29,
+   "newest": "2026-10-21",
+   "git_refs": 26,
+   "ref_examples": [
+    ".claude/TodoWrite.md",
+    ".claude/plan/01_ai_core_plan.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-09_E.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.json"
+   ]
+  },
+  {
+   "name": "kaggle_fusion_v2_ds",
+   "bytes": 552788762,
+   "files": 2,
+   "newest": "2026-09-25",
+   "git_refs": 2,
+   "ref_examples": [
+    "coordination/claude/cleanup/CLEANUP_2026-10-26.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md"
+   ]
+  },
+  {
+   "name": "kaggle_viwiki_tokens_ds",
+   "bytes": 496962005,
+   "files": 5,
+   "newest": "2026-09-26",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/CLEANUP_2026-10-26.md"
+   ]
+  },
+  {
+   "name": "kout3",
+   "bytes": 495131454,
+   "files": 4,
+   "newest": "2026-08-15",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/evidence/AI-05_2026-11-12/SO_LIEU_LUAN_AN_v2.md"
+   ]
+  },
+  {
+   "name": "asr_scratch_v2_20261109",
+   "bytes": 484210730,
+   "files": 290,
+   "newest": "2026-11-11",
+   "git_refs": 6,
+   "ref_examples": [
+    "coordination/claude/SESSION.md",
+    "coordination/claude/evidence/AI-05_2026-11-12/asr_rtf.py",
+    "coordination/claude/evidence/AI-29_2026-11-06/README.md",
+    "coordination/claude/evidence/AI-29_2026-11-06/test_eval_session3.json"
+   ]
+  },
+  {
+   "name": "highlight_news_test_v1",
+   "bytes": 392243705,
+   "files": 24,
+   "newest": "2026-10-30",
+   "git_refs": 2,
+   "ref_examples": [
+    "coordination/claude/evidence/AI-21_2026-10-30/eval_confirm_x10.py",
+    "coordination/codex/verification/INT-54.md"
+   ]
+  },
+  {
+   "name": "kaggle_backup",
+   "bytes": 353522060,
+   "files": 36,
+   "newest": "2026-08-18",
+   "git_refs": 2,
+   "ref_examples": [
+    "coordination/claude/cleanup/CLEANUP_2026-10-26.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md"
+   ]
+  },
+  {
+   "name": "asr_football_replay_v2_20261106",
+   "bytes": 287821831,
+   "files": 18,
+   "newest": "2026-11-06",
+   "git_refs": 7,
+   "ref_examples": [
+    "coordination/claude/SESSION.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.json",
+    "coordination/claude/cleanup/build_manifest_2026-11-16.py",
+    "coordination/claude/cleanup/execute_2026-11-16.log"
+   ]
+  },
+  {
+   "name": "ai05_a3_fusion",
+   "bytes": 260891853,
+   "files": 20,
+   "newest": "2026-11-16",
+   "git_refs": 4,
+   "ref_examples": [
+    "coordination/claude/SESSION.md",
+    "coordination/claude/TASKS.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md",
+    "coordination/claude/evidence/AI-05_2026-11-12/SO_LIEU_LUAN_AN_v2.md"
+   ]
+  },
+  {
+   "name": "kemb_b2",
+   "bytes": 223911867,
+   "files": 2,
+   "newest": "2026-09-26",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "asr_football_replay_v3_20261111",
+   "bytes": 170962396,
+   "files": 19,
+   "newest": "2026-11-12",
+   "git_refs": 7,
+   "ref_examples": [
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.json",
+    "coordination/claude/cleanup/build_manifest_2026-11-16.py",
+    "coordination/claude/cleanup/execute_2026-11-16.log",
+    "coordination/claude/evidence/AI-31_2026-11-12/README.md"
+   ]
+  },
+  {
+   "name": "mrhisum",
+   "bytes": 170892700,
+   "files": 630,
+   "newest": "2026-11-20",
+   "git_refs": 4,
+   "ref_examples": [
+    ".claude/evaluation_plan.md",
+    "coordination/claude/SESSION.md",
+    "dist/kaggle/kernel-fusion-r10/prepare_mrhisum.py",
+    "dist/kaggle/kernel-fusion-r10/select_mrhisum.py"
+   ]
+  },
+  {
+   "name": "asr_football_replay_v1_20261105",
+   "bytes": 161921848,
+   "files": 19,
+   "newest": "2026-11-05",
+   "git_refs": 12,
+   "ref_examples": [
+    "coordination/claude/SESSION.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.json",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md",
+    "coordination/claude/cleanup/build_manifest_2026-11-16.py"
+   ]
+  },
+  {
+   "name": "asr_domain_replay_v2_20261028",
+   "bytes": 152952845,
+   "files": 16,
+   "newest": "2026-10-28",
+   "git_refs": 6,
+   "ref_examples": [
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.json",
+    "coordination/claude/cleanup/build_manifest_2026-11-16.py",
+    "coordination/claude/cleanup/execute_2026-11-16.log",
+    "data/manifests/asr_domain_replay_v2_preparation.json"
+   ]
+  },
+  {
+   "name": "checkpoints",
+   "bytes": 133267173,
+   "files": 7,
+   "newest": "2026-08-18",
+   "git_refs": 212,
+   "ref_examples": [
+    ".claude/TodoWrite.md",
+    ".claude/plan/01_ai_core_plan.md",
+    ".dockerignore",
+    ".env.example"
+   ]
+  },
+  {
+   "name": "asr_domain_replay_v1_20261021",
+   "bytes": 133144008,
+   "files": 37,
+   "newest": "2026-10-22",
+   "git_refs": 16,
+   "ref_examples": [
+    ".claude/TodoWrite.md",
+    ".claude/plan/01_ai_core_plan.md",
+    "coordination/claude/cleanup/CLEANUP_2026-10-26.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.json"
+   ]
+  },
+  {
+   "name": "ai05_a2_pe",
+   "bytes": 130732530,
+   "files": 8,
+   "newest": "2026-11-16",
+   "git_refs": 4,
+   "ref_examples": [
+    "coordination/claude/SESSION.md",
+    "coordination/claude/TASKS.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md",
+    "coordination/claude/evidence/AI-05_2026-11-12/SO_LIEU_LUAN_AN_v2.md"
+   ]
+  },
+  {
+   "name": "vit_ablation_postln",
+   "bytes": 119703568,
+   "files": 12,
+   "newest": "2026-11-13",
+   "git_refs": 3,
+   "ref_examples": [
+    "coordination/claude/TASKS.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md",
+    "coordination/claude/evidence/AI-05_2026-11-12/SO_LIEU_LUAN_AN_v2.md"
+   ]
+  },
+  {
+   "name": "asr_domain_expansion_v2_20261022",
+   "bytes": 119026205,
+   "files": 466,
+   "newest": "2026-10-28",
+   "git_refs": 18,
+   "ref_examples": [
+    ".claude/TodoWrite.md",
+    ".claude/plan/01_ai_core_plan.md",
+    "coordination/claude/TASKS.md",
+    "coordination/claude/cleanup/CLEANUP_2026-10-26.md"
+   ]
+  },
+  {
+   "name": "kemb_new",
+   "bytes": 111494419,
+   "files": 2,
+   "newest": "2026-09-25",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "kminigpt",
+   "bytes": 110411480,
+   "files": 3,
+   "newest": "2026-09-26",
+   "git_refs": 5,
+   "ref_examples": [
+    "coordination/claude/cleanup/CLEANUP_2026-10-26.md",
+    "coordination/claude/cleanup/CLEANUP_2026-10-30.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md",
+    "coordination/claude/evidence/AI-06_2026-10-26/sha256_vit_minigpt_and_checkpoint_dirs.txt"
+   ]
+  },
+  {
+   "name": "_probe_mini",
+   "bytes": 110389506,
+   "files": 2,
+   "newest": "2026-10-12",
+   "git_refs": 4,
+   "ref_examples": [
+    "coordination/claude/cleanup/CLEANUP_2026-10-26.md",
+    "coordination/claude/cleanup/CLEANUP_2026-10-30.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md",
+    "coordination/claude/evidence/AI-06_2026-10-26/sha256_vit_minigpt_and_checkpoint_dirs.txt"
+   ]
+  },
+  {
+   "name": "minigpt_football_v1",
+   "bytes": 84925069,
+   "files": 19,
+   "newest": "2026-11-04",
+   "git_refs": 7,
+   "ref_examples": [
+    "coordination/claude/SESSION.md",
+    "coordination/claude/TASKS.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.json",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md"
+   ]
+  },
+  {
+   "name": "minigpt_football_v2",
+   "bytes": 81609072,
+   "files": 18,
+   "newest": "2026-11-05",
+   "git_refs": 6,
+   "ref_examples": [
+    "coordination/claude/SESSION.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.json",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md",
+    "coordination/claude/cleanup/build_manifest_2026-11-16.py"
+   ]
+  },
+  {
+   "name": "kout4",
+   "bytes": 65206026,
+   "files": 4,
+   "newest": "2026-08-15",
+   "git_refs": 1,
+   "ref_examples": [
+    "docs/T1.5_ket_qua_vong3.json"
+   ]
+  },
+  {
+   "name": "kout",
+   "bytes": 65205485,
+   "files": 4,
+   "newest": "2026-08-14",
+   "git_refs": 29,
+   "ref_examples": [
+    ".claude/CLAUDE.md",
+    "AGENTS.md",
+    "backend/cmd/ttv2-export/README.md",
+    "client/README.md"
+   ]
+  },
+  {
+   "name": "asr_domain_replay_v1_20261021_incomplete_reference_hash",
+   "bytes": 50762959,
+   "files": 4,
+   "newest": "2026-10-21",
+   "git_refs": 4,
+   "ref_examples": [
+    "coordination/claude/cleanup/CLEANUP_2026-10-26.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.json",
+    "coordination/claude/cleanup/build_manifest_2026-11-16.py",
+    "coordination/claude/cleanup/execute_2026-11-16.log"
+   ]
+  },
+  {
+   "name": "tools",
+   "bytes": 34743820,
+   "files": 919,
+   "newest": "2026-10-26",
+   "git_refs": 39,
+   "ref_examples": [
+    ".agents/skills/reverse-engineer-anything/SKILL.md",
+    ".agents/skills/reverse-engineer-anything/references/android-applications.md",
+    ".agents/skills/reverse-engineer-anything/references/connection-and-recovery.md",
+    ".agents/skills/reverse-engineer-anything/references/evidence-workflows.md"
+   ]
+  },
+  {
+   "name": "kaggle",
+   "bytes": 17426211,
+   "files": 6,
+   "newest": "2026-09-30",
+   "git_refs": 180,
+   "ref_examples": [
+    ".claude/CLAUDE.md",
+    ".claude/TodoWrite.md",
+    ".dockerignore",
+    ".gitignore"
+   ]
+  },
+  {
+   "name": "highlight_news_v1",
+   "bytes": 10311804,
+   "files": 3,
+   "newest": "2026-11-02",
+   "git_refs": 7,
+   "ref_examples": [
+    "coordination/claude/SESSION.md",
+    "coordination/claude/cleanup/CLEANUP_2026-10-30.md",
+    "coordination/claude/evidence/AI-20_2026-10-30/eval_round8.py",
+    "dist/kaggle/kernel-fusion-r8/build_label_page.py"
+   ]
+  },
+  {
+   "name": "asr_lm_v1",
+   "bytes": 8108483,
+   "files": 3,
+   "newest": "2026-11-05",
+   "git_refs": 1,
+   "ref_examples": [
+    "ai-core/ai_core/scripts/build_syllable_lm.py"
+   ]
+  },
+  {
+   "name": "kout2",
+   "bytes": 4559149,
+   "files": 4,
+   "newest": "2026-08-14",
+   "git_refs": 1,
+   "ref_examples": [
+    "docs/T1.5_ket_qua_vong2.json"
+   ]
+  },
+  {
+   "name": "fetch_batch1.log",
+   "bytes": 3033812,
+   "files": 1,
+   "newest": "2026-08-28",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "kaggle_labels_ds",
+   "bytes": 2817723,
+   "files": 2,
+   "newest": "2026-09-25",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "fetch_batch2.log",
+   "bytes": 2784345,
+   "files": 1,
+   "newest": "2026-09-25",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "fetch_batch2b.log",
+   "bytes": 683140,
+   "files": 1,
+   "newest": "2026-09-25",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "upload_frames_new.log",
+   "bytes": 572463,
+   "files": 1,
+   "newest": "2026-08-21",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "postproc_val_baselines.pt",
+   "bytes": 448349,
+   "files": 1,
+   "newest": "2026-09-25",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "postman",
+   "bytes": 346023,
+   "files": 4,
+   "newest": "2026-08-18",
+   "git_refs": 1,
+   "ref_examples": [
+    "dist/kaggle/wiki-summary-pairs/wiki_summary_train.pairs.json"
+   ]
+  },
+  {
+   "name": "ai_core_ablation_ds",
+   "bytes": 274422,
+   "files": 2,
+   "newest": "2026-11-13",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "upload_frames.log",
+   "bytes": 139665,
+   "files": 1,
+   "newest": "2026-08-14",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "upload_b2.log",
+   "bytes": 71871,
+   "files": 1,
+   "newest": "2026-09-26",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "upload_vivos.log",
+   "bytes": 36550,
+   "files": 1,
+   "newest": "2026-08-16",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "upload_f140.log",
+   "bytes": 23200,
+   "files": 1,
+   "newest": "2026-09-26",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "asr_label_preflight_20261020",
+   "bytes": 22582,
+   "files": 2,
+   "newest": "2026-10-20",
+   "git_refs": 2,
+   "ref_examples": [
+    ".claude/TodoWrite.md",
+    "docs/T1.4_asr_label_contract.md"
+   ]
+  },
+  {
+   "name": "keyframes_batch1.log",
+   "bytes": 19646,
+   "files": 1,
+   "newest": "2026-09-21",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "keyframes_batch2b.log",
+   "bytes": 12291,
+   "files": 1,
+   "newest": "2026-09-25",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "upload_viwiki.log",
+   "bytes": 11941,
+   "files": 1,
+   "newest": "2026-09-26",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "klog",
+   "bytes": 10226,
+   "files": 1,
+   "newest": "2026-08-14",
+   "git_refs": 11,
+   "ref_examples": [
+    ".claude/CLAUDE.md",
+    "coordination/PROJECT_STATUS.md",
+    "coordination/README.md",
+    "coordination/claude/OPEN_TASKS.md"
+   ]
+  },
+  {
+   "name": "kpull",
+   "bytes": 6589,
+   "files": 2,
+   "newest": "2026-09-21",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "ksia",
+   "bytes": 5368,
+   "files": 1,
+   "newest": "2026-08-14",
+   "git_refs": 3,
+   "ref_examples": [
+    "dist/kaggle/wiki-summary-pairs/wiki_summary_test.pairs.json",
+    "dist/kaggle/wiki-summary-pairs/wiki_summary_train.pairs.json",
+    "dist/kaggle/wiki-summary-pairs/wiki_summary_val.pairs.json"
+   ]
+  },
+  {
+   "name": "postproc_val.py",
+   "bytes": 4590,
+   "files": 1,
+   "newest": "2026-09-25",
+   "git_refs": 2,
+   "ref_examples": [
+    ".claude/evaluation_plan.md",
+    "docs/T1.5_bao_cao.md"
+   ]
+  },
+  {
+   "name": "asr_robust_collect.log",
+   "bytes": 4307,
+   "files": 1,
+   "newest": "2026-10-15",
+   "git_refs": 2,
+   "ref_examples": [
+    "data/manifests/asr_robust_training.json",
+    "docs/T1.4_asr_robust_training.md"
+   ]
+  },
+  {
+   "name": "__pycache__",
+   "bytes": 3934,
+   "files": 1,
+   "newest": "2026-09-25",
+   "git_refs": 9,
+   "ref_examples": [
+    ".dockerignore",
+    ".gitignore",
+    "coordination/claude/TASKS.md",
+    "coordination/claude/evidence/AI-22_2026-11-02/parity.py"
+   ]
+  },
+  {
+   "name": "wav_80.log",
+   "bytes": 3857,
+   "files": 1,
+   "newest": "2026-08-14",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "chain_b2.log",
+   "bytes": 3536,
+   "files": 1,
+   "newest": "2026-09-25",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "kout7",
+   "bytes": 3248,
+   "files": 1,
+   "newest": "2026-08-18",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "kout6",
+   "bytes": 3097,
+   "files": 1,
+   "newest": "2026-08-17",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "minigpt_youtube_run.log",
+   "bytes": 3033,
+   "files": 1,
+   "newest": "2026-10-15",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "infer.log",
+   "bytes": 2494,
+   "files": 1,
+   "newest": "2026-08-15",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "upload_new_acct.log",
+   "bytes": 2306,
+   "files": 1,
+   "newest": "2026-09-25",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "wav_100.log",
+   "bytes": 2236,
+   "files": 1,
+   "newest": "2026-09-21",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "asr_fleurs_probe.log",
+   "bytes": 1975,
+   "files": 1,
+   "newest": "2026-10-15",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "wikiext.log",
+   "bytes": 1549,
+   "files": 1,
+   "newest": "2026-09-26",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "asr_robust_prepare.log",
+   "bytes": 1399,
+   "files": 1,
+   "newest": "2026-10-15",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "kf_80.log",
+   "bytes": 1366,
+   "files": 1,
+   "newest": "2026-08-14",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "keyframes_batch2.log",
+   "bytes": 1349,
+   "files": 1,
+   "newest": "2026-09-25",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "kprobe",
+   "bytes": 1294,
+   "files": 2,
+   "newest": "2026-09-25",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "kprobe_out",
+   "bytes": 1229,
+   "files": 1,
+   "newest": "2026-09-25",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "jpg_100.log",
+   "bytes": 1203,
+   "files": 1,
+   "newest": "2026-09-21",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "postproc_val.txt",
+   "bytes": 1146,
+   "files": 1,
+   "newest": "2026-09-25",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "infer5.log",
+   "bytes": 1082,
+   "files": 1,
+   "newest": "2026-08-18",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "kemb",
+   "bytes": 1044,
+   "files": 1,
+   "newest": "2026-09-21",
+   "git_refs": 3,
+   "ref_examples": [
+    "coordination/claude/cleanup/CLEANUP_2026-10-26.md",
+    "coordination/claude/cleanup/CLEANUP_2026-10-30.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md"
+   ]
+  },
+  {
+   "name": "variant_sel.log",
+   "bytes": 904,
+   "files": 1,
+   "newest": "2026-08-15",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "asr_robust_stream.log",
+   "bytes": 823,
+   "files": 1,
+   "newest": "2026-10-15",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "jpg_sh0.err",
+   "bytes": 796,
+   "files": 1,
+   "newest": "2026-08-14",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "build_feat_v2.log",
+   "bytes": 636,
+   "files": 1,
+   "newest": "2026-08-21",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "eval_v5.log",
+   "bytes": 563,
+   "files": 1,
+   "newest": "2026-09-26",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "text_chain.log",
+   "bytes": 547,
+   "files": 1,
+   "newest": "2026-09-26",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "boot_v5.log",
+   "bytes": 540,
+   "files": 1,
+   "newest": "2026-09-26",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "httpsrv.log",
+   "bytes": 471,
+   "files": 1,
+   "newest": "2026-08-18",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "infer4.log",
+   "bytes": 435,
+   "files": 1,
+   "newest": "2026-08-18",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "asr_candidate_comparison_run.log",
+   "bytes": 431,
+   "files": 1,
+   "newest": "2026-10-19",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "infer6.log",
+   "bytes": 414,
+   "files": 1,
+   "newest": "2026-08-18",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "infer2.log",
+   "bytes": 333,
+   "files": 1,
+   "newest": "2026-08-18",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "infer3.log",
+   "bytes": 333,
+   "files": 1,
+   "newest": "2026-08-18",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "infer7.log",
+   "bytes": 333,
+   "files": 1,
+   "newest": "2026-08-18",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "upload_feat100.log",
+   "bytes": 251,
+   "files": 1,
+   "newest": "2026-09-25",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "fix_sh0.log",
+   "bytes": 224,
+   "files": 1,
+   "newest": "2026-08-14",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "fix_sh1.log",
+   "bytes": 224,
+   "files": 1,
+   "newest": "2026-08-14",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "jpg_sh1.log",
+   "bytes": 224,
+   "files": 1,
+   "newest": "2026-08-14",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "fix_sh3.log",
+   "bytes": 223,
+   "files": 1,
+   "newest": "2026-08-14",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "jpg_sh3.log",
+   "bytes": 223,
+   "files": 1,
+   "newest": "2026-08-14",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "fix_sh2.log",
+   "bytes": 222,
+   "files": 1,
+   "newest": "2026-08-14",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "jpg_sh2.log",
+   "bytes": 222,
+   "files": 1,
+   "newest": "2026-08-14",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "jpgman_100.log",
+   "bytes": 222,
+   "files": 1,
+   "newest": "2026-09-21",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "asr_robust_upload.log",
+   "bytes": 207,
+   "files": 1,
+   "newest": "2026-10-15",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "asr_robust_upload_v2.log",
+   "bytes": 198,
+   "files": 1,
+   "newest": "2026-10-15",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "labels_100.log",
+   "bytes": 192,
+   "files": 1,
+   "newest": "2026-09-21",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "labels_140.log",
+   "bytes": 192,
+   "files": 1,
+   "newest": "2026-09-25",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "asr_robust_push.json",
+   "bytes": 186,
+   "files": 1,
+   "newest": "2026-10-15",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "asr_robust_push_v1.json",
+   "bytes": 186,
+   "files": 1,
+   "newest": "2026-10-15",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "kaggle_fusion_ds",
+   "bytes": 176,
+   "files": 1,
+   "newest": "2026-10-26",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/CLEANUP_2026-10-26.md"
+   ]
+  },
+  {
+   "name": "kaggle_siamese_ds",
+   "bytes": 174,
+   "files": 1,
+   "newest": "2026-10-26",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/CLEANUP_2026-10-26.md"
+   ]
+  },
+  {
+   "name": "_probe_ds",
+   "bytes": 156,
+   "files": 2,
+   "newest": "2026-08-21",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "build_feat_140.log",
+   "bytes": 147,
+   "files": 1,
+   "newest": "2026-09-26",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "build_feat_100.log",
+   "bytes": 138,
+   "files": 1,
+   "newest": "2026-09-25",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "asr_fleurs_download.log",
+   "bytes": 101,
+   "files": 1,
+   "newest": "2026-10-15",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "dl_wiki.log",
+   "bytes": 9,
+   "files": 1,
+   "newest": "2026-09-26",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "asr_robust_collect_error.log",
+   "bytes": 0,
+   "files": 1,
+   "newest": "2026-10-15",
+   "git_refs": 2,
+   "ref_examples": [
+    "data/manifests/asr_robust_training.json",
+    "docs/T1.4_asr_robust_training.md"
+   ]
+  },
+  {
+   "name": "asr_robust_live.log",
+   "bytes": 0,
+   "files": 1,
+   "newest": "2026-10-15",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "asr_robust_logs_v2.json",
+   "bytes": 0,
+   "files": 1,
+   "newest": "2026-10-15",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "asr_robust_stream_v2.log",
+   "bytes": 0,
+   "files": 1,
+   "newest": "2026-10-15",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "jpg_80.log",
+   "bytes": 0,
+   "files": 1,
+   "newest": "2026-08-14",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "jpg_sh0.log",
+   "bytes": 0,
+   "files": 1,
+   "newest": "2026-08-14",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "name": "jpg_sh1.err",
+   "bytes": 0,
+   "files": 1,
+   "newest": "2026-08-14",
+   "git_refs": 0,
+   "ref_examples": []
+  }
+ ]
+}
