@@ -172,6 +172,17 @@ Acceptance: Go test tách cookie (login/refresh/logout/đổi mật khẩu/thu h
 
 Acceptance: API 0.15.0 (chỉ thêm) + migration 010; Go/real-PG test; CMS tsc/build + fixture; Client tsc/lint/build + fixture; live: thông báo client đọc/đọc hết khi đăng nhập cả 2 app, CMS badge về 0 sau khi xem và tăng khi có cái mới, danh mục hiện trong Khám phá, feed tự phát có tiếng (hoặc fallback tắt tiếng khi trình duyệt chặn) + nút play/pause + tự chuyển reel khi hết; 390 + 1440.
 
+### INT-65 — Rà soát giao diện Client so với Stitch: hiệu ứng + bố cục (user 2026-12-03)
+
+| Trường | Giá trị |
+|---|---|
+| Owner | CLAUDE |
+| Status | IN_PROGRESS (rà soát, chỉ đọc + chụp; sửa UI chỉ sau khi user duyệt danh sách lệch) |
+| Yêu cầu user | "hãy so lại giao diện của dự án với stitch_ai_video_platform_vietnamese kiểm tra xem từ hiệu ứng, bố cục UI đã khớp chưa" |
+| Phạm vi | 10 màn Stitch (Client): đăng nhập, đăng ký, quên mật khẩu, chọn sở thích, feed, khám phá, tìm kiếm đa phương thức, thư viện, chi tiết video (2 biến thể mobile) × 390×844 + 1440×900. CMS không có trong thư mục Stitch này. |
+
+Acceptance: chụp Stitch `code.html` và Client (build HEAD, API mock fixture, không đụng dữ liệu thật) cùng viewport; so bố cục (vị trí/kích thước/khoảng cách/màu/chữ) và hiệu ứng (hover, transition, animation, trạng thái active/focus) từng màn; danh sách lệch có bằng chứng (ảnh + dòng CSS/TSX) ở `coordination/claude/evidence/INT-65_2026-12-03/`; lệch có chủ đích (API thật thiếu, CẮT-list, nội dung giả trong Stitch) ghi riêng.
+
 ## Các gate riêng / việc phụ thuộc
 
 | Check | Task | Status | Dependency / giới hạn |
