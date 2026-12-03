@@ -468,3 +468,49 @@ test('0.9.0 header inline search suggestions open the matched moment',async({pag
  await box.press('Escape');await expect(list).toHaveCount(0);
  await box.fill('quan trọng!');await list.getByRole('option').first().click();await expect(page).toHaveURL(/\/videos\/vid_ui1\?t=24$/);
 });
+
+// INT-65 (opt-in E2E_STITCH_COMPARE=1): same-viewport captures of each Stitch code.html and the matching Client route (mocked API),
+// plus element geometry/style metrics, for the layout/effects review. Writes to E2E_STITCH_OUT (default: INT-65 evidence folder).
+const stitchOut=process.env.E2E_STITCH_OUT??path.resolve('coordination/claude/evidence/INT-65_2026-12-03');
+const stitchScreens:[string,string,boolean][]=[
+ ['login','/login',false],['ng_k','/register',false],['qu_n_m_t_kh_u','/forgot-password',false],['interest_onboarding','/onboarding',true],
+ ['short_video_feed','/feed',true],['discovery','/discover',true],['multimodal_search','/search?q='+encodeURIComponent('khoảnh khắc'),true],
+ ['personal_library','/profile',true],['video_detail_ai_player_animated','/videos/vid_ui1',true],['video_detail_ai_player','/videos/vid_ui1',true],
+];
+const metricsOf=(page:Page)=>page.locator('header,nav,main,aside,section,article,h1,h2,h3,input,button,a,video,img').evaluateAll(els=>els.filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0;}).slice(0,160).map(e=>{
+ const r=e.getBoundingClientRect(),c=getComputedStyle(e);
+ return {tag:e.tagName,text:(e.textContent||e.getAttribute('aria-label')||'').trim().replace(/\s+/g,' ').slice(0,60),cls:(e.getAttribute('class')||'').slice(0,120),x:Math.round(r.x),y:Math.round(r.y),w:Math.round(r.width),h:Math.round(r.height),
+  font:c.fontFamily.split(',')[0],size:c.fontSize,weight:c.fontWeight,color:c.color,bg:c.backgroundColor,radius:c.borderRadius,padding:c.padding,gap:c.gap,shadow:c.boxShadow==='none'?'':c.boxShadow.slice(0,80),
+  transition:c.transitionProperty==='all'&&c.transitionDuration==='0s'?'':`${c.transitionProperty} ${c.transitionDuration}`,animation:c.animationName==='none'?'':c.animationName,blur:c.backdropFilter==='none'?'':c.backdropFilter};
+}));
+for (const width of [390,1440]) for (const [screen,route,auth] of stitchScreens) {
+ const folder=`${screen}_${width===390?'mobile':'desktop'}`;
+ const html=path.join(__dirname,'..','stitch_ai_video_platform_vietnamese',folder,'code.html');
+ test(`INT-65 Stitch vs Client ${folder}`,async({browser})=>{
+  test.skip(process.env.E2E_STITCH_COMPARE!=='1','Opt-in capture');
+  let source='';try{source=readFileSync(html,'utf8');}catch{test.skip(true,'No Stitch variant for this width');}
+  test.setTimeout(90_000);const viewport={width,height:width===390?844:900};
+  const tag=`${screen}-${width}`;
+  // Stitch reference (own context): original HTML, Tailwind CDN + fonts + images from the network (missing images recorded, not fatal).
+  // Its inline script sends visitors without localStorage.currentUser to the login mock, so signed-in screens get one.
+  const ref=await browser.newContext({viewport});const sp=await ref.newPage();
+  if(auth)await sp.addInitScript(()=>localStorage.setItem('currentUser',JSON.stringify({username:'Nguyễn An',email:'an@example.test'})));
+  const failed:string[]=[];sp.on('requestfailed',r=>failed.push(r.url().slice(0,120)));
+  await sp.route(`${client}/__stitch/${folder}/code.html`,r=>r.fulfill({contentType:'text/html; charset=utf-8',body:source}));
+  await sp.goto(`${client}/__stitch/${folder}/code.html`,{waitUntil:'networkidle'}).catch(()=>{});
+  await sp.evaluate(()=>document.fonts.ready);await sp.waitForTimeout(800);
+  await sp.screenshot({path:path.join(stitchOut,'stitch',`${tag}.png`),fullPage:true,animations:'disabled'});
+  writeFileSync(path.join(stitchOut,'stitch',`${tag}.json`),JSON.stringify({folder,url:sp.url().replace(client,''),failed_requests:failed,metrics:await metricsOf(sp)},null,1));
+  await ref.close();
+  // Current Client (fresh context): built HEAD, every /api call mocked by setup(); signed-out screens get 401 on refresh/me.
+  const ctx=await browser.newContext({viewport});const page=await ctx.newPage();
+  await setup(page);
+  if(!auth)await page.route(/\/api\/(auth\/refresh|users\/me)$/,r=>r.fulfill({status:401,json:{error:{code:'UNAUTHORIZED',message:'signed out'}}}));
+  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(client+route,{waitUntil:'networkidle'});
+  await page.evaluate(()=>document.querySelectorAll('video').forEach(v=>{v.pause();}));await page.waitForTimeout(500);
+  await page.screenshot({path:path.join(stitchOut,'current',`${tag}.png`),fullPage:true,animations:'disabled'});
+  writeFileSync(path.join(stitchOut,'current',`${tag}.json`),JSON.stringify({route:page.url().replace(client,''),page_errors:errors,scroll_width:await page.evaluate(()=>document.documentElement.scrollWidth),metrics:await metricsOf(page)},null,1));
+  await ctx.close();
+ });
+}
