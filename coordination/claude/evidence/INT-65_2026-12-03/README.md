@@ -770,3 +770,9 @@ Gap = real and not justified by docs/decisions. Intentional = truthful-data poli
 - User: "bỏ icon xu hướng đi". The feed desktop left rail (`aside.feed-trending-nav`, a link to /discover styled as a selected tab) and its CSS are removed.
   Stitch pairs it with a "Đang theo dõi" tab, which is cut (plan 04 L575, T3.2 CẮT #10: no follow/channels). Frame and "Sắp phát tiếp" keep their grid columns.
 - Verified: client tsc/lint (0 errors)/build, fixture 104/104, feed recapture `after/current/short_video_feed-1440.png`.
+
+## Deploy 2026-12-04 (user: "xóa cache build docker và rebuild lại để cập nhật code mới")
+- `docker builder prune -af`: all build cache removed (7.4 GB reclaimed inside the Docker VHDX; images/volumes/containers untouched).
+- `video-ai-client:int65-220b5b5` built `--no-cache` from `git archive HEAD client` with `deploy/Dockerfile.client-overlay` (base `int11-843a56e`, lockfile unchanged; lint 0 errors + next build + tsc inside Linux). Image checked: no `feed-trending-nav`, INT-65 CSS present.
+- Pinned in `docker-compose.cms-completion.yml` (rollback `feedui-94e6fcf`); `up -d --no-deps --no-build client` → healthy, `/login` 200, client env hash before = after `b69b9cb1a53651da` (`deploy/deploy_before.txt` → `deploy_after.txt`).
+- Gateway/CMS unchanged (no backend/cms commits since their images). The rest of the `video-ai` stack was found stopped (exited ~1 min before this deploy, not by me) and was left stopped.

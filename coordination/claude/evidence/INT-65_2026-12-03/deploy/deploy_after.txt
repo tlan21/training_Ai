@@ -1,0 +1,4 @@
+image=video-ai-client:int65-220b5b5 status=running health=healthy
+client env sha256=b69b9cb1a53651da
+revision=220b5b5 id=sha256:ee33794b6522149b3f14ae4ad8744a32d8800319c1898ed987e794820a7ac8ec
+Build Cache     15        0         141.7MB   141.7MB

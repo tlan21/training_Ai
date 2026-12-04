@@ -1,0 +1,7 @@
+image=video-ai-client:feedui-94e6fcf status=exited
+client env sha256=b69b9cb1a53651da
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          50        14        28.43GB   20.64GB (72%)
+Containers      16        1         62.07MB   62.03MB (99%)
+Local Volumes   23        18        1.457GB   2.696MB (0%)
+Build Cache     115       0         3.736GB   3.736GB

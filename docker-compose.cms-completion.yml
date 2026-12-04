@@ -8,4 +8,5 @@ services:
   cms:
     image: video-ai-cms:dc-8aa6534
   client:
-    image: video-ai-client:feedui-94e6fcf
+    # INT-65 client int65-220b5b5 (Stitch parity fixes + feed rail tile removed; .next rebuilt on int11-843a56e; rollback = feedui-94e6fcf).
+    image: video-ai-client:int65-220b5b5
