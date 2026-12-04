@@ -183,6 +183,22 @@ Acceptance: API 0.15.0 (chỉ thêm) + migration 010; Go/real-PG test; CMS tsc/b
 
 Acceptance: chụp Stitch `code.html` và Client (build HEAD, API mock fixture, không đụng dữ liệu thật) cùng viewport; so bố cục (vị trí/kích thước/khoảng cách/màu/chữ) và hiệu ứng (hover, transition, animation, trạng thái active/focus) từng màn; danh sách lệch có bằng chứng (ảnh + dòng CSS/TSX) ở `coordination/claude/evidence/INT-65_2026-12-03/`; lệch có chủ đích (API thật thiếu, CẮT-list, nội dung giả trong Stitch) ghi riêng.
 
+### INT-66 — Lỗi trả về UI: mã lỗi cụ thể + thông báo thân thiện (user 2026-12-04)
+
+| Trường | Giá trị |
+|---|---|
+| Owner | CLAUDE |
+| Status | IN_PROGRESS |
+| Yêu cầu user | "các lỗi trả ra cho UI cần được tạo đúng ví dụ mật khẩu không đúng hoặc thông báo lỗi vvv không trả lỗi server hãy trả mã lỗi và chuyển lỗi sang thân thiện với người dùng" (ảnh: CMS login sai mật khẩu hiện "Missing or invalid access token") |
+| Nguyên nhân | Login sai mật khẩu trả `UNAUTHORIZED` + message tiếng Anh giống lỗi thiếu token (`auth/service.go:58-61`); CMS `errorMessage` (`cms/src/lib/apiClient.ts:6`) và Client (`client/src/lib`) hiện nguyên `error.message` của server; nhiều tình huống khác nhau dùng chung `CONFLICT`/`INTERNAL`. |
+| Contract | OpenAPI 0.16.0 (chỉ thêm mã; HTTP status giữ nguyên): danh mục mã lỗi trong schema `Error`; mã cụ thể mới cho tình huống người dùng gặp (đăng nhập sai, token khôi phục sai/hết hạn, phiên hết hạn, các xung đột CONFLICT phân biệt). Regenerate types (CMS = Client). |
+
+Acceptance:
+1. Backend trả mã lỗi cụ thể, ổn định; `message` chỉ để log/dev (tiếng Anh), không lộ chi tiết nội bộ (lỗi DB/stack) ra client; Go vet/test + test mã lỗi mới.
+2. CMS + Client: một bảng mã → câu tiếng Việt thân thiện, dự phòng theo HTTP status/mạng; **không hiển thị `message` server** ở bất kỳ toast/ErrorState/form nào; câu theo ngữ cảnh khi cần (đăng nhập sai → "Email hoặc mật khẩu không đúng").
+3. Gate: CMS tsc/build + fixture; Client tsc/lint/build + fixture; live: đăng nhập sai mật khẩu ở CMS và Client hiện câu thân thiện; 390 + 1440 không vỡ.
+Ngoài phạm vi: log chẩn đoán dành cho admin (chi tiết lỗi job xử lý trong CMS Hàng đợi) vẫn hiện nguyên văn vì là công cụ vận hành.
+
 ## Các gate riêng / việc phụ thuộc
 
 | Check | Task | Status | Dependency / giới hạn |
