@@ -206,13 +206,13 @@ for (const width of [390, 1440]) {
 
 test('INT-21 metadata save failure retains the editor draft and stops later mutations', async ({ page }) => {
   await setupUI(page);
-  await page.route(`**/api/cms/videos/${videoId}`, async route => route.request().method() === 'PUT' ? route.fulfill({ status: 503, json: { error: { code: 'UNAVAILABLE', message: 'Không lưu được metadata' } } }) : route.fallback());
+  await page.route(`**/api/cms/videos/${videoId}`, async route => route.request().method() === 'PUT' ? route.fulfill({ status: 503, json: { error: { code: 'SERVICE_UNAVAILABLE', message: 'Metadata store unavailable' } } }) : route.fallback());
   const summaryWrites: string[] = [];
   page.on('request', request => { if (request.method() === 'PUT' && request.url().endsWith('/summary')) summaryWrites.push(request.url()); });
   await page.goto(`${cms}/subtitles?video_id=${videoId}`);
   await page.getByLabel('Tiêu đề đề xuất').fill('Bản nháp chưa lưu');
   await page.getByRole('button', { name: 'Lưu bản nháp', exact: true }).click();
-  await expect(page.getByText('Không lưu được metadata', { exact: true })).toBeVisible();
+  await expect(page.getByText('Hệ thống đang bận. Vui lòng thử lại sau ít phút.', { exact: true })).toBeVisible();
   await expect(page.getByLabel('Tiêu đề đề xuất')).toHaveValue('Bản nháp chưa lưu');
   expect(summaryWrites).toEqual([]);
 });
@@ -516,12 +516,12 @@ for (const width of [390, 1440]) for (const remember of [true, false]) {
 
 test('T3.1 wrong password stays on form with API error', async ({ page }) => {
   await page.route('**/api/auth/refresh', (route) => route.fulfill({ status: 401, json: {} }));
-  await page.route('**/api/auth/login', (route) => route.fulfill({ status: 401, json: { error: { code: 'UNAUTHORIZED', message: 'Email hoặc mật khẩu không chính xác' } } }));
+  await page.route('**/api/auth/login', (route) => route.fulfill({ status: 401, json: { error: { code: 'INVALID_CREDENTIALS', message: 'Email hoặc mật khẩu không chính xác' } } }));
   await page.goto(`${cms}/login`);
   await page.getByLabel('Tên đăng nhập hoặc Email').fill('admin@local');
   await page.getByLabel('Mật khẩu', { exact: true }).fill('fixture-password');
   await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click();
-  await expect(page.getByRole('alert')).toHaveText('Email hoặc mật khẩu không chính xác');
+  await expect(page.getByRole('alert')).toHaveText('Email hoặc mật khẩu không đúng.');
   await expect(page).toHaveURL(`${cms}/login`);
 });
 

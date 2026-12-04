@@ -21,7 +21,7 @@ export default function ForgotPasswordPage() {
             setSent(true);
         }
         catch (e) {
-            setError(errorMessage(e));
+            setError(errorMessage(e, { VALIDATION_ERROR: "Nhập email hợp lệ." }));
         }
         finally {
             setLoading(false);

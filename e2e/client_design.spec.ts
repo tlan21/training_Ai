@@ -88,7 +88,7 @@ async function setup(page:Page,{empty=false,fail='',prefs=user.preferences,role=
  });
  await page.route('**/api/**',async route=>{
   const req=route.request(),url=new URL(req.url()),pathname=url.pathname;requests.push(pathname);
-  if(pathname===fail)return route.fulfill({status:503,json:{error:{code:'UNAVAILABLE',message:'Dịch vụ tạm thời chưa khả dụng.'}}});
+  if(pathname===fail)return route.fulfill({status:503,json:{error:{code:'AI_UNAVAILABLE',message:'AI service unavailable'}}});
   if(pathname==='/api/auth/refresh')return route.fulfill({json:{access_token:'ui-fixture'}});
   if(pathname==='/api/auth/login'||pathname==='/api/auth/register')return route.fulfill({json:{access_token:'ui-fixture',user},status:pathname.endsWith('register')?201:200});
   if(pathname==='/api/auth/logout')return route.fulfill({status:204});
@@ -409,7 +409,7 @@ test('T3.2 login wrong credentials stays on form',async({page})=>{
 test('T3.2 visual unavailable and invalid file are explicit',async({page})=>{
  await setup(page,{fail:'/api/search/visual'});await page.goto(client+'/search?tab=visual');
  const input=page.locator('input[aria-label="Ảnh từ thư viện"]');await input.setInputFiles({name:'invalid.txt',mimeType:'text/plain',buffer:Buffer.from('bad')});await expect(page.locator('[role=alert]:not(#__next-route-announcer__)')).toContainText('tối đa 5 MB');
- await input.setInputFiles(path.join(__dirname,'../client/public/stitch/interest_onboarding_mobile-0.jpg'));await expect(page.locator('[role=alert]:not(#__next-route-announcer__)')).toContainText('Dịch vụ tạm thời chưa khả dụng.');
+ await input.setInputFiles(path.join(__dirname,'../client/public/stitch/interest_onboarding_mobile-0.jpg'));await expect(page.locator('[role=alert]:not(#__next-route-announcer__)')).toContainText('Tính năng AI tạm thời chưa sẵn sàng. Vui lòng thử lại sau.');
  await expect(page.locator('.search-result')).toHaveCount(0);
 });
 test('T3.2 account edit and logout',async({page},info)=>{
@@ -435,11 +435,11 @@ test('T3.2 feed actions and swipe pause inactive player',async({page})=>{
 
 test('T3.2 loading and feed error states',async({page})=>{
  await setup(page);let release!:()=>void;const hold=new Promise<void>(resolve=>release=resolve);
- await page.route('**/api/feed**',async route=>{await hold;await route.fulfill({status:503,json:{error:{code:'UNAVAILABLE',message:'Feed tạm thời chưa khả dụng.'}}});});
- await page.goto(client+'/feed');await expect(page.locator('.feed-empty .skeleton')).toBeVisible();release();await expect(page.locator('.state-error')).toContainText('Feed tạm thời chưa khả dụng.');await expect(page.getByRole('button',{name:'Thử lại',exact:true})).toBeVisible();
+ await page.route('**/api/feed**',async route=>{await hold;await route.fulfill({status:503,json:{error:{code:'SERVICE_UNAVAILABLE',message:'queue unavailable'}}});});
+ await page.goto(client+'/feed');await expect(page.locator('.feed-empty .skeleton')).toBeVisible();release();await expect(page.locator('.state-error')).toContainText('Hệ thống đang bận. Vui lòng thử lại sau ít phút.');await expect(page.getByRole('button',{name:'Thử lại',exact:true})).toBeVisible();
 });
 test('T3.2 analysis failure does not block clip playback',async({page})=>{
- await setup(page,{fail:'/api/videos/vid_ui1/analysis'});await page.goto(client+'/videos/vid_ui1');await expect(page.locator('.detail-left .state-error')).toContainText('Dịch vụ tạm thời chưa khả dụng.');
+ await setup(page,{fail:'/api/videos/vid_ui1/analysis'});await page.goto(client+'/videos/vid_ui1');await expect(page.locator('.detail-left .state-error')).toContainText('Tính năng AI tạm thời chưa sẵn sàng. Vui lòng thử lại sau.');
  const video=page.locator('.detail-player video');await video.evaluate((el:HTMLVideoElement)=>el.play());await expect.poll(()=>video.evaluate((el:HTMLVideoElement)=>el.currentTime)).toBeGreaterThan(.2);
 });
 test('T3.2 register validates confirmation before API',async({page})=>{

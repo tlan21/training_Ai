@@ -149,7 +149,7 @@ for (const width of [390, 1440]) {
     loading.releaseSettings(); await expect(page.getByLabel('Mật khẩu hiện tại')).toBeVisible();
     await page.unrouteAll({ behavior: 'ignoreErrors' }); mock(page, 'admin', { settingsError: true });
     await page.reload(); await page.getByLabel('Tên đăng nhập hoặc Email').fill('cms@example.test'); await page.getByLabel('Mật khẩu', { exact: true }).fill('x'); await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click(); await expect(page).toHaveURL(/dashboard$/);
-    await go(page, '/settings?tab=general'); await expect(page.getByText('Unable to read settings')).toBeVisible({ timeout: 30_000 }); // React Query retries 3× first await expect(page.getByRole('button', { name: 'Thử lại' })).toBeVisible();
+    await go(page, '/settings?tab=general'); await expect(page.getByText('Đã có lỗi xảy ra. Vui lòng thử lại sau.')).toBeVisible({ timeout: 30_000 }); await expect(page.getByText('Unable to read settings')).toHaveCount(0); // React Query retries 3× first await expect(page.getByRole('button', { name: 'Thử lại' })).toBeVisible();
     await noOverflow(page); await shot(page, `settings-error-${width}`);
   });
 }

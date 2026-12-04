@@ -41,7 +41,7 @@ export default function OnboardingPage() {
             router.push("/feed");
         }
         catch (e) {
-            setError(errorMessage(e));
+            setError(errorMessage(e, { VALIDATION_ERROR: "Hãy chọn ít nhất 3 chủ đề hợp lệ." }));
         }
         finally {
             setSaving(false);

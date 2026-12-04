@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link, useBlocker, useSearchParams } from "react-router-dom";
-import axios from "axios";
 import type { components } from "../api-types";
 import { useChangePassword, useRevokeOtherSessions, useSettings, useUpdateSettings } from "../hooks/useCms";
 import { useToast } from "../components/common/Toast";
@@ -24,7 +23,6 @@ const fromServer = (s?: Settings): Draft => ({
   notify_failed_jobs: s?.notify_failed_jobs ?? true, notify_uncategorized_videos: s?.notify_uncategorized_videos ?? true, session_ttl_days: s?.session_ttl_days ?? 7,
 });
 const norm = (key: Key, value: Draft[Key]) => (key === "system_name" ? String(value).trim() : value);
-const apiCode = (error: unknown) => (axios.isAxiosError<components["schemas"]["Error"]>(error) ? error.response?.data?.error?.code : undefined);
 
 export default function SettingsPage() {
   const [params, setParams] = useSearchParams();
@@ -56,7 +54,7 @@ export default function SettingsPage() {
       const { data } = await apiClient.get<Settings>("/api/cms/settings");
       if (Object.entries(body).some(([key, value]) => data[key as Key] !== value)) toast.err("Máy chủ chưa lưu được cài đặt. Giá trị đã được tải lại.");
       else toast.ok("Đã lưu cài đặt");
-    } catch (error) { toast.err(apiCode(error) === "FORBIDDEN" ? "Chỉ quản trị viên được thay đổi mục này" : errorMessage(error)); }
+    } catch (error) { toast.err(errorMessage(error, { FORBIDDEN: "Chỉ quản trị viên được thay đổi mục này." })); }
   };
   const adminNote = !isAdmin && <p className="settings-note" role="note"><Icon name="lock" size={14} /> Chỉ quản trị viên được thay đổi mục này.</p>;
   const submit = <div className="settings-submit"><button type="button" className="btn-text" onClick={reset} disabled={update.isPending || !dirty}>Hủy bỏ</button><button className="btn-primary" disabled={update.isPending || !dirty || invalid}><Icon name="save" size={24} filled />{update.isPending ? "Đang lưu…" : "Lưu thay đổi"}</button></div>;
@@ -117,7 +115,7 @@ function PasswordForm() {
       await change.mutateAsync({ current_password: current, new_password: next });
       setCurrent(""); setNext(""); setConfirmNext("");
       toast.ok("Đã đổi mật khẩu. Các thiết bị khác đã bị đăng xuất.");
-    } catch (err) { setServerError(apiCode(err) === "INVALID_CURRENT_PASSWORD" ? "Mật khẩu hiện tại không đúng" : errorMessage(err)); }
+    } catch (err) { setServerError(errorMessage(err)); }
   };
   return <form className="settings-form" onSubmit={submit} noValidate aria-label="Đổi mật khẩu"><section><h3>Đổi mật khẩu</h3><p className="settings-note">Áp dụng cho tài khoản đang đăng nhập. Sau khi đổi, các thiết bị khác sẽ bị đăng xuất.</p>
     <div className="field"><label htmlFor="current-password">Mật khẩu hiện tại</label><input id="current-password" className="input" type="password" autoComplete="current-password" value={current} onChange={(event) => { setCurrent(event.target.value); setServerError(""); }} /></div>

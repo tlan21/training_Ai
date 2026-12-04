@@ -20,7 +20,7 @@ $viewer = Invoke-RestMethod -Method Post "$base/api/auth/register" -ContentType 
 $viewerHeaders = @{ Authorization = "Bearer $($viewer.access_token)" }
 $probe = @{video_id='vid_int15_missing';interaction_type='click'} | ConvertTo-Json
 $staff = Invoke-WebRequest -Method Post "$base/api/interactions" -Headers $headers -ContentType 'application/json' -Body $probe -SkipHttpErrorCheck
-if ($staff.StatusCode -ne 403 -or ($staff.Content | ConvertFrom-Json).error.code -ne 'FORBIDDEN') { throw 'Staff interactions were not rejected' }
+if ($staff.StatusCode -ne 403 -or ($staff.Content | ConvertFrom-Json).error.code -ne 'CLIENT_ONLY') { throw 'Staff interactions were not rejected' }
 $invalidDuration = Invoke-WebRequest -Method Post "$base/api/interactions" -Headers $viewerHeaders -ContentType 'application/json' -Body '{"video_id":"vid_int15_missing","interaction_type":"like","duration_watched":1}' -SkipHttpErrorCheck
 if ($invalidDuration.StatusCode -ne 422) { throw 'Non-watch duration was accepted' }
 Write-Host 'INT-15 live client role/duration boundary PASS'

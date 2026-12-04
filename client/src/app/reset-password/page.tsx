@@ -27,7 +27,7 @@ function ResetForm() {
             setDone(true);
         }
         catch (e) {
-            setError(errorMessage(e));
+            setError(errorMessage(e, { VALIDATION_ERROR: "Nhập mã khôi phục và mật khẩu mới ít nhất 8 ký tự." }));
         }
         finally {
             setLoading(false);

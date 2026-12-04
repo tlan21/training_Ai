@@ -42,7 +42,7 @@ export default function RegisterPage() {
             router.push("/onboarding");
         }
         catch (e) {
-            setError(errorMessage(e));
+            setError(errorMessage(e, { VALIDATION_ERROR: "Tên người dùng cần 3–50 ký tự, email hợp lệ và mật khẩu ít nhất 8 ký tự." }));
         }
         finally {
             setLoading(false);

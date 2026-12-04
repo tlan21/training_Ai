@@ -45,12 +45,19 @@ function Shell() {
     </div>
   );
 }
+// INT-66: Vietnamese fallbacks instead of React Router's English error/404 pages (no error details shown).
+function RouteMessage({ title, text }: { title: string; text: string }) {
+  return <section className="card panel-body" role="alert" style={{ margin: 24, textAlign: "center" }}><h2>{title}</h2><p>{text}</p><a className="btn-primary" href="/dashboard">Về Tổng quan</a></section>;
+}
+const RouteError = () => <RouteMessage title="Đã xảy ra lỗi" text="Trang gặp sự cố khi hiển thị. Vui lòng tải lại trang hoặc quay về Tổng quan." />;
 export const router = createBrowserRouter([
-  { path: "/login", element: <LoginPage /> },
+  { path: "/login", element: <LoginPage />, errorElement: <RouteError /> },
   { path: "/forgot-password", element: <Navigate to="/login" replace /> },
   {
     element: <Guard><Shell /></Guard>,
+    errorElement: <RouteError />,
     children: [
+      { path: "*", element: <RouteMessage title="Không tìm thấy trang" text="Đường dẫn không tồn tại hoặc đã bị thay đổi." /> },
       { path: "/", element: <Navigate to="/dashboard" replace /> },
       { path: "/dashboard", element: <DashboardPage /> },
       { path: "/videos", element: <VideosPage /> },

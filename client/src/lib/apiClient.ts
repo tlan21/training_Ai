@@ -75,8 +75,59 @@ apiClient.interceptors.response.use(r => r, async (err) => {
     }
     return Promise.reject(err);
 });
-export function errorMessage(error: unknown) {
-    if (axios.isAxiosError<components["schemas"]["Error"]>(error))
-        return error.response?.data?.error?.message || "Không thể kết nối máy chủ. Vui lòng thử lại.";
-    return error instanceof Error ? error.message : "Không thể thực hiện yêu cầu.";
+/** Friendly Vietnamese text per stable error code (infra/openapi.yaml Error.code). Server message text is never shown. */
+const codeMessages: Record<string, string> = {
+    VALIDATION_ERROR: "Thông tin nhập chưa hợp lệ. Vui lòng kiểm tra lại.",
+    INVALID_IMAGE: "Ảnh không hợp lệ. Hãy chọn ảnh JPG, PNG hoặc WebP dưới 5 MB.",
+    TRANSCRIPT_INSUFFICIENT: "Phụ đề chưa đủ lời thoại tiếng Việt để tạo tóm tắt.",
+    INVALID_CURRENT_PASSWORD: "Mật khẩu hiện tại không đúng.",
+    UNAUTHORIZED: "Bạn cần đăng nhập để tiếp tục.",
+    INVALID_CREDENTIALS: "Email hoặc mật khẩu không đúng.",
+    SESSION_EXPIRED: "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.",
+    INVALID_RESET_TOKEN: "Mã khôi phục không hợp lệ hoặc đã được sử dụng.",
+    RESET_TOKEN_EXPIRED: "Mã khôi phục đã hết hạn. Vui lòng yêu cầu mã mới.",
+    FORBIDDEN: "Bạn không có quyền thực hiện thao tác này.",
+    CLIENT_ONLY: "Tính năng này chỉ dành cho tài khoản người xem.",
+    NOT_FOUND: "Không tìm thấy nội dung bạn yêu cầu.",
+    VIDEO_NOT_FOUND: "Không tìm thấy video.",
+    CLIP_NOT_FOUND: "Không tìm thấy clip.",
+    USER_NOT_FOUND: "Không tìm thấy tài khoản.",
+    CATEGORY_NOT_FOUND: "Không tìm thấy chủ đề.",
+    LIST_NOT_FOUND: "Không tìm thấy danh sách.",
+    EMAIL_TAKEN: "Email này đã được sử dụng.",
+    USERNAME_TAKEN: "Tên người dùng này đã được sử dụng.",
+    VIDEO_NOT_PROCESSED: "Video chưa xử lý xong. Vui lòng thử lại sau.",
+    CLIP_NOT_READY: "Clip chưa sẵn sàng để phát.",
+    LIST_NAME_TAKEN: "Bạn đã có danh sách trùng tên.",
+    LIST_LIMIT: "Bạn đã đạt số danh sách tối đa (50 danh sách).",
+    LIST_FULL: "Danh sách này đã đầy (tối đa 500 clip).",
+    PAYLOAD_TOO_LARGE: "Tệp quá lớn.",
+    AI_UNAVAILABLE: "Tính năng AI tạm thời chưa sẵn sàng. Vui lòng thử lại sau.",
+    SERVICE_UNAVAILABLE: "Hệ thống đang bận. Vui lòng thử lại sau ít phút.",
+    STORAGE_UNAVAILABLE: "Không tải được video lúc này. Vui lòng thử lại sau.",
+};
+const statusMessages: Record<number, string> = {
+    400: codeMessages.VALIDATION_ERROR,
+    401: "Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại.",
+    403: codeMessages.FORBIDDEN,
+    404: codeMessages.NOT_FOUND,
+    409: "Thao tác không thực hiện được do trạng thái hiện tại. Vui lòng tải lại và thử lại.",
+    413: codeMessages.PAYLOAD_TOO_LARGE,
+    422: codeMessages.VALIDATION_ERROR,
+    429: "Bạn thao tác quá nhanh. Vui lòng thử lại sau giây lát.",
+};
+/**
+ * Friendly Vietnamese message for any error. `overrides` maps an error code (or an HTTP status as string, e.g. "404")
+ * to wording for the calling screen; it wins over the shared table.
+ */
+export function errorMessage(error: unknown, overrides: Record<string, string> = {}) {
+    if (axios.isCancel(error)) return "Yêu cầu đã bị hủy. Vui lòng thử lại.";
+    if (axios.isAxiosError<components["schemas"]["Error"]>(error)) {
+        const status = error.response?.status;
+        if (!status) return error.code === "ECONNABORTED" || error.code === "ETIMEDOUT" ? "Máy chủ phản hồi quá lâu. Vui lòng thử lại." : "Không kết nối được máy chủ. Kiểm tra mạng và thử lại.";
+        const code = error.response?.data?.error?.code ?? "";
+        return overrides[code] || codeMessages[code] || overrides[String(status)] || statusMessages[status] || (status >= 500 ? "Hệ thống đang bận, vui lòng thử lại sau." : "Không thể thực hiện yêu cầu. Vui lòng thử lại.");
+    }
+    // ponytail: errors thrown in this app carry Vietnamese text; anything else (TypeError, English runtime text) gets the generic line.
+    return error instanceof Error && /[À-ỹ]/.test(error.message) ? error.message : "Không thể thực hiện yêu cầu. Vui lòng thử lại.";
 }

@@ -30,7 +30,7 @@ for (const width of [1440, 390]) for (const operation of ['GET', 'PUT'] as const
         await page.goto(cms + '/settings'); const h = page.getByLabel('Tự động đánh dấu (Auto-highlighting)', { exact: true }); const s = page.getByLabel('Tạo phụ đề tự động', { exact: true }); await expect(h).toBeChecked({ checked: before.auto_highlight_enabled });
         await h.setChecked(!before.auto_highlight_enabled); await s.setChecked(!before.auto_subtitle_enabled);
         await session.send('Network.setBlockedURLs', { urls: ['*api/cms/settings*'] }); await page.getByRole('button', { name: 'Lưu thay đổi', exact: true }).click();
-        await expect(page.getByRole('alert')).toContainText('Network Error'); await expect(h).toBeChecked({ checked: !before.auto_highlight_enabled }); await expect(s).toBeChecked({ checked: !before.auto_subtitle_enabled });
+        await expect(page.getByRole('alert')).toContainText('Không kết nối được máy chủ'); await expect(h).toBeChecked({ checked: !before.auto_highlight_enabled }); await expect(s).toBeChecked({ checked: !before.auto_subtitle_enabled });
         await expect(page.getByRole('button', { name: 'Lưu thay đổi', exact: true })).toBeEnabled(); await page.screenshot({ path: path.join(output, `put-error-${width}.png`), fullPage: true });
         await session.send('Network.setBlockedURLs', { urls: [] }); await page.getByRole('button', { name: 'Hủy bỏ', exact: true }).click(); await expect(h).toBeChecked({ checked: before.auto_highlight_enabled }); await expect(s).toBeChecked({ checked: before.auto_subtitle_enabled });
       }

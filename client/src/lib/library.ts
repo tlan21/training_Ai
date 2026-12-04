@@ -1,4 +1,3 @@
-import axios from "axios";
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import type { components } from "@/api-types";
 import { apiClient, errorMessage } from "@/lib/apiClient";
@@ -118,14 +117,12 @@ export function useHistoryActions() {
     };
 }
 
-/** Vietnamese message for list errors (409 duplicate name / limits, 422 bad name); otherwise the server message. */
+/** Friendly message for list actions: specific LIST_* codes come from errorMessage; these cover the list-only wording. */
 export function listErrorMessage(e: unknown) {
-    const status = axios.isAxiosError(e) ? e.response?.status : undefined;
-    if (status === 409)
-        return "Tên danh sách đã tồn tại hoặc đã đạt giới hạn (50 danh sách, 500 clip mỗi danh sách).";
-    if (status === 422)
-        return "Tên danh sách phải có từ 1 đến 60 ký tự.";
-    if (status === 404)
-        return "Danh sách hoặc clip không còn tồn tại.";
-    return errorMessage(e);
+    return errorMessage(e, {
+        "409": "Tên danh sách đã tồn tại hoặc đã đạt giới hạn (50 danh sách, 500 clip mỗi danh sách).",
+        "422": "Tên danh sách phải có từ 1 đến 60 ký tự.",
+        VALIDATION_ERROR: "Tên danh sách phải có từ 1 đến 60 ký tự.",
+        "404": "Danh sách hoặc clip không còn tồn tại.",
+    });
 }

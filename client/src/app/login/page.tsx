@@ -46,7 +46,7 @@ export default function LoginPage() {
             router.push((me.preferences?.length || 0) >= 3 || skipped ? "/feed" : "/onboarding");
         }
         catch (e) {
-            setError(errorMessage(e));
+            setError(errorMessage(e, { VALIDATION_ERROR: "Nhập email và mật khẩu hợp lệ." }));
         }
         finally {
             setLoading(false);
