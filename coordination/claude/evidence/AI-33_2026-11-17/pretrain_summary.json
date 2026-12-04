@@ -1,0 +1,26 @@
+{
+ "registered": ".claude/evaluation_plan.md \u00a72.1 Vong 10 (pha 1)",
+ "sanity": [
+  "SANITY gradient check < 1e-4: PASS | 3 passed in 1.76s",
+  "SANITY AdamW parity < 1e-6: PASS | 1 passed in 6.69s",
+  "SANITY overfit 1 batch Mr.HiSum (4 x 120 s, 300 buoc): PASS | loss 0.0000"
+ ],
+ "recipe": {
+  "d_model": 128,
+  "dropout": 0.3,
+  "steps": 4000,
+  "lr": 0.0003,
+  "wd": 0.3,
+  "window": 120,
+  "seed": 1337
+ },
+ "windows": {
+  "train": 1645,
+  "val": 188
+ },
+ "best": {
+  "val_f1_mrhisum": 0.2501289324394017,
+  "step": 700
+ },
+ "minutes": 4.3
+}
