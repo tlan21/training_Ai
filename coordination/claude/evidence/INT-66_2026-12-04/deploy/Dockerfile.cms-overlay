@@ -1,0 +1,5 @@
+FROM video-ai-cms:dc-8aa6534
+RUN rm -rf /usr/share/nginx/html/*
+COPY dist /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+LABEL org.opencontainers.image.revision="ed491ac" overlay.base="video-ai-cms:dc-8aa6534"
