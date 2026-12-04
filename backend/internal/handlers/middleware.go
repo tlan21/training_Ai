@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"log"
 	"net/http"
 	"strings"
 
@@ -12,6 +13,13 @@ import (
 // ErrorEnvelope trả {"error":{"code","message"}} (master plan §2.6).
 func ErrorEnvelope(c *gin.Context, status int, code, message string) {
 	c.JSON(status, gin.H{"error": gin.H{"code": code, "message": message}})
+}
+
+// InternalError logs err server-side and answers a fixed message (INT-66: never send err.Error() or upstream text
+// to a browser; the UI picks its Vietnamese text from code).
+func InternalError(c *gin.Context, status int, code, message string, err error) {
+	log.Printf("%s %s -> %d %s: %v", c.Request.Method, c.Request.URL.Path, status, code, err)
+	ErrorEnvelope(c, status, code, message)
 }
 
 // RequireAuth — T2.2: verify JWT HS256 nếu có *auth.JWT, else chỉ check prefix (stub).

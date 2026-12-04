@@ -113,7 +113,7 @@ func main() {
 	r.GET("/openapi.json", func(c *gin.Context) {
 		swagger, err := gen.GetSwagger()
 		if err != nil {
-			handlers.ErrorEnvelope(c, http.StatusInternalServerError, "SPEC_ERROR", err.Error())
+			handlers.InternalError(c, http.StatusInternalServerError, "SPEC_ERROR", "OpenAPI spec unavailable", err)
 			return
 		}
 		c.JSON(http.StatusOK, swagger)

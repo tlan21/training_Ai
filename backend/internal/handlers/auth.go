@@ -55,7 +55,7 @@ func (h *AuthHandlers) Register(c *gin.Context) {
 		Password string `json:"password" binding:"required,min=8"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
-		ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", err.Error())
+		ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", "Invalid request body")
 		return
 	}
 	u, access, refresh, err := h.authSvc.Register(c.Request.Context(), req.Username, req.Email, req.Password)
@@ -73,7 +73,7 @@ func (h *AuthHandlers) Login(c *gin.Context) {
 		Password string `json:"password" binding:"required"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
-		ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", err.Error())
+		ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", "Invalid request body")
 		return
 	}
 	u, access, refresh, err := h.authSvc.Login(c.Request.Context(), req.Email, req.Password)
@@ -93,12 +93,12 @@ func (h *AuthHandlers) Login(c *gin.Context) {
 func (h *AuthHandlers) Refresh(c *gin.Context) {
 	raw, _ := c.Cookie(RefreshCookie(c))
 	if raw == "" {
-		ErrorEnvelope(c, http.StatusUnauthorized, "UNAUTHORIZED", "Missing refresh token")
+		ErrorEnvelope(c, http.StatusUnauthorized, "SESSION_EXPIRED", "Missing refresh token")
 		return
 	}
 	access, refresh, err := h.authSvc.Refresh(c.Request.Context(), raw)
-	if err != nil {
-		ErrorEnvelope(c, http.StatusUnauthorized, "UNAUTHORIZED", "Invalid refresh token")
+	if err != nil { // any refresh failure stays 401 so clients sign out
+		InternalError(c, http.StatusUnauthorized, "SESSION_EXPIRED", "Session expired, sign in again", err)
 		return
 	}
 	c.SetCookie(RefreshCookie(c), refresh, int(h.authSvc.RefreshTTL(c.Request.Context()).Seconds()), "/", "", false, true)
@@ -117,7 +117,7 @@ func (h *AuthHandlers) ForgotPassword(c *gin.Context) {
 		Email string `json:"email" binding:"required"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
-		ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", err.Error())
+		ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", "Invalid request body")
 		return
 	}
 	token, err := h.authSvc.ForgotPassword(c.Request.Context(), req.Email)
@@ -138,7 +138,7 @@ func (h *AuthHandlers) ResetPassword(c *gin.Context) {
 		NewPassword string `json:"new_password" binding:"required,min=8"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
-		ErrorEnvelope(c, http.StatusBadRequest, "VALIDATION_ERROR", err.Error())
+		ErrorEnvelope(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid request body")
 		return
 	}
 	if err := h.authSvc.ResetPassword(c.Request.Context(), req.Token, req.NewPassword); err != nil {
@@ -169,7 +169,7 @@ func (h *AuthHandlers) UpdateMe(c *gin.Context) {
 		Username *string `json:"username"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
-		ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", err.Error())
+		ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", "Invalid request body")
 		return
 	}
 	u, err := h.userRepo.UpdateProfile(c.Request.Context(), uid, req.Username)
@@ -190,7 +190,7 @@ func (h *AuthHandlers) UpdatePreferences(c *gin.Context) {
 		CategoryIDs []string `json:"category_ids" binding:"required"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
-		ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", err.Error())
+		ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", "Invalid request body")
 		return
 	}
 	if len(req.CategoryIDs) < 3 {
@@ -209,7 +209,7 @@ func (h *AuthHandlers) UpdatePreferences(c *gin.Context) {
 	seen := map[string]bool{}
 	for _, id := range req.CategoryIDs {
 		if !catSet[id] {
-			ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", "unknown category: "+id)
+			ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", "Unknown category")
 			return
 		}
 		if seen[id] {
@@ -279,7 +279,7 @@ func handleDomainErr(c *gin.Context, err error) {
 		ErrorEnvelope(c, de.Status, de.Code, de.Message)
 		return
 	}
-	ErrorEnvelope(c, http.StatusInternalServerError, "INTERNAL", err.Error())
+	InternalError(c, http.StatusInternalServerError, "INTERNAL", "Internal server error", err)
 }
 
 func toUserMe(u *domain.User, prefs []string) gin.H {

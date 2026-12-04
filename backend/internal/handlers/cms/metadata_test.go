@@ -105,8 +105,11 @@ func TestCategoryDescriptionBackwardCompatibility(t *testing.T) {
 		t.Fatal("description not cleared")
 	}
 	request("POST", "/categories", `{"name":"Legacy"}`, 201)
-	request("POST", "/categories", `{"name":"Sport2"}`, 409)
-	request("PUT", "/categories/cat_Legacy", `{"name":"Sport2"}`, 409)
+	for _, body := range []string{request("POST", "/categories", `{"name":"Sport2"}`, 409), request("PUT", "/categories/cat_Legacy", `{"name":"Sport2"}`, 409)} {
+		if !strings.Contains(body, `"CATEGORY_NAME_TAKEN"`) {
+			t.Fatalf("duplicate name code: %s", body)
+		}
+	}
 	request("POST", "/categories", `{"name":" "}`, 422)
 	request("POST", "/categories", `{"name":"X","unknown":1}`, 422)
 	request("POST", "/categories", `{"name":"X","description":"`+strings.Repeat("a", 2001)+`"}`, 422)

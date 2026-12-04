@@ -39,11 +39,11 @@ func (h *ClipHandlers) Create(c *gin.Context) {
 		EndTime        *float64 `json:"end_time"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
-		handlers.ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", err.Error())
+		handlers.ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", "Invalid request body")
 		return
 	}
 	if !req.AutoHighlights && (req.StartTime == nil || req.EndTime == nil || *req.StartTime < 0 || *req.EndTime <= *req.StartTime) {
-		handlers.ErrorEnvelope(c, 422, "VALIDATION_ERROR", "Cần khoảng bắt đầu/kết thúc hợp lệ hoặc auto_highlights=true")
+		handlers.ErrorEnvelope(c, 422, "VALIDATION_ERROR", "Valid start_time/end_time or auto_highlights=true required")
 		return
 	}
 	v, err := h.videos.Get(c.Request.Context(), req.VideoID)
@@ -52,7 +52,7 @@ func (h *ClipHandlers) Create(c *gin.Context) {
 		return
 	}
 	if v.Status != domain.VideoProcessed {
-		handlers.ErrorEnvelope(c, 409, "CONFLICT", "Video has not finished processing")
+		handlers.ErrorEnvelope(c, 409, "VIDEO_NOT_PROCESSED", "Video has not finished processing")
 		return
 	}
 	analysis, err := h.analyses.Get(c.Request.Context(), req.VideoID)
@@ -65,7 +65,7 @@ func (h *ClipHandlers) Create(c *gin.Context) {
 	if req.AutoHighlights {
 		source = domain.CompilationSegments(analysis.ReviewedClips(), v.DurationSeconds)
 		if !domain.ValidSourceSegments(source, v.DurationSeconds) {
-			handlers.ErrorEnvelope(c, 422, "VALIDATION_ERROR", "Chưa có đoạn AI hợp lệ để tổng hợp (tối đa 100 đoạn). Bạn vẫn có thể cắt thủ công.")
+			handlers.ErrorEnvelope(c, 422, "NO_AI_HIGHLIGHTS", "No valid AI highlight segments to compile (max 100)")
 			return
 		}
 		for _, segment := range source {
@@ -104,14 +104,14 @@ func (h *ClipHandlers) Create(c *gin.Context) {
 		cl.AverageScore = math.Round(total/weight*100) / 100
 	}
 	if err := h.clips.Create(c.Request.Context(), cl); err != nil {
-		handlers.ErrorEnvelope(c, 500, "INTERNAL", err.Error())
+		handlers.InternalError(c, 500, "INTERNAL", "Internal server error", err)
 		return
 	}
 	if err := h.bus.Publish(c.Request.Context(), "clip.cut.requested", cl.ID, gin.H{
 		"clip_id": cl.ID, "video_id": cl.VideoID, "start_time": cl.StartTime, "end_time": cl.EndTime,
 	}); err != nil {
 		_ = h.clips.SetStatus(c.Request.Context(), cl.ID, domain.ClipRejected)
-		handlers.ErrorEnvelope(c, 503, "INTERNAL", err.Error())
+		handlers.InternalError(c, 503, "SERVICE_UNAVAILABLE", "Processing queue unavailable", err)
 		return
 	}
 	c.JSON(http.StatusCreated, toClipCMS(cl, h.storage))
@@ -155,7 +155,7 @@ func (h *ClipHandlers) Update(c *gin.Context) {
 		CategoryID *string `json:"category_id"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
-		handlers.ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", err.Error())
+		handlers.ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", "Invalid request body")
 		return
 	}
 	if req.Title != nil && strings.TrimSpace(*req.Title) == "" {
@@ -163,8 +163,12 @@ func (h *ClipHandlers) Update(c *gin.Context) {
 		return
 	}
 	updated, err := h.clips.UpdateMeta(c.Request.Context(), id, req.Title, nil, nil, req.CategoryID)
-	if errors.Is(err, domain.ErrClipNotFound) || errors.Is(err, domain.ErrCategoryNotFound) {
-		handlers.ErrorEnvelope(c, 404, "NOT_FOUND", "Clip or category not found")
+	if errors.Is(err, domain.ErrClipNotFound) {
+		handlers.ErrorEnvelope(c, 404, "CLIP_NOT_FOUND", "Clip not found")
+		return
+	}
+	if errors.Is(err, domain.ErrCategoryNotFound) {
+		handlers.ErrorEnvelope(c, 404, "CATEGORY_NOT_FOUND", "Category not found")
 		return
 	}
 	if err != nil {
@@ -183,7 +187,7 @@ func (h *ClipHandlers) Delete(c *gin.Context) {
 		return
 	}
 	if cl.Status == domain.ClipProcessing {
-		handlers.ErrorEnvelope(c, 409, "CONFLICT", "Wait for clip processing before hiding")
+		handlers.ErrorEnvelope(c, 409, "CLIP_PROCESSING", "Wait for clip processing before hiding")
 		return
 	}
 	if err := h.clips.SetStatus(c.Request.Context(), id, domain.ClipRejected); err != nil {
@@ -212,7 +216,7 @@ func (h *ClipHandlers) Publish(c *gin.Context) {
 		return
 	}
 	if err := h.clips.SetStatus(c.Request.Context(), id, domain.ClipPublished); err != nil {
-		handlers.ErrorEnvelope(c, 500, "INTERNAL", err.Error())
+		handlers.InternalError(c, 500, "INTERNAL", "Internal server error", err)
 		return
 	}
 	h.invalidateFeed(c)

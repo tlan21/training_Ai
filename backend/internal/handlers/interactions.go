@@ -21,7 +21,7 @@ func NewInteractionHandlers(interactions ports.InteractionRepository) *Interacti
 // POST /api/interactions — {video_id, clip_id?, interaction_type, duration_watched?}
 func (h *InteractionHandlers) Create(c *gin.Context) {
 	if c.GetString("user_role") != string(domain.RoleClient) {
-		ErrorEnvelope(c, http.StatusForbidden, "FORBIDDEN", "Only client accounts can record interactions")
+		ErrorEnvelope(c, http.StatusForbidden, "CLIENT_ONLY", "Only client accounts can record interactions")
 		return
 	}
 	var req struct {
@@ -31,7 +31,7 @@ func (h *InteractionHandlers) Create(c *gin.Context) {
 		DurationWatched *int    `json:"duration_watched"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
-		ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", err.Error())
+		ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", "Invalid request body")
 		return
 	}
 	allowed := map[string]bool{"click": true, "watch_time": true, "like": true, "share": true, "skip": true, "save": true}

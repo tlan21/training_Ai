@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"encoding/base64"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"image"
 	_ "image/jpeg"
@@ -45,33 +46,33 @@ func (h *SearchHandlers) Visual(c *gin.Context) {
 		}
 	}()
 	if err := c.Request.ParseMultipartForm(1024 * 1024); err != nil {
-		ErrorEnvelope(c, 422, "VALIDATION_ERROR", "invalid multipart image (max 5MB)")
+		ErrorEnvelope(c, 422, "INVALID_IMAGE", "invalid multipart image (max 5MB)")
 		return
 	}
 	f, hdr, err := c.Request.FormFile("image")
 	if err != nil {
-		ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", "image required")
+		ErrorEnvelope(c, http.StatusUnprocessableEntity, "INVALID_IMAGE", "image required")
 		return
 	}
 	defer f.Close()
 	if hdr.Size > 5*1024*1024 {
-		ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", "image too large (max 5MB)")
+		ErrorEnvelope(c, http.StatusUnprocessableEntity, "INVALID_IMAGE", "image too large (max 5MB)")
 		return
 	}
 	buf, err := io.ReadAll(io.LimitReader(f, 5*1024*1024+1))
 	if err != nil || len(buf) == 0 || len(buf) > 5*1024*1024 {
-		ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", "read image failed")
+		ErrorEnvelope(c, http.StatusUnprocessableEntity, "INVALID_IMAGE", "read image failed")
 		return
 	}
 	kind := http.DetectContentType(buf)
 	if kind != "image/jpeg" && kind != "image/png" && kind != "image/webp" {
-		ErrorEnvelope(c, 422, "VALIDATION_ERROR", "image must be JPEG, PNG or WebP")
+		ErrorEnvelope(c, 422, "INVALID_IMAGE", "image must be JPEG, PNG or WebP")
 		return
 	}
 	if kind != "image/webp" {
 		cfg, _, err := image.DecodeConfig(bytes.NewReader(buf))
 		if err != nil || cfg.Width <= 0 || cfg.Height <= 0 || int64(cfg.Width)*int64(cfg.Height) > 20_000_000 {
-			ErrorEnvelope(c, 422, "VALIDATION_ERROR", "invalid image or more than 20 megapixels")
+			ErrorEnvelope(c, 422, "INVALID_IMAGE", "invalid image or more than 20 megapixels")
 			return
 		}
 	}
@@ -101,7 +102,13 @@ func (h *SearchHandlers) Visual(c *gin.Context) {
 		// shortcut: filter the best 100 frames after search; move visibility into the index when private frames crowd out public hits.
 		vector, err := h.ai.SearchEmbedding(ctx, base64.StdEncoding.EncodeToString(buf))
 		if err != nil {
-			handleDomainErr(c, err)
+			// Upstream codes/messages never reach the browser: the AI rejecting the image is INVALID_IMAGE, the rest AI_UNAVAILABLE.
+			var de *domain.DomainError
+			if errors.As(err, &de) && (de.Status == 400 || de.Status == 413 || de.Status == 422) {
+				InternalError(c, 422, "INVALID_IMAGE", "Image could not be processed", err)
+			} else {
+				InternalError(c, 503, "AI_UNAVAILABLE", "AI service unavailable", err)
+			}
 			return
 		}
 		hits, err := h.vectors.SearchFrames(ctx, vector, 100, threshold)

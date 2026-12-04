@@ -32,7 +32,7 @@ func (h *VideoHandlers) ReviewHighlights(c *gin.Context) {
 		return
 	}
 	if v.Status != domain.VideoProcessed {
-		handlers.ErrorEnvelope(c, 409, "CONFLICT", "Review requires a processed video")
+		handlers.ErrorEnvelope(c, 409, "VIDEO_NOT_PROCESSED", "Review requires a processed video")
 		return
 	}
 	a, err := h.analyses.Get(c.Request.Context(), id)

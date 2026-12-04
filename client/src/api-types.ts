@@ -1411,6 +1411,24 @@ export interface paths {
                     };
                 };
                 401: components["responses"]["Unauthorized"];
+                /** @description INVALID_IMAGE — ảnh thiếu/không đọc được hoặc bị AI service từ chối */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description AI_UNAVAILABLE / SERVICE_UNAVAILABLE — AI service hoặc chỉ mục hình ảnh không khả dụng */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
             };
         };
         delete?: never;
@@ -2849,8 +2867,48 @@ export interface components {
     schemas: {
         Error: {
             error: {
-                /** @example VIDEO_NOT_FOUND */
+                /**
+                 * @description 0.16.0 (INT-66): stable machine code; clients map it to user-facing text (fall back on HTTP status).
+                 *     Not an enum, new codes may be added. Catalog (HTTP status: meaning):
+                 *     - VALIDATION_ERROR (422; 400 on /api/auth/reset-password): invalid request body/query/form
+                 *     - INVALID_IMAGE (422): visual search image missing, not JPEG/PNG/WebP, > 5 MB / 20 MP, or rejected by AI
+                 *     - TRANSCRIPT_INSUFFICIENT (422): subtitles too short / not Vietnamese enough to summarize
+                 *     - NO_AI_HIGHLIGHTS (422): no valid AI highlight segments to compile a clip
+                 *     - INVALID_CURRENT_PASSWORD (422): current password is wrong (change password)
+                 *     - UNAUTHORIZED (401): access token missing, invalid or expired
+                 *     - INVALID_CREDENTIALS (401): login with wrong email or password
+                 *     - SESSION_EXPIRED (401): refresh cookie missing, invalid, revoked or expired
+                 *     - INVALID_RESET_TOKEN (401): password reset token unknown or already used
+                 *     - RESET_TOKEN_EXPIRED (401): password reset token expired
+                 *     - FORBIDDEN (403): role not allowed for this endpoint
+                 *     - ADMIN_ONLY (403): only admin can change general, notification and session settings
+                 *     - CLIENT_ONLY (403): only client (viewer) accounts can record interactions
+                 *     - NOT_FOUND (404): route or generic resource not found
+                 *     - VIDEO_NOT_FOUND, CLIP_NOT_FOUND, JOB_NOT_FOUND, USER_NOT_FOUND, CATEGORY_NOT_FOUND, LIST_NOT_FOUND (404)
+                 *     - EMAIL_TAKEN, USERNAME_TAKEN (409): email / username already registered
+                 *     - CATEGORY_NAME_TAKEN (409): category name already exists
+                 *     - CATEGORY_IN_USE (409): category still used by videos, clips or user preferences
+                 *     - VIDEO_NOT_PROCESSED (409): video has not finished processing (clip creation, AI review)
+                 *     - VIDEO_DELETED (409): deleted video cannot be retried
+                 *     - JOB_ACTIVE (409): video has a pending/running job (delete blocked)
+                 *     - JOB_FINISHED (409): job finished before the cancel request
+                 *     - JOB_NOT_RETRYABLE (409): only failed jobs can be retried
+                 *     - JOB_NOT_CANCELABLE (409): only pending/running jobs can be canceled
+                 *     - CLIP_PROCESSING (409): clip still being cut (hide/delete blocked)
+                 *     - CLIP_NOT_READY (409): clip file or source video not ready for publishing
+                 *     - SELF_PASSWORD_RESET (409): admin must use own Security tab, not reset own password
+                 *     - LIST_NAME_TAKEN, LIST_LIMIT, LIST_FULL (409): saved list name exists / too many lists / list full
+                 *     - CONFLICT (409): generic state conflict (fallback)
+                 *     - PAYLOAD_TOO_LARGE (413): upload larger than 2 GB
+                 *     - INTERNAL (500): unexpected server error (detail only in server logs)
+                 *     - SPEC_ERROR (500): /openapi.json could not be built
+                 *     - AI_UNAVAILABLE (503): AI inference service unavailable
+                 *     - SERVICE_UNAVAILABLE (503): queue, vector index, settings or cleanup dependency unavailable; retry
+                 *     - STORAGE_UNAVAILABLE (503): object storage could not sign the original video URL
+                 * @example VIDEO_NOT_FOUND
+                 */
                 code: string;
+                /** @description Fixed English text for logs/debugging; never shown to end users. */
                 message: string;
             };
         };

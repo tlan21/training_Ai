@@ -54,7 +54,7 @@ func (h *VideoHandlers) Create(c *gin.Context) {
 		if errors.As(err, &sizeError) {
 			handlers.ErrorEnvelope(c, 413, "PAYLOAD_TOO_LARGE", "file too large (max 2GB)")
 		} else {
-			handlers.ErrorEnvelope(c, 422, "VALIDATION_ERROR", err.Error())
+			handlers.ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", "Invalid request body")
 		}
 		return
 	}
@@ -102,19 +102,19 @@ func (h *VideoHandlers) Create(c *gin.Context) {
 	}
 	path, err := h.storage.PutStream(c.Request.Context(), "raw-videos", v.ID+".mp4", file, hdr.Size, ct)
 	if err != nil {
-		handlers.ErrorEnvelope(c, http.StatusInternalServerError, "INTERNAL", err.Error())
+		handlers.InternalError(c, 500, "INTERNAL", "Internal server error", err)
 		return
 	}
 	v.RawFilePath = path
 	if err := h.videos.Create(c.Request.Context(), v); err != nil {
 		_ = h.storage.Delete(c.Request.Context(), "raw-videos", v.ID+".mp4")
-		handlers.ErrorEnvelope(c, 500, "INTERNAL", err.Error())
+		handlers.InternalError(c, 500, "INTERNAL", "Internal server error", err)
 		return
 	}
 	job, err := h.jobs.Create(c.Request.Context(), v.ID)
 	if err != nil {
 		_ = h.videos.SetStatus(c.Request.Context(), v.ID, domain.VideoFailed)
-		handlers.ErrorEnvelope(c, 500, "INTERNAL", err.Error())
+		handlers.InternalError(c, 500, "INTERNAL", "Internal server error", err)
 		return
 	}
 	if err := h.jobs.SetProcessingOptions(c.Request.Context(), job.ID, options); err != nil {
@@ -130,7 +130,7 @@ func (h *VideoHandlers) Create(c *gin.Context) {
 		_ = h.jobs.SetError(c.Request.Context(), job.ID, err.Error())
 		_ = h.jobs.SetStatus(c.Request.Context(), job.ID, domain.JobFailed, false, true)
 		_ = h.videos.SetStatus(c.Request.Context(), v.ID, domain.VideoFailed)
-		handlers.ErrorEnvelope(c, 503, "INTERNAL", err.Error())
+		handlers.InternalError(c, 503, "SERVICE_UNAVAILABLE", "Processing queue unavailable", err)
 		return
 	}
 	c.JSON(http.StatusCreated, gin.H{"video": toVideoCMS(v, h.storage), "job": toJobCMS(job)})
@@ -228,27 +228,27 @@ func (h *VideoHandlers) Delete(c *gin.Context) {
 	}
 	if h.jobs != nil {
 		if job, err := h.jobs.GetByVideo(ctx, id); err == nil && (job.Status == domain.JobRunning || job.Status == domain.JobPending) {
-			handlers.ErrorEnvelope(c, 409, "CONFLICT", "Wait for the active job before deleting")
+			handlers.ErrorEnvelope(c, 409, "JOB_ACTIVE", "Wait for the active job before deleting")
 			return
 		}
 	}
 	clips, err := h.clips.List(ctx, &id, nil)
 	if err != nil {
-		handlers.ErrorEnvelope(c, 500, "INTERNAL", err.Error())
+		handlers.InternalError(c, 500, "INTERNAL", "Internal server error", err)
 		return
 	}
 	for _, clip := range clips {
 		if clip.Status == domain.ClipProcessing {
-			handlers.ErrorEnvelope(c, 409, "CONFLICT", "Wait for clip processing before deleting")
+			handlers.ErrorEnvelope(c, 409, "CLIP_PROCESSING", "Wait for clip processing before deleting")
 			return
 		}
 	}
 	if err := h.vecs.DeleteFrames(ctx, id); err != nil {
-		handlers.ErrorEnvelope(c, 503, "SERVICE_UNAVAILABLE", "Vector cleanup failed; retry deletion: "+err.Error())
+		handlers.InternalError(c, 503, "SERVICE_UNAVAILABLE", "Vector cleanup failed; retry deletion", err)
 		return
 	}
 	if err := h.clips.HideByVideo(ctx, id); err != nil {
-		handlers.ErrorEnvelope(c, 500, "INTERNAL", err.Error())
+		handlers.InternalError(c, 500, "INTERNAL", "Internal server error", err)
 		return
 	}
 	// All operations are idempotent. Keep the row retryable if a storage deletion fails.
@@ -281,12 +281,12 @@ func (h *VideoHandlers) Delete(c *gin.Context) {
 		return nil
 	}
 	if err := cleanup(); err != nil {
-		handlers.ErrorEnvelope(c, 503, "SERVICE_UNAVAILABLE", "Storage cleanup failed; retry deletion: "+err.Error())
+		handlers.InternalError(c, 503, "SERVICE_UNAVAILABLE", "Storage cleanup failed; retry deletion", err)
 		return
 	}
 	if video.Status != domain.VideoDeleted {
 		if err := h.videos.SoftDelete(ctx, id); err != nil {
-			handlers.ErrorEnvelope(c, 500, "INTERNAL", err.Error())
+			handlers.InternalError(c, 500, "INTERNAL", "Internal server error", err)
 			return
 		}
 	}
@@ -355,12 +355,12 @@ func (h *VideoHandlers) RegenerateSummary(c *gin.Context) {
 		return
 	}
 	if !domain.Summarizable(sub.FullTranscript) {
-		handlers.ErrorEnvelope(c, 422, "VALIDATION_ERROR", "Phụ đề chưa đủ lời thoại tiếng Việt để AI tóm tắt (cần ít nhất 20 từ và 70% là âm tiết tiếng Việt)")
+		handlers.ErrorEnvelope(c, 422, "TRANSCRIPT_INSUFFICIENT", "Subtitles need at least 20 words and 70% Vietnamese syllables to summarize")
 		return
 	}
 	res, err := h.ai.Summarize(c.Request.Context(), sub.FullTranscript, 256)
 	if err != nil {
-		handlers.ErrorEnvelope(c, http.StatusServiceUnavailable, "AI_UNAVAILABLE", err.Error())
+		handlers.InternalError(c, http.StatusServiceUnavailable, "AI_UNAVAILABLE", "AI service unavailable", err)
 		return
 	}
 	if err := h.analyses.SetSummary(c.Request.Context(), id, res.Text, "draft"); err != nil {
@@ -380,12 +380,14 @@ func (h *VideoHandlers) SetCategory(c *gin.Context) {
 		CategoryID string `json:"category_id" binding:"required"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
-		handlers.ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", err.Error())
+		handlers.ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", "Invalid request body")
 		return
 	}
 	if err := h.videos.SetCategory(c.Request.Context(), id, req.CategoryID); err != nil {
-		if errors.Is(err, domain.ErrVideoNotFound) || errors.Is(err, domain.ErrCategoryNotFound) {
-			handlers.ErrorEnvelope(c, 404, "NOT_FOUND", "Video or category not found")
+		if errors.Is(err, domain.ErrVideoNotFound) {
+			handlers.ErrorEnvelope(c, 404, "VIDEO_NOT_FOUND", "Video not found")
+		} else if errors.Is(err, domain.ErrCategoryNotFound) {
+			handlers.ErrorEnvelope(c, 404, "CATEGORY_NOT_FOUND", "Category not found")
 		} else {
 			handlers.ErrorEnvelope(c, 500, "INTERNAL", "Unable to save category")
 		}
@@ -407,7 +409,7 @@ func (h *VideoHandlers) SetSummary(c *gin.Context) {
 		Summary *string `json:"summary" binding:"required"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
-		handlers.ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", err.Error())
+		handlers.ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", "Invalid request body")
 		return
 	}
 	if err := h.analyses.SetSummary(c.Request.Context(), id, *req.Summary, "draft"); err != nil {
@@ -449,7 +451,7 @@ func (h *VideoHandlers) UpdateSubtitles(c *gin.Context) {
 		Segments []domain.Segment `json:"segments" binding:"required"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
-		handlers.ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", err.Error())
+		handlers.ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", "Invalid request body")
 		return
 	}
 	seen := map[int]bool{}

@@ -180,7 +180,7 @@ func adminSettings(c *gin.Context, req gen.SettingsUpdate, values map[string]str
 		return true
 	}
 	if c.GetString("user_role") != "admin" {
-		handlers.ErrorEnvelope(c, http.StatusForbidden, "FORBIDDEN", "Only admin can change general, notification and session settings")
+		handlers.ErrorEnvelope(c, http.StatusForbidden, "ADMIN_ONLY", "Only admin can change general, notification and session settings")
 		return false
 	}
 	if req.SystemName != nil {
@@ -217,7 +217,7 @@ func adminSettings(c *gin.Context, req gen.SettingsUpdate, values map[string]str
 func (h *SystemHandlers) UpdateSettings(c *gin.Context) {
 	var req gen.SettingsUpdate
 	if err := c.ShouldBindJSON(&req); err != nil {
-		handlers.ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", err.Error())
+		handlers.ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", "Invalid request body")
 		return
 	}
 	if req.HighlightThreshold != nil && (*req.HighlightThreshold < 0 || *req.HighlightThreshold > 100) {

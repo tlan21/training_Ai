@@ -2,6 +2,7 @@ package auth
 
 import (
 	"context"
+	"errors"
 	"testing"
 
 	"traning_ai/backend/internal/domain"
@@ -30,8 +31,11 @@ func TestAuth_RegisterLoginRefresh(t *testing.T) {
 	}
 	// login bad password
 	_, _, _, err = svc.Login(ctx, "a@b.c", "wrong")
-	if err == nil {
-		t.Fatal("want unauthorized")
+	if err != domain.ErrInvalidCredentials {
+		t.Fatalf("want INVALID_CREDENTIALS got %v", err)
+	}
+	if _, _, _, err = svc.Login(ctx, "nobody@b.c", "password123"); err != domain.ErrInvalidCredentials {
+		t.Fatalf("unknown email: want INVALID_CREDENTIALS got %v", err)
 	}
 	// refresh rotation: old token invalidated
 	access3, refresh3, err := svc.Refresh(ctx, refresh2)
@@ -39,8 +43,8 @@ func TestAuth_RegisterLoginRefresh(t *testing.T) {
 		t.Fatalf("refresh %v", err)
 	}
 	_, _, err = svc.Refresh(ctx, refresh2)
-	if err == nil {
-		t.Fatal("old refresh should be invalid after rotation")
+	if err != domain.ErrSessionExpired {
+		t.Fatalf("old refresh after rotation: want SESSION_EXPIRED got %v", err)
 	}
 	// JWT verify
 	claims, err := NewJWT("test-secret-32-chars-minimum-xyz").Verify(access3)
@@ -71,5 +75,14 @@ func TestPublicRecoveryCannotResetCMSAccounts(t *testing.T) {
 		if (token != "") != (role == domain.RoleClient) {
 			t.Fatalf("unexpected recovery for %s", role)
 		}
+	}
+}
+
+// INT-66: each auth failure has its own code so the UI can say what went wrong.
+func TestResetPasswordInvalidTokenCode(t *testing.T) {
+	svc := NewWithResets(mocks.NewUserRepoMem(), mocks.NewSessionRepoMem(), mocks.NewPasswordResetRepoMem(), NewJWT("test-secret-32-chars-minimum-xyz"))
+	var de *domain.DomainError
+	if err := svc.ResetPassword(context.Background(), "no-such-token", "password123"); !errors.As(err, &de) || de.Code != "INVALID_RESET_TOKEN" || de.Status != 401 {
+		t.Fatalf("want 401 INVALID_RESET_TOKEN got %v", err)
 	}
 }

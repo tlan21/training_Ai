@@ -91,7 +91,7 @@ func (h *JobHandlers) Retry(c *gin.Context) {
 		return
 	}
 	if j.Status != domain.JobFailed {
-		handlers.ErrorEnvelope(c, http.StatusConflict, "CONFLICT", "only failed jobs can be retried")
+		handlers.ErrorEnvelope(c, http.StatusConflict, "JOB_NOT_RETRYABLE", "Only failed jobs can be retried")
 		return
 	}
 	v, err := h.videos.Get(c.Request.Context(), j.VideoID)
@@ -100,7 +100,7 @@ func (h *JobHandlers) Retry(c *gin.Context) {
 		return
 	}
 	if v.Status == domain.VideoDeleted {
-		handlers.ErrorEnvelope(c, 409, "CONFLICT", "Deleted videos cannot be retried")
+		handlers.ErrorEnvelope(c, 409, "VIDEO_DELETED", "Deleted videos cannot be retried")
 		return
 	}
 	if err := h.videos.SetStatus(c.Request.Context(), v.ID, domain.VideoUploaded); err != nil {
@@ -109,14 +109,14 @@ func (h *JobHandlers) Retry(c *gin.Context) {
 	}
 	if err := h.jobs.SetStatus(c.Request.Context(), id, domain.JobPending, false, false); err != nil {
 		_ = h.videos.SetStatus(c.Request.Context(), v.ID, domain.VideoFailed)
-		handlers.ErrorEnvelope(c, 500, "INTERNAL", err.Error())
+		handlers.InternalError(c, 500, "INTERNAL", "Internal server error", err)
 		return
 	}
 	if err := h.bus.Publish(c.Request.Context(), "video.uploaded", j.VideoID, gin.H{"video_id": j.VideoID, "raw_file_path": v.RawFilePath}); err != nil {
 		_ = h.jobs.SetStatus(c.Request.Context(), id, domain.JobFailed, false, true)
 		_ = h.jobs.SetError(c.Request.Context(), id, "Unable to enqueue retry")
 		_ = h.videos.SetStatus(c.Request.Context(), v.ID, domain.VideoFailed)
-		handlers.ErrorEnvelope(c, 503, "INTERNAL", err.Error())
+		handlers.InternalError(c, 503, "SERVICE_UNAVAILABLE", "Processing queue unavailable", err)
 		return
 	}
 	c.Status(http.StatusOK)
@@ -130,12 +130,12 @@ func (h *JobHandlers) Cancel(c *gin.Context) {
 		return
 	}
 	if j.Status != domain.JobPending && j.Status != domain.JobRunning {
-		handlers.ErrorEnvelope(c, http.StatusConflict, "CONFLICT", "only pending/running jobs can be canceled")
+		handlers.ErrorEnvelope(c, http.StatusConflict, "JOB_NOT_CANCELABLE", "Only pending/running jobs can be canceled")
 		return
 	}
 	if err := h.jobs.RequestCancel(c.Request.Context(), id); err != nil {
 		if errors.Is(err, domain.ErrConflict) {
-			handlers.ErrorEnvelope(c, 409, "CONFLICT", "Job already finished")
+			handlers.ErrorEnvelope(c, 409, "JOB_FINISHED", "Job already finished")
 		} else {
 			handlers.ErrorEnvelope(c, 500, "INTERNAL", "Unable to request cancellation")
 		}

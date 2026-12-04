@@ -73,7 +73,7 @@ func categoryError(c *gin.Context, err error) {
 	if errors.Is(err, domain.ErrCategoryNotFound) {
 		handlers.ErrorEnvelope(c, 404, "CATEGORY_NOT_FOUND", "Category not found")
 	} else if errors.Is(err, domain.ErrConflict) {
-		handlers.ErrorEnvelope(c, 409, "CONFLICT", "Category name already exists")
+		handlers.ErrorEnvelope(c, 409, "CATEGORY_NAME_TAKEN", "Category name already exists")
 	} else {
 		handlers.ErrorEnvelope(c, 500, "INTERNAL", "Unable to save category")
 	}
@@ -111,7 +111,7 @@ func (h *CategoryHandlers) Delete(c *gin.Context) {
 	id := c.Param("id")
 	if err := h.cats.Delete(c.Request.Context(), id); err != nil {
 		if errors.Is(err, domain.ErrConflict) {
-			handlers.ErrorEnvelope(c, 409, "CONFLICT", "Category is still used by videos, clips or user preferences")
+			handlers.ErrorEnvelope(c, 409, "CATEGORY_IN_USE", "Category is still used by videos, clips or user preferences")
 		} else {
 			categoryError(c, err)
 		}

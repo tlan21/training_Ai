@@ -61,7 +61,7 @@ func TestVisualValidationBeforeAI(t *testing.T) {
 		})
 	}
 	for _, data := range [][]byte{nil, []byte("fake image"), append([]byte{137, 80, 78, 71, 13, 10, 26, 10}, bytes.Repeat([]byte{0}, 16)...), bytes.Repeat([]byte{0}, 5*1024*1024+1)} {
-		if res := visualRequest(t, r, data, "0.5"); res.Code != 422 {
+		if res := visualRequest(t, r, data, "0.5"); res.Code != 422 || !strings.Contains(res.Body.String(), `"INVALID_IMAGE"`) {
 			t.Fatalf("image of %d bytes accepted: %d", len(data), res.Code)
 		}
 	}

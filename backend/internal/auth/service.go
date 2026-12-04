@@ -55,10 +55,10 @@ func (s *Service) Register(ctx context.Context, username, email, password string
 func (s *Service) Login(ctx context.Context, email, password string) (*domain.User, string, string, error) {
 	u, err := s.users.GetByEmail(ctx, email)
 	if err != nil {
-		return nil, "", "", domain.ErrUnauthorized
+		return nil, "", "", domain.ErrInvalidCredentials
 	}
 	if bcrypt.CompareHashAndPassword([]byte(u.PasswordHash), []byte(password)) != nil {
-		return nil, "", "", domain.ErrUnauthorized
+		return nil, "", "", domain.ErrInvalidCredentials
 	}
 	return s.issueTokens(ctx, u)
 }
@@ -67,16 +67,16 @@ func (s *Service) Refresh(ctx context.Context, rawRefresh string) (string, strin
 	h := hashRefresh(rawRefresh)
 	sess, err := s.sessions.GetByHash(ctx, h)
 	if err != nil {
-		return "", "", domain.ErrUnauthorized
+		return "", "", domain.ErrSessionExpired
 	}
 	if time.Now().After(sess.ExpiresAt) {
 		_ = s.sessions.Delete(ctx, sess.ID)
-		return "", "", domain.ErrUnauthorized
+		return "", "", domain.ErrSessionExpired
 	}
 	_ = s.sessions.Delete(ctx, sess.ID)
 	u, err := s.users.Get(ctx, sess.UserID)
 	if err != nil {
-		return "", "", domain.ErrUnauthorized
+		return "", "", domain.ErrSessionExpired
 	}
 	_, access, refresh, err := s.issueTokens(ctx, u)
 	return access, refresh, err
@@ -113,16 +113,16 @@ func (s *Service) ResetPassword(ctx context.Context, rawToken, newPassword strin
 		return domain.NewError("VALIDATION_ERROR", "new_password must be at least 8 chars", 400)
 	}
 	if s.resets == nil {
-		return domain.NewError("UNAUTHORIZED", "Invalid or expired reset token", 401)
+		return domain.NewError("INVALID_RESET_TOKEN", "Invalid reset token", 401)
 	}
 	h := hashRefresh(rawToken)
 	rec, err := s.resets.GetByHash(ctx, h)
 	if err != nil {
-		return domain.NewError("UNAUTHORIZED", "Invalid or expired reset token", 401)
+		return domain.NewError("INVALID_RESET_TOKEN", "Invalid reset token", 401)
 	}
 	if time.Now().After(rec.ExpiresAt) {
 		_ = s.resets.Delete(ctx, rec.ID)
-		return domain.NewError("UNAUTHORIZED", "Reset token expired", 401)
+		return domain.NewError("RESET_TOKEN_EXPIRED", "Reset token expired", 401)
 	}
 	hash, _ := bcrypt.GenerateFromPassword([]byte(newPassword), 12)
 	if err := s.users.UpdatePassword(ctx, rec.UserID, string(hash)); err != nil {
