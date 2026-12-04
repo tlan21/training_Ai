@@ -206,6 +206,7 @@ Ngoài phạm vi: log chẩn đoán dành cho admin (chi tiết lỗi job xử l
 | Owner | CLAUDE |
 | Status | IN_PROGRESS |
 | Yêu cầu user | "tóm tắt ngắn chỉ cần ghi nội dung ví dụ như với nội dung highlight cần tổng hợp tình huống nguy hiểm, bàn thắng phút bao nhiêu, với tin tức thì điểm qua tin chính" → user duyệt đề xuất: hướng 1 (mốc sự kiện từ highlight + lời bình, không train) cho bóng đá/thể thao + hướng 2 (điểm tin: MiniGPT tóm từng mẩu tin) cho tin tức. |
+| Quyết định user 2026-12-04 (sau 2 vòng review: bắt từ khóa trên ASR vẫn gắn nhãn sai) | **Bóng đá: AI gợi ý nhãn, admin xác nhận** — mỗi mốc có nhãn gợi ý (chưa xác nhận); CMS cho chọn nhãn đúng/bỏ mốc; duyệt bị chặn nếu còn mốc chưa xác nhận; câu tổng kết do server dựng lại từ mốc đã xác nhận (không đếm mốc đã bỏ). **Tin tức: giữ điểm tin MiniGPT + bộ lọc số/chiều tăng giảm**, CMS cảnh báo "Kiểm tra lại số liệu trước khi duyệt" và cho bỏ từng dòng; câu điểm tin dựng lại từ dòng còn lại. |
 | Hiện trạng | MiniGPT `8a62e953` chỉ sinh 1 đoạn sapo; `key_moments` có trong schema nhưng không nơi nào ghi; 8/8 video tóm tắt trống vì cổng chất lượng transcript (ASR bóng đá CER ~73%). Không có model nhận dạng sự kiện; highlight model chỉ chấm điểm theo giây. |
 
 Acceptance:
