@@ -137,6 +137,9 @@ type summaryFailure struct{ *mocks.AnalysisStoreMem }
 func (s summaryFailure) SetSummary(context.Context, string, string, string) error {
 	return errors.New("private database failure")
 }
+func (s summaryFailure) Approve(context.Context, string, int) (bool, error) {
+	return false, errors.New("private database failure")
+}
 func TestEditorialWritesValidateSourceAndReportFailures(t *testing.T) {
 	ctx := context.Background()
 	videos, analysis, subs := mocks.NewVideoRepoMem(), mocks.NewAnalysisStoreMem(), mocks.NewSubtitleStoreMem()

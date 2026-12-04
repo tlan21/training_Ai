@@ -1,11 +1,27 @@
 openapi: 3.0.3
 info:
   title: Video AI Platform — Public + CMS API
-  version: 0.16.0
+  version: 0.17.0
   description: >
     Contract-first (master plan §2). Nguồn sự thật cho gateway Go (oapi-codegen)
     và FE types (openapi-typescript). Điểm highlight thang 0–100; similarity/score 0–1.
     Error envelope { "error": { "code", "message" } }. Thời gian ISO8601 UTC.
+    0.17.0 (INT-67): bản nháp tóm tắt theo thể loại (digest_genre: danh mục đã gán, dự phòng gợi ý ViT). Bóng đá (match):
+    mỗi mốc là 1 clip highlight AI (timestamp = giây trong video) kèm nhãn AI GỢI Ý (suggested_label, theo từ khóa lời bình),
+    minute (chỉ khi chính đoạn lời bình gợi ý nói "phút N") và quote; label rỗng, confirmed=false cho tới khi biên tập viên
+    xác nhận nhãn trong CMS; summary bản nháp AI rỗng. Server dựng summary "Trong N pha nổi bật đã xác nhận: ..." CHỈ từ
+    mốc đã xác nhận với nhãn đã xác nhận (N = số mốc đã xác nhận; bàn thắng ghi "phút X" chỉ khi nhãn xác nhận trùng nhãn
+    gợi ý, ngược lại "m:ss trong video"). Duyệt bị chặn (422 MOMENTS_UNCONFIRMED) khi còn mốc bóng đá chưa xác nhận.
+    Tin tức (news): "Điểm tin:" + tối đa 5 dòng "• ..." (summary nhiều dòng), mỗi dòng là 1 mốc (quote, label rỗng, không cần
+    xác nhận), CMS cảnh báo kiểm tra số liệu và cho bỏ từng dòng. Khác (general, gồm thể thao khác): đoạn MiniGPT như cũ,
+    mốc nhãn cố định "Tình huống nổi bật"; không có summary thì không có mốc. key_moments thay mới (xác nhận bị xóa) mỗi
+    lần sinh lại; API public chỉ trả key_moments khi summary đã approved (như summary), CMS luôn trả để biên tập.
+    PUT /api/cms/videos/{id}/summary nhận key_moments tùy chọn (mốc giữ lại theo timestamp + nhãn xác nhận) và
+    rebuild_summary tùy chọn (dựng lại summary từ mốc kể cả khi đã sửa tay); CMS analysis có summary_matches_moments.
+    API public trả mốc dạng PublicKeyMoment (không có suggested_label/confirmed; minute chỉ khi label = nhãn AI gợi ý).
+    Duyệt có điều kiện theo phiên bản bản nháp: bản nháp đổi giữa lúc kiểm và lúc duyệt → 409 SUMMARY_CHANGED; summary
+    rỗng → 422 SUMMARY_UNAVAILABLE (trước đây 404). Mã lỗi mới SUMMARY_UNAVAILABLE, MOMENTS_UNCONFIRMED (422),
+    SUMMARY_CHANGED (409).
     0.16.0 (INT-66): mã lỗi cụ thể, HTTP status giữ nguyên — UI chọn câu tiếng Việt theo error.code,
     không hiển thị error.message (chỉ để debug, luôn là câu cố định, không chứa lỗi nội bộ/upstream).
     Mã mới: INVALID_CREDENTIALS, SESSION_EXPIRED, INVALID_RESET_TOKEN, RESET_TOKEN_EXPIRED, ADMIN_ONLY, CLIENT_ONLY,
@@ -821,7 +837,12 @@ paths:
   /api/cms/videos/{id}/summary/regenerate:
     post:
       tags: [cms-videos]
-      summary: Sinh lại tóm tắt/tiêu đề (temperature/top-k khác)
+      summary: Sinh lại bản nháp tóm tắt + mốc theo thể loại video (về draft, thay key_moments cũ)
+      description: >
+        0.17.0 (INT-67): 422 NO_AI_HIGHLIGHTS khi video Bóng đá không có clip highlight AI;
+        422 TRANSCRIPT_INSUFFICIENT khi chính phụ đề (Tin tức/khác) không đủ lời thoại tiếng Việt;
+        422 SUMMARY_UNAVAILABLE khi phụ đề đủ nhưng không còn dòng tóm tắt nào đủ tin cậy (AI trả rỗng, bịa số/chiều tăng giảm,
+        đoạn lời thoại độ tin cậy thấp). Lỗi không ghi đè bản nháp cũ.
       parameters: [ { $ref: "#/components/parameters/PathId" } ]
       responses:
         "200":
@@ -831,8 +852,13 @@ paths:
               schema:
                 type: object
                 properties:
-                  summary: { type: string }
-                  suggested_title: { type: string }
+                  summary: { type: string, description: "Có thể nhiều dòng (ký tự xuống dòng), vd. dòng 'Điểm tin:' rồi các dòng '• ...'" }
+                  suggested_title: { type: string, description: "Có thể rỗng (AI hiện chưa trả tiêu đề); bóng đá, tin tức luôn rỗng" }
+                  key_moments:
+                    type: array
+                    description: Bản nháp mới; mọi xác nhận nhãn trước đó bị xóa (confirmed=false).
+                    items: { $ref: "#/components/schemas/KeyMoment" }
+                  digest_genre: { $ref: "#/components/schemas/DigestGenre" }
         "404": { $ref: "#/components/responses/NotFound" }
         "422": { $ref: "#/components/responses/ValidationError" }
 
@@ -868,9 +894,26 @@ paths:
               required: [summary]
               properties:
                 summary: { type: string }
+                key_moments:
+                  type: array
+                  description: >
+                    0.17.0 (INT-67), tùy chọn: các mốc GIỮ LẠI, tham chiếu mốc đã lưu theo timestamp; mốc không có trong
+                    danh sách bị bỏ. Mốc bóng đá có label → đặt label + confirmed=true (text dựng lại; "phút X" chỉ giữ khi
+                    label trùng suggested_label); không có label → giữ nguyên. Timestamp không có trong mốc đã lưu, trùng
+                    lặp, label ngoài tập cho phép, hoặc label trên mốc không phải bóng đá → 422 VALIDATION_ERROR (không
+                    thay đổi gì). Nếu summary gửi lên bằng summary đã lưu và summary đã lưu do server dựng (biên tập viên
+                    chưa sửa tay) → server dựng lại summary từ mốc mới; nếu biên tập viên tự viết → giữ nguyên câu của họ.
+                    Bỏ trống trường này = giữ nguyên mốc. Lưu luôn đưa về draft.
+                  items: { $ref: "#/components/schemas/KeyMomentPick" }
+                rebuild_summary:
+                  type: boolean
+                  description: >
+                    0.17.0 (INT-67), tùy chọn, chỉ bản nháp match/news: true → summary = dựng lại từ các mốc giữ lại
+                    (bỏ qua summary gửi lên, kể cả câu đã sửa tay). Bản nháp thể loại khác → 422 VALIDATION_ERROR.
       responses:
         "200": { description: OK }
         "404": { $ref: "#/components/responses/NotFound" }
+        "422": { $ref: "#/components/responses/ValidationError" }
 
   /api/cms/videos/{id}/summary/approve:
     post:
@@ -880,6 +923,20 @@ paths:
       responses:
         "200": { description: Đã duyệt }
         "404": { $ref: "#/components/responses/NotFound" }
+        "409":
+          description: >
+            0.17.0 (INT-67): SUMMARY_CHANGED khi bản nháp (summary/mốc) đổi giữa lúc server kiểm và lúc duyệt
+            (sinh lại, pipeline, biên tập viên khác); không duyệt gì, tải lại rồi kiểm tra.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+        "422":
+          description: >
+            0.17.0 (INT-67): MOMENTS_UNCONFIRMED khi còn mốc bóng đá chưa được biên tập viên xác nhận nhãn
+            (dòng điểm tin và mốc thể loại khác không cần xác nhận); SUMMARY_UNAVAILABLE khi summary rỗng.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
 
   /api/cms/videos/{id}/subtitles:
     put:
@@ -1349,7 +1406,9 @@ components:
                 - VALIDATION_ERROR (422; 400 on /api/auth/reset-password): invalid request body/query/form
                 - INVALID_IMAGE (422): visual search image missing, not JPEG/PNG/WebP, > 5 MB / 20 MP, or rejected by AI
                 - TRANSCRIPT_INSUFFICIENT (422): subtitles too short / not Vietnamese enough to summarize
-                - NO_AI_HIGHLIGHTS (422): no valid AI highlight segments to compile a clip
+                - NO_AI_HIGHLIGHTS (422): the video has no suitable AI highlight segments (clip compile, match summary)
+                - SUMMARY_UNAVAILABLE (422): subtitles are fine but no AI summary line is trustworthy enough; approve with an empty summary (0.17.0)
+                - MOMENTS_UNCONFIRMED (422): summary approve while a football key moment's AI-suggested label is not yet confirmed by an editor (0.17.0)
                 - INVALID_CURRENT_PASSWORD (422): current password is wrong (change password)
                 - UNAUTHORIZED (401): access token missing, invalid or expired
                 - INVALID_CREDENTIALS (401): login with wrong email or password
@@ -1374,6 +1433,7 @@ components:
                 - CLIP_NOT_READY (409): clip file or source video not ready for publishing
                 - SELF_PASSWORD_RESET (409): admin must use own Security tab, not reset own password
                 - LIST_NAME_TAKEN, LIST_LIMIT, LIST_FULL (409): saved list name exists / too many lists / list full
+                - SUMMARY_CHANGED (409): summary draft changed between the approve check and the approve write (0.17.0)
                 - CONFLICT (409): generic state conflict (fallback)
                 - PAYLOAD_TOO_LARGE (413): upload larger than 2 GB
                 - INTERNAL (500): unexpected server error (detail only in server logs)
@@ -1649,8 +1709,52 @@ components:
     KeyMoment:
       type: object
       properties:
-        timestamp: { type: number, format: float }
-        text: { type: string }
+        timestamp: { type: number, format: float, description: Giây trong video (không phải phút trận đấu) }
+        text:
+          type: string
+          description: >
+            Server dựng: nhãn (label, hoặc suggested_label khi chưa xác nhận) + " (phút X)" (chỉ khi nhãn = suggested_label
+            và có minute) + ": " + quote; dòng điểm tin = quote. vd. 'Bàn thắng (phút 23): <trích lời bình>'.
+        label:
+          type: string
+          description: >
+            0.17.0: nhãn biên tập viên đã xác nhận (một giá trị của MomentLabel); rỗng khi chưa xác nhận hoặc là dòng
+            điểm tin. Thể loại khác: cố định "Tình huống nổi bật".
+        suggested_label: { type: string, description: "0.17.0: nhãn AI gợi ý (MomentLabel), chỉ bóng đá; rỗng ở thể loại khác" }
+        minute: { type: string, description: "0.17.0: phút trận do AI trích từ lời bình (vd. '23', '90+2'); có thể rỗng" }
+        quote: { type: string, description: "0.17.0: trích lời bình hoặc 1 dòng điểm tin; có thể rỗng" }
+        confirmed: { type: boolean, description: "0.17.0: true khi biên tập viên đã xác nhận nhãn (chỉ mốc bóng đá)" }
+
+    MomentLabel:
+      type: string
+      description: 0.17.0 (INT-67) nhãn sự kiện bóng đá cho phép.
+      enum: ["Bàn thắng", "Phạt đền", "Thẻ đỏ", "Thẻ vàng", "Cứu thua", "Tình huống nguy hiểm", "Tình huống nổi bật"]
+
+    KeyMomentPick:
+      type: object
+      required: [timestamp]
+      properties:
+        timestamp: { type: number, format: float, description: Timestamp của một mốc đã lưu }
+        label: { $ref: "#/components/schemas/MomentLabel" }
+
+    DigestGenre:
+      type: string
+      nullable: true
+      description: 0.17.0 (INT-67) cách bản nháp được dựng; null = bản nháp trước 0.17.0.
+      enum: [match, news, general]
+
+    PublicKeyMoment:
+      type: object
+      description: >
+        0.17.0 (INT-67) mốc công khai: không có nhãn AI gợi ý hay trạng thái xác nhận. minute chỉ có khi label trùng
+        nhãn AI gợi ý mà lời bình nói "phút N" (nhãn biên tập viên đổi → không có minute).
+      required: [timestamp, text, label, quote]
+      properties:
+        timestamp: { type: number, format: float, description: Giây trong video (không phải phút trận đấu) }
+        text: { type: string, description: Server dựng như KeyMoment.text }
+        label: { type: string, description: "Nhãn đã xác nhận; rỗng ở dòng điểm tin và mốc trước 0.17.0" }
+        quote: { type: string, description: Trích lời bình hoặc 1 dòng điểm tin; có thể rỗng }
+        minute: { type: string, description: "Phút trận (vd. '23', '90+2'); không có khi không áp dụng" }
 
     PublicAnalysis:
       type: object
@@ -1661,7 +1765,7 @@ components:
         summary: { type: string, nullable: true }
         key_moments:
           type: array
-          items: { $ref: "#/components/schemas/KeyMoment" }
+          items: { $ref: "#/components/schemas/PublicKeyMoment" }
         hashtags:
           type: array
           items: { type: string }
@@ -1699,6 +1803,13 @@ components:
         key_moments:
           type: array
           items: { $ref: "#/components/schemas/KeyMoment" }
+        digest_genre: { $ref: "#/components/schemas/DigestGenre" }
+        summary_matches_moments:
+          type: boolean
+          nullable: true
+          description: >
+            0.17.0 (INT-67): match/news — summary có đúng bằng bản dựng từ key_moments hiện tại không (false = đã sửa tay
+            hoặc lệch mốc; CMS cảnh báo và cho dựng lại bằng rebuild_summary). null với thể loại khác/bản nháp cũ.
         hashtags:
           type: array
           items: { type: string }

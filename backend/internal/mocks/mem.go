@@ -734,7 +734,27 @@ func (s *AnalysisStoreMem) SetSummary(_ context.Context, vid, summary, status st
 	}
 	v.Summary = &summary
 	v.SummaryStatus = &status
+	v.DigestVersion++
 	return nil
+}
+func (s *AnalysisStoreMem) SetDigest(ctx context.Context, vid string, genre domain.Genre, summary, status string, moments []domain.KeyMoment) error {
+	_ = s.SetSummary(ctx, vid, summary, status)
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.M[vid].DigestGenre = genre
+	s.M[vid].KeyMoments = append([]domain.KeyMoment{}, moments...)
+	return nil
+}
+func (s *AnalysisStoreMem) Approve(_ context.Context, vid string, version int) (bool, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	v, ok := s.M[vid]
+	if !ok || v.DigestVersion != version {
+		return false, nil
+	}
+	approved := "approved"
+	v.SummaryStatus = &approved
+	return true, nil
 }
 func (s *AnalysisStoreMem) Delete(_ context.Context, vid string) error {
 	s.mu.Lock()

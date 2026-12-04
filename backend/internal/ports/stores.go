@@ -14,6 +14,10 @@ type AnalysisStore interface {
 	Put(ctx context.Context, videoID string, timelineScores []domain.SecondScore, aiClips []domain.AIClip, categorySuggestion *string, clipThreshold *float64) error
 	Get(ctx context.Context, videoID string) (*domain.VideoAnalysis, error)
 	SetSummary(ctx context.Context, videoID, summary, status string) error
+	// SetDigest saves a digest: genre + summary + status + key_moments replace the previous ones together.
+	SetDigest(ctx context.Context, videoID string, genre domain.Genre, summary, status string, moments []domain.KeyMoment) error
+	// Approve marks the summary approved only if digest_version is still version (nothing changed since it was checked).
+	Approve(ctx context.Context, videoID string, version int) (bool, error)
 	Delete(ctx context.Context, videoID string) error
 }
 

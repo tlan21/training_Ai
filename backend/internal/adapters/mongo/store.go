@@ -74,8 +74,26 @@ func (s *AnalysisStore) Get(ctx context.Context, id string) (*domain.VideoAnalys
 	return &result, missing(err)
 }
 func (s *AnalysisStore) SetSummary(ctx context.Context, id, summary, status string) error {
-	_, err := s.Collection.UpdateOne(ctx, videoFilter(id), bson.M{"$set": bson.M{"summary": summary, "summary_status": status}}, options.UpdateOne().SetUpsert(true))
+	_, err := s.Collection.UpdateOne(ctx, videoFilter(id), bson.M{"$set": bson.M{"summary": summary, "summary_status": status}, "$inc": bson.M{"digest_version": 1}}, options.UpdateOne().SetUpsert(true))
 	return err
+}
+func (s *AnalysisStore) SetDigest(ctx context.Context, id string, genre domain.Genre, summary, status string, moments []domain.KeyMoment) error {
+	if moments == nil {
+		moments = []domain.KeyMoment{}
+	}
+	_, err := s.Collection.UpdateOne(ctx, videoFilter(id), bson.M{"$set": bson.M{"digest_genre": genre, "summary": summary, "summary_status": status, "key_moments": moments}, "$inc": bson.M{"digest_version": 1}}, options.UpdateOne().SetUpsert(true))
+	return err
+}
+func (s *AnalysisStore) Approve(ctx context.Context, id string, version int) (bool, error) {
+	filter := bson.M{"video_id": id, "digest_version": version}
+	if version == 0 {
+		filter["digest_version"] = bson.M{"$in": bson.A{0, nil}} // drafts saved before digest_version existed
+	}
+	res, err := s.Collection.UpdateOne(ctx, filter, bson.M{"$set": bson.M{"summary_status": "approved"}})
+	if err != nil {
+		return false, err
+	}
+	return res.MatchedCount > 0, nil
 }
 func (s *AnalysisStore) Delete(ctx context.Context, id string) error {
 	_, err := s.Collection.DeleteOne(ctx, videoFilter(id))

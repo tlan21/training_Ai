@@ -1793,7 +1793,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Sinh lại tóm tắt/tiêu đề (temperature/top-k khác) */
+        /**
+         * Sinh lại bản nháp tóm tắt + mốc theo thể loại video (về draft, thay key_moments cũ)
+         * @description 0.17.0 (INT-67): 422 NO_AI_HIGHLIGHTS khi video Bóng đá không có clip highlight AI; 422 TRANSCRIPT_INSUFFICIENT khi chính phụ đề (Tin tức/khác) không đủ lời thoại tiếng Việt; 422 SUMMARY_UNAVAILABLE khi phụ đề đủ nhưng không còn dòng tóm tắt nào đủ tin cậy (AI trả rỗng, bịa số/chiều tăng giảm, đoạn lời thoại độ tin cậy thấp). Lỗi không ghi đè bản nháp cũ.
+         */
         post: {
             parameters: {
                 query?: never;
@@ -1812,8 +1815,13 @@ export interface paths {
                     };
                     content: {
                         "application/json": {
+                            /** @description Có thể nhiều dòng (ký tự xuống dòng), vd. dòng 'Điểm tin:' rồi các dòng '• ...' */
                             summary?: string;
+                            /** @description Có thể rỗng (AI hiện chưa trả tiêu đề); bóng đá, tin tức luôn rỗng */
                             suggested_title?: string;
+                            /** @description Bản nháp mới; mọi xác nhận nhãn trước đó bị xóa (confirmed=false). */
+                            key_moments?: components["schemas"]["KeyMoment"][];
+                            digest_genre?: components["schemas"]["DigestGenre"];
                         };
                     };
                 };
@@ -1892,6 +1900,10 @@ export interface paths {
                 content: {
                     "application/json": {
                         summary: string;
+                        /** @description 0.17.0 (INT-67), tùy chọn: các mốc GIỮ LẠI, tham chiếu mốc đã lưu theo timestamp; mốc không có trong danh sách bị bỏ. Mốc bóng đá có label → đặt label + confirmed=true (text dựng lại; "phút X" chỉ giữ khi label trùng suggested_label); không có label → giữ nguyên. Timestamp không có trong mốc đã lưu, trùng lặp, label ngoài tập cho phép, hoặc label trên mốc không phải bóng đá → 422 VALIDATION_ERROR (không thay đổi gì). Nếu summary gửi lên bằng summary đã lưu và summary đã lưu do server dựng (biên tập viên chưa sửa tay) → server dựng lại summary từ mốc mới; nếu biên tập viên tự viết → giữ nguyên câu của họ. Bỏ trống trường này = giữ nguyên mốc. Lưu luôn đưa về draft. */
+                        key_moments?: components["schemas"]["KeyMomentPick"][];
+                        /** @description 0.17.0 (INT-67), tùy chọn, chỉ bản nháp match/news: true → summary = dựng lại từ các mốc giữ lại (bỏ qua summary gửi lên, kể cả câu đã sửa tay). Bản nháp thể loại khác → 422 VALIDATION_ERROR. */
+                        rebuild_summary?: boolean;
                     };
                 };
             };
@@ -1904,6 +1916,7 @@ export interface paths {
                     content?: never;
                 };
                 404: components["responses"]["NotFound"];
+                422: components["responses"]["ValidationError"];
             };
         };
         post?: never;
@@ -1942,6 +1955,24 @@ export interface paths {
                     content?: never;
                 };
                 404: components["responses"]["NotFound"];
+                /** @description 0.17.0 (INT-67): SUMMARY_CHANGED khi bản nháp (summary/mốc) đổi giữa lúc server kiểm và lúc duyệt (sinh lại, pipeline, biên tập viên khác); không duyệt gì, tải lại rồi kiểm tra. */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
+                /** @description 0.17.0 (INT-67): MOMENTS_UNCONFIRMED khi còn mốc bóng đá chưa được biên tập viên xác nhận nhãn (dòng điểm tin và mốc thể loại khác không cần xác nhận); SUMMARY_UNAVAILABLE khi summary rỗng. */
+                422: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"];
+                    };
+                };
             };
         };
         delete?: never;
@@ -2873,7 +2904,9 @@ export interface components {
                  *     - VALIDATION_ERROR (422; 400 on /api/auth/reset-password): invalid request body/query/form
                  *     - INVALID_IMAGE (422): visual search image missing, not JPEG/PNG/WebP, > 5 MB / 20 MP, or rejected by AI
                  *     - TRANSCRIPT_INSUFFICIENT (422): subtitles too short / not Vietnamese enough to summarize
-                 *     - NO_AI_HIGHLIGHTS (422): no valid AI highlight segments to compile a clip
+                 *     - NO_AI_HIGHLIGHTS (422): the video has no suitable AI highlight segments (clip compile, match summary)
+                 *     - SUMMARY_UNAVAILABLE (422): subtitles are fine but no AI summary line is trustworthy enough; approve with an empty summary (0.17.0)
+                 *     - MOMENTS_UNCONFIRMED (422): summary approve while a football key moment's AI-suggested label is not yet confirmed by an editor (0.17.0)
                  *     - INVALID_CURRENT_PASSWORD (422): current password is wrong (change password)
                  *     - UNAUTHORIZED (401): access token missing, invalid or expired
                  *     - INVALID_CREDENTIALS (401): login with wrong email or password
@@ -2898,6 +2931,7 @@ export interface components {
                  *     - CLIP_NOT_READY (409): clip file or source video not ready for publishing
                  *     - SELF_PASSWORD_RESET (409): admin must use own Security tab, not reset own password
                  *     - LIST_NAME_TAKEN, LIST_LIMIT, LIST_FULL (409): saved list name exists / too many lists / list full
+                 *     - SUMMARY_CHANGED (409): summary draft changed between the approve check and the approve write (0.17.0)
                  *     - CONFLICT (409): generic state conflict (fallback)
                  *     - PAYLOAD_TOO_LARGE (413): upload larger than 2 GB
                  *     - INTERNAL (500): unexpected server error (detail only in server logs)
@@ -3114,14 +3148,62 @@ export interface components {
             score?: number;
         };
         KeyMoment: {
-            /** Format: float */
+            /**
+             * Format: float
+             * @description Giây trong video (không phải phút trận đấu)
+             */
             timestamp?: number;
+            /** @description Server dựng: nhãn (label, hoặc suggested_label khi chưa xác nhận) + " (phút X)" (chỉ khi nhãn = suggested_label và có minute) + ": " + quote; dòng điểm tin = quote. vd. 'Bàn thắng (phút 23): <trích lời bình>'. */
             text?: string;
+            /** @description 0.17.0: nhãn biên tập viên đã xác nhận (một giá trị của MomentLabel); rỗng khi chưa xác nhận hoặc là dòng điểm tin. Thể loại khác: cố định "Tình huống nổi bật". */
+            label?: string;
+            /** @description 0.17.0: nhãn AI gợi ý (MomentLabel), chỉ bóng đá; rỗng ở thể loại khác */
+            suggested_label?: string;
+            /** @description 0.17.0: phút trận do AI trích từ lời bình (vd. '23', '90+2'); có thể rỗng */
+            minute?: string;
+            /** @description 0.17.0: trích lời bình hoặc 1 dòng điểm tin; có thể rỗng */
+            quote?: string;
+            /** @description 0.17.0: true khi biên tập viên đã xác nhận nhãn (chỉ mốc bóng đá) */
+            confirmed?: boolean;
+        };
+        /**
+         * @description 0.17.0 (INT-67) nhãn sự kiện bóng đá cho phép.
+         * @enum {string}
+         */
+        MomentLabel: "Bàn thắng" | "Phạt đền" | "Thẻ đỏ" | "Thẻ vàng" | "Cứu thua" | "Tình huống nguy hiểm" | "Tình huống nổi bật";
+        KeyMomentPick: {
+            /**
+             * Format: float
+             * @description Timestamp của một mốc đã lưu
+             */
+            timestamp: number;
+            label?: components["schemas"]["MomentLabel"];
+        };
+        /**
+         * @description 0.17.0 (INT-67) cách bản nháp được dựng; null = bản nháp trước 0.17.0.
+         * @enum {string|null}
+         */
+        DigestGenre: "match" | "news" | "general" | null;
+        /** @description 0.17.0 (INT-67) mốc công khai: không có nhãn AI gợi ý hay trạng thái xác nhận. minute chỉ có khi label trùng nhãn AI gợi ý mà lời bình nói "phút N" (nhãn biên tập viên đổi → không có minute). */
+        PublicKeyMoment: {
+            /**
+             * Format: float
+             * @description Giây trong video (không phải phút trận đấu)
+             */
+            timestamp: number;
+            /** @description Server dựng như KeyMoment.text */
+            text: string;
+            /** @description Nhãn đã xác nhận; rỗng ở dòng điểm tin và mốc trước 0.17.0 */
+            label: string;
+            /** @description Trích lời bình hoặc 1 dòng điểm tin; có thể rỗng */
+            quote: string;
+            /** @description Phút trận (vd. '23', '90+2'); không có khi không áp dụng */
+            minute?: string;
         };
         PublicAnalysis: {
             timeline_scores?: components["schemas"]["TimelineScore"][];
             summary?: string | null;
-            key_moments?: components["schemas"]["KeyMoment"][];
+            key_moments?: components["schemas"]["PublicKeyMoment"][];
             hashtags?: string[];
         };
         AiGeneratedClip: {
@@ -3149,6 +3231,9 @@ export interface components {
             summary_status?: "draft" | "approved";
             suggested_title?: string | null;
             key_moments?: components["schemas"]["KeyMoment"][];
+            digest_genre?: components["schemas"]["DigestGenre"];
+            /** @description 0.17.0 (INT-67): match/news — summary có đúng bằng bản dựng từ key_moments hiện tại không (false = đã sửa tay hoặc lệch mốc; CMS cảnh báo và cho dựng lại bằng rebuild_summary). null với thể loại khác/bản nháp cũ. */
+            summary_matches_moments?: boolean | null;
             hashtags?: string[];
         };
         SubtitleSegment: {

@@ -151,7 +151,7 @@ func (r *Runner) RunChain(ctx context.Context, job *domain.ProcessingJob, prep p
 		if err := r.subs.Put(ctx, prep.VideoID, "vi", "", []domain.Segment{}); err != nil {
 			return err
 		}
-		if err := r.analysis.SetSummary(ctx, prep.VideoID, "", "draft"); err != nil {
+		if err := r.analysis.SetDigest(ctx, prep.VideoID, "", "", "draft", nil); err != nil {
 			return err
 		}
 	}
@@ -328,14 +328,24 @@ func (r *Runner) doSummary(ctx context.Context, videoID string) error {
 	if err != nil {
 		return err
 	}
-	if !domain.Summarizable(sub.FullTranscript) {
-		return r.analysis.SetSummary(ctx, videoID, "", "draft")
-	}
-	res, err := r.ai.Summarize(ctx, sub.FullTranscript, 256)
+	v, err := r.videos.Get(ctx, videoID)
 	if err != nil {
 		return err
 	}
-	return r.analysis.SetSummary(ctx, videoID, res.Text, "draft")
+	a, err := r.analysis.Get(ctx, videoID)
+	if err != nil && !errors.Is(err, domain.ErrNotFound) {
+		return err
+	}
+	if a == nil || err != nil {
+		a = &domain.VideoAnalysis{}
+	}
+	genre := domain.ResolveGenre(v.CategoryName, a.CategorySuggestion)
+	d, err := domain.BuildDigest(genre, sub.FullTranscript, sub.Segments, a.AIClips,
+		func(text string, maxTokens int) (*domain.SummaryResult, error) { return r.ai.Summarize(ctx, text, maxTokens) })
+	if err != nil {
+		return err
+	}
+	return r.analysis.SetDigest(ctx, videoID, genre, d.Summary, "draft", d.Moments)
 }
 
 // Fail records one terminal meaning across ingest, AI and publication failures.

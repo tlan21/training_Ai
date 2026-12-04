@@ -242,16 +242,22 @@ func (h *ContentHandlers) GetVideoAnalysis(c *gin.Context) {
 		return
 	}
 	var summary any
+	kms := []gin.H{}
+	// INT-67: key moments are part of the AI draft, public only after an editor approves the summary. Public view: no AI
+	// suggestion or review state; the AI minute only while the confirmed label is the one it was said for.
 	if a.SummaryStatus != nil && *a.SummaryStatus == "approved" {
 		summary = a.Summary
+		for _, k := range a.KeyMoments {
+			m := gin.H{"timestamp": k.Timestamp, "text": k.Text, "label": k.Label, "quote": k.Quote}
+			if k.Minute != "" && k.Label == k.SuggestedLabel {
+				m["minute"] = k.Minute
+			}
+			kms = append(kms, m)
+		}
 	}
 	scores := make([]gin.H, 0, len(a.TimelineScores))
 	for _, s := range a.TimelineScores {
 		scores = append(scores, gin.H{"second": s.Second, "score": s.Score})
-	}
-	kms := make([]gin.H, 0, len(a.KeyMoments))
-	for _, k := range a.KeyMoments {
-		kms = append(kms, gin.H{"timestamp": k.Timestamp, "text": k.Text})
 	}
 	hs := a.Hashtags
 	if hs == nil {

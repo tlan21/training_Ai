@@ -48,12 +48,28 @@ func TestStores_RealVietnameseRoundTrip(t *testing.T) {
 	if err := analysis.Put(ctx, id, []domain.SecondScore{{Second: 2, Score: 80}}, nil, nil, &threshold); err != nil {
 		t.Fatal(err)
 	}
+	if err := analysis.SetDigest(ctx, id, domain.GenreNews, "old", "draft", []domain.KeyMoment{{Timestamp: 1, Text: "cũ"}, {Timestamp: 2, Text: "cũ"}}); err != nil {
+		t.Fatal(err)
+	}
+	km := domain.KeyMoment{Timestamp: 12.5, Text: "Thẻ đỏ: vào lưới rồi", Label: "Thẻ đỏ", SuggestedLabel: "Bàn thắng", Minute: "90+2", Quote: "vào lưới rồi", Confirmed: true}
+	if err := analysis.SetDigest(ctx, id, domain.GenreMatch, "Trong 1 pha nổi bật đã xác nhận: 1 thẻ đỏ.", "draft", []domain.KeyMoment{km}); err != nil {
+		t.Fatal(err)
+	}
+	if result, err := analysis.Get(ctx, id); err != nil || len(result.KeyMoments) != 1 || result.KeyMoments[0] != km || result.DigestGenre != domain.GenreMatch || *result.Summary != "Trong 1 pha nổi bật đã xác nhận: 1 thẻ đỏ." {
+		t.Fatalf("digest must replace old moments and keep every field: %+v %v", result, err)
+	}
 	if err := analysis.SetSummary(ctx, id, "bản nháp", "draft"); err != nil {
 		t.Fatal(err)
 	}
 	result, err := analysis.Get(ctx, id)
 	if err != nil || *result.Summary != "bản nháp" || result.TimelineScores[0].Score != 80 || result.ClipThreshold == nil || *result.ClipThreshold != 51 {
 		t.Fatalf("lost analysis: %+v %v", result, err)
+	}
+	if ok, err := analysis.Approve(ctx, id, result.DigestVersion-1); err != nil || ok {
+		t.Fatalf("stale approve must not match: %v %v", ok, err)
+	}
+	if ok, err := analysis.Approve(ctx, id, result.DigestVersion); err != nil || !ok {
+		t.Fatalf("approve: %v %v", ok, err)
 	}
 	decisions := []domain.ProposalDecision{{ProposalIndex: 0, Status: "dismissed"}}
 	if err := analysis.SetProposalDecisions(ctx, id, decisions); err != nil {

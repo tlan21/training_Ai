@@ -175,9 +175,16 @@ type AIClip struct {
 	Reason       *string `json:"reason" bson:"reason"`
 }
 
+// KeyMoment (INT-67): Text is rendered by the server (RenderMoment) from the other fields. Football moments carry an AI
+// SuggestedLabel and stay unconfirmed until an editor confirms a Label in the CMS; news lines have only a Quote.
 type KeyMoment struct {
-	Timestamp float64 `json:"timestamp" bson:"timestamp"`
-	Text      string  `json:"text" bson:"text"`
+	Timestamp      float64 `json:"timestamp" bson:"timestamp"` // seconds in the video, never a match minute
+	Text           string  `json:"text" bson:"text"`
+	Label          string  `json:"label" bson:"label"`                     // editor-confirmed football label; "" = not confirmed / news line
+	SuggestedLabel string  `json:"suggested_label" bson:"suggested_label"` // AI hint, football only
+	Minute         string  `json:"minute" bson:"minute"`                   // match minute said in the commentary that suggested the label
+	Quote          string  `json:"quote" bson:"quote"`                     // commentary quote or news line
+	Confirmed      bool    `json:"confirmed" bson:"confirmed"`
 }
 
 type VideoAnalysis struct {
@@ -192,6 +199,8 @@ type VideoAnalysis struct {
 	SummaryStatus      *string            `json:"summary_status" bson:"summary_status"` // draft|approved
 	SuggestedTitle     *string            `json:"suggested_title" bson:"suggested_title"`
 	KeyMoments         []KeyMoment        `json:"key_moments" bson:"key_moments"`
+	DigestGenre        Genre              `json:"digest_genre" bson:"digest_genre"` // how key_moments/summary were drafted; "" = before INT-67
+	DigestVersion      int                `json:"-" bson:"digest_version"`      // +1 on every summary/moment write; approve is conditional on it
 	Hashtags           []string           `json:"hashtags" bson:"hashtags"`
 	CreatedAt          time.Time          `json:"created_at" bson:"created_at"`
 }

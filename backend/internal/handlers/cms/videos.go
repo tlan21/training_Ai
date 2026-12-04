@@ -324,10 +324,6 @@ func (h *VideoHandlers) GetAnalysis(c *gin.Context) {
 	for _, cl := range a.AIClips {
 		clips = append(clips, gin.H{"start_time": cl.StartTime, "end_time": cl.EndTime, "average_score": cl.AverageScore, "reason": cl.Reason})
 	}
-	kms := make([]gin.H, 0, len(a.KeyMoments))
-	for _, k := range a.KeyMoments {
-		kms = append(kms, gin.H{"timestamp": k.Timestamp, "text": k.Text})
-	}
 	hs := a.Hashtags
 	if hs == nil {
 		hs = []string{}
@@ -335,7 +331,8 @@ func (h *VideoHandlers) GetAnalysis(c *gin.Context) {
 	result := gin.H{
 		"timeline_scores": scores, "ai_generated_clips": clips, "clip_threshold": a.ClipThreshold,
 		"category_suggestion": a.CategorySuggestion, "summary": a.Summary, "summary_status": a.SummaryStatus,
-		"suggested_title": a.SuggestedTitle, "key_moments": kms, "hashtags": hs, "proposal_decisions": append([]domain.ProposalDecision{}, a.ProposalDecisions...),
+		"suggested_title": a.SuggestedTitle, "key_moments": append([]domain.KeyMoment{}, a.KeyMoments...), "hashtags": hs, "proposal_decisions": append([]domain.ProposalDecision{}, a.ProposalDecisions...),
+		"digest_genre": digestGenre(a.DigestGenre), "summary_matches_moments": summaryMatchesMoments(a),
 	}
 	if a.CategoryMatch != nil {
 		result["category_match"] = a.CategoryMatch
@@ -345,29 +342,69 @@ func (h *VideoHandlers) GetAnalysis(c *gin.Context) {
 
 func (h *VideoHandlers) RegenerateSummary(c *gin.Context) {
 	id := c.Param("id")
-	_, ok := h.editableVideo(c)
+	ctx := c.Request.Context()
+	video, ok := h.editableVideo(c)
 	if !ok {
 		return
 	}
-	sub, err := h.subs.Get(c.Request.Context(), id)
+	sub, err := h.subs.Get(ctx, id)
 	if err != nil {
 		handlers.ErrorEnvelope(c, http.StatusNotFound, "VIDEO_NOT_FOUND", "Video not found")
 		return
 	}
-	if !domain.Summarizable(sub.FullTranscript) {
-		handlers.ErrorEnvelope(c, 422, "TRANSCRIPT_INSUFFICIENT", "Subtitles need at least 20 words and 70% Vietnamese syllables to summarize")
+	a, err := h.analyses.Get(ctx, id)
+	if err != nil && !errors.Is(err, domain.ErrNotFound) {
+		handlers.ErrorEnvelope(c, 500, "INTERNAL", "Unable to read analysis")
 		return
 	}
-	res, err := h.ai.Summarize(c.Request.Context(), sub.FullTranscript, 256)
+	if a == nil || err != nil {
+		a = &domain.VideoAnalysis{}
+	}
+	genre := domain.ResolveGenre(video.CategoryName, a.CategorySuggestion)
+	d, err := domain.BuildDigest(genre, sub.FullTranscript, sub.Segments, a.AIClips,
+		func(text string, maxTokens int) (*domain.SummaryResult, error) { return h.ai.Summarize(ctx, text, maxTokens) })
 	if err != nil {
 		handlers.InternalError(c, http.StatusServiceUnavailable, "AI_UNAVAILABLE", "AI service unavailable", err)
 		return
 	}
-	if err := h.analyses.SetSummary(c.Request.Context(), id, res.Text, "draft"); err != nil {
+	switch {
+	case d.Summary != "" || len(d.Moments) > 0: // football drafts are moments only until an editor confirms them
+	case genre == domain.GenreMatch:
+		handlers.ErrorEnvelope(c, 422, "NO_AI_HIGHLIGHTS", "No AI highlight segments to build match moments")
+		return
+	case !domain.Summarizable(sub.FullTranscript):
+		handlers.ErrorEnvelope(c, 422, "TRANSCRIPT_INSUFFICIENT", "Subtitles need at least 20 words and 70% Vietnamese syllables to summarize")
+		return
+	default: // subtitles are fine, but no AI line survived the truth checks
+		handlers.ErrorEnvelope(c, 422, "SUMMARY_UNAVAILABLE", "No trustworthy AI summary line")
+		return
+	}
+	if err := h.analyses.SetDigest(ctx, id, genre, d.Summary, "draft", d.Moments); err != nil {
 		handlers.ErrorEnvelope(c, 500, "INTERNAL", "Unable to save AI draft")
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"summary": res.Text, "suggested_title": res.Title})
+	c.JSON(http.StatusOK, gin.H{"summary": d.Summary, "suggested_title": d.Title, "key_moments": append([]domain.KeyMoment{}, d.Moments...), "digest_genre": genre})
+}
+
+// summaryMatchesMoments: match/news only — false once the summary no longer says what the kept moments say (hand-edited).
+func summaryMatchesMoments(a *domain.VideoAnalysis) any {
+	if !rebuildable(a.DigestGenre) {
+		return nil
+	}
+	summary := ""
+	if a.Summary != nil {
+		summary = *a.Summary
+	}
+	return summary == domain.RenderSummary(a.DigestGenre, a.KeyMoments)
+}
+
+func rebuildable(g domain.Genre) bool { return g == domain.GenreMatch || g == domain.GenreNews }
+
+func digestGenre(g domain.Genre) any {
+	if g == "" {
+		return nil // drafted before INT-67
+	}
+	return g
 }
 
 func (h *VideoHandlers) SetCategory(c *gin.Context) {
@@ -407,9 +444,60 @@ func (h *VideoHandlers) SetSummary(c *gin.Context) {
 	}
 	var req struct {
 		Summary *string `json:"summary" binding:"required"`
+		// INT-67: keep stored moments by timestamp (drop the rest), optionally confirming a football label.
+		KeyMoments *[]struct {
+			Timestamp *float64 `json:"timestamp"`
+			Label     *string  `json:"label"`
+		} `json:"key_moments"`
+		RebuildSummary bool `json:"rebuild_summary"` // match/news: summary = RenderSummary(kept moments), even if hand-edited
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
 		handlers.ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", "Invalid request body")
+		return
+	}
+	if req.KeyMoments != nil || req.RebuildSummary {
+		a, err := h.analyses.Get(c.Request.Context(), id)
+		if err != nil && !errors.Is(err, domain.ErrNotFound) {
+			handlers.ErrorEnvelope(c, 500, "INTERNAL", "Unable to read analysis")
+			return
+		}
+		if a == nil || err != nil {
+			a = &domain.VideoAnalysis{}
+		}
+		if req.RebuildSummary && !rebuildable(a.DigestGenre) {
+			handlers.ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", "rebuild_summary is only for match/news drafts")
+			return
+		}
+		moments := a.KeyMoments
+		if req.KeyMoments != nil {
+			picks := make([]domain.MomentPick, 0, len(*req.KeyMoments))
+			for _, k := range *req.KeyMoments {
+				if k.Timestamp == nil {
+					handlers.ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", "key_moments need a timestamp")
+					return
+				}
+				picks = append(picks, domain.MomentPick{Timestamp: *k.Timestamp, Label: k.Label})
+			}
+			if moments, err = domain.EditMoments(a.DigestGenre, a.KeyMoments, picks); err != nil {
+				handlers.ErrorEnvelope(c, http.StatusUnprocessableEntity, "VALIDATION_ERROR", "key_moments may only keep stored moments, with an allowed label on football moments")
+				return
+			}
+		}
+		stored := ""
+		if a.Summary != nil {
+			stored = *a.Summary
+		}
+		summary := *req.Summary
+		// Asked to, or the editor did not touch a server-built summary: rebuild it from the kept moments.
+		// Otherwise hand-written text is kept (the CMS flags it via summary_matches_moments).
+		if req.RebuildSummary || (summary == stored && stored == domain.RenderSummary(a.DigestGenre, a.KeyMoments)) {
+			summary = domain.RenderSummary(a.DigestGenre, moments)
+		}
+		if err := h.analyses.SetDigest(c.Request.Context(), id, a.DigestGenre, summary, "draft", moments); err != nil {
+			handlers.ErrorEnvelope(c, 500, "INTERNAL", "Unable to save summary")
+			return
+		}
+		c.Status(http.StatusOK)
 		return
 	}
 	if err := h.analyses.SetSummary(c.Request.Context(), id, *req.Summary, "draft"); err != nil {
@@ -426,7 +514,7 @@ func (h *VideoHandlers) ApproveSummary(c *gin.Context) {
 		return
 	}
 	a, err := h.analyses.Get(c.Request.Context(), id)
-	if errors.Is(err, domain.ErrNotFound) || (err == nil && (a.Summary == nil || strings.TrimSpace(*a.Summary) == "")) {
+	if errors.Is(err, domain.ErrNotFound) {
 		handlers.ErrorEnvelope(c, http.StatusNotFound, "VIDEO_NOT_FOUND", "Video not found")
 		return
 	}
@@ -434,8 +522,26 @@ func (h *VideoHandlers) ApproveSummary(c *gin.Context) {
 		handlers.ErrorEnvelope(c, 500, "INTERNAL", "Unable to read summary")
 		return
 	}
-	if err := h.analyses.SetSummary(c.Request.Context(), id, *a.Summary, "approved"); err != nil {
+	if a.DigestGenre == domain.GenreMatch {
+		for _, k := range a.KeyMoments {
+			if !k.Confirmed { // football labels are AI suggestions until an editor confirms each one
+				handlers.ErrorEnvelope(c, http.StatusUnprocessableEntity, "MOMENTS_UNCONFIRMED", "Confirm or remove every key moment before approving")
+				return
+			}
+		}
+	}
+	if a.Summary == nil || strings.TrimSpace(*a.Summary) == "" {
+		handlers.ErrorEnvelope(c, http.StatusUnprocessableEntity, "SUMMARY_UNAVAILABLE", "No summary to approve")
+		return
+	}
+	// Approve exactly what was checked: any summary/moment write since the read bumped digest_version.
+	approvedNow, err := h.analyses.Approve(c.Request.Context(), id, a.DigestVersion)
+	if err != nil {
 		handlers.ErrorEnvelope(c, 500, "INTERNAL", "Unable to approve summary")
+		return
+	}
+	if !approvedNow {
+		handlers.ErrorEnvelope(c, http.StatusConflict, "SUMMARY_CHANGED", "Draft changed since it was checked; reload before approving")
 		return
 	}
 	c.Status(http.StatusOK)
