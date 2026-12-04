@@ -199,6 +199,21 @@ Acceptance:
 3. Gate: CMS tsc/build + fixture; Client tsc/lint/build + fixture; live: đăng nhập sai mật khẩu ở CMS và Client hiện câu thân thiện; 390 + 1440 không vỡ.
 Ngoài phạm vi: log chẩn đoán dành cho admin (chi tiết lỗi job xử lý trong CMS Hàng đợi) vẫn hiện nguyên văn vì là công cụ vận hành.
 
+### INT-67 — Tóm tắt theo thể loại: mốc sự kiện bóng đá/thể thao + điểm tin cho tin tức (user 2026-12-04)
+
+| Trường | Giá trị |
+|---|---|
+| Owner | CLAUDE |
+| Status | IN_PROGRESS |
+| Yêu cầu user | "tóm tắt ngắn chỉ cần ghi nội dung ví dụ như với nội dung highlight cần tổng hợp tình huống nguy hiểm, bàn thắng phút bao nhiêu, với tin tức thì điểm qua tin chính" → user duyệt đề xuất: hướng 1 (mốc sự kiện từ highlight + lời bình, không train) cho bóng đá/thể thao + hướng 2 (điểm tin: MiniGPT tóm từng mẩu tin) cho tin tức. |
+| Hiện trạng | MiniGPT `8a62e953` chỉ sinh 1 đoạn sapo; `key_moments` có trong schema nhưng không nơi nào ghi; 8/8 video tóm tắt trống vì cổng chất lượng transcript (ASR bóng đá CER ~73%). Không có model nhận dạng sự kiện; highlight model chỉ chấm điểm theo giây. |
+
+Acceptance:
+1. Hàm thuần (domain) dựng tóm tắt theo thể loại video (danh mục đã gán, dự phòng gợi ý ViT): **bóng đá/thể thao** = mốc từ `ai_generated_clips` (top điểm, xếp theo thời gian) + nhãn sự kiện theo từ khóa lời bình quanh mốc (bàn thắng / cứu thua / phạt đền / thẻ phạt / tình huống nguy hiểm / mặc định "Tình huống nổi bật") + "phút X" chỉ khi lời bình nói rõ; trích lời bình chỉ khi đoạn đủ tin cậy; tóm tắt 1–2 dòng chỉ nội dung (số bàn thắng/tình huống + mốc); không cần cổng transcript vì mốc lấy từ highlight. **Tin tức** = chia lời thoại thành mẩu tin, MiniGPT tóm mỗi mẩu 1 dòng (≤5), bỏ mẩu không đạt cổng chất lượng. **Khác** = đoạn MiniGPT như cũ + mốc highlight. Không bịa: không suy ra phút trận từ thời điểm video, không đặt nhãn sự kiện khi không có từ khóa.
+2. Lưu `summary` (draft) + `key_moments`; pipeline xử lý và nút "Tạo lại tóm tắt" CMS dùng cùng logic; API public chỉ trả `key_moments` khi tóm tắt đã duyệt (như `summary`). OpenAPI 0.17.0 (chỉ thêm/ghi rõ hành vi) + regenerate types.
+3. CMS hiển thị mốc trong khung biên tập tóm tắt trước khi duyệt; Client hiện tóm tắt nhiều dòng + mốc như Stitch.
+4. Gate: Go vet/test (bảng test cho từng thể loại, phút, từ khóa, transcript nhiễu, không clip) + real-PG/Mongo nếu đổi repo; CMS tsc/build + fixture; Client tsc/lint/build + fixture; live: tạo bản nháp cho video hiện có (manifest trước/sau), chỉ hiện công khai sau duyệt.
+
 ## Các gate riêng / việc phụ thuộc
 
 | Check | Task | Status | Dependency / giới hạn |
