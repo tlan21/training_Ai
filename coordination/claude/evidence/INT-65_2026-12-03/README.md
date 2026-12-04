@@ -744,3 +744,24 @@ Gap = real and not justified by docs/decisions. Intentional = truthful-data poli
   Stitch: Stitch has nothing between the player and the title. The title is at y=610 at 1440 (24px below the player) and y=291 at 390 (16px below).  
   Client: page.tsx L130 renders `.notice.detail-error` ('Đang xem clip đã xuất bản (00:20–00:28). Video gốc chưa có nguồn phát.'), a 44-60px bordered card (globals.css L249-256). The title moves to y=680 at 1440 and y=380 at 390. This is deliberate (T3.2 contract gap 1), but it is visually heavy.  
   Why intentional: page.tsx L130 renders the .notice.detail-error card, visible in both PNGs. It is justified by docs/T3.2_client_design_parity.md contract gap 1 ('VideoDetail không có URL video gốc … chỉ báo chưa có nguồn phát') and table row 1 ('PARTIAL với các notice'). Only its visual weight could be lighter.
+
+## Fixes (user 2026-12-04: "hãy làm theo bạn đề xuất" = fix 3 high + 38 medium; 123 low deferred)
+
+- Commit `e905f96` (client only: 7 pages/components + `globals.css`, blocks commented `/* INT-65 <screen> */`). Applied by one agent per screen
+  group, sequentially (shared CSS); then an independent verifier per group (`after/verify.json`) on the re-captured `after/` pairs.
+- Result: **39 fixed, 2 partial (justified)**, 0 not fixed:
+  - `heatmap-track-style` (library): track/label colours match; Stitch's segmented peaks need per-segment data the API does not have → one bar by `average_score` (truthful data).
+  - `submit-feedback-flow` (forgot password): spinner + fade-up success card + bounce done; Stitch mobile's 3 s green "Đã gửi!" button not ported (the page switches to the success view).
+  - Also partial by design inside "fixed" items: feed action icons not always-filled (filled = `aria-pressed` state); mobile transcript keeps search/close at the top (focus order, plan 04 L568).
+- Verifier regressions (all low): bounce snapped at its end → keyframes now start/end at rest; feed desktop light-glass buttons lost contrast on bright
+  frames → icon `drop-shadow` added. Left as is: 24px desktop feed title wraps on long titles (Stitch size); discover 390 quick actions now 44px tall
+  (shared touch-target rule, better tap size); discover 1440 quick-player right column has free space under the actions.
+- Fixed one fixture failure on the way: register 1440 inputs moved 0.5px because the new footer divider was a 1px border → painted as a 0-height
+  line like Stitch (`my-8` + `pt-2`), geometry test back to the Stitch values.
+
+## Verified (VERIFIED-NOW, 2026-12-04)
+- Client `tsc --noEmit` 0 errors; `lint` 0 errors (1 pre-existing warning `AppNav.tsx:52`); `next build` OK (host, Next 16.4.3).
+- Fixture E2E against the built client (mocked API): `client_design` + `feed_layout` + `client_player` + `feed_player_ui` + `client_onboarding_layout`
+  **104 passed** (20 opt-in skipped); INT-65 capture 19/19 → `after/stitch`, `after/current`.
+- Not done: no live-stack run / redeploy — Docker Desktop is off on this machine; the running client image is unchanged until redeployed.
+- Screenshots (`*.png`, ~19 MB before + after) stay local, not committed; metrics `.json` + `review.json` + `after/verify.json` are committed.

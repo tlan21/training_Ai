@@ -1,0 +1,282 @@
+[
+ {
+  "group": "auth",
+  "items": [
+   {
+    "id": "submit-hover-active-transition",
+    "status": "fixed",
+    "evidence": "globals.css:3784-3785 sets .auth-submit to transition all .15s with :active:not(:disabled) scale(.98). The @media(min-width:1024px) block at 3803-3805 sets transition all .2s, active scale(.95) and a hover shadow-lg (0 10px 15px -3px #0000001a, 0 4px 6px -4px #0000001a). The login button in login/page.tsx has class 'btn-primary auth-submit', so the selectors match it. The existing .btn-primary:hover background swap now animates. Metrics for BUTTON.auth-submit: transition '' -> 'all 0.15s' (login-390) and '' -> 'all 0.2s' (login-1440), matching the Stitch values. Reduced-motion turns the transform off (3814)."
+   },
+   {
+    "id": "input-focus-state",
+    "status": "fixed",
+    "evidence": "Login renders AuthField as .auth-field > .input-wrap > .input/.input-icon inside form.auth-form under main.auth-login (AuthFrame.tsx:35, login/page.tsx), so the selectors match. Both widths: .auth-login .auth-field .input and .input-icon get transition all .15s (3786); metrics for both INPUTs and the toggle went '' -> 'all 0.15s' at 390 and 1440. Mobile @media(max-width:1023px): .input:focus{box-shadow:none} at specificity 0,4,0, which beats .input:focus 0,2,0, so focus shows only the primary border. .input-wrap:focus-within{scale(1.01)} with a .3s transform transition. Desktop @media(min-width:1024px): .auth-login .auth-form .input:focus{border-color:transparent; box-shadow:0 0 0 2px var(--primary)}. Focus is still visible at both widths."
+   },
+   {
+    "id": "mobile-placeholder-color",
+    "status": "fixed",
+    "evidence": "globals.css:3800 sets .auth-login .auth-field input::placeholder{color:#7b748780} inside max-width:1023px. Its specificity (0,2,2) beats the base rule at 3779. Pixel sample of after/current/login-390.png: the darkest pixel is (189,185,195) for both the email placeholder and the password dots. That exactly matches Stitch (189,185,195); before it was (123,116,135). The image diff vs BEFORE is limited to the input band (y 288-412)."
+   },
+   {
+    "id": "desktop-divider-missing",
+    "status": "fixed",
+    "evidence": "globals.css:3808 (min-width:1024px, after the rule at 1096 so it wins) sets .auth-register .auth-footer{margin-top:32px; padding-top:8px} and paints a 1px #ccc3d880 line at the top. That keeps the same 40px total offset as before. after/current/ng_k-1440.png shows a full-width rule at y≈788 under the button, with 'Đã có tài khoản?' at y≈808, the same as stitch/ng_k-1440.png. The mobile footer is untouched."
+   },
+   {
+    "id": "desktop-logo-not-filled",
+    "status": "fixed",
+    "evidence": "AuthFrame.tsx:12 now passes filled={mode === \"register\"} to the logo-desktop Icon. Icon.tsx filledIcons has movie_edit. after/current/ng_k-1440.png shows a solid purple clapper that matches stitch/ng_k-1440.png. Before it was an outline."
+   },
+   {
+    "id": "submit-loading-spinner-missing",
+    "status": "fixed",
+    "evidence": "register/page.tsx:58 now renders <span className=\"auth-spinner\"><Icon name=\"progress_activity\" size={20}/></span> followed by 'Đang xử lý...' while loading, and hides the mobile arrow. The progress_activity path was added to Icon.tsx icons. globals.css:3788-3789 gives .auth-spinner inline-flex with an 'auth-spin 1s linear infinite' rotate(360deg) animation, and reduced-motion turns it off. The button stays disabled while loading. Stills cannot show the loading state, so this is verified in source only."
+   },
+   {
+    "id": "submit-feedback-flow",
+    "status": "partial",
+    "evidence": "Done: forgot-password/page.tsx now shows a spinning progress_activity icon plus 'Đang gửi…' while loading. The success state is a .forgot-success container with an auth-fade-up animation (opacity 0 and translateY(10px) to none, .3s), a 64px primary-container circle holding a filled check_circle (present in filledIcons), auth-bounce, and an h2 'Đã gửi yêu cầu!'. The honest dev-token copy and link are kept. Gaps: (1) the mobile Stitch flow (button turns bg-green-600 'Đã gửi!' for 3s), named in the finding title, is not implemented; mobile uses the desktop-style success card. (2) The emblem runs 'auth-bounce 1s 2', not once as the hint asked. Its 0%/100% keyframe is translateY(-25%) with no fill-mode, so it snaps 16px down when the animation ends (see regressions). Stills show only the initial form, so this is verified in source only."
+   },
+   {
+    "id": "desktop-card-translucency",
+    "status": "fixed",
+    "evidence": "globals.css:3809-3810 (min-width:1024px, after the rule at 1103) sets .auth-forgot .auth-card to background #fffffff2, blur 10px, border #e7e5e480 and shadow-lg, matching Stitch .glass-card. after/current/qu_n_m_t_kh_u-1440.png shows a near-opaque white card, where BEFORE was grey with the studio photo showing through. Layout bbox is unchanged. The diff is limited to the card area (481,153)-(959,787). The .auth-reset card still uses the old style, which is outside this finding's scope."
+   }
+  ],
+  "regressions": [
+   {
+    "width": "both",
+    "what": "Forgot-password success emblem jumps 16px at the end of its bounce animation",
+    "evidence": "globals.css:3792 gives .forgot-success .success-emblem 'animation: auth-bounce 1s 2', and :3796 defines 0%,100% as translateY(-25%) (-16px on a 64px emblem) with no animation-fill-mode. After 2s the animation ends at -25% and the emblem snaps to transform:none, which is a visible jerk. It also jumps up at t=0. Tailwind's animate-bounce avoids this by running infinitely. Fix: end the iteration at rest, or add a fill-mode / a single-iteration keyframe that ends at 0. This shows only in the success state, which is not captured in the stills.",
+    "severity": "low"
+   }
+  ]
+ },
+ {
+  "group": "onboarding",
+  "items": [
+   {
+    "id": "wide-card-label-band",
+    "status": "fixed",
+    "evidence": "globals.css:3971-3973 adds `@media(max-width:1023px){ .interest-card.wide { align-items: stretch; } }`. Its specificity (0,2,0) beats the global `button{align-items:center}`, and the selector matches the `<button className=\"interest-card wide ...\">` in onboarding/page.tsx. In after/current/interest_onboarding-390.png the white label panel fills the full 128px height on both Thể thao (selected, y389-517) and Phim ảnh. The lavender and peach bands from BEFORE are gone, which matches Stitch. The thumbnail IMG is unchanged at 119x126 at x17, and the label text and check stay vertically centred because `.interest-label` keeps align-items:center."
+   },
+   {
+    "id": "desktop-label-icon-misaligned",
+    "status": "fixed",
+    "evidence": "globals.css:3975-3979 (min-width:1024px) sets `.interest-label > span:first-child { display:flex; align-items:center; gap:12px }`, which matches the text span that wraps the `.desktop-only` icon span and the name in page.tsx. It also sets `.interest-label .desktop-only { margin-right:0 }`, which wins over :1211 because it comes later with equal specificity, and `min-height:226px`. Metrics: cards are 241x226 (before 232). Row 2 is at y506 and its IMG at y531, matching Stitch's IMG y531 (before 512/537). The grid height dropped from 484 to 472. In after/current/interest_onboarding-1440.png the icons sit on the text centre line, and text starts at x≈269 as in Stitch (before ≈265 with an 8px gap)."
+   }
+  ],
+  "regressions": []
+ },
+ {
+  "group": "feed",
+  "items": [
+   {
+    "id": "upnext-panel-placement",
+    "status": "fixed",
+    "evidence": "globals.css (INT-65 feed, min-width:1024) switches .feed-layout to repeat(12,minmax(0,1fr)) with column-gap 20px, puts the rail in col 1, the frame in col 2/9 centred, and .feed-upnext in col 9/13 with align-self:stretch, height:auto and gap 24px. It also sets .feed-upnext .upnext-queue gap to 16px and the row radius to 16px. The after 1440 JSON shows SECTION at 960,80 w=440 (before: 805,92 w=380), matching Stitch exactly (960,80,440). H2 is at y=80, and the first row starts at y=132 (gap 24). Rows sit at 132, 232 and 331, each 84px tall, so the gap between them is 16. Rows report radius 16px. The after PNG shows the panel running to the 1400 margin with no empty strip on the right. The frame x=334 also matches Stitch."
+   },
+   {
+    "id": "trending-tile-hover-bug",
+    "status": "fixed",
+    "evidence": "New rule `.feed-trending-nav a:hover .icon-button{background:var(--primary-container);transform:scale(1.05)}` has specificity 0,3,1, which beats `.icon-button:hover:not(:disabled)` (0,3,0). It applies whether the pointer is over the tile or over the 'Xu hướng' label, which matches Stitch's group-hover. The base rule `.feed-trending-nav .icon-button` adds `transition: transform .15s`. The TSX renders `<aside class=feed-trending-nav><a><span class=icon-button>`, so the selector matches. The rule sits inside @media(min-width:1024px), the only width where the rail is displayed. There is a reduced-motion override."
+   },
+   {
+    "id": "desktop-heatmap-seek",
+    "status": "fixed",
+    "evidence": "Inside min-width:1024 the diff adds: .feed-heatmap height 48px with `transition: opacity .15s`; `.feed-heatmap:hover, .feed-bottom:has(.feed-progress:hover) .feed-heatmap{opacity:1}` (0,2,0 beats the base 0,1,0 .6); and `.feed-heatmap>span:hover{transform:scaleY(1.1)}` with transform-origin bottom. The range gets appearance:none, a 6px #ffffff4d track, a var(--primary) fill sized by --pct (set inline in feed/page.tsx), and a transparent thumb. The after JSON shows INPUT h=6, bg rgba(255,255,255,.3), radius 9999px. The after 1440 PNG shows a filled bar with no round thumb (the before PNG shows the thumb at y≈832)."
+   },
+   {
+    "id": "action-button-style",
+    "status": "partial",
+    "evidence": "Background and hover are fixed. Mobile (max-width:1023) uses `.feed-action>span:first-child{background:#0003}`. Desktop uses #ffffff1a with a background-color transition and `.feed-action:hover:not(:disabled)>span:first-child{background:#ffffff33}`, labels are now weight 700, and the after 1440 PNG shows light glass discs. Desktop icons are still outline: page.tsx still passes `filled={marks.liked}`/`{marks.saved}` and there is no desktop fill, which the finding title names as one of its three defects (the fix hint calls it optional)."
+   },
+   {
+    "id": "desktop-title-size",
+    "status": "fixed",
+    "evidence": "`.feed-copy h1{font-size:24px;line-height:1.25}` inside min-width:1024 comes after the 1851 rule. The after 1440 JSON shows H1 24px/600, h=60 (2 lines × 30px), against before 20px/28. It wraps to 2 lines because .feed-copy is 307px wide rather than Stitch's 379, but the size and line-height now match the spec."
+   },
+   {
+    "id": "mobile-handle-typography",
+    "status": "fixed",
+    "evidence": "Inside max-width:1023 the diff adds `.feed-copy strong{font-size:24px;line-height:32px}` (weight 600 kept from the base rule) and `.feed-copy h1{font-weight:400}`. The after 390 JSON shows H1 16px/400 (before 600). The after 390 PNG shows '@VidsAI' at headline size. The block is anchored to the bottom, so it grows upward and the h1 y=567 is unchanged, with no overlap."
+   },
+   {
+    "id": "mobile-progress-gradient",
+    "status": "fixed",
+    "evidence": "Inside max-width:1023 the range gets appearance:none, height 4px, a #fff3 track, and a linear-gradient(90deg, #7c3aed, #fea619 70%, #ba1a1a) sized to var(--pct). --pct is set inline in page.tsx from time/duration and updates on timeupdate. The thumb is transparent in both the webkit and moz pseudo-elements. The after 390 JSON shows INPUT bg rgba(255,255,255,.2) radius 9999px. The after 390 PNG shows a short purple→orange fill on a faint track with no round thumb (the before PNG had a purple knob at x≈83)."
+   }
+  ],
+  "regressions": [
+   {
+    "width": "1440",
+    "what": "The side action buttons now use white/10 light glass instead of black/30. Over bright frames the white outline icons and white labels lose most of their contrast: the 'Thích' heart and 'Xem sau' clock are faint against the yellow bar in after/current/short_video_feed-1440.png, while in BEFORE they sat on dark discs and stayed legible. This follows the Stitch design (bg-white/10), but readability on bright real footage is worse than before.",
+    "evidence": "The diff changes `.feed-action > span:first-child { background: #ffffff1a }` inside @media(min-width:1024px). Compare the 1440 BEFORE and AFTER PNGs around x≈714, y 344-700.",
+    "severity": "low"
+   },
+   {
+    "width": "1440",
+    "what": "The 24px desktop title now wraps to 2 lines inside the 307px .feed-copy, where Stitch fits it on 1 line at 379px. This pushes the copy block up about 40px (H1 y 624→584, also 8px from the taller 48px heatmap). It does not overlap the action column (x 683+) or the sound button, but less of the frame is clear than before.",
+    "evidence": "After 1440 JSON: H1 358,584 307x60. Before: 365,624 307x28. Stitch: H2 379x30. The feed-copy width is calc(100% - 72px), unchanged.",
+    "severity": "low"
+   }
+  ]
+ },
+ {
+  "group": "discovery",
+  "items": [
+   {
+    "id": "quick-actions-escape-header",
+    "status": "fixed",
+    "evidence": "AFTER 1440 metrics: Thích (1075,892), Xem sau (1188,892), Danh sách (955,945), Chia sẻ (1101,945). All sit inside the quick-player section (40..1400, y 788..1353) in the right grid column, and none are under the 64px header. BEFORE they were at y=24 and y=77. CSS: the new `.quick-player > .quick-player-actions{position:static;max-width:none;justify-content:flex-start;grid-column:2}` and the global ≥1024 `.detail-quick-actions{position:static;...}` both override the absolute rule at globals.css:2376. The selectors match page.tsx:49, where the div is a direct child of section.quick-player. The screenshot shows the speed select, Thích and Xem sau in row 1, then Danh sách and Chia sẻ in row 2, under the clip title."
+   },
+   {
+    "id": "quick-player-pushes-hero",
+    "status": "fixed",
+    "evidence": "page.tsx moves 'Highlight mới' into a first .desktop-discovery before QuickPlayer. AFTER 1440: H2 'Highlight mới' at y=164 and the hero at 220..740, so it is above the 900px fold (BEFORE: 845 / 901-1421). The gap from chips (end 132) to the heading is 32px via the existing `.desktop-discovery>.discovery-section:first-child{margin-top:16px}`. The quick player is now a full-width 2fr/1fr grid (section 40..1400): video 891x501 in column 1, title and actions in column 2 at x=955, which lines up with the hero's 8/4 split. The following section keeps a 48px gap (1353→1401) through `.desktop-discovery ~ .desktop-discovery > .discovery-section:first-child`. The right column still has about 370px of empty space under the actions, but the 400px dead column and the hero below the fold are gone."
+   },
+   {
+    "id": "hero-hover-effects",
+    "status": "fixed",
+    "evidence": "CSS @media(min-width:1024px): `.discovery-hero-main, .discovery-hero-side > a{transition:transform .15s, box-shadow .15s}` and `:hover{translateY(-4px); box-shadow 0 4px 20px -2px #630ed426}`. `.discovery-hero-main .thumbnail img{transition:transform .7s}` and the side `.5s`, with `:hover .thumbnail img{scale(1.05)}`. AFTER metrics confirm hero-main/side A transition 'transform, box-shadow 0.15s' and IMG 'transform 0.7s'/'0.5s', so the selectors match. Thumbnail renders div.thumbnail>img, and .media-frame has overflow:hidden, so the zoom is clipped. The play overlay is `<span className=\"discovery-hero-play\">` inside .media-frame (position:relative) with a filled play_arrow icon at size 40. play_arrow was added to filledIcons. The span is absolutely centred, 64px, white/20, blurred and opacity 0, and shows on :hover/:focus-visible of .discovery-hero-main. A reduced-motion guard is present."
+   },
+   {
+    "id": "card-hover-effects",
+    "status": "fixed",
+    "evidence": "CSS ≥1024: `.desktop-discovery .video-card .thumbnail img{transition:transform .5s}`, `:hover ... scale(1.05)`, `.desktop-discovery .video-card h3{transition:color .15s}`, and `:hover/:focus-visible h3{color:var(--primary)}`. VideoCard and ClipCard (page.tsx:18,23) render inside the second .desktop-discovery. AFTER metrics show IMG 'transform 0.5s' and H3 'color 0.15s' on both trending and 'Phổ biến' cards (BEFORE: empty). The zoom stays clipped by .media-frame overflow:hidden."
+   },
+   {
+    "id": "chip-style-dead-override",
+    "status": "fixed",
+    "evidence": "The new selector `.discovery-page .category-chips .pill` matches page.tsx:82/84. AFTER 1440 metrics: chips are 14px/500, inactive color rgb(74,68,85), bg rgb(244,236,232), h=36, active chip weight 500. This equals the Stitch values (BEFORE: 400, rgb(30,27,25), rgb(238,231,227), h=37). A hover bg and a :active scale(.95) were also added. The rule is scoped to ≥1024, and the 390 chips are unchanged."
+   },
+   {
+    "id": "grid-card-typography",
+    "status": "fixed",
+    "evidence": "`.desktop-discovery .video-grid h3{font-size:14px;line-height:1.25;font-weight:500}` and `.desktop-discovery .video-card h3{margin-top:12px}`. AFTER 1440 'Phổ biến' H3: 14px/500, h=18, image ends at 1863+181=2044 and the title starts at y=2056, a 12px gap (BEFORE: 18px/600 h=24, 8px gap). The trending h3 keeps 20px/600 (separate finding scope) and also gets the 12px gap."
+   },
+   {
+    "id": "mobile-continue-progress",
+    "status": "fixed",
+    "evidence": "page.tsx:102 adds `<span className=\"continue-progress\"><span style={{width:pct%}}/></span>` inside the continue-card .media-frame (position:relative). It renders when watchedPct>0, using real history duration_watched / clip length. The e2e mock has duration_watched:3 on an 8s clip, so it renders at 38%. CSS: absolute bottom, 4px, surface-variant track with primary fill. `.continue-card .media-frame{box-shadow:0 4px 6px -1px #0000001a,0 2px 4px -2px #0000001a}` and `.continue-card h3.line-clamp-2{-webkit-line-clamp:1}` are both in @media(max-width:1023px). The time-badge (bottom:6px) clears the 4px bar. The full-page 390 capture can't show the bar because the fixed bottom nav (y 788-844) covers the card bottom (media-frame 695-839), and the metrics don't list the span or the media-frame, so this verdict comes from the code, not the pixels."
+   }
+  ],
+  "regressions": [
+   {
+    "width": "390",
+    "what": "The quick-player action buttons grew from 37px to 44px and the section is 14px taller. This comes from the shared video_detail rule `@media(max-width:1023px){.detail-quick-actions>button{min-height:44px}}`, because the discovery quick player reuses the .detail-quick-actions class. Nothing overlaps or breaks, and the 44px touch target is arguably better, but it is an unplanned cross-screen change.",
+    "evidence": "390 metrics: Thích/Xem sau/Danh sách/Chia sẻ h 37→44. Second row y 568→575. 'Tiếp tục xem' section y 637→651. Rule added in the INT-65 video_detail block of the globals.css diff.",
+    "severity": "low"
+   },
+   {
+    "width": "1440",
+    "what": "The quick player's right column (title + actions, x 955..1400) leaves about 370px of empty space below the actions next to the 501px-tall video. It is less dead space than the old 400px empty column, but the 8/4 split is still visibly unbalanced.",
+    "evidence": "AFTER 1440: quick-player section y 788..1353. The last action button ends at 945+37=982, so 982..1353 in column 2 is empty (visible in after/current/discovery-1440.png).",
+    "severity": "low"
+   }
+  ]
+ },
+ {
+  "group": "search",
+  "items": [
+   {
+    "id": "card-hover-lift-dead-css",
+    "status": "fixed",
+    "evidence": "globals.css: the dead `.result-card` / `.result-card:hover` rules are now `.search-result { transition: transform .3s, box-shadow .3s }` and `.search-result:hover { transform: translateY(-8px); box-shadow: shadow-lg }`, inside @media(min-width:1024px). This selector matches `<article className=\"search-result\">` in search/page.tsx. The AFTER 1440 metrics show the ARTICLE transition went from '' to 'transform, box-shadow 0.3s, 0.3s'. A prefers-reduced-motion block comes later in the file and resets the transform."
+   },
+   {
+    "id": "hover-play-overlay",
+    "status": "fixed",
+    "evidence": "search/page.tsx adds `<span className=\"result-hover-play desktop-only\" aria-hidden><span><Icon name=\"play_arrow\" size={20} filled/>Phát từ đoạn này</span></span>` inside the media-frame Link. Icon.tsx adds `play_arrow` to filledIcons, so the icon renders filled. The desktop CSS is `.search-result .result-hover-play { position:absolute; inset:0; display:flex; centered; background:#0003; opacity:0; transition }`, and opacity becomes 1 on `.search-result:hover` and `.media-frame:focus-visible`. The pill is white/90, primary text, 8px 16px padding, fully rounded, blur(8px), and scales to .95 on :active. The parent .media-frame is position:relative with overflow:hidden. On mobile the overlay stays hidden because `.desktop-only{display:none}` and the display:flex rule only applies at 1024px and up. In AFTER 1440 it is invisible as expected (opacity 0 in a still); the textContent in the metrics confirms it is in the DOM."
+   },
+   {
+    "id": "result-count-style-desktop",
+    "status": "fixed",
+    "evidence": "The desktop rule `.search-results-section .result-count { font-size: inherit; color: var(--on-surface-variant); margin-left: 6px }` has specificity (0,2,0) and comes after the old 16px rule, so it wins. AFTER 1440 metrics: H2 width 283 -> 331 (Stitch 358 with a 3-digit count). The AFTER PNG shows '(2 kết quả)' at full heading size in a darker gray, matching the Stitch PNG."
+   },
+   {
+    "id": "result-count-mobile-position",
+    "status": "fixed",
+    "evidence": "The TSX now puts the in-h2 count in `result-count desktop-only` with parentheses, and adds a separate sibling `<span className=\"result-count mobile-only\">{n} kết quả</span>` with no parentheses. .section-heading is flex with justify-content:space-between, and the view controls are display:none on mobile, so the count sits at the right edge. The mobile CSS sets the h2 to font-weight 600. The count is 12px in var(--outline) from the base rule, which matches Stitch text-label-sm text-outline. AFTER 390 metrics: H2 weight 700 -> 600, width 232 -> 160. The AFTER 390 PNG shows '2 kết quả' right-aligned. On desktop, .mobile-only is display:none!important."
+   },
+   {
+    "id": "time-badge-size",
+    "status": "fixed",
+    "evidence": "New `.search-result .time-badge` rules. Mobile: 4px inset, 2px 6px padding, 10px text, #0009, blur(4px), matching Stitch bottom-1 right-1 px-1.5 py-0.5 text-[10px] backdrop-blur-sm. Desktop (min-width:1024px): 12px inset, 4px 8px padding, 12px/500, blur(8px), matching Stitch bottom-3 right-3 px-2 py-1 text-label-sm backdrop-blur. The AFTER 1440 PNG shows a larger badge inset at about 12px, like the Stitch 08:45 badge. The AFTER 390 badge sits closer to the corner. The rules are scoped to .search-result, so the upnext badge override is not affected."
+   }
+  ],
+  "regressions": []
+ },
+ {
+  "group": "library",
+  "items": [
+   {
+    "id": "card-hover-lift-title",
+    "status": "fixed",
+    "evidence": "globals.css (INT-65 library, @media(min-width:1024px)): `.library-card > .media-frame{transition:transform .3s}`, `.library-card:hover > .media-frame{transform:translateY(-4px)}`, `.library-card h3{transition:color .15s}`, `.library-card:hover h3{color:var(--primary)}`. Selectors match the TSX: profile/page.tsx renders `<article className=\"library-card\">` with `<Link className=\"media-frame\">` as a direct child, and an h3 inside. The after 1440 metrics show media-frame transition ''->'transform 0.3s' and H3 ''->'color 0.15s' on all 3 cards. There is a reduced-motion fallback. The card is still not a single click target, but the visual hover effect requested in the fix_hint is in place."
+   },
+   {
+    "id": "heatmap-track-style",
+    "status": "fixed",
+    "evidence": "Desktop media block: `.library-card .mini-heatmap{background:var(--surface-variant);border-radius:9999px}` (specificity 0,2,0 beats `.mini-heatmap{background:#fff4}`), and `.library-card small.desktop-only{color:var(--outline)}` (0,2,1 beats `.library-card small` 0,1,1). In the AFTER 1440 PNG a light #e9e1dd track now runs the full card width past the gradient fill (it ends at x=577 on card 1, where BEFORE ended at about 556 with no track). The label is styled small.desktop-only in the TSX. A single gradient fill instead of segments remains, but the verifier accepted that as a truthful-data choice."
+   },
+   {
+    "id": "mobile-tabs-sticky",
+    "status": "fixed",
+    "evidence": "@media(max-width:1023px) `.library-tabs{position:sticky;top:56px;z-index:39;background:var(--background)}`. The after 390 metrics show the NAV.library-tabs bg changed from transparent to rgb(255,248,245). The nav is a direct child of .content-page, which has no overflow, and html uses overflow-x:clip, which does not create a scroll container, so sticky is not broken. top:56 matches .mobile-header (height 56, sticky, z40). The stills cannot show scrolling, but the CSS and DOM structure confirm it."
+   },
+   {
+    "id": "mobile-tab-typography",
+    "status": "fixed",
+    "evidence": "`.library-tabs > button{font-size:14px;line-height:20px;font-weight:500;transition:color .2s,border-color .2s}` in the max-width:1023px block. The after 390 metrics for the Xem sau, Lịch sử and Danh sách tabs show 16px/400 changed to 14px/500 with the transition set. The active Đã thích tab keeps 700 from `.library-tabs>button.active` and is also 14px. The AFTER PNG shows smaller tab labels."
+   },
+   {
+    "id": "mobile-section-header",
+    "status": "fixed",
+    "evidence": "Mobile `.library-title h1{font-size:20px;line-height:28px;font-weight:600}`. The after 390 metrics show H1 'Video đã thích' changed from 16px/500 h24 to 20px/600 h28. `.library-title > span{font-size:12px;...;color:var(--on-surface-variant)}` matches `<span className=\"mobile-only\">` (a direct child of div.library-title in page.tsx). In the AFTER PNG '3 video' is small and grey."
+   },
+   {
+    "id": "mobile-heatmap-label-leak",
+    "status": "fixed",
+    "evidence": "Mobile `.library-card small.desktop-only{display:none}` (0,2,1 beats `.library-card small{display:block}` 0,1,1). In the AFTER 390 PNG there is no 'Khoảnh khắc nổi bật AI · NN/100' line under the cards, and the after metrics show each library-card h 104->96 because the label row is gone. At 1440 the label still shows (BEFORE and AFTER PNGs)."
+   },
+   {
+    "id": "saved-empty-state",
+    "status": "fixed",
+    "evidence": "page.tsx now separates loading/error (PageState) from the empty case. The empty case renders `<div className=\"page-state empty-library\" role=\"status\"><span className=\"empty-icon\"><Icon name=bookmark (for saved) size={120} filled/></span><h2>{emptyText}</h2><p>Hãy lưu lại…</p><Link className=\"btn-primary\" href=\"/discover\">Khám phá ngay</Link></div>`. A filled bookmark exists in Icon.tsx filledIcons. CSS adds a 256x160 icon box with a blur(64px) #630ed40d glow ::before, an h2 at 24px/32px/700, a pill btn-primary with a primary/20 shadow, and `:active{transform:scale(.95)}` with a transition. The heading text is the existing emptyText ('Chưa có video trong Xem sau.') rather than Stitch's 'Bạn chưa lưu video nào'. The mock data has items, so this state is not in any screenshot: confirmed from code only."
+   }
+  ],
+  "regressions": []
+ },
+ {
+  "group": "video_detail",
+  "items": [
+   {
+    "id": "desktop-actions-overlap-summary",
+    "status": "fixed",
+    "evidence": "globals.css new @media(min-width:1024px) rule sets .detail-quick-actions{position:static;max-width:none;justify-content:flex-start;margin-top:16px} and .detail-metadata h1{max-width:none}. Same specificity as the old absolute rule and later in the file, so it wins at 1440. In the AFTER 1440 metrics the 4 pills sit in one row at y=761 (h=37, x=40/153/286/500), detail-metadata ends at y=814, and summary-section starts at y=814 (it was 793, with buttons reaching y=876). That leaves a 16px gap and no overlap. The AFTER PNG shows the title on one line, the action row under the metadata line, and the summary text no longer covered. This uses the 'own row' option from the fix hint, which the 1024-1199 rule already used."
+   },
+   {
+    "id": "mobile-actions-crushed",
+    "status": "fixed",
+    "evidence": "New @media(max-width:1023px) .detail-quick-actions>button{flex-shrink:0;min-height:44px}. The selector matches the buttons that are direct children of div.detail-quick-actions in page.tsx L133. AFTER 390 metrics, both variants: widths are 97/117/198/127/110 (before 54/61/88/64/58) and h=44 (before 37). The row overflows to x=697 inside the overflow:auto scroller while page scroll_width stays 390. The AFTER PNGs show clean 'Thích', 'Xem sau' and 'Thêm vào da…' pills with labels cut off by the scroll edge, not overlapping."
+   },
+   {
+    "id": "summary-ai-glow-missing",
+    "status": "fixed",
+    "evidence": "I verified this in CSS only, because the metrics do not capture p.summary-content and a still image cannot show animation. @media(max-width:1023px) .summary-content{animation:ai-glow 2s ease-in-out infinite} matches <p className=\"summary-content\"> in page.tsx L134. @keyframes ai-glow goes 0/100% box-shadow 0 0 0 0 #630ed400 with bg #7c3aed0d, and 50% box-shadow 0 0 15px 2px #630ed426 (= rgba(99,14,212,.15)) with bg #7c3aed1f (~.12). This matches Stitch. A prefers-reduced-motion rule turns it off, alongside the existing global * reduced-motion rule. The rule is scoped below 1024px, so the desktop .summary-content{background:none} is unaffected."
+   },
+   {
+    "id": "moment-cards-centered",
+    "status": "fixed",
+    "evidence": "@media(min-width:1024px) .moment-grid>button{justify-content:flex-start;text-align:left;border-radius:8px} overrides the global button{justify-content:center}. AFTER 1440 metrics: radius is 8px (before 12px). The AFTER PNG shows '00:24 Vật liệu sinh học' and '00:26 Tương lai bền vững' aligned left in the 425px cards; before they were centered."
+   },
+   {
+    "id": "mobile-transcript-sheet",
+    "status": "fixed",
+    "evidence": "I verified this in CSS and TSX only, because no AFTER capture shows the sheet open. Under @media(max-width:1023px): .transcript-dialog height is min(751px,89dvh), which is 751px at 844. .transcript-dialog[open]{animation:transcript-sheet-in .4s cubic-bezier(.32,.72,0,1)} with translateY(100%)→0 runs when showModal() makes the dialog visible (page.tsx L59). The handle :before is 6px tall. The heading is centered with a 20px/600 h2, the icon svg is hidden, and the close .icon-button is absolute right:8px top:24px. Rows are flex with gap 16px, 16px/24px text in on-surface-variant, and the time inline with flex-shrink:0. These selectors match Transcript.tsx L28/L32 (header.transcript-heading > h2 > Icon+span, button.icon-button, button.transcript-row > time + span). Active rows get a 4px left border (border-left-width:4px at 0,2,0 beats .transcript-row's 2px) and #7c3aed1a. Hover turns the span primary. Remaining gaps: there is no slide-down animation on close (dialog.close() hides it instantly, while Stitch transitions both ways), and search and close stay at the top. The finding marks the search position as optional."
+   }
+  ],
+  "regressions": []
+ }
+]

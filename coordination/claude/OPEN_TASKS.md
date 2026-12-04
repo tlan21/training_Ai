@@ -177,7 +177,7 @@ Acceptance: API 0.15.0 (chỉ thêm) + migration 010; Go/real-PG test; CMS tsc/b
 | Trường | Giá trị |
 |---|---|
 | Owner | CLAUDE |
-| Status | IN_PROGRESS — rà soát xong (`929d873`: 175 lệch thật = 3 cao / 38 trung bình / 123 thấp + 11 có chủ đích). User 2026-12-04 duyệt: **sửa 3 cao + 38 trung bình**, chụp lại so; 123 thấp để sau. |
+| Status | [x] **DONE** (Claude 2026-12-04, VERIFIED-NOW: client tsc/lint/build, fixture 104/104, chụp lại 19/19; kiểm chứng độc lập 39 sửa đủ + 2 một phần có lý do) — `coordination/claude/evidence/INT-65_2026-12-03/README.md`. Rà soát `929d873`: 175 lệch thật = 3 cao / 38 trung bình / 123 thấp + 11 có chủ đích. User 2026-12-04 duyệt sửa cao + trung bình → `e905f96`. **Còn:** 123 lệch thấp (để sau); chưa triển khai container (Docker tắt). |
 | Yêu cầu user | "hãy so lại giao diện của dự án với stitch_ai_video_platform_vietnamese kiểm tra xem từ hiệu ứng, bố cục UI đã khớp chưa" |
 | Phạm vi | 10 màn Stitch (Client): đăng nhập, đăng ký, quên mật khẩu, chọn sở thích, feed, khám phá, tìm kiếm đa phương thức, thư viện, chi tiết video (2 biến thể mobile) × 390×844 + 1440×900. CMS không có trong thư mục Stitch này. |
 
