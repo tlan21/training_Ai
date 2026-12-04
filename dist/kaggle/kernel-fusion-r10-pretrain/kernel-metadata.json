@@ -1,0 +1,16 @@
+{
+  "id": "traininghighlight/ai-core-fusion-r10-pretrain",
+  "title": "ai-core-fusion-r10-pretrain",
+  "code_file": "run_pretrain_r10.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "dataset_sources": [
+    "traininghighlight/ai-core",
+    "traininghighlight/mrhisum-features-1000"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}
