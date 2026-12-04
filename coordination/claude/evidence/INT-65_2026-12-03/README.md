@@ -765,3 +765,8 @@ Gap = real and not justified by docs/decisions. Intentional = truthful-data poli
   **104 passed** (20 opt-in skipped); INT-65 capture 19/19 → `after/stitch`, `after/current`.
 - Not done: no live-stack run / redeploy — Docker Desktop is off on this machine; the running client image is unchanged until redeployed.
 - Screenshots (`*.png`, ~19 MB before + after) stay local, not committed; metrics `.json` + `review.json` + `after/verify.json` are committed.
+
+## Follow-up 2026-12-04 — "Xu hướng" rail tile removed
+- User: "bỏ icon xu hướng đi". The feed desktop left rail (`aside.feed-trending-nav`, a link to /discover styled as a selected tab) and its CSS are removed.
+  Stitch pairs it with a "Đang theo dõi" tab, which is cut (plan 04 L575, T3.2 CẮT #10: no follow/channels). Frame and "Sắp phát tiếp" keep their grid columns.
+- Verified: client tsc/lint (0 errors)/build, fixture 104/104, feed recapture `after/current/short_video_feed-1440.png`.

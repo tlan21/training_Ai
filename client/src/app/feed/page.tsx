@@ -162,7 +162,6 @@ export default function FeedPage() {
     const current = clips[active];
     const queue = clips.slice(active + 1);
     return <div className="feed-page"><AppNav active="home"/><main className="feed-layout">
-  <aside className="feed-trending-nav"><Link href="/discover"><span className="icon-button"><Icon name="trending_up"/></span>Xu hướng</Link></aside>
   {feed.isPending || feed.error || !clips.length ? <div className="feed-empty"><PageState loading={feed.isPending} error={feed.error} empty="Chưa có clip được xuất bản." retry={() => feed.refetch()}/>{!feed.isPending && !feed.error && <Link href="/onboarding" className="btn-primary">Chọn chủ đề yêu thích</Link>}</div> : <div className="feed-scroll" ref={root} aria-label="Video feed">
    {clips.map((clip, i) => <div key={clip.id} data-index={i} style={{ height: "100%" }}><FeedClip clip={clip} active={active === i} mode={feed.data?.pages[0]?.recommendation_mode} audible={soundOn && !blocked} blocked={blocked} onSound={setSound} onBlocked={() => setBlocked(true)} onEnded={() => advance(i)} onMessage={setMessage} onList={setListClip}/></div>)}
    {feed.hasNextPage && <div className="page-state"><button className="btn-primary" disabled={feed.isFetchingNextPage} onClick={() => feed.fetchNextPage()}>Tải thêm</button></div>}

@@ -1678,7 +1678,7 @@ input[type=checkbox] {
   font-size: 10px;
   font-variant-numeric: tabular-nums;
 }
-.feed-upnext,.feed-trending-nav {
+.feed-upnext {
   display: none;
 }
 .feed-empty {
@@ -1803,30 +1803,6 @@ input[type=checkbox] {
     grid-template-columns: 80px minmax(0,1fr) auto 32px minmax(300px,380px) minmax(0,1fr);
     align-items: center;
     padding: 16px 40px;
-  }
-  .feed-trending-nav {
-    display: flex;
-    grid-column: 1;
-    align-self: stretch;
-    flex-direction: column;
-    align-items: center;
-    border-right: 1px solid #ccc3d84d;
-    padding-top: 32px;
-    gap: 32px;
-    font-size: 12px;
-  }
-  .feed-trending-nav a {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-  }
-  .feed-trending-nav .icon-button {
-    background: var(--primary-container);
-    color: var(--on-primary-container);
-    border-radius: 12px;
-    width: 48px;
-    height: 48px;
   }
   .feed-scroll,.feed-empty {
     grid-column: 3;
@@ -3997,14 +3973,10 @@ button.media-frame { display: block; width: 100%; border: 0; padding: 0; cursor:
   /* Stitch 12-col grid (gutter 20px): rail = col 1, frame centred in cols 2-8, "Sắp phát tiếp" = cols 9-12 up to the right margin
      and from the top of main. Frame height is also capped by the 7-col width (300px = 2×40px padding + 11×20px gutters). */
   .feed-layout { --feed-frame-h: min(calc(100dvh - 120px), calc((7 * (100vw - 300px) / 12 + 120px) * 16 / 9)); grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); column-gap: 20px; }
-  .feed-trending-nav { grid-column: 1; }
   .feed-scroll, .feed-empty { grid-column: 2 / 9; justify-self: center; }
   .feed-upnext { grid-column: 9 / 13; align-self: stretch; height: auto; gap: 24px; }
   .feed-upnext .upnext-queue { gap: 16px; }
   .feed-upnext .upnext-row > button { border-radius: 16px; transition: background-color .15s; }
-  /* .icon-button:hover (0,3,0) turned the tile grey; Stitch keeps it purple and grows it 5%. */
-  .feed-trending-nav .icon-button { transition: transform .15s; }
-  .feed-trending-nav a:hover .icon-button { background: var(--primary-container); transform: scale(1.05); }
   /* Heatmap seek bar: 48px, reveals on hover of the seek area, bars grow on hover. */
   .feed-heatmap { height: 48px; transition: opacity .15s; }
   .feed-heatmap:hover, .feed-bottom:has(.feed-progress:hover) .feed-heatmap { opacity: 1; }
@@ -4019,5 +3991,5 @@ button.media-frame { display: block; width: 100%; border: 0; padding: 0; cursor:
   .feed-copy h1 { font-size: 24px; line-height: 1.25; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .feed-trending-nav a:hover .icon-button, .feed-heatmap > span:hover { transform: none; }
+  .feed-heatmap > span:hover { transform: none; }
 }
