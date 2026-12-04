@@ -3,6 +3,11 @@
 Cập nhật + commit sau mỗi bước (`chore(claude-progress): ...`). Phiên mới đọc file này trước TASKS.md.
 
 ## Phiên đang chạy
+- **2026-12-04 (AI-33 pha 1 trên Kaggle):** Mr.HiSum đủ 1.000 (566 tin tức + 434 bóng đá; bóng đá hết ứng viên → tin tức bù đúng luật).
+  Dataset private `traininghighlight/mrhisum-features-1000` (train 900 / val 100). Kernel `traininghighlight/ai-core-fusion-r10-pretrain`
+  v1 đẩy 2026-12-04 (user chọn đẩy thẳng, smoke CPU local bị Claude Code dừng vì RAM thấp). Xong → tải NGAY
+  `pretrain_summary.json` + `pretrain/highlight_fusion/best.pt` vào `D:/data_training_ai/mrhisum/pretrain_out/`. Pha 2 (`ai-core-fusion-r10`,
+  18 run, kernel_sources = pretrain) chờ nhãn người test 10 + val 5. AI-08 đợt #4 DONE (829da29). Lệnh chờ nền bị reap khi RAM thấp → kiểm tay.
 - **2026-11-17 ~16:40 (AI-33 IN_PROGRESS, AI-32 BLOCKED chờ nhãn):** user "tìm dataset có sẵn thay vì thủ công" → chọn Mr.HiSum 1.000 video.
   Đăng ký §2.1 "Vòng 10" (26af488) trước khi tải. Task `AI33_prepare` (`D:\tmp\ai33\prepare.cmd`) chạy ~5–6 h: tải 360p → trích production →
   `D:/data_training_ai/mrhisum/feat/<id>.pt` → xóa mp4; resume theo `index.jsonl` (chạy lại task là tiếp). Xong → `D:\tmp\ai33\prepare.done`.
