@@ -110,7 +110,7 @@ function FeedClip({ clip, active, mode, audible, blocked, onSound, onBlocked, on
   <footer className="feed-bottom"><div className="feed-copy"><strong>@VidsAI</strong><h1 className="line-clamp-2">{clip.title}</h1><Link href={`/videos/${clip.video_id}`} className="feed-original"><Icon name="smart_display" size={18}/>Xem video gốc</Link>{segment?.text?.trim() && <div className="feed-caption"><Icon name="closed_caption" size={20}/><p><span className="subtitle-draft-label">Bản nháp phụ đề AI</span>{segment.text}</p></div>}</div>
    {!!scores.length && <div className="feed-heatmap desktop-only">{scores.map((s, i) => <span key={i} title={`${Math.round(s.score || 0)}/100`} style={{ height: `${Math.max(8, s.score || 0)}%`, background: (s.score || 0) > 75 ? "#c6252b" : (s.score || 0) >= 40 ? "#fea619" : "#630ed4" }}/>)}</div>}
    <div className="feed-progress"><button className="feed-play" aria-label={playing ? "Tạm dừng" : "Phát video"} onClick={toggle}><Icon name={playing ? "pause" : "play_arrow"} size={22}/></button>
-   <input type="range" min={0} max={duration || 1} step={.1} value={Math.min(time, duration || 1)} aria-label="Vị trí phát clip" onChange={e => { if (ref.current)
+   <input type="range" min={0} max={duration || 1} step={.1} value={Math.min(time, duration || 1)} style={{ "--pct": `${duration ? Math.min(100, time / duration * 100) : 0}%` } as React.CSSProperties} aria-label="Vị trí phát clip" onChange={e => { if (ref.current)
         ref.current.currentTime = Number(e.target.value); }}/></div>
    <div className="feed-times"><time>{formatTime(time)}</time><time>{formatTime(duration || (clip.end_time || 0) - (clip.start_time || 0))}</time></div>
   </footer>

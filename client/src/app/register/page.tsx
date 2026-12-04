@@ -55,6 +55,6 @@ export default function RegisterPage() {
     <AuthField id="confirm" label="Xác nhận mật khẩu" icon="verified_user" desktopIcon="shield" required autoComplete="new-password" minLength={6} type="password" placeholder="••••••••" value={confirm} onChange={e => setConfirm(e.target.value)}/>
     <label className="terms desktop-only"><input type="checkbox" checked={terms} onChange={e => setTerms(e.target.checked)}/><span>Tôi đồng ý với <span className="terms-link">Điều khoản dịch vụ</span> và <span className="terms-link">Chính sách bảo mật</span> của VidsAI.</span></label>
     {error && <p className="error-banner" role="alert">{error}</p>}
-    <button type="submit" className="btn-primary auth-submit" disabled={loading || !ready}>{loading ? "Đang xử lý..." : <><span className="mobile-only">Đăng ký ngay</span><span className="desktop-only">Đăng ký tài khoản</span></>}<span className="mobile-only"><Icon name="arrow_forward" size={20}/></span></button>
+    <button type="submit" className="btn-primary auth-submit" disabled={loading || !ready}>{loading ? <><span className="auth-spinner"><Icon name="progress_activity" size={20}/></span>Đang xử lý...</> : <><span className="mobile-only">Đăng ký ngay</span><span className="desktop-only">Đăng ký tài khoản</span></>}{!loading && <span className="mobile-only"><Icon name="arrow_forward" size={20}/></span>}</button>
   </form></AuthFrame>;
 }
