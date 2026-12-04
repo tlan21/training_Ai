@@ -2061,10 +2061,11 @@ input[type=checkbox] {
   border-radius: 12px;
   line-height: 26px;
   color: var(--on-surface-variant);
+  white-space: pre-line;
 }
 .moment-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin-top: 12px;
 }
@@ -2077,6 +2078,7 @@ input[type=checkbox] {
   padding: 12px;
   font-size: 14px;
   line-height: 20px;
+  overflow-wrap: anywhere;
 }
 .moment-grid small {
   display: block;

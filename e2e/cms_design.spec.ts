@@ -45,7 +45,10 @@ for (const width of [390,1440]) for (const scenario of ['reported','zero','legac
  });
 }
 
-async function setupUI(page: Page, role: 'admin' | 'editor' = 'admin') {
+// rebuilt[n] = the summary the server rebuilds (untouched built summary, or rebuild_summary) when n football moments are
+// confirmed / n news lines are kept — for the editor flows in the INT-67 tests below.
+type Regenerated = { summary: string; suggested_title: string; key_moments: components['schemas']['KeyMoment'][]; digest_genre?: components['schemas']['DigestGenre']; rebuilt?: string[] };
+async function setupUI(page: Page, role: 'admin' | 'editor' = 'admin', regenerated: Regenerated = { summary: 'Bản tóm tắt mới', suggested_title: 'Tiêu đề mới', key_moments: [] }) {
   const videoDetail: components['schemas']['VideoDetail'] = { ...videos[0], width: 1920, height: 1080, fps: 29.97, hashtags: null, editorial_priority: "normal" };
   const categoryState: components['schemas']['Category'][] = categories.map(category => ({ ...category, video_count: 41, keywords: [] }));
   const analysis: components['schemas']['CmsAnalysis'] = {
@@ -89,9 +92,22 @@ async function setupUI(page: Page, role: 'admin' | 'editor' = 'admin') {
     if (pathname === `/api/cms/videos/${videoId}/analysis`) {if(method==='PUT') analysis.proposal_decisions=request.postDataJSON().proposal_decisions;return route.fulfill({json:analysis});}
     if (pathname === `/api/videos/${videoId}/subtitles`) return route.fulfill({ json: subtitles });
     if (pathname === `/api/cms/videos/${videoId}/subtitles`) { subtitles.segments = request.postDataJSON().segments; return route.fulfill({ json: {} }); }
-    if (pathname.endsWith('/summary/regenerate')) { analysis.summary = 'Bản tóm tắt mới'; analysis.suggested_title = 'Tiêu đề mới'; analysis.summary_status = 'draft'; return route.fulfill({ json: { summary: analysis.summary, suggested_title: analysis.suggested_title } }); }
-    if (pathname.endsWith('/summary/approve')) { analysis.summary_status = 'approved'; return route.fulfill({ json: {} }); }
-    if (pathname.endsWith('/summary')) { analysis.summary = request.postDataJSON().summary; analysis.summary_status = 'draft'; return route.fulfill({ json: {} }); }
+    if (pathname.endsWith('/summary/regenerate')) { const { rebuilt, ...draft } = structuredClone(regenerated); Object.assign(analysis, draft, { summary_status: 'draft', summary_matches_moments: rebuilt ? true : null }); return route.fulfill({ json: draft }); }
+    if (pathname.endsWith('/summary/approve')) {
+      if (analysis.digest_genre === 'match' && analysis.key_moments?.some(moment => !moment.confirmed)) return route.fulfill({ status: 422, json: { error: { code: 'MOMENTS_UNCONFIRMED', message: 'Confirm or remove every key moment before approving' } } });
+      analysis.summary_status = 'approved'; return route.fulfill({ json: {} });
+    }
+    if (pathname.endsWith('/summary')) {
+      const body: { summary: string; key_moments?: components['schemas']['KeyMomentPick'][]; rebuild_summary?: boolean } = request.postDataJSON();
+      if (body.key_moments || body.rebuild_summary) { // server: keep picked stored moments, a label confirms it; an untouched built summary is rebuilt
+        const rebuild = body.rebuild_summary || (body.summary === analysis.summary && analysis.summary_matches_moments === true);
+        if (body.key_moments) analysis.key_moments = body.key_moments.map(pick => ({ ...analysis.key_moments!.find(moment => moment.timestamp === pick.timestamp)!, ...(pick.label ? { label: pick.label, confirmed: true } : {}) }));
+        const built = regenerated.rebuilt?.[analysis.key_moments!.filter(moment => analysis.digest_genre === 'news' || moment.confirmed).length];
+        analysis.summary = rebuild ? built : body.summary;
+        analysis.summary_matches_moments = analysis.summary === built;
+      } else analysis.summary = body.summary;
+      analysis.summary_status = 'draft'; return route.fulfill({ json: {} });
+    }
     if (pathname.endsWith('/category')) { videoDetail.category = categoryState.find((category) => category.id === request.postDataJSON().category_id); return route.fulfill({ json: {} }); }
     if (pathname === '/api/cms/clips') return route.fulfill({ json: clips });
     if (pathname === '/api/cms/categories') {
@@ -395,6 +411,136 @@ test('T3.1 transcript warning, seek, save and summary approval', async ({ page }
   await expect(page.getByTestId('summary-editor')).toHaveValue('Bản tóm tắt mới');
   await expect(page.getByLabel('Tiêu đề đề xuất')).toHaveValue('Tiêu đề mới');
   await expect(page.getByText('BẢN NHÁP AI', { exact: true })).toBeVisible();
+});
+
+// INT-67 fixtures shaped like the backend digest: football moments sit on the AI clips (>= 30 s apart), the minute comes from
+// the quoted segment, the summary is "" until labels are confirmed; news lines are quotes with no labels.
+const kickoff = { label: '', minute: '', confirmed: false };
+const footballDraft: Regenerated = { summary: '', suggested_title: '', digest_genre: 'match', key_moments: [
+  { ...kickoff, timestamp: 640, suggested_label: 'Tình huống nổi bật', quote: 'Pha tranh chấp ở khu trung tuyến', text: 'Tình huống nổi bật: Pha tranh chấp ở khu trung tuyến' },
+  { ...kickoff, timestamp: 1335, suggested_label: 'Cứu thua', quote: 'Thủ môn cản phá xuất sắc', text: 'Cứu thua: Thủ môn cản phá xuất sắc' },
+  { ...kickoff, timestamp: 2465, suggested_label: 'Bàn thắng', minute: '23', quote: 'Phút 23, vào lưới rồi', text: 'Bàn thắng (phút 23): Phút 23, vào lưới rồi' },
+], rebuilt: ['', 'Trong 1 pha nổi bật đã xác nhận: 1 tình huống nguy hiểm.', 'Trong 2 pha nổi bật đã xác nhận: 1 bàn thắng (phút 23), 1 tình huống nguy hiểm.',
+  'Trong 3 pha nổi bật đã xác nhận: 1 bàn thắng (phút 23), 1 pha cứu thua, 1 tình huống nổi bật.'] };
+const newsLines = ['Giá xăng RON 95 giữ nguyên ở mức 21.000 đồng một lít.', 'Hà Nội có mưa lớn từ chiều nay.'];
+const newsDraft: Regenerated = { summary: `Điểm tin:\n• ${newsLines.join('\n• ')}`, suggested_title: '', digest_genre: 'news',
+  key_moments: newsLines.map((line, index) => ({ ...kickoff, timestamp: index ? 60 : 4, suggested_label: '', quote: line, text: line })), rebuilt: ['', `Điểm tin:\n• ${newsLines[0]}`, `Điểm tin:\n• ${newsLines.join('\n• ')}`] };
+const momentsList = (page: Page) => page.getByRole('list', { name: 'Mốc nổi bật (công khai sau khi duyệt)' });
+const summaryWrites = (page: Page) => { const writes: unknown[] = []; page.on('request', request => { if (request.method() === 'PUT' && request.url().endsWith('/summary')) writes.push(request.postDataJSON()); }); return writes; };
+
+for (const width of [390, 1440]) {
+  test(`INT-67 ${width} football moments: AI suggestion, explicit editor confirmation, removal, approve`, async ({ page }, info) => {
+    await setupUI(page, 'admin', footballDraft);
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+    await page.goto(`${cms}/subtitles?video_id=${videoId}`);
+    await expect(page.getByTestId('key-moments')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Tạo lại bản nháp AI', exact: true }).click();
+    const moments = momentsList(page), rows = moments.getByRole('listitem'), approve = page.getByRole('button', { name: 'Duyệt nội dung', exact: true });
+    await expect(rows).toHaveCount(3);
+    await expect(rows.nth(2)).toContainText('Phút 23, vào lưới rồi');
+    await expect(rows.nth(2)).toContainText('Gợi ý AI: Bàn thắng (phút 23)');
+    for (const row of await rows.all()) await expect(row).toContainText('Chưa xác nhận');
+    await expect(page.getByLabel('Nhãn mốc 41:05')).toHaveValue(''); // no label until the editor picks one
+    await expect(page.getByTestId('summary-editor')).toHaveValue('');
+    await expect(page.getByText('Tóm tắt được dựng từ các mốc bóng đá sau khi bạn chọn nhãn và lưu.')).toBeVisible();
+    await expect(page.getByLabel('Tiêu đề đề xuất')).toHaveValue(videos[0].title!); // empty suggested_title keeps the title
+    await expect(page.getByTestId('moments-unconfirmed')).toHaveText('Còn 3 mốc chưa xác nhận nhãn');
+    await expect(approve).toBeDisabled();
+    await moments.getByRole('button', { name: '41:05', exact: true }).click();
+    await expect(page.locator('.stream-time')).toContainText('41:05');
+    await page.getByLabel('Nhãn mốc 22:15').selectOption('Tình huống nguy hiểm'); // editor disagrees with "Cứu thua"
+    await expect(rows.nth(1)).toContainText('Chưa xác nhận');
+    await moments.getByRole('button', { name: 'Bỏ mốc 10:40', exact: true }).click();
+    await expect(rows).toHaveCount(2);
+    await expect(moments.getByRole('button', { name: 'Bỏ mốc 22:15', exact: true })).toBeFocused();
+    await expect(page.getByTestId('moments-unconfirmed')).toHaveText('Còn 1 mốc chưa xác nhận nhãn');
+    await expect(page.getByTestId('moments-unsaved')).toHaveText('Lưu bản nháp để xem tóm tắt dựng lại');
+    await expect(approve).toBeDisabled();
+    const box = await moments.boundingBox(), approveBox = await approve.boundingBox();
+    expect(box!.y + box!.height).toBeLessThanOrEqual(approveBox!.y);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await moments.scrollIntoViewIfNeeded();
+    await page.screenshot({ path: info.outputPath(`key-moments-${width}.png`), fullPage: true });
+    const writes = summaryWrites(page), save = page.getByRole('button', { name: 'Lưu bản nháp', exact: true });
+    await save.click();
+    // the untouched 41:05 moment is kept without a label: saving never confirms an AI suggestion
+    await expect.poll(() => writes).toEqual([{ summary: '', key_moments: [{ timestamp: 1335, label: 'Tình huống nguy hiểm' }, { timestamp: 2465 }] }]);
+    await expect(page.getByTestId('summary-editor')).toHaveValue(footballDraft.rebuilt![1]);
+    await expect(rows.nth(0)).toContainText('Đã xác nhận');
+    await expect(rows.nth(1)).toContainText('Chưa xác nhận');
+    await expect(page.getByLabel('Nhãn mốc 41:05')).toHaveValue('');
+    await expect(approve).toBeDisabled();
+    await rows.nth(1).getByRole('button', { name: 'Dùng gợi ý cho mốc 41:05', exact: true }).click();
+    await expect(page.getByLabel('Nhãn mốc 41:05')).toHaveValue('Bàn thắng');
+    await expect(page.getByTestId('moments-unconfirmed')).toHaveCount(0);
+    await save.click();
+    await expect.poll(() => writes.length).toBe(2);
+    expect(writes[1]).toEqual({ summary: footballDraft.rebuilt![1], key_moments: [{ timestamp: 1335, label: 'Tình huống nguy hiểm' }, { timestamp: 2465, label: 'Bàn thắng' }] });
+    await expect(page.getByTestId('summary-editor')).toHaveValue(footballDraft.rebuilt![2]);
+    for (const row of await rows.all()) await expect(row).toContainText('Đã xác nhận');
+    await approve.click();
+    await expect(page.getByText('Đã phê duyệt nội dung')).toBeVisible();
+    await expect(page.getByLabel('Nhãn mốc 22:15')).toHaveValue('Tình huống nguy hiểm');
+    await expect(page.getByText('ĐÃ DUYỆT', { exact: true })).toBeVisible();
+    await page.screenshot({ path: info.outputPath(`key-moments-approved-${width}.png`), fullPage: true });
+  });
+
+  test(`INT-67 ${width} news digest: review banner, no labels, removal rebuilds the digest`, async ({ page }, info) => {
+    await setupUI(page, 'admin', newsDraft);
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
+    await page.goto(`${cms}/subtitles?video_id=${videoId}`);
+    await page.getByRole('button', { name: 'Tạo lại bản nháp AI', exact: true }).click();
+    const moments = momentsList(page);
+    await expect(page.getByText('Kiểm tra lại số liệu trước khi duyệt — AI có thể viết sai số, tên hoặc chiều tăng/giảm.')).toBeVisible();
+    await expect(moments.getByRole('listitem')).toHaveText([`00:04 ${newsLines[0]} Bỏ`, `01:00 ${newsLines[1]} Bỏ`]);
+    await expect(moments.getByRole('combobox')).toHaveCount(0);
+    await expect(page.getByTestId('summary-editor')).toHaveValue(newsDraft.summary);
+    await moments.getByRole('button', { name: 'Bỏ mốc 01:00', exact: true }).click();
+    await expect(moments.getByRole('button', { name: 'Bỏ mốc 00:04', exact: true })).toBeFocused();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.screenshot({ path: info.outputPath(`news-digest-${width}.png`), fullPage: true });
+    const approve = page.getByRole('button', { name: 'Duyệt nội dung', exact: true });
+    await expect(page.getByTestId('moments-unsaved')).toHaveText('Lưu bản nháp để xem tóm tắt dựng lại'); // the box still lists the removed line
+    await expect(approve).toBeDisabled();
+    const writes = summaryWrites(page);
+    await page.getByRole('button', { name: 'Lưu bản nháp', exact: true }).click();
+    await expect.poll(() => writes).toEqual([{ summary: newsDraft.summary, key_moments: [{ timestamp: 4 }] }]);
+    await expect(page.getByTestId('summary-editor')).toHaveValue(newsDraft.rebuilt![1]);
+    await approve.click();
+    await expect(page.getByText('Đã phê duyệt nội dung')).toBeVisible();
+    await expect(moments.getByRole('listitem')).toHaveText([`00:04 ${newsLines[0]} Bỏ`]);
+  });
+}
+
+test('INT-67 removing every moment is announced, and regenerate restores the AI moments', async ({ page }) => {
+  await setupUI(page, 'admin', footballDraft);
+  await page.goto(`${cms}/subtitles?video_id=${videoId}`);
+  const regenerate = page.getByRole('button', { name: 'Tạo lại bản nháp AI', exact: true });
+  await regenerate.click();
+  const rows = momentsList(page).getByRole('listitem');
+  await expect(rows).toHaveCount(3);
+  for (const at of ['41:05', '22:15', '10:40']) await page.getByRole('button', { name: `Bỏ mốc ${at}`, exact: true }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'Đã bỏ toàn bộ mốc — sẽ không có mốc nào được công khai.' })).toBeVisible();
+  await expect(page.locator('#key-moments-label')).toBeFocused();
+  await expect(page.getByRole('button', { name: 'Duyệt nội dung', exact: true })).toBeDisabled(); // the rebuilt summary would be empty
+  page.once('dialog', dialog => dialog.accept()); // "thay thế nội dung chưa lưu"
+  await regenerate.click();
+  await expect(rows).toHaveCount(3);
+  await expect(page.getByRole('button', { name: 'Hủy thay đổi', exact: true })).toBeDisabled();
+});
+
+test('INT-67 approve refused by the server (MOMENTS_UNCONFIRMED) shows the Vietnamese message', async ({ page }) => {
+  await setupUI(page, 'admin', footballDraft);
+  await page.goto(`${cms}/subtitles?video_id=${videoId}`);
+  await page.getByRole('button', { name: 'Tạo lại bản nháp AI', exact: true }).click();
+  for (const at of ['10:40', '22:15', '41:05']) await page.getByRole('button', { name: `Dùng gợi ý cho mốc ${at}`, exact: true }).click();
+  await page.getByRole('button', { name: 'Lưu bản nháp', exact: true }).click();
+  await expect(page.getByTestId('summary-editor')).toHaveValue(footballDraft.rebuilt![3]);
+  // e.g. another editor regenerated the draft in between: the server still refuses unconfirmed moments
+  await page.route('**/summary/approve', route => route.fulfill({ status: 422, json: { error: { code: 'MOMENTS_UNCONFIRMED', message: 'Confirm or remove every key moment before approving' } } }));
+  await page.getByRole('button', { name: 'Duyệt nội dung', exact: true }).click();
+  await expect(page.getByText('Còn mốc chưa xác nhận nhãn. Chọn nhãn hoặc bỏ mốc trước khi duyệt.')).toBeVisible();
+  await expect(page.getByText('ĐÃ DUYỆT', { exact: true })).toHaveCount(0);
 });
 
 test('T3.1 queue file validation, error log and retry', async ({ page }) => {

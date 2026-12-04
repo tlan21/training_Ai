@@ -14,7 +14,7 @@ const clips:components['schemas']['Clip'][]=[
 {id:'clp_ui3',video_id:'vid_ui3',title:'Âm nhạc và khoảnh khắc sân khấu',status:'published',start_time:0,end_time:8,average_score:88,thumbnail_url:'/stitch/interest_onboarding_mobile-5.jpg',playback_url:client+'/ui-fixture.mp4',created_at:'2026-10-12T01:00:00Z'},
 ];
 const videos:components['schemas']['VideoDetail'][]=Array.from({length:8},(_,i)=>({id:'vid_ui'+(i+1),title:i===0?'Kiến trúc Tương lai: Sự giao thoa giữa AI và Thiết kế bền vững':i===1?'Khám phá thiên nhiên 4K':i===2?'Sáng tạo âm nhạc cùng công nghệ':'Video khám phá '+(i+1),status:'processed',description:'Khám phá các khoảnh khắc nổi bật trong video.',thumbnail_url:'/stitch/interest_onboarding_desktop-'+i+'.jpg',duration_seconds:120+i*80,category:categories[i],created_at:'2026-10-14T01:00:00Z',clips:clips.filter(c=>c.video_id==='vid_ui'+(i+1))}));
-const analysis:components['schemas']['PublicAnalysis']={summary:'Video này khám phá cách các thuật toán AI đang cách mạng hóa kiến trúc bằng cách tối ưu hóa mức tiêu thụ năng lượng và đề xuất các vật liệu xây dựng sinh học mới.',hashtags:['AI','KienTruc'],key_moments:[{timestamp:24,text:'Vật liệu sinh học'},{timestamp:26,text:'Tương lai bền vững'}],timeline_scores:Array.from({length:120},(_,second)=>({second,score:second>=24&&second<26?94:second%13<4?65:20}))};
+const analysis:components['schemas']['PublicAnalysis']={summary:'Video này khám phá cách các thuật toán AI đang cách mạng hóa kiến trúc bằng cách tối ưu hóa mức tiêu thụ năng lượng và đề xuất các vật liệu xây dựng sinh học mới.',hashtags:['AI','KienTruc'],key_moments:[{timestamp:24,text:'Vật liệu sinh học',label:'',quote:''},{timestamp:26,text:'Tương lai bền vững',label:'',quote:''}],timeline_scores:Array.from({length:120},(_,second)=>({second,score:second>=24&&second<26?94:second%13<4?65:20}))};
 const subtitles:components['schemas']['Subtitles']={segments:[{segment_index:0,start_time:20,end_time:24,text:'Chào mừng các bạn đến với VidsAI.',confidence:.98},{segment_index:1,start_time:24,end_time:28,text:'Đây là khoảnh khắc quan trọng của video.',confidence:.62,warning:'low_confidence'}]};
 type Interaction=paths['/api/interactions']['post']['requestBody']['content']['application/json'];
 for (const width of [390, 1440]) for (const [mode, label] of [
@@ -210,6 +210,38 @@ for(const width of [390,1440])for(const mode of ['edited','cleared','legacy']as 
   const expected=mode==='legacy'?(analysis.hashtags??[]):(hashtags??[]);
   if(expected.length)await expect(page.locator('.summary-hashtags span')).toHaveText(expected.map(tag=>tag.startsWith('#')?tag:'#'+tag));
   else await expect(page.locator('.summary-hashtags')).toHaveCount(0);
+ });
+}
+// INT-67: genre digests, only data the backend can produce: moments not collapsed (> 30 s after the previous clip), each AI
+// suggestion from a keyword in its own quote and its minute from the "Phút N" in that quote. Public moments (PublicKeyMoment) are
+// editor-confirmed: minute only when the confirmed label is the AI suggestion; news lines have no label → "Mốc" + whole quote;
+// legacy text-only moments still parse a known label prefix.
+type Digest={data:components['schemas']['PublicAnalysis'],labels:string[],texts:string[]};
+const fb=(timestamp:number,label:string,suggested:string,minute:string,quote:string):components['schemas']['PublicKeyMoment']=>{const shown=label===suggested?minute:'';return {timestamp,label,quote,text:label+(shown?` (phút ${shown})`:'')+': '+quote,...(shown?{minute:shown}:{})};};
+const digests:Record<'match'|'news'|'legacy',Digest>={
+ match:{data:{...analysis,summary:'Trong 4 pha nổi bật đã xác nhận: 2 bàn thắng (phút 23, 1:35 trong video), 1 tình huống nguy hiểm, 1 tình huống nổi bật.',key_moments:[fb(10,'Bàn thắng','Bàn thắng','23','Phút 23 bóng đi vào lưới sau pha phối hợp đẹp mắt bên cánh trái rồi dứt điểm chéo góc…'),fb(45,'Tình huống nguy hiểm','Tình huống nguy hiểm','','Cú sút xa dội xà ngang'),fb(95,'Bàn thắng','Tình huống nguy hiểm','67','Phút 67, cú đánh đầu dội xà ngang'),fb(115,'Tình huống nổi bật','Thẻ vàng','88','Phút 88, thẻ vàng cho trung vệ')]},
+  labels:['Bàn thắng (phút 23)','Tình huống nguy hiểm','Bàn thắng','Tình huống nổi bật'],texts:['Bàn thắng (phút 23): Phút 23 bóng đi vào lưới sau pha phối hợp đẹp mắt bên cánh trái rồi dứt điểm chéo góc…','Tình huống nguy hiểm: Cú sút xa dội xà ngang','Bàn thắng: Phút 67, cú đánh đầu dội xà ngang','Tình huống nổi bật: Phút 88, thẻ vàng cho trung vệ']},
+ news:{data:{...analysis,summary:'Điểm tin:\n• Mưa lớn kéo dài tại nhiều tỉnh miền Trung.\n• Bộ Y tế: thêm 300 ca nhiễm mới trong ngày.',key_moments:[{timestamp:5,label:'',quote:'Mưa lớn kéo dài tại nhiều tỉnh miền Trung.',text:'Mưa lớn kéo dài tại nhiều tỉnh miền Trung.'},{timestamp:60,label:'',quote:'Bộ Y tế: thêm 300 ca nhiễm mới trong ngày.',text:'Bộ Y tế: thêm 300 ca nhiễm mới trong ngày.'}]},
+  labels:['Mốc','Mốc'],texts:['Mưa lớn kéo dài tại nhiều tỉnh miền Trung.','Bộ Y tế: thêm 300 ca nhiễm mới trong ngày.']},
+ legacy:{data:{...analysis,summary:'Trong 2 pha nổi bật đã xác nhận: 1 bàn thắng (phút 23), 1 tình huống nguy hiểm.',key_moments:[{timestamp:10,text:'Bàn thắng (phút 23): Bóng đi vào lưới',label:'',quote:''},{timestamp:45,text:'Tình huống nguy hiểm: Cú sút xa dội xà ngang',label:'',quote:''}]},
+  labels:['Bàn thắng (phút 23)','Tình huống nguy hiểm'],texts:['Bàn thắng (phút 23): Bóng đi vào lưới','Tình huống nguy hiểm: Cú sút xa dội xà ngang']},
+};
+for(const width of [390,1440])for(const genre of ['match','news','legacy']as const){
+ test(`INT-67 ${width} ${genre} digest renders lines and moment labels without overflow`,async({page})=>{
+  await setup(page);await page.setViewportSize({width,height:width===390?844:900});
+  const {data,labels,texts}=digests[genre];
+  await page.route('**/api/videos/vid_ui1/analysis',route=>route.fulfill({json:data}));
+  await page.goto(client+'/videos/vid_ui1');
+  const summary=page.locator('#ai-summary .summary-content');
+  await expect(summary).toHaveCSS('white-space','pre-line');
+  expect((await summary.innerText()).split('\n')).toEqual(data.summary!.split('\n'));
+  const buttons=page.locator('.moment-grid>button');
+  await expect(buttons).toHaveCount(texts.length);
+  if(width===390){await expect(page.locator('.moment-grid small .mobile-only')).toHaveText(labels);if(genre==='news')await expect(buttons.nth(1)).toContainText('Bộ Y tế: thêm 300 ca nhiễm mới trong ngày.');}
+  else for(const [i,t] of texts.entries())await expect(buttons.nth(i)).toContainText(t);
+  await expect(page.locator('.moment-grid')).not.toContainText(/Điểm Nhấn|Kết Luận/);
+  expect(await buttons.evaluateAll(els=>els.every(el=>el.scrollWidth<=el.clientWidth&&el.getBoundingClientRect().right<=window.innerWidth))).toBe(true);
+  await noOverflow(page);
  });
 }
 
