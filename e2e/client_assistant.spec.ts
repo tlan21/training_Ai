@@ -28,7 +28,7 @@ async function setup(page:Page,{quota=false,failWith=''}:{quota?:boolean;failWit
    if(quota)return route.fulfill({status:429,json:{error:{code:'HIGHLIGHT_QUOTA_EXCEEDED',message:'x'}}});
    const body=req.postDataJSON();
    current={id:'uhl_1',title:body.title,status:'awaiting_upload',progress:0,error_code:null,duration_seconds:null,highlight_seconds:null,playback_url:null,created_at:'2026-12-07T00:00:00Z',expires_at:'2026-12-14T00:00:00Z'};
-   return route.fulfill({status:201,json:{highlight:current,upload:{url:storageUrl,fields:{key:'vid_x.mp4',policy:'signed-policy'},expires_at:'2026-12-07T01:00:00Z'}}});
+   return route.fulfill({status:201,json:{highlight:current,upload:{url:storageUrl,fields:{key:'vid_x.mp4',policy:'signed-policy','Content-Type':'video/'},expires_at:'2026-12-07T01:00:00Z'}}});
   }
   if(p==='/api/users/me/highlights/uhl_1/start'){log.started++;current={...current!,status:'processing',progress:20};return route.fulfill({status:202,json:current});}
   if(p==='/api/users/me/highlights'&&req.method()==='GET'){
@@ -75,6 +75,7 @@ for(const width of [390,1440]){
   expect(log.upload[0].auth,'storage upload must not carry the API token').toBeUndefined();
   for(const part of ['name="key"','vid_x.mp4','name="policy"','name="Content-Type"','video/mp4','name="file"; filename="tran-chung-ket.mp4"'])expect(log.upload[0].body).toContain(part);
   expect(log.upload[0].body.indexOf('name="file"')).toBeGreaterThan(log.upload[0].body.indexOf('name="policy"'));
+  expect(log.upload[0].body.split('name="Content-Type"').length-1,'policy prefix field replaced by the real type').toBe(1);
   expect(log.started).toBe(1);
   const card=page.locator('.chat-log .highlight-card');
   await expect(card.locator('video')).toBeVisible({timeout:15_000});

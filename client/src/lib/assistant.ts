@@ -86,7 +86,8 @@ export async function uploadForHighlight(file: File, onProgress: (percent: numbe
     const title = (file.name.replace(/\.[^.]+$/, "").trim() || "Video của tôi").slice(0, 120);
     const { data } = await apiClient.post<CreateResponse>("/api/users/me/highlights", { title, file_size: file.size, content_type: file.type }, { signal });
     const form = new FormData();
-    for (const [key, value] of Object.entries(data.upload.fields)) form.append(key, value);
+    // The signed fields carry the policy prefix "video/" as Content-Type; send the file's real type once instead.
+    for (const [key, value] of Object.entries(data.upload.fields)) if (key.toLowerCase() !== "content-type") form.append(key, value);
     form.append("Content-Type", file.type);
     form.append("file", file);
     try {
