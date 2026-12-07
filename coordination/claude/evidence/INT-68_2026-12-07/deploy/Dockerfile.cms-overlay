@@ -1,0 +1,6 @@
+# INT-68 CMS overlay (INT-66 pattern): host vite build (tsc clean) on the dc-8aa6534 nginx image.
+FROM video-ai-cms:dc-8aa6534
+RUN rm -rf /usr/share/nginx/html/*
+COPY dist /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+LABEL org.opencontainers.image.revision="b405c01" overlay.base="video-ai-cms:dc-8aa6534"

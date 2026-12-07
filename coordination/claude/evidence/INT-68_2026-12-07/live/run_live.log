@@ -1,0 +1,9 @@
+
+Running 3 tests using 1 worker
+
+  ok 1 e2e\client_assistant_live.spec.ts:43:5 › INT-68 live: upload in the assistant → private highlight plays (1.9m)
+  ok 2 e2e\client_assistant_live.spec.ts:74:5 › INT-68 live: private to the owner — other user 404, not in public lists or search (66ms)
+  ok 3 e2e\client_assistant_live.spec.ts:86:5 › INT-68 live: owner deletes → gone (997ms)
+
+  3 passed (1.9m)
+exit=0

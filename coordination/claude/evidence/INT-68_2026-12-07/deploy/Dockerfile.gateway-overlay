@@ -1,0 +1,4 @@
+# INT-68 gateway overlay (same pattern as INT-66): host-built linux binary on the INT-64 base image.
+FROM video-ai-gateway:int64-9c20edf
+COPY gateway /usr/local/bin/gateway
+LABEL org.opencontainers.image.revision="b405c01" overlay.base="video-ai-gateway:int64-9c20edf" overlay.binaries="gateway"

@@ -1,0 +1,4 @@
+    TimeoutError: page.waitForResponse: Timeout 600000ms exceeded while waiting for event "response"
+    TimeoutError: page.waitForResponse: Timeout 600000ms exceeded while waiting for event "response"
+    test-results\client_assistant_live-INT--122f5-t-→-private-highlight-plays\test-failed-1.png
+  1 failed

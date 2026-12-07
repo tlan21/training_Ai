@@ -1,0 +1,6 @@
+# INT-68 client overlay (INT-66 pattern): lockfile unchanged since 843a56e; rebuild .next in Linux with lint + build + tsc.
+FROM video-ai-client:int11-843a56e
+COPY . /src/
+ENV NEXT_PUBLIC_API_BASE= GATEWAY_INTERNAL_URL=http://gateway:8000
+RUN rm -rf .next && npm run lint && npm run build && node node_modules/typescript/bin/tsc --noEmit
+LABEL org.opencontainers.image.revision="6863fe4" overlay.base="video-ai-client:int11-843a56e"

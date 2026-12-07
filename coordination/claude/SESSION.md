@@ -3,6 +3,11 @@
 Cập nhật + commit sau mỗi bước (`chore(claude-progress): ...`). Phiên mới đọc file này trước TASKS.md.
 
 ## Phiên đang chạy
+- **2026-12-07 ~16:40 (stack bật, triển khai + live):** user "bật docker và build kiểm tra". Migration 011 lên DB; real-PG/Mongo PASS;
+  deploy gateway/cms `int68-b405c01` + client `int68-6863fe4` (fix Content-Type trùng, phát hiện khi live). INT-68 DONE (live 3/3),
+  INT-66 DONE (live 4/4). INT-67 BLOCKED chờ user cho phép tạo lại bản nháp video có sẵn + duyệt 1 video. Không task nào IN_PROGRESS.
+  Chờ user: (1) highlight ngắn khi model đề xuất ít (video thử 7 s) — có cần đệm/mở rộng theo timeline score; (2) Next.js 16.4.3 báo lỗ hổng
+  (build dưới agent dừng đòi `next upgrade --agent=security`, không chạy). C: ~1,9 GB, D: ~3 GB trống.
 - **2026-12-07 (INT-68 IN_PROGRESS — code + fixture xong, chờ stack để kiểm live):** Trợ lý AI phía Client (tìm video bằng câu tiếng Việt +
   highlight cá nhân từ video user tải lên). Backend/API 0.18.0 `908d3e0`, Client `3ec3670`. Go vet/test toàn bộ PASS; Client tsc/lint/build
   (artifact đủ; lệnh build thoát 1 do bước kiểm bảo mật Next.js sau build đòi `next upgrade` — KHÔNG chạy, chờ user); fixture assistant 5/5,

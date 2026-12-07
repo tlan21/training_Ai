@@ -3,12 +3,13 @@
 services:
   # INT-59 (3c3b33b, API 0.11.1): overlay images on int11-843a56e / int11-6288d60 (gateway binary + CMS dist built on host; C: nearly full).
   # INT-64 gateway+cms+client int64-9c20edf (category auto-apply, CMS bell seen, feed player; rollback = int63-193bcfe / int62-e8a2498). INT-63 gateway+cms int63-193bcfe (app-scoped refresh cookie; rollback = int62-e8a2498 / api012-f6bc07f). INT-62 gateway+client int62-e8a2498 (Kafka clip.published notifications; rollback = int61-017d1c6 / int61-07c0002). INT-61 gateway int61-017d1c6 (API 0.13.0, overlay of api012-f6bc07f; rollback = api012-f6bc07f), client int61-07c0002 (rebuilt .next on int11-843a56e; rollback = int11-843a56e). API 0.12.0 (f6bc07f): overlays of int59-3c3b33b (gateway binary + CMS dist; SystemHealth.ai_models). Rollback = int59-3c3b33b.
-  # INT-66 gateway+cms+client int66-ed491ac (API 0.16.0 specific error codes + friendly Vietnamese UI errors; overlays of
+  # INT-68 gateway+cms+client int68-b405c01 (API 0.18.0 personal highlights + INT-67 genre summaries + INT-66; same overlay bases;
+  # rollback = int66-ed491ac). INT-66 gateway+cms+client int66-ed491ac (API 0.16.0 specific error codes + friendly Vietnamese UI errors; overlays of
   # int64-9c20edf / dc-8aa6534 / int11-843a56e; rollback = int64-9c20edf / dc-8aa6534 / int65-220b5b5).
   gateway:
-    image: video-ai-gateway:int66-ed491ac
+    image: video-ai-gateway:int68-b405c01
   cms:
-    image: video-ai-cms:int66-ed491ac
+    image: video-ai-cms:int68-b405c01
   client:
     # INT-65 client int65-220b5b5 (Stitch parity fixes + feed rail tile removed; .next rebuilt on int11-843a56e; rollback = feedui-94e6fcf).
-    image: video-ai-client:int66-ed491ac
+    image: video-ai-client:int68-6863fe4

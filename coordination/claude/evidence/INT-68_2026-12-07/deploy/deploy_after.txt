@@ -1,0 +1,4 @@
+gateway image=video-ai-gateway:int68-b405c01 env=56e23179db570721 status=healthy
+cms image=video-ai-cms:int68-b405c01 env=b3f8fe29fb2cde11 status=healthy
+client image=video-ai-client:int68-b405c01 env=b69b9cb1a53651da status=healthy
+client image=video-ai-client:int68-6863fe4 env=b69b9cb1a53651da status=healthy

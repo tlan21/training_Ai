@@ -1,0 +1,61 @@
+[
+  {
+    "step": "setup",
+    "at": "2026-12-07T09:22:12.321Z",
+    "detail": {
+      "users": [
+        "CLAUDE-QA-int68a-1796635327",
+        "CLAUDE-QA-int68b-1796635327"
+      ]
+    }
+  },
+  {
+    "step": "direct upload",
+    "at": "2026-12-07T09:22:26.785Z",
+    "detail": {
+      "status": 204,
+      "cors": "http://localhost:3000",
+      "ms": 13446
+    }
+  },
+  {
+    "step": "highlight finished",
+    "at": "2026-12-07T09:24:05.438Z",
+    "detail": {
+      "created_at": "2026-12-07T09:22:13Z",
+      "duration_seconds": 300,
+      "error_code": null,
+      "expires_at": "2026-12-14T09:22:13Z",
+      "highlight_seconds": 7,
+      "id": "uhl_ca296db121421ebd98f505ae",
+      "playback_url": "(signed url)",
+      "progress": 100,
+      "status": "ready",
+      "title": "CLAUDE-QA-vleague-5phut",
+      "ms": 112099
+    }
+  },
+  {
+    "step": "browser playback",
+    "at": "2026-12-07T09:24:05.469Z",
+    "detail": {
+      "duration_seconds": 7
+    }
+  },
+  {
+    "step": "privacy",
+    "at": "2026-12-07T09:24:05.787Z",
+    "detail": {
+      "other_user_get": 404,
+      "search_hits": 0,
+      "newest_titles_with_prefix": 0
+    }
+  },
+  {
+    "step": "deleted",
+    "at": "2026-12-07T09:24:06.745Z",
+    "detail": {
+      "highlight": "uhl_ca296db121421ebd98f505ae"
+    }
+  }
+]
