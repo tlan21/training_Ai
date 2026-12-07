@@ -3,6 +3,8 @@
 Cập nhật + commit sau mỗi bước (`chore(claude-progress): ...`). Phiên mới đọc file này trước TASKS.md.
 
 ## Phiên đang chạy
+- **2026-12-07 ~16:50 (INT-69 IN_PROGRESS):** user "1 không 2 duyệt 3 tạo task riêng" → INT-67 DEFERRED, INT-69 code + deploy gateway
+  `int69-efb1afb`, INT-70 TODO. Live INT-69 tạm dừng: C: ~310 MB (pagefile 18,8 GB). Stack đang chạy.
 - **2026-12-07 ~16:40 (stack bật, triển khai + live):** user "bật docker và build kiểm tra". Migration 011 lên DB; real-PG/Mongo PASS;
   deploy gateway/cms `int68-b405c01` + client `int68-6863fe4` (fix Content-Type trùng, phát hiện khi live). INT-68 DONE (live 3/3),
   INT-66 DONE (live 4/4). INT-67 BLOCKED chờ user cho phép tạo lại bản nháp video có sẵn + duyệt 1 video. Không task nào IN_PROGRESS.

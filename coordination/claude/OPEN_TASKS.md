@@ -236,7 +236,7 @@ Acceptance:
 | Trường | Giá trị |
 |---|---|
 | Owner | CLAUDE |
-| Status | IN_PROGRESS (2026-12-07) |
+| Status | IN_PROGRESS (2026-12-07) — code `efb1afb` (FillHighlight + bảng test + test luồng 7 s → 60–70 s; Go vet/test toàn bộ PASS; types 0.18.1), triển khai gateway `int69-efb1afb` (env hash không đổi, `/openapi.json` 0.18.1). **Còn:** live lại video V.League — tạm dừng vì C: chỉ còn ~310 MB (pagefile.sys phình 18,8 GB khi AI xử lý; chạy thêm có thể làm đầy C:). |
 | Yêu cầu user | Sau live INT-68 (video V.League 5 phút → model chỉ đề xuất 1 đoạn 7 s → highlight 7 s), Claude đề xuất "tự lấp thêm các giây có điểm cao nhất cho tới khoảng 60 giây (không cần train lại)" → user "2 duyệt". |
 | Thiết kế | Sau khi chọn đoạn AI (≤180 s): nếu có ≥ 1 đề xuất AI và tổng < 60 s → thêm cửa sổ 10 s quanh các giây điểm cao nhất (timeline_scores > 0) chưa nằm trong đoạn đã chọn, gộp chồng lấn, tới khi ≥ 60 s hoặc hết giây. Không có đề xuất AI → vẫn `NO_AI_HIGHLIGHTS` (không bịa). Không đổi model/ngưỡng; CMS không đổi. |
 | Contract | OpenAPI 0.18.1: chỉ ghi rõ hành vi trong mô tả (không đổi field/path/status). |
