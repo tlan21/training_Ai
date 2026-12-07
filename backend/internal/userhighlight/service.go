@@ -48,6 +48,7 @@ func (s *Service) Compile(ctx context.Context, videoID string) error {
 		return errors.Join(err, s.Highlights.SetError(ctx, h.ID, "PROCESSING_FAILED"))
 	}
 	segments := domain.HighlightSegments(analysis.AIClips, video.DurationSeconds, domain.UserHighlightMaxSeconds)
+	segments = domain.FillHighlight(segments, analysis.TimelineScores, video.DurationSeconds, domain.UserHighlightMinSeconds, domain.UserHighlightFillWindow)
 	if !domain.ValidSourceSegments(segments, video.DurationSeconds) {
 		return s.Highlights.SetError(ctx, h.ID, "NO_AI_HIGHLIGHTS")
 	}

@@ -1,11 +1,14 @@
 openapi: 3.0.3
 info:
   title: Video AI Platform — Public + CMS API
-  version: 0.18.0
+  version: 0.18.1
   description: >
     Contract-first (master plan §2). Nguồn sự thật cho gateway Go (oapi-codegen)
     và FE types (openapi-typescript). Điểm highlight thang 0–100; similarity/score 0–1.
     Error envelope { "error": { "code", "message" } }. Thời gian ISO8601 UTC.
+    0.18.1 (INT-69): chỉ đổi hành vi, không đổi field/path/status — highlight cá nhân ngắn hơn 60 s (có ≥ 1 đoạn AI) được lấp thêm
+    cửa sổ 10 s quanh các giây điểm cao nhất (timeline score > 0) chưa có, tới khi ≥ 60 s (video ngắn hơn thì tối đa cả video); không có đoạn AI
+    nào vẫn NO_AI_HIGHLIGHTS.
     0.18.0 (INT-68): highlight cá nhân từ video user tải lên trong Trợ lý (Client). Chỉ THÊM: /api/users/me/highlights*.
     Video được tải thẳng từ trình duyệt lên object storage bằng form POST đã ký (không qua gateway); video riêng tư
     (visibility private) chạy pipeline thường nhưng bỏ chỉ mục tìm kiếm hình ảnh, ASR, tóm tắt và gợi ý danh mục, không bao giờ
@@ -1544,7 +1547,7 @@ components:
           nullable: true
           description: VIDEO_UNSUPPORTED | VIDEO_TOO_LONG | NO_AI_HIGHLIGHTS | CLIP_FAILED | PROCESSING_FAILED
         duration_seconds: { type: number, format: float, nullable: true, description: Thời lượng video gốc sau khi đọc được }
-        highlight_seconds: { type: number, format: float, nullable: true, description: Thời lượng highlight khi ready (≤180) }
+        highlight_seconds: { type: number, format: float, nullable: true, description: "Thời lượng highlight khi ready: thường 60–180 s (0.18.1 lấp thêm khi đoạn AI ngắn), ngắn hơn khi video ngắn" }
         playback_url: { type: string, nullable: true, description: URL đã ký 1 giờ (chỉ khi ready) }
         created_at: { type: string, format: date-time }
         expires_at: { type: string, format: date-time, description: Tự xóa video + highlight sau thời điểm này }

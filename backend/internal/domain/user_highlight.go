@@ -29,6 +29,8 @@ const (
 	UserHighlightMaxBytes         int64 = 500 << 20
 	UserHighlightMaxSourceSeconds       = 1800.0
 	UserHighlightMaxSeconds             = 180.0
+	UserHighlightMinSeconds             = 60.0 // INT-69: top up short highlights to about this length
+	UserHighlightFillWindow             = 10.0 // seconds added around each best-scored second
 	UserHighlightDailyQuota             = 3
 	UserHighlightQueueLimit             = 5 // started but unfinished private jobs across all users
 	UserHighlightRetention              = 7 * 24 * time.Hour
@@ -109,4 +111,42 @@ func HighlightSegments(proposals []AIClip, duration, maxSeconds float64) []ClipS
 		picked = append(picked, AIClip{StartTime: start, EndTime: end, AverageScore: p.AverageScore})
 	}
 	return CompilationSegments(picked, duration)
+}
+
+// FillHighlight (INT-69) tops up a short compilation to minSeconds with windows centred on the best-scored seconds
+// (score > 0) not yet covered, in score order. Nothing is added when there is no AI segment to start from, so a video
+// without AI highlights still reports NO_AI_HIGHLIGHTS instead of an invented one.
+func FillHighlight(segments []ClipSourceSegment, scores []SecondScore, duration, minSeconds, window float64) []ClipSourceSegment {
+	total := func(s []ClipSourceSegment) (t float64) {
+		for _, r := range s {
+			t += r.EndTime - r.StartTime
+		}
+		return t
+	}
+	if len(segments) == 0 || total(segments) >= minSeconds {
+		return segments
+	}
+	ranked := append([]SecondScore(nil), scores...)
+	sort.SliceStable(ranked, func(i, j int) bool { return ranked[i].Score > ranked[j].Score })
+	clips := make([]AIClip, 0, len(segments)+len(ranked))
+	for _, r := range segments {
+		clips = append(clips, AIClip{StartTime: r.StartTime, EndTime: r.EndTime})
+	}
+	out := segments
+	for _, s := range ranked {
+		if s.Score <= 0 || total(out) >= minSeconds {
+			break
+		}
+		mid := float64(s.Second) + 0.5
+		covered := false
+		for _, r := range out {
+			covered = covered || (mid >= r.StartTime && mid < r.EndTime)
+		}
+		if covered {
+			continue
+		}
+		clips = append(clips, AIClip{StartTime: mid - window/2, EndTime: mid + window/2})
+		out = CompilationSegments(clips, duration)
+	}
+	return out
 }

@@ -237,3 +237,31 @@ func TestUserHighlightCompileWithoutSegmentsAndSweep(t *testing.T) {
 		t.Fatalf("expired highlight not purged: err=%v objs=%v", err, rig.storage.Objs)
 	}
 }
+
+// INT-69: a single 7 s AI moment is topped up to >= 60 s from the per-second scores.
+func TestUserHighlightCompileFillsShortHighlight(t *testing.T) {
+	ctx := context.Background()
+	rig := newHighlightRig()
+	_ = rig.videos.Create(ctx, &domain.Video{ID: "vid_short", Title: "short", RawFilePath: "raw-videos/vid_short.mp4", Status: domain.VideoProcessed, Visibility: domain.VisibilityPrivate, DurationSeconds: 300})
+	_ = rig.svc.Highlights.Create(ctx, &domain.UserHighlight{ID: "uhl_short", UserID: "usr_a", VideoID: "vid_short", CreatedAt: time.Now(), ExpiresAt: time.Now().Add(time.Hour)})
+	scores := make([]domain.SecondScore, 300)
+	for i := range scores {
+		scores[i] = domain.SecondScore{Second: i, Score: float64(i % 37)}
+	}
+	_ = rig.svc.Analyses.Put(ctx, "vid_short", scores, []domain.AIClip{{StartTime: 174, EndTime: 181, AverageScore: 57}}, nil, nil)
+	if err := rig.svc.Compile(ctx, "vid_short"); err != nil {
+		t.Fatal(err)
+	}
+	vid := "vid_short"
+	clips, _ := rig.clips.List(ctx, &vid, nil)
+	if len(clips) != 1 || clips[0].EndTime < 60 || clips[0].EndTime > 70 || !domain.ValidSourceSegments(clips[0].SourceSegments, 300) {
+		t.Fatalf("short highlight not topped up: %+v", clips)
+	}
+	kept := false
+	for _, s := range clips[0].SourceSegments {
+		kept = kept || (s.StartTime <= 174 && s.EndTime >= 181)
+	}
+	if !kept {
+		t.Fatalf("AI moment lost: %v", clips[0].SourceSegments)
+	}
+}

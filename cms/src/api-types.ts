@@ -3121,7 +3121,7 @@ export interface components {
             duration_seconds: number | null;
             /**
              * Format: float
-             * @description Thời lượng highlight khi ready (≤180)
+             * @description Thời lượng highlight khi ready: thường 60–180 s (0.18.1 lấp thêm khi đoạn AI ngắn), ngắn hơn khi video ngắn
              */
             highlight_seconds: number | null;
             /** @description URL đã ký 1 giờ (chỉ khi ready) */
