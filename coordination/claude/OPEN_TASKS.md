@@ -204,7 +204,7 @@ Ngoài phạm vi: log chẩn đoán dành cho admin (chi tiết lỗi job xử l
 | Trường | Giá trị |
 |---|---|
 | Owner | CLAUDE |
-| Status | BLOCKED (2026-12-07, chờ user duyệt phạm vi live) — code xong `afb3fd0` + `202b9a3` (VERIFIED-NOW: Go vet/test/build, CMS fixture 91/91, Client fixture 110/110; review cuối không còn HIGH). Real-Mongo PASS + đã triển khai (gateway/cms `int68-b405c01`, client `int68-6863fe4`) 2026-12-07. **Còn:** kiểm live = tạo lại bản nháp cho video có sẵn + duyệt 1 video ra công khai (đổi dữ liệu thật) — chờ user cho phép — `coordination/claude/evidence/INT-67_2026-12-04/README.md` |
+| Status | DEFERRED (2026-12-07) — user "1 không": không kiểm live trên dữ liệu thật (không tạo lại bản nháp video có sẵn, không duyệt ra công khai); mở lại khi user yêu cầu. Trước đó: BLOCKED chờ user duyệt phạm vi live — code xong `afb3fd0` + `202b9a3` (VERIFIED-NOW: Go vet/test/build, CMS fixture 91/91, Client fixture 110/110; review cuối không còn HIGH). Real-Mongo PASS + đã triển khai (gateway/cms `int68-b405c01`, client `int68-6863fe4`) 2026-12-07. **Còn:** kiểm live = tạo lại bản nháp cho video có sẵn + duyệt 1 video ra công khai (đổi dữ liệu thật) — chờ user cho phép — `coordination/claude/evidence/INT-67_2026-12-04/README.md` |
 | Yêu cầu user | "tóm tắt ngắn chỉ cần ghi nội dung ví dụ như với nội dung highlight cần tổng hợp tình huống nguy hiểm, bàn thắng phút bao nhiêu, với tin tức thì điểm qua tin chính" → user duyệt đề xuất: hướng 1 (mốc sự kiện từ highlight + lời bình, không train) cho bóng đá/thể thao + hướng 2 (điểm tin: MiniGPT tóm từng mẩu tin) cho tin tức. |
 | Quyết định user 2026-12-04 (sau 2 vòng review: bắt từ khóa trên ASR vẫn gắn nhãn sai) | **Bóng đá: AI gợi ý nhãn, admin xác nhận** — mỗi mốc có nhãn gợi ý (chưa xác nhận); CMS cho chọn nhãn đúng/bỏ mốc; duyệt bị chặn nếu còn mốc chưa xác nhận; câu tổng kết do server dựng lại từ mốc đã xác nhận (không đếm mốc đã bỏ). **Tin tức: giữ điểm tin MiniGPT + bộ lọc số/chiều tăng giảm**, CMS cảnh báo "Kiểm tra lại số liệu trước khi duyệt" và cho bỏ từng dòng; câu điểm tin dựng lại từ dòng còn lại. |
 | Hiện trạng | MiniGPT `8a62e953` chỉ sinh 1 đoạn sapo; `key_moments` có trong schema nhưng không nơi nào ghi; 8/8 video tóm tắt trống vì cổng chất lượng transcript (ASR bóng đá CER ~73%). Không có model nhận dạng sự kiện; highlight model chỉ chấm điểm theo giây. |
@@ -230,6 +230,28 @@ Acceptance:
 1. Backend: route user + migration + lọc riêng tư ở mọi chỗ liệt kê; test Go (domain: chọn đoạn ≤180 s, suy trạng thái, quota; handler: quota/hàng chờ/sở hữu — user khác 404; leak: video private không ra list/search/CMS); Go vet/test/build; real-PG test cho migration + query lọc.
 2. Client: trang Trợ lý (chat) — tìm video theo câu; đính kèm video → tiến độ tải → trạng thái xử lý → phát + tải highlight; trang "Highlight của tôi" (xem/xóa). Thông báo lỗi theo mã (INT-66). tsc/lint/build + fixture; 390 + 1440.
 3. Live: stack thật, 1 video bóng đá tải lên → highlight MP4 phát được; user khác không thấy; video không xuất hiện ở feed/search/CMS; xóa → MinIO + DB sạch. Manifest trước/sau.
+
+### INT-69 — Highlight cá nhân quá ngắn: lấp thêm theo điểm từng giây (user 2026-12-07)
+
+| Trường | Giá trị |
+|---|---|
+| Owner | CLAUDE |
+| Status | IN_PROGRESS (2026-12-07) |
+| Yêu cầu user | Sau live INT-68 (video V.League 5 phút → model chỉ đề xuất 1 đoạn 7 s → highlight 7 s), Claude đề xuất "tự lấp thêm các giây có điểm cao nhất cho tới khoảng 60 giây (không cần train lại)" → user "2 duyệt". |
+| Thiết kế | Sau khi chọn đoạn AI (≤180 s): nếu có ≥ 1 đề xuất AI và tổng < 60 s → thêm cửa sổ 10 s quanh các giây điểm cao nhất (timeline_scores > 0) chưa nằm trong đoạn đã chọn, gộp chồng lấn, tới khi ≥ 60 s hoặc hết giây. Không có đề xuất AI → vẫn `NO_AI_HIGHLIGHTS` (không bịa). Không đổi model/ngưỡng; CMS không đổi. |
+| Contract | OpenAPI 0.18.1: chỉ ghi rõ hành vi trong mô tả (không đổi field/path/status). |
+
+Acceptance: hàm thuần + bảng test (đủ 60 s thì giữ nguyên; lấp đúng thứ tự điểm; không trùng giây đã có; kẹp [0, duration]; video ngắn hơn 60 s; không đề xuất → không lấp); Go vet/test; triển khai gateway; live lại video V.League → highlight ≥ 60 s phát được; dọn dữ liệu QA + preservation.
+
+### INT-70 — Nâng cấp Next.js (Client) theo cảnh báo lỗ hổng bảo mật (user 2026-12-07)
+
+| Trường | Giá trị |
+|---|---|
+| Owner | CLAUDE |
+| Status | TODO |
+| Yêu cầu user | "3 tạo task riêng" — `next build` (Next 16.4.3) dưới agent dừng với SecurityFatalError: "Your version of Next.js is affected by a known security vulnerability", gợi ý `next upgrade --agent=security`. |
+
+Acceptance: xác định advisory cụ thể + bản vá nhỏ nhất (npm advisory/Next changelog); nâng `next` (+ `eslint-config-next` nếu cần) trên nhánh/worktree riêng; lockfile mới → image Client build lại từ `client/Dockerfile` (không overlay được vì đổi node_modules; kiểm dung lượng C: trước); Client tsc/lint/build + fixture (assistant 5 + cũ 110) + live smoke; không đổi hành vi.
 
 ## Các gate riêng / việc phụ thuộc
 
