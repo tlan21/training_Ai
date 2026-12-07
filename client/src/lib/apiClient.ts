@@ -105,6 +105,12 @@ const codeMessages: Record<string, string> = {
     AI_UNAVAILABLE: "Tính năng AI tạm thời chưa sẵn sàng. Vui lòng thử lại sau.",
     SERVICE_UNAVAILABLE: "Hệ thống đang bận. Vui lòng thử lại sau ít phút.",
     STORAGE_UNAVAILABLE: "Không tải được video lúc này. Vui lòng thử lại sau.",
+    VIDEO_UNSUPPORTED: "Hãy chọn một tệp video (MP4, MOV, WebM…).",
+    HIGHLIGHT_NOT_FOUND: "Không tìm thấy highlight này. Có thể nó đã bị xóa hoặc hết hạn.",
+    HIGHLIGHT_PROCESSING: "Video đang được xử lý, chờ xong rồi mới xóa được.",
+    HIGHLIGHT_QUOTA_EXCEEDED: "Bạn đã tạo 3 highlight trong 24 giờ qua. Hãy thử lại sau.",
+    HIGHLIGHT_QUEUE_FULL: "Hệ thống đang xử lý nhiều video. Vui lòng thử lại sau ít phút.",
+    UPLOAD_MISSING: "Video chưa được tải lên xong. Vui lòng thử lại.",
 };
 const statusMessages: Record<number, string> = {
     400: codeMessages.VALIDATION_ERROR,
