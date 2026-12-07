@@ -3,6 +3,11 @@
 Cập nhật + commit sau mỗi bước (`chore(claude-progress): ...`). Phiên mới đọc file này trước TASKS.md.
 
 ## Phiên đang chạy
+- **2026-12-07 (INT-68 IN_PROGRESS — code + fixture xong, chờ stack để kiểm live):** Trợ lý AI phía Client (tìm video bằng câu tiếng Việt +
+  highlight cá nhân từ video user tải lên). Backend/API 0.18.0 `908d3e0`, Client `3ec3670`. Go vet/test toàn bộ PASS; Client tsc/lint/build
+  (artifact đủ; lệnh build thoát 1 do bước kiểm bảo mật Next.js sau build đòi `next upgrade` — KHÔNG chạy, chờ user); fixture assistant 5/5,
+  fixture cũ 110 passed/20 skipped. Còn: real-PG test, áp migration 011 lên DB đang có, build + triển khai gateway/client, kiểm CORS MinIO
+  cho form POST, E2E live 1 video bóng đá. Bằng chứng `evidence/INT-68_2026-12-07/README.md`. INT-66/67 BLOCKED chờ stack; AI-33 BLOCKED chờ nhãn.
 - **2026-12-04 (AI-33 pha 1 trên Kaggle):** Mr.HiSum đủ 1.000 (566 tin tức + 434 bóng đá; bóng đá hết ứng viên → tin tức bù đúng luật).
   Dataset private `traininghighlight/mrhisum-features-1000` (train 900 / val 100). Kernel `traininghighlight/ai-core-fusion-r10-pretrain`
   v1 đẩy 2026-12-04 (user chọn đẩy thẳng, smoke CPU local bị Claude Code dừng vì RAM thấp). Xong → tải NGAY
