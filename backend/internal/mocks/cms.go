@@ -12,7 +12,7 @@ func (r *VideoRepoMem) ListCMS(_ context.Context, f domain.CMSVideoFilter) ([]do
 	defer r.mu.Unlock()
 	all := []domain.Video{}
 	for _, v := range r.M {
-		if f.Status != nil && string(v.Status) != *f.Status {
+		if f.Status != nil && string(v.Status) != *f.Status || v.Visibility == domain.VisibilityPrivate {
 			continue
 		}
 		if !f.IncludeDeleted && v.Status == domain.VideoDeleted && (f.Status == nil || *f.Status != "deleted") {

@@ -48,7 +48,7 @@ func (r *VideoRepoMem) GetProcessed(_ context.Context, id string) (*domain.Video
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	v, ok := r.M[id]
-	if !ok || v.Status != domain.VideoProcessed {
+	if !ok || v.Status != domain.VideoProcessed || v.Visibility == domain.VisibilityPrivate {
 		return nil, domain.ErrVideoNotFound
 	}
 	cp := *v
@@ -59,7 +59,7 @@ func (r *VideoRepoMem) List(_ context.Context, status *string, page, size int) (
 	defer r.mu.Unlock()
 	var all []domain.Video
 	for _, v := range r.M {
-		if status != nil && string(v.Status) != *status {
+		if status != nil && string(v.Status) != *status || v.Visibility == domain.VisibilityPrivate {
 			continue
 		}
 		all = append(all, *v)

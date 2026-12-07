@@ -1082,6 +1082,192 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/users/me/highlights": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Highlight cá nhân của tôi (mới nhất trước, tối đa 50, chưa xóa) */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description list */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            items: components["schemas"]["UserHighlight"][];
+                        };
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+            };
+        };
+        put?: never;
+        /**
+         * Giữ chỗ 1 video riêng + form tải lên đã ký (trình duyệt POST thẳng file lên upload.url)
+         * @description Gửi multipart/form-data tới upload.url gồm mọi cặp upload.fields, trường Content-Type = content_type đã khai, rồi trường file cuối cùng. Kho lưu trữ từ chối file lớn hơn file_size đã khai hoặc không phải video/*. Xong gọi POST /api/users/me/highlights/{highlight_id}/start. Tính vào hạn mức 3 lần/24 h ngay cả khi không tải lên.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UserHighlightCreate"];
+                };
+            };
+            responses: {
+                /** @description Đã giữ chỗ */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            highlight: components["schemas"]["UserHighlight"];
+                            upload: components["schemas"]["UserHighlightUpload"];
+                        };
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                413: components["responses"]["PayloadTooLarge"];
+                422: components["responses"]["ValidationError"];
+                429: components["responses"]["TooManyRequests"];
+                503: components["responses"]["ServiceUnavailable"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/users/me/highlights/{highlight_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                highlight_id: components["parameters"]["HighlightId"];
+            };
+            cookie?: never;
+        };
+        /** Trạng thái 1 highlight (Client poll khi processing/compiling); của user khác → 404 */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    highlight_id: components["parameters"]["HighlightId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description highlight */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["UserHighlight"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                404: components["responses"]["NotFound"];
+            };
+        };
+        put?: never;
+        post?: never;
+        /** Xóa video đã tải + highlight + mọi file dẫn xuất (đang xử lý → 409 HIGHLIGHT_PROCESSING) */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    highlight_id: components["parameters"]["HighlightId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Đã xóa */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                401: components["responses"]["Unauthorized"];
+                404: components["responses"]["NotFound"];
+                409: components["responses"]["Conflict"];
+                503: components["responses"]["ServiceUnavailable"];
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/users/me/highlights/{highlight_id}/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                highlight_id: components["parameters"]["HighlightId"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Đã tải xong → đưa video vào hàng xử lý (gọi lại khi đã bắt đầu trả trạng thái hiện tại) */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    highlight_id: components["parameters"]["HighlightId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Đã nhận */
+                202: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["UserHighlight"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                404: components["responses"]["NotFound"];
+                409: components["responses"]["Conflict"];
+                413: components["responses"]["PayloadTooLarge"];
+                429: components["responses"]["TooManyRequests"];
+                503: components["responses"]["ServiceUnavailable"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/feed": {
         parameters: {
             query?: never;
@@ -2896,6 +3082,58 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        UserHighlightCreate: {
+            /** @description Bỏ khoảng trắng đầu/cuối */
+            title: string;
+            /**
+             * Format: int64
+             * @description Số byte của file sẽ tải lên
+             */
+            file_size: number;
+            /** @example video/mp4 */
+            content_type: string;
+        };
+        UserHighlightUpload: {
+            /** @description Địa chỉ form POST của object storage */
+            url: string;
+            /** @description Gửi nguyên các trường này (chính sách đã ký) trước trường file */
+            fields: {
+                [key: string]: string;
+            };
+            /** Format: date-time */
+            expires_at: string;
+        };
+        UserHighlight: {
+            id: string;
+            title: string;
+            /**
+             * @description awaiting_upload = chưa gọi start; processing = AI đang phân tích video; compiling = đang ghép các đoạn; ready = phát/tải được qua playback_url; failed = xem error_code.
+             * @enum {string}
+             */
+            status: "awaiting_upload" | "processing" | "compiling" | "ready" | "failed";
+            progress: number;
+            /** @description VIDEO_UNSUPPORTED | VIDEO_TOO_LONG | NO_AI_HIGHLIGHTS | CLIP_FAILED | PROCESSING_FAILED */
+            error_code: string | null;
+            /**
+             * Format: float
+             * @description Thời lượng video gốc sau khi đọc được
+             */
+            duration_seconds: number | null;
+            /**
+             * Format: float
+             * @description Thời lượng highlight khi ready (≤180)
+             */
+            highlight_seconds: number | null;
+            /** @description URL đã ký 1 giờ (chỉ khi ready) */
+            playback_url: string | null;
+            /** Format: date-time */
+            created_at: string;
+            /**
+             * Format: date-time
+             * @description Tự xóa video + highlight sau thời điểm này
+             */
+            expires_at: string;
+        };
         Error: {
             error: {
                 /**
@@ -2933,7 +3171,13 @@ export interface components {
                  *     - LIST_NAME_TAKEN, LIST_LIMIT, LIST_FULL (409): saved list name exists / too many lists / list full
                  *     - SUMMARY_CHANGED (409): summary draft changed between the approve check and the approve write (0.17.0)
                  *     - CONFLICT (409): generic state conflict (fallback)
-                 *     - PAYLOAD_TOO_LARGE (413): upload larger than 2 GB
+                 *     - PAYLOAD_TOO_LARGE (413): upload larger than 2 GB (CMS) / 500 MB (personal highlight, 0.18.0)
+                 *     - VIDEO_UNSUPPORTED (422): personal highlight upload is not a video/* file (0.18.0)
+                 *     - HIGHLIGHT_NOT_FOUND (404): personal highlight missing, deleted or owned by another user (0.18.0)
+                 *     - HIGHLIGHT_PROCESSING (409): personal highlight still processing (delete blocked) (0.18.0)
+                 *     - UPLOAD_MISSING (409): start called before the video was uploaded (0.18.0)
+                 *     - HIGHLIGHT_QUOTA_EXCEEDED (429): 3 personal highlights per 24 h already created (0.18.0)
+                 *     - HIGHLIGHT_QUEUE_FULL (429): too many personal highlights processing system-wide; retry later (0.18.0)
                  *     - INTERNAL (500): unexpected server error (detail only in server logs)
                  *     - SPEC_ERROR (500): /openapi.json could not be built
                  *     - AI_UNAVAILABLE (503): AI inference service unavailable
@@ -3476,6 +3720,33 @@ export interface components {
                 "application/json": components["schemas"]["Error"];
             };
         };
+        /** @description File quá lớn (PAYLOAD_TOO_LARGE) */
+        PayloadTooLarge: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["Error"];
+            };
+        };
+        /** @description Vượt hạn mức / hàng đợi đầy (HIGHLIGHT_QUOTA_EXCEEDED, HIGHLIGHT_QUEUE_FULL) */
+        TooManyRequests: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["Error"];
+            };
+        };
+        /** @description Phụ thuộc tạm không khả dụng (SERVICE_UNAVAILABLE, STORAGE_UNAVAILABLE); thử lại */
+        ServiceUnavailable: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["Error"];
+            };
+        };
     };
     parameters: {
         PathId: string;
@@ -3483,6 +3754,7 @@ export interface components {
         AppHeader: "cms";
         ClipId: string;
         ListId: string;
+        HighlightId: string;
         Cursor: string;
         Limit: number;
         Page: number;

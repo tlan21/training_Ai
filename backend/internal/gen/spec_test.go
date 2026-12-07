@@ -13,8 +13,12 @@ func TestCMSPlanAContract(t *testing.T) {
 	if err := spec.Validate(context.Background()); err != nil {
 		t.Fatal(err)
 	}
-	if spec.Info.Version != "0.17.0" {
+	if spec.Info.Version != "0.18.0" {
 		t.Fatalf("version %s", spec.Info.Version)
+	}
+	if h := spec.Paths.Find("/api/users/me/highlights/{highlight_id}/start"); h == nil || h.Post == nil || h.Post.Responses.Status(429) == nil ||
+		len(spec.Components.Schemas["UserHighlight"].Value.Properties["status"].Value.Enum) != 5 {
+		t.Fatal("missing INT-68 personal highlight contract (0.18.0)")
 	}
 	if spec.Components.Schemas["SystemHealth"].Value.Properties["ai_models"] == nil || len(spec.Components.Schemas["AIModelCheckpoint"].Value.Required) != 3 {
 		t.Fatal("missing SystemHealth.ai_models (0.12.0)")

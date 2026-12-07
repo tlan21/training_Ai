@@ -186,7 +186,8 @@ func (h *SearchHandlers) Text(c *gin.Context) {
 	// also scan video titles (mem fallback: linear scan)
 	var titleHits []gin.H
 	if h.videos != nil {
-		all, _, _ := h.videos.List(c.Request.Context(), nil, 1, 1000)
+		processed := string(domain.VideoProcessed)
+		all, _, _ := h.videos.List(c.Request.Context(), &processed, 1, 1000)
 		for _, vv := range all {
 			if containsFold(vv.Title, q) {
 				titleHits = append(titleHits, gin.H{"video_id": vv.ID, "title": vv.Title})

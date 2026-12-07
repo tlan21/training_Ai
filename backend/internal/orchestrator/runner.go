@@ -48,6 +48,8 @@ type Runner struct {
 	bus        ports.EventBus
 	settings   ports.SettingsRepository
 	categories ports.CategoryRepository
+	// privateDone (INT-68) compiles the personal highlight once a private upload finished processing.
+	privateDone func(ctx context.Context, videoID string) error
 	// sleep allows test to skip backoff
 	sleep func(time.Duration)
 }
@@ -62,6 +64,8 @@ func (r *Runner) WithStorage(storage ports.ObjectStorage, vectors ports.VectorSt
 }
 
 func (r *Runner) WithSleep(fn func(time.Duration)) { r.sleep = fn }
+
+func (r *Runner) WithPrivateDone(fn func(ctx context.Context, videoID string) error) { r.privateDone = fn }
 
 // HandleUploaded: consume video.uploaded → job running + splitting_frames (ingest Python làm tiếp).
 func (r *Runner) HandleUploaded(ctx context.Context, payload []byte) error {
@@ -116,6 +120,9 @@ func (r *Runner) HandlePreprocessed(ctx context.Context, payload []byte) (runErr
 		err := fmt.Errorf("preprocess: invalid video: %s", message)
 		return err
 	}
+	if job.ProcessingOptions != nil && job.ProcessingOptions.PrivateHighlight && p.Duration > domain.UserHighlightMaxSourceSeconds {
+		return fmt.Errorf("%s: %.0fs > %.0fs", domain.VideoTooLongPrefix, p.Duration, domain.UserHighlightMaxSourceSeconds)
+	}
 	data, err := os.ReadFile(filepath.Join(p.KeyframesPath, "audio_features.json"))
 	if err != nil {
 		return err
@@ -164,7 +171,7 @@ func (r *Runner) RunChain(ctx context.Context, job *domain.ProcessingJob, prep p
 	}{
 		{domain.StageEmbedding, "vision", func(ctx context.Context) error {
 			var err error
-			visionEmb, err = r.doVision(ctx, prep.VideoID, prep.KeyframesPath)
+			visionEmb, err = r.doVision(ctx, prep.VideoID, prep.KeyframesPath, !options.PrivateHighlight)
 			return err
 		}},
 		{domain.StageAsrExtracting, "asr", func(ctx context.Context) error { return r.doASR(ctx, prep.VideoID, prep.AudioPath) }},
@@ -202,8 +209,10 @@ func (r *Runner) RunChain(ctx context.Context, job *domain.ProcessingJob, prep p
 	if current.ErrorLog != nil && *current.ErrorLog == "canceled_by_user" {
 		return context.Canceled
 	}
-	if err := r.suggestCategory(ctx, prep.VideoID); err != nil {
-		return err
+	if !options.PrivateHighlight {
+		if err := r.suggestCategory(ctx, prep.VideoID); err != nil {
+			return err
+		}
 	}
 	current, err = r.jobs.Get(ctx, job.ID)
 	if err != nil {
@@ -218,7 +227,13 @@ func (r *Runner) RunChain(ctx context.Context, job *domain.ProcessingJob, prep p
 	if err := r.jobs.SetStage(ctx, job.ID, domain.StageCompleted); err != nil {
 		return err
 	}
-	return r.jobs.SetStatus(ctx, job.ID, domain.JobCompleted, false, true)
+	if err := r.jobs.SetStatus(ctx, job.ID, domain.JobCompleted, false, true); err != nil {
+		return err
+	}
+	if options.PrivateHighlight && r.privateDone != nil {
+		return r.privateDone(ctx, prep.VideoID) // job stays completed; the hook records its own failure
+	}
+	return nil
 }
 
 func (r *Runner) retry(ctx context.Context, stage string, fn func(context.Context) error) error {
@@ -252,10 +267,10 @@ func (r *Runner) retry(ctx context.Context, stage string, fn func(context.Contex
 	return last
 }
 
-func (r *Runner) doVision(ctx context.Context, videoID, keyframesPath string) ([][]float32, error) {
+func (r *Runner) doVision(ctx context.Context, videoID, keyframesPath string, index bool) ([][]float32, error) {
 	var res *domain.VisionResult
 	var err error
-	if r.storage != nil && r.vectors != nil {
+	if index && r.storage != nil && r.vectors != nil { // private uploads (INT-68) never enter visual search
 		res, err = IndexVideoFrames(ctx, r.ai, r.storage, r.vectors, videoID, keyframesPath)
 	} else {
 		res, err = r.ai.VisionV2(ctx, []string{keyframesPath})

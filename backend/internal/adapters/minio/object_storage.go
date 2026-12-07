@@ -51,6 +51,35 @@ func (c *Client) GetPresigned(ctx context.Context, bucket, key string, ttl time.
 	}
 	return url.String(), nil
 }
+// PresignUpload — INT-68: browser POSTs the file straight to MinIO (never through the Next proxy or the gateway).
+// The signed policy pins the key, a video/* Content-Type and the size range, so MinIO itself rejects larger files.
+func (c *Client) PresignUpload(ctx context.Context, bucket, key string, maxBytes int64, ttl time.Duration) (string, map[string]string, error) {
+	policy := miniosdk.NewPostPolicy()
+	for _, err := range []error{policy.SetBucket(bucket), policy.SetKey(key), policy.SetExpires(time.Now().UTC().Add(ttl)),
+		policy.SetContentTypeStartsWith("video/"), policy.SetContentLengthRange(1, maxBytes)} {
+		if err != nil {
+			return "", nil, err
+		}
+	}
+	url, fields, err := c.public.PresignedPostPolicy(ctx, policy)
+	if err != nil {
+		return "", nil, err
+	}
+	return url.String(), fields, nil
+}
+
+// ObjectSize returns the stored size; domain.ErrNotFound when the object does not exist.
+func (c *Client) ObjectSize(ctx context.Context, bucket, key string) (int64, error) {
+	info, err := c.internal.StatObject(ctx, bucket, key, miniosdk.StatObjectOptions{})
+	if err != nil {
+		if miniosdk.ToErrorResponse(err).Code == "NoSuchKey" {
+			return 0, domain.ErrNotFound
+		}
+		return 0, err
+	}
+	return info.Size, nil
+}
+
 func (c *Client) GetObject(ctx context.Context, bucket, key string) (io.ReadCloser, error) {
 	obj, err := c.internal.GetObject(ctx, bucket, key, miniosdk.GetObjectOptions{})
 	if err != nil {

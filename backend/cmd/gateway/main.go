@@ -22,6 +22,7 @@ import (
 	"traning_ai/backend/internal/handlers/cms"
 	"traning_ai/backend/internal/mocks"
 	"traning_ai/backend/internal/startup"
+	"traning_ai/backend/internal/userhighlight"
 )
 
 func main() {
@@ -69,7 +70,15 @@ func main() {
 		log.Fatal(err)
 	}
 	notificationRepo := &pg.NotificationRepo{DB: db}
-	wirePipeline(videoRepo, jobRepo, clipRepo, analysisStore, subtitleStore, aiClient, eventBus, objectStorage, vectorStore, &pg.SettingsRepo{DB: db}, categoryRepo, notificationRepo)
+	// INT-68: personal highlights from private uploads; expired ones are purged hourly.
+	highlightSvc := &userhighlight.Service{Highlights: &pg.UserHighlightRepo{DB: db}, Videos: videoRepo, Jobs: jobRepo, Clips: clipRepo,
+		Analyses: analysisStore, Subs: subtitleStore, Storage: objectStorage, Bus: eventBus}
+	wirePipeline(videoRepo, jobRepo, clipRepo, analysisStore, subtitleStore, aiClient, eventBus, objectStorage, vectorStore, &pg.SettingsRepo{DB: db}, categoryRepo, notificationRepo, highlightSvc.Compile)
+	go func() {
+		for ; ; time.Sleep(time.Hour) {
+			highlightSvc.Sweep(context.Background(), time.Now())
+		}
+	}()
 
 	resetRepo := mocks.NewPasswordResetRepoMem()
 	authSvc := auth.NewWithResets(userRepo, sessionRepo, resetRepo, jwtSvc).WithSettings(&pg.SettingsRepo{DB: db})
@@ -160,6 +169,14 @@ func main() {
 	notificationsH := handlers.NewNotificationHandlers(notificationRepo, objectStorage)
 	protected.GET("/users/me/notifications", notificationsH.List)
 	protected.POST("/users/me/notifications/read", notificationsH.MarkRead)
+
+	// --- INT-68 (0.18.0) Client assistant: personal highlights from private uploads (direct browser → MinIO upload) ---
+	highlightsH := handlers.NewUserHighlightHandlers(highlightSvc, objectStorage)
+	protected.GET("/users/me/highlights", highlightsH.List)
+	protected.POST("/users/me/highlights", highlightsH.Create)
+	protected.GET("/users/me/highlights/:id", highlightsH.Get)
+	protected.DELETE("/users/me/highlights/:id", highlightsH.Delete)
+	protected.POST("/users/me/highlights/:id/start", highlightsH.Start)
 
 	// --- T2.5.1 content (real) ---
 	protected.GET("/feed", contentH.Feed)

@@ -43,7 +43,7 @@ func update(ctx context.Context, db *pgxpool.Pool, sql string, args ...any) erro
 	return nil
 }
 
-const videoColumns = `id,title,description,raw_file_path,thumbnail_url,duration_seconds::float8,status,uploaded_by,category_id,deleted_at,created_at,updated_at,width,height,fps,hashtags,editorial_priority`
+const videoColumns = `id,title,description,raw_file_path,thumbnail_url,duration_seconds::float8,status,uploaded_by,category_id,deleted_at,created_at,updated_at,width,height,fps,hashtags,editorial_priority,visibility`
 
 func scanVideo(row pgx.Row) (*domain.Video, error) {
 	var v domain.Video
@@ -51,21 +51,21 @@ func scanVideo(row pgx.Row) (*domain.Video, error) {
 	return &v, notFound(err, domain.ErrVideoNotFound)
 }
 func (r *VideoRepo) Create(ctx context.Context, v *domain.Video) error {
-	_, err := r.DB.Exec(ctx, `INSERT INTO videos(id,title,description,raw_file_path,duration_seconds,status,uploaded_by,training_origin,width,height,fps,hashtags) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`, v.ID, v.Title, v.Description, v.RawFilePath, v.DurationSeconds, v.Status, v.UploadedBy, trainingOrigin(r.DataOrigin, v.Title), v.Width, v.Height, v.FPS, v.Hashtags)
+	_, err := r.DB.Exec(ctx, `INSERT INTO videos(id,title,description,raw_file_path,duration_seconds,status,uploaded_by,training_origin,width,height,fps,hashtags,visibility) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,coalesce(nullif($13,''),'public'))`, v.ID, v.Title, v.Description, v.RawFilePath, v.DurationSeconds, v.Status, v.UploadedBy, trainingOrigin(r.DataOrigin, v.Title), v.Width, v.Height, v.FPS, v.Hashtags, v.Visibility)
 	return err
 }
 func (r *VideoRepo) Get(ctx context.Context, id string) (*domain.Video, error) {
 	return scanCMSVideo(r.DB.QueryRow(ctx, videoCMSSelect()+` WHERE v.id=$1`, id))
 }
 func (r *VideoRepo) GetProcessed(ctx context.Context, id string) (*domain.Video, error) {
-	return scanCMSVideo(r.DB.QueryRow(ctx, videoCMSSelect()+` WHERE v.id=$1 AND v.status='processed'`, id))
+	return scanCMSVideo(r.DB.QueryRow(ctx, videoCMSSelect()+` WHERE v.id=$1 AND v.status='processed' AND v.visibility='public'`, id))
 }
 func (r *VideoRepo) List(ctx context.Context, status *string, page, size int) ([]domain.Video, int, error) {
 	var total int
-	if err := r.DB.QueryRow(ctx, `SELECT count(*) FROM videos WHERE ($1::text IS NULL OR status=$1)`, status).Scan(&total); err != nil {
+	if err := r.DB.QueryRow(ctx, `SELECT count(*) FROM videos WHERE visibility='public' AND ($1::text IS NULL OR status=$1)`, status).Scan(&total); err != nil {
 		return nil, 0, err
 	}
-	rows, err := r.DB.Query(ctx, `SELECT `+videoColumns+` FROM videos WHERE ($1::text IS NULL OR status=$1) ORDER BY created_at DESC,id DESC LIMIT $2 OFFSET $3`, status, size, (page-1)*size)
+	rows, err := r.DB.Query(ctx, `SELECT `+videoColumns+` FROM videos WHERE visibility='public' AND ($1::text IS NULL OR status=$1) ORDER BY created_at DESC,id DESC LIMIT $2 OFFSET $3`, status, size, (page-1)*size)
 	if err != nil {
 		return nil, 0, err
 	}
@@ -169,7 +169,7 @@ func (r *JobRepo) GetByVideo(ctx context.Context, id string) (*domain.Processing
 	return scanJob(r.DB.QueryRow(ctx, `SELECT `+jobColumns+` FROM video_processing_jobs WHERE video_id=$1`, id))
 }
 func (r *JobRepo) List(ctx context.Context, status *string) ([]domain.ProcessingJob, error) {
-	rows, err := r.DB.Query(ctx, `SELECT `+jobColumns+` FROM video_processing_jobs WHERE ($1::text IS NULL OR status=$1) ORDER BY updated_at DESC,id DESC`, status)
+	rows, err := r.DB.Query(ctx, `SELECT `+jobColumns+` FROM video_processing_jobs WHERE ($1::text IS NULL OR status=$1) AND EXISTS(SELECT 1 FROM videos WHERE videos.id=video_id AND videos.visibility='public') ORDER BY updated_at DESC,id DESC`, status)
 	if err != nil {
 		return nil, err
 	}

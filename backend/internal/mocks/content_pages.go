@@ -95,7 +95,7 @@ func (r *VideoRepoMem) ListPublicPage(ctx context.Context, categoryID, order, cu
 	r.mu.Unlock()
 	items := []domain.Video{}
 	for _, v := range all {
-		if v.Status != domain.VideoProcessed || v.DeletedAt != nil || (categoryID != "" && (v.CategoryID == nil || *v.CategoryID != categoryID)) {
+		if v.Status != domain.VideoProcessed || v.Visibility == domain.VisibilityPrivate || v.DeletedAt != nil || (categoryID != "" && (v.CategoryID == nil || *v.CategoryID != categoryID)) {
 			continue
 		}
 		if order == "trending" && r.Clips != nil {

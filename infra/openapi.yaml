@@ -1,11 +1,20 @@
 openapi: 3.0.3
 info:
   title: Video AI Platform — Public + CMS API
-  version: 0.17.0
+  version: 0.18.0
   description: >
     Contract-first (master plan §2). Nguồn sự thật cho gateway Go (oapi-codegen)
     và FE types (openapi-typescript). Điểm highlight thang 0–100; similarity/score 0–1.
     Error envelope { "error": { "code", "message" } }. Thời gian ISO8601 UTC.
+    0.18.0 (INT-68): highlight cá nhân từ video user tải lên trong Trợ lý (Client). Chỉ THÊM: /api/users/me/highlights*.
+    Video được tải thẳng từ trình duyệt lên object storage bằng form POST đã ký (không qua gateway); video riêng tư
+    (visibility private) chạy pipeline thường nhưng bỏ chỉ mục tìm kiếm hình ảnh, ASR, tóm tắt và gợi ý danh mục, không bao giờ
+    xuất hiện ở /api/videos, /api/videos/{id}*, /api/search, /api/search/visual, feed hay CMS; CMS không publish được clip của nó.
+    Hành vi khác đổi kèm: /api/search chỉ trả tiêu đề video đã xử lý (trước đây gồm cả video chưa xử lý/đã xóa).
+    Giới hạn: ≤500 MB, ≤30 phút, 3 lần tạo/24 h/user (tính cả bản đã xóa), ≤5 video riêng đang xử lý toàn hệ thống,
+    highlight ≤180 s (đoạn AI điểm cao nhất), tự xóa sau 7 ngày. Mã lỗi mới: HIGHLIGHT_NOT_FOUND, HIGHLIGHT_PROCESSING,
+    HIGHLIGHT_QUOTA_EXCEEDED, HIGHLIGHT_QUEUE_FULL, UPLOAD_MISSING, VIDEO_UNSUPPORTED; error_code của highlight thất bại:
+    VIDEO_UNSUPPORTED, VIDEO_TOO_LONG, NO_AI_HIGHLIGHTS, CLIP_FAILED, PROCESSING_FAILED.
     0.17.0 (INT-67): bản nháp tóm tắt theo thể loại (digest_genre: danh mục đã gán, dự phòng gợi ý ViT). Bóng đá (match):
     mỗi mốc là 1 clip highlight AI (timestamp = giây trong video) kèm nhãn AI GỢI Ý (suggested_label, theo từ khóa lời bình),
     minute (chỉ khi chính đoạn lời bình gợi ý nói "phút N") và quote; label rỗng, confirmed=false cho tới khi biên tập viên
@@ -40,6 +49,7 @@ security:
 tags:
   - name: auth
   - name: users
+  - name: highlights
   - name: content
   - name: search
   - name: interactions
@@ -503,6 +513,94 @@ paths:
         "422": { $ref: "#/components/responses/ValidationError" }
 
   # ---------------- 2.2 Client content ----------------
+  # ---------------- INT-68 (0.18.0) personal highlights ----------------
+  /api/users/me/highlights:
+    get:
+      tags: [highlights]
+      summary: Highlight cá nhân của tôi (mới nhất trước, tối đa 50, chưa xóa)
+      responses:
+        "200":
+          description: list
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: "#/components/schemas/UserHighlight" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+    post:
+      tags: [highlights]
+      summary: Giữ chỗ 1 video riêng + form tải lên đã ký (trình duyệt POST thẳng file lên upload.url)
+      description: >
+        Gửi multipart/form-data tới upload.url gồm mọi cặp upload.fields, trường Content-Type = content_type đã khai,
+        rồi trường file cuối cùng. Kho lưu trữ từ chối file lớn hơn file_size đã khai hoặc không phải video/*.
+        Xong gọi POST /api/users/me/highlights/{highlight_id}/start. Tính vào hạn mức 3 lần/24 h ngay cả khi không tải lên.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/UserHighlightCreate" }
+      responses:
+        "201":
+          description: Đã giữ chỗ
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [highlight, upload]
+                properties:
+                  highlight: { $ref: "#/components/schemas/UserHighlight" }
+                  upload: { $ref: "#/components/schemas/UserHighlightUpload" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "413": { $ref: "#/components/responses/PayloadTooLarge" }
+        "422": { $ref: "#/components/responses/ValidationError" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+        "503": { $ref: "#/components/responses/ServiceUnavailable" }
+
+  /api/users/me/highlights/{highlight_id}:
+    parameters: [ { $ref: "#/components/parameters/HighlightId" } ]
+    get:
+      tags: [highlights]
+      summary: Trạng thái 1 highlight (Client poll khi processing/compiling); của user khác → 404
+      responses:
+        "200":
+          description: highlight
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/UserHighlight" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      tags: [highlights]
+      summary: Xóa video đã tải + highlight + mọi file dẫn xuất (đang xử lý → 409 HIGHLIGHT_PROCESSING)
+      responses:
+        "204": { description: Đã xóa }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "503": { $ref: "#/components/responses/ServiceUnavailable" }
+
+  /api/users/me/highlights/{highlight_id}/start:
+    parameters: [ { $ref: "#/components/parameters/HighlightId" } ]
+    post:
+      tags: [highlights]
+      summary: Đã tải xong → đưa video vào hàng xử lý (gọi lại khi đã bắt đầu trả trạng thái hiện tại)
+      responses:
+        "202":
+          description: Đã nhận
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/UserHighlight" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "413": { $ref: "#/components/responses/PayloadTooLarge" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+        "503": { $ref: "#/components/responses/ServiceUnavailable" }
+
   /api/feed:
     get:
       tags: [content]
@@ -1348,6 +1446,11 @@ components:
       in: path
       required: true
       schema: { type: string, maxLength: 50 }
+    HighlightId:
+      name: highlight_id
+      in: path
+      required: true
+      schema: { type: string, maxLength: 50 }
     Cursor:
       name: cursor
       in: query
@@ -1387,8 +1490,65 @@ components:
       content:
         application/json:
           schema: { $ref: "#/components/schemas/Error" }
+    PayloadTooLarge:
+      description: File quá lớn (PAYLOAD_TOO_LARGE)
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    TooManyRequests:
+      description: Vượt hạn mức / hàng đợi đầy (HIGHLIGHT_QUOTA_EXCEEDED, HIGHLIGHT_QUEUE_FULL)
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    ServiceUnavailable:
+      description: Phụ thuộc tạm không khả dụng (SERVICE_UNAVAILABLE, STORAGE_UNAVAILABLE); thử lại
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
 
   schemas:
+    UserHighlightCreate:
+      type: object
+      required: [title, file_size, content_type]
+      properties:
+        title: { type: string, minLength: 1, maxLength: 120, description: Bỏ khoảng trắng đầu/cuối }
+        file_size: { type: integer, format: int64, minimum: 1, maximum: 524288000, description: Số byte của file sẽ tải lên }
+        content_type: { type: string, pattern: "^video/", example: video/mp4 }
+
+    UserHighlightUpload:
+      type: object
+      required: [url, fields, expires_at]
+      properties:
+        url: { type: string, description: Địa chỉ form POST của object storage }
+        fields:
+          type: object
+          additionalProperties: { type: string }
+          description: Gửi nguyên các trường này (chính sách đã ký) trước trường file
+        expires_at: { type: string, format: date-time }
+
+    UserHighlight:
+      type: object
+      required: [id, title, status, progress, error_code, duration_seconds, highlight_seconds, playback_url, created_at, expires_at]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        status:
+          type: string
+          enum: [awaiting_upload, processing, compiling, ready, failed]
+          description: >
+            awaiting_upload = chưa gọi start; processing = AI đang phân tích video; compiling = đang ghép các đoạn;
+            ready = phát/tải được qua playback_url; failed = xem error_code.
+        progress: { type: integer, minimum: 0, maximum: 100 }
+        error_code:
+          type: string
+          nullable: true
+          description: VIDEO_UNSUPPORTED | VIDEO_TOO_LONG | NO_AI_HIGHLIGHTS | CLIP_FAILED | PROCESSING_FAILED
+        duration_seconds: { type: number, format: float, nullable: true, description: Thời lượng video gốc sau khi đọc được }
+        highlight_seconds: { type: number, format: float, nullable: true, description: Thời lượng highlight khi ready (≤180) }
+        playback_url: { type: string, nullable: true, description: URL đã ký 1 giờ (chỉ khi ready) }
+        created_at: { type: string, format: date-time }
+        expires_at: { type: string, format: date-time, description: Tự xóa video + highlight sau thời điểm này }
+
     Error:
       type: object
       required: [error]
@@ -1435,7 +1595,13 @@ components:
                 - LIST_NAME_TAKEN, LIST_LIMIT, LIST_FULL (409): saved list name exists / too many lists / list full
                 - SUMMARY_CHANGED (409): summary draft changed between the approve check and the approve write (0.17.0)
                 - CONFLICT (409): generic state conflict (fallback)
-                - PAYLOAD_TOO_LARGE (413): upload larger than 2 GB
+                - PAYLOAD_TOO_LARGE (413): upload larger than 2 GB (CMS) / 500 MB (personal highlight, 0.18.0)
+                - VIDEO_UNSUPPORTED (422): personal highlight upload is not a video/* file (0.18.0)
+                - HIGHLIGHT_NOT_FOUND (404): personal highlight missing, deleted or owned by another user (0.18.0)
+                - HIGHLIGHT_PROCESSING (409): personal highlight still processing (delete blocked) (0.18.0)
+                - UPLOAD_MISSING (409): start called before the video was uploaded (0.18.0)
+                - HIGHLIGHT_QUOTA_EXCEEDED (429): 3 personal highlights per 24 h already created (0.18.0)
+                - HIGHLIGHT_QUEUE_FULL (429): too many personal highlights processing system-wide; retry later (0.18.0)
                 - INTERNAL (500): unexpected server error (detail only in server logs)
                 - SPEC_ERROR (500): /openapi.json could not be built
                 - AI_UNAVAILABLE (503): AI inference service unavailable

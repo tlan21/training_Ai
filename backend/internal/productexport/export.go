@@ -34,7 +34,7 @@ type Manifest struct {
 }
 
 const eligible = `WITH eu AS (SELECT * FROM users WHERE role='client' AND training_origin='product'),
-ev AS (SELECT * FROM videos WHERE training_origin='product') `
+ev AS (SELECT * FROM videos WHERE training_origin='product' AND visibility='public') `
 const utc = `'YYYY-MM-DD"T"HH24:MI:SS.US"Z"'`
 
 var queries = []struct{ name, sql string }{

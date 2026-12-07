@@ -77,7 +77,7 @@ func (r *VideoRepo) ListPublicPage(ctx context.Context, categoryID, sort, cursor
 	}
 	rows, err := r.DB.Query(ctx, popularityWindow+`, ranked AS (
 		SELECT videos.*,`+ranking+` AS rank FROM videos`+join+`
-		WHERE videos.status='processed' AND videos.deleted_at IS NULL AND videos.created_at<=$1 AND ($2='' OR videos.category_id=$2)`+published+`
+		WHERE videos.status='processed' AND videos.visibility='public' AND videos.deleted_at IS NULL AND videos.created_at<=$1 AND ($2='' OR videos.category_id=$2)`+published+`
 	) SELECT `+videoColumns+`,rank FROM ranked
 	WHERE ($3='' OR (rank,created_at,id)<($4::bigint,$5::timestamptz,$3::text))
 	ORDER BY rank DESC,created_at DESC,id DESC LIMIT $6`, p.Snapshot, categoryID, p.ID, p.Rank, p.CreatedAt, limit+1)
@@ -90,7 +90,7 @@ func (r *VideoRepo) ListPublicPage(ctx context.Context, categoryID, sort, cursor
 	for rows.Next() {
 		var v domain.Video
 		var rank int64
-		err := rows.Scan(&v.ID, &v.Title, &v.Description, &v.RawFilePath, &v.ThumbnailURL, &v.DurationSeconds, &v.Status, &v.UploadedBy, &v.CategoryID, &v.DeletedAt, &v.CreatedAt, &v.UpdatedAt, &v.Width, &v.Height, &v.FPS, &v.Hashtags, &v.EditorialPriority, &rank)   // videoColumns gained editorial_priority (migration 006)
+		err := rows.Scan(&v.ID, &v.Title, &v.Description, &v.RawFilePath, &v.ThumbnailURL, &v.DurationSeconds, &v.Status, &v.UploadedBy, &v.CategoryID, &v.DeletedAt, &v.CreatedAt, &v.UpdatedAt, &v.Width, &v.Height, &v.FPS, &v.Hashtags, &v.EditorialPriority, &v.Visibility, &rank)   // videoColumns gained editorial_priority (migration 006)
 		if err != nil {
 			return nil, nil, err
 		}

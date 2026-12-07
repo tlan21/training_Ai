@@ -35,7 +35,7 @@ func (r *CMSAlertsRepo) MarkSeen(ctx context.Context, userID string, failed, unc
 
 // UncategorizedProcessed lists processed, non-deleted videos without a category (oldest first).
 func (r *CMSAlertsRepo) UncategorizedProcessed(ctx context.Context) ([]string, error) {
-	rows, err := r.DB.Query(ctx, `SELECT id FROM videos WHERE status='processed' AND deleted_at IS NULL AND category_id IS NULL ORDER BY created_at,id`)
+	rows, err := r.DB.Query(ctx, `SELECT id FROM videos WHERE status='processed' AND visibility='public' AND deleted_at IS NULL AND category_id IS NULL ORDER BY created_at,id`)
 	if err != nil {
 		return nil, err
 	}

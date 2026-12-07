@@ -105,6 +105,25 @@ type NotificationRepository interface {
 	MarkRead(ctx context.Context, userID string, ids []int64) error
 }
 
+// UserHighlightRepository — INT-68: personal highlights from private user uploads (migration 011).
+type UserHighlightRepository interface {
+	Create(ctx context.Context, h *domain.UserHighlight) error
+	// Get returns only the owner's live (not deleted) highlight; anything else is ErrNotFound.
+	Get(ctx context.Context, id, userID string) (*domain.UserHighlight, error)
+	GetByVideo(ctx context.Context, videoID string) (*domain.UserHighlight, error)
+	ListByUser(ctx context.Context, userID string) ([]domain.UserHighlight, error)
+	// CountCreatedSince counts deleted rows too, so deleting does not refill the daily quota.
+	CountCreatedSince(ctx context.Context, userID string, since time.Time) (int, error)
+	// CountActive counts live highlights whose video job is pending or running (all users).
+	CountActive(ctx context.Context) (int, error)
+	// MarkStarted sets started_at once; ErrConflict when it was already started.
+	MarkStarted(ctx context.Context, id string) error
+	SetClip(ctx context.Context, id, clipID string) error
+	SetError(ctx context.Context, id, code string) error
+	MarkDeleted(ctx context.Context, id string) error
+	ListExpired(ctx context.Context, before time.Time) ([]domain.UserHighlight, error)
+}
+
 type SettingsRepository interface {
 	Get(ctx context.Context) (*domain.SystemSettings, error)
 	Update(ctx context.Context, values map[string]string) error

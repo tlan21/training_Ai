@@ -14,6 +14,8 @@ type CMSVideoFilter struct {
 type ProcessingOptions struct {
 	AutoHighlightEnabled bool `json:"auto_highlight_enabled" bson:"auto_highlight_enabled"`
 	AutoSubtitleEnabled  bool `json:"auto_subtitle_enabled" bson:"auto_subtitle_enabled"`
+	// INT-68: private user upload — no visual index, no category suggestion, compile a personal highlight when done.
+	PrivateHighlight bool `json:"private_highlight,omitempty" bson:"private_highlight,omitempty"`
 }
 
 func (o ProcessingOptions) SkippedStages() []string {

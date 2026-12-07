@@ -47,6 +47,7 @@ type Video struct {
 	FPS               *float64    `json:"fps" bson:"fps"`
 	Hashtags          []string    `json:"hashtags" bson:"hashtags"`
 	Status            VideoStatus `json:"status" bson:"status"`
+	Visibility        string      `json:"-" bson:"-"` // INT-68: "" or public | private (user upload, never listed)
 	UploadedBy        *string     `json:"uploaded_by" bson:"uploaded_by"`
 	CategoryID        *string     `json:"category_id" bson:"category_id"`
 	DeletedAt         *time.Time  `json:"deleted_at" bson:"deleted_at"`
