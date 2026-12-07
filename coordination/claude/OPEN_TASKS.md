@@ -188,7 +188,7 @@ Acceptance: chụp Stitch `code.html` và Client (build HEAD, API mock fixture, 
 | Trường | Giá trị |
 |---|---|
 | Owner | CLAUDE |
-| Status | IN_PROGRESS |
+| Status | BLOCKED (2026-12-07) — code + fixture xong (`a94cb11`, `ed491ac`, pin `int66-ed491ac`); chỉ còn kiểm live, chờ bật Docker stack. Mở lại: stack chạy → kiểm live đăng nhập sai CMS/Client. |
 | Yêu cầu user | "các lỗi trả ra cho UI cần được tạo đúng ví dụ mật khẩu không đúng hoặc thông báo lỗi vvv không trả lỗi server hãy trả mã lỗi và chuyển lỗi sang thân thiện với người dùng" (ảnh: CMS login sai mật khẩu hiện "Missing or invalid access token") |
 | Nguyên nhân | Login sai mật khẩu trả `UNAUTHORIZED` + message tiếng Anh giống lỗi thiếu token (`auth/service.go:58-61`); CMS `errorMessage` (`cms/src/lib/apiClient.ts:6`) và Client (`client/src/lib`) hiện nguyên `error.message` của server; nhiều tình huống khác nhau dùng chung `CONFLICT`/`INTERNAL`. |
 | Contract | OpenAPI 0.16.0 (chỉ thêm mã; HTTP status giữ nguyên): danh mục mã lỗi trong schema `Error`; mã cụ thể mới cho tình huống người dùng gặp (đăng nhập sai, token khôi phục sai/hết hạn, phiên hết hạn, các xung đột CONFLICT phân biệt). Regenerate types (CMS = Client). |
@@ -204,7 +204,7 @@ Ngoài phạm vi: log chẩn đoán dành cho admin (chi tiết lỗi job xử l
 | Trường | Giá trị |
 |---|---|
 | Owner | CLAUDE |
-| Status | IN_PROGRESS — code xong `afb3fd0` + `202b9a3` (VERIFIED-NOW: Go vet/test/build, CMS fixture 91/91, Client fixture 110/110; review cuối không còn HIGH). **Còn:** test Mongo thật + triển khai + kiểm live (stack đang tắt) — `coordination/claude/evidence/INT-67_2026-12-04/README.md` |
+| Status | BLOCKED (2026-12-07, chờ bật Docker stack) — code xong `afb3fd0` + `202b9a3` (VERIFIED-NOW: Go vet/test/build, CMS fixture 91/91, Client fixture 110/110; review cuối không còn HIGH). **Còn:** test Mongo thật + triển khai + kiểm live (stack đang tắt) — `coordination/claude/evidence/INT-67_2026-12-04/README.md` |
 | Yêu cầu user | "tóm tắt ngắn chỉ cần ghi nội dung ví dụ như với nội dung highlight cần tổng hợp tình huống nguy hiểm, bàn thắng phút bao nhiêu, với tin tức thì điểm qua tin chính" → user duyệt đề xuất: hướng 1 (mốc sự kiện từ highlight + lời bình, không train) cho bóng đá/thể thao + hướng 2 (điểm tin: MiniGPT tóm từng mẩu tin) cho tin tức. |
 | Quyết định user 2026-12-04 (sau 2 vòng review: bắt từ khóa trên ASR vẫn gắn nhãn sai) | **Bóng đá: AI gợi ý nhãn, admin xác nhận** — mỗi mốc có nhãn gợi ý (chưa xác nhận); CMS cho chọn nhãn đúng/bỏ mốc; duyệt bị chặn nếu còn mốc chưa xác nhận; câu tổng kết do server dựng lại từ mốc đã xác nhận (không đếm mốc đã bỏ). **Tin tức: giữ điểm tin MiniGPT + bộ lọc số/chiều tăng giảm**, CMS cảnh báo "Kiểm tra lại số liệu trước khi duyệt" và cho bỏ từng dòng; câu điểm tin dựng lại từ dòng còn lại. |
 | Hiện trạng | MiniGPT `8a62e953` chỉ sinh 1 đoạn sapo; `key_moments` có trong schema nhưng không nơi nào ghi; 8/8 video tóm tắt trống vì cổng chất lượng transcript (ASR bóng đá CER ~73%). Không có model nhận dạng sự kiện; highlight model chỉ chấm điểm theo giây. |
@@ -214,6 +214,22 @@ Acceptance:
 2. Lưu `summary` (draft) + `key_moments`; pipeline xử lý và nút "Tạo lại tóm tắt" CMS dùng cùng logic; API public chỉ trả `key_moments` khi tóm tắt đã duyệt (như `summary`). OpenAPI 0.17.0 (chỉ thêm/ghi rõ hành vi) + regenerate types.
 3. CMS hiển thị mốc trong khung biên tập tóm tắt trước khi duyệt; Client hiện tóm tắt nhiều dòng + mốc như Stitch.
 4. Gate: Go vet/test (bảng test cho từng thể loại, phút, từ khóa, transcript nhiễu, không clip) + real-PG/Mongo nếu đổi repo; CMS tsc/build + fixture; Client tsc/lint/build + fixture; live: tạo bản nháp cho video hiện có (manifest trước/sau), chỉ hiện công khai sau duyệt.
+
+### INT-68 — Trợ lý AI phía Client: tìm video + tạo highlight từ video user tải lên (user 2026-12-07)
+
+| Trường | Giá trị |
+|---|---|
+| Owner | CLAUDE |
+| Status | IN_PROGRESS (2026-12-07) |
+| Yêu cầu user | "tạo thêm tính năng chatbot AI ở phía client" → chọn "trợ lý tìm video và tạo video highlight cho riêng user"; "luồng tạo video hightlight phía client user là user tải video trong chat bot và chat bot xử lý sau đó trả lại video highlight cho user"; "hãy bắt đầu thực hiện" (đồng ý mặc định: ≤500 MB, ≤30 phút, 3 video/ngày/user, tự xóa sau 7 ngày, highlight ≤3 phút). Không train model mới; CMS không đổi UI. |
+| Thiết kế | **Tải lên:** trình duyệt POST thẳng MinIO bằng presigned POST policy (`content-length-range` ≤500 MB) — không qua proxy Next (proxy giữ cả body trong RAM, mặc định cắt 10 MB). Gateway cấp policy → user tải → `start` kiểm Stat (tồn tại, ≤500 MB) rồi tạo job + `video.uploaded`. **Riêng tư:** `videos.visibility` public/private; private: bỏ index Milvus/thumbnail, bỏ ASR + tóm tắt + gợi ý danh mục; lọc private khỏi `/api/videos`, `/api/videos/{id}*`, `/api/search`, interactions, CMS (video/clip/job/overview/alert), product export; CMS không publish được clip của video private. **Ghép:** job xong → top đoạn AI theo điểm tới ≤180 s → `CompilationSegments` → clip draft (owner) → `clip.cut.requested` (worker cắt có sẵn). Trạng thái highlight suy ra lúc đọc từ job + clip. **Giới hạn:** 3/24 h/user (429), hàng chờ private toàn hệ thống ≤5 (429), >30 phút → lỗi `VIDEO_TOO_LONG`; dọn sau 7 ngày (goroutine gateway) + user tự xóa. **Trợ lý tìm:** phân tích câu tiếng Việt bằng luật phía Client → `/api/search` (từ khóa) hoặc `/api/videos` (danh mục + mới nhất/xu hướng); không endpoint mới. |
+| Contract | OpenAPI 0.18.0: thêm `/api/users/me/highlights` (GET list, POST tạo + policy), `/{id}` (GET, DELETE), `/{id}/start` (POST); mã lỗi mới; regenerate types. Migration 011 (`videos.visibility`, bảng `user_highlights`). |
+| Giới hạn đã biết | Model highlight chỉ train bóng đá (tốt) + tin tức (yếu, AI-32/33) — thể loại khác kết quả thất thường, chat ghi rõ. Pipeline FIFO 1 luồng: job private xếp chung với CMS (giới hạn hàng chờ ≤5 thay cho ưu tiên). |
+
+Acceptance:
+1. Backend: route user + migration + lọc riêng tư ở mọi chỗ liệt kê; test Go (domain: chọn đoạn ≤180 s, suy trạng thái, quota; handler: quota/hàng chờ/sở hữu — user khác 404; leak: video private không ra list/search/CMS); Go vet/test/build; real-PG test cho migration + query lọc.
+2. Client: trang Trợ lý (chat) — tìm video theo câu; đính kèm video → tiến độ tải → trạng thái xử lý → phát + tải highlight; trang "Highlight của tôi" (xem/xóa). Thông báo lỗi theo mã (INT-66). tsc/lint/build + fixture; 390 + 1440.
+3. Live: stack thật, 1 video bóng đá tải lên → highlight MP4 phát được; user khác không thấy; video không xuất hiện ở feed/search/CMS; xóa → MinIO + DB sạch. Manifest trước/sau.
 
 ## Các gate riêng / việc phụ thuộc
 
