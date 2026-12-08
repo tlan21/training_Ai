@@ -236,7 +236,7 @@ Acceptance:
 | Trường | Giá trị |
 |---|---|
 | Owner | CLAUDE |
-| Status | IN_PROGRESS (2026-12-07) — code `efb1afb` (FillHighlight + bảng test + test luồng 7 s → 60–70 s; Go vet/test toàn bộ PASS; types 0.18.1), triển khai gateway `int69-efb1afb` (env hash không đổi, `/openapi.json` 0.18.1). **Còn:** live lại video V.League — tạm dừng vì C: chỉ còn ~310 MB (pagefile.sys phình 18,8 GB khi AI xử lý; chạy thêm có thể làm đầy C:). |
+| Status | [x] **DONE** (Claude 2026-12-08, VERIFIED-NOW) — `efb1afb` + deploy gateway `int69-efb1afb`; Go vet/test PASS; live 3/3 sau reboot: video V.League 5 phút → highlight 63 s (trước 7 s), phát được, riêng tư, xóa sạch; preservation PASS — `coordination/claude/evidence/INT-69_2026-12-08/README.md` |
 | Yêu cầu user | Sau live INT-68 (video V.League 5 phút → model chỉ đề xuất 1 đoạn 7 s → highlight 7 s), Claude đề xuất "tự lấp thêm các giây có điểm cao nhất cho tới khoảng 60 giây (không cần train lại)" → user "2 duyệt". |
 | Thiết kế | Sau khi chọn đoạn AI (≤180 s): nếu có ≥ 1 đề xuất AI và tổng < 60 s → thêm cửa sổ 10 s quanh các giây điểm cao nhất (timeline_scores > 0) chưa nằm trong đoạn đã chọn, gộp chồng lấn, tới khi ≥ 60 s hoặc hết giây. Không có đề xuất AI → vẫn `NO_AI_HIGHLIGHTS` (không bịa). Không đổi model/ngưỡng; CMS không đổi. |
 | Contract | OpenAPI 0.18.1: chỉ ghi rõ hành vi trong mô tả (không đổi field/path/status). |
@@ -249,6 +249,7 @@ Acceptance: hàm thuần + bảng test (đủ 60 s thì giữ nguyên; lấp đ�
 |---|---|
 | Owner | CLAUDE |
 | Status | TODO |
+| Advisory (npm audit 2026-12-08) | `next` 16.0.0–16.4.4: 6 lỗ hổng moderate — GHSA-mfr8-8qww-v76h, GHSA-vc7v-qv4w-wrv8 (cache `use cache`/root params), GHSA-7qx7-33qx-rqx2 (SVG image optimizer), GHSA-f3mh-rxg3-f5g2 (HttpOnly cookie, Edge runtime), GHSA-pc58-hwjq-p385 (response injection self-hosted), GHSA-rhh4-g77r-r9qj (cache binary args). Bản vá: **16.5.1** (không phải major). |
 | Yêu cầu user | "3 tạo task riêng" — `next build` (Next 16.4.3) dưới agent dừng với SecurityFatalError: "Your version of Next.js is affected by a known security vulnerability", gợi ý `next upgrade --agent=security`. |
 
 Acceptance: xác định advisory cụ thể + bản vá nhỏ nhất (npm advisory/Next changelog); nâng `next` (+ `eslint-config-next` nếu cần) trên nhánh/worktree riêng; lockfile mới → image Client build lại từ `client/Dockerfile` (không overlay được vì đổi node_modules; kiểm dung lượng C: trước); Client tsc/lint/build + fixture (assistant 5 + cũ 110) + live smoke; không đổi hành vi.

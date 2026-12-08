@@ -9,7 +9,7 @@ const gateway = process.env.E2E_GATEWAY_URL ?? 'http://127.0.0.1:8000';
 const video = process.env.INT68_VIDEO ?? 'D:/tmp/int68/live/CLAUDE-QA-vleague-5phut.mp4';
 const ts = process.env.INT68_TS ?? String(Date.now());
 const users = ['a', 'b'].map((k) => ({ username: `CLAUDE-QA-int68${k}-${ts}`, email: `int68${k}-${ts}@int68-qa.invalid`, password: `Int68-${ts}-qa!` }));
-const out = path.resolve('coordination/claude/evidence/INT-68_2026-12-07/live');
+const out = path.resolve(process.env.INT68_OUT ?? 'coordination/claude/evidence/INT-68_2026-12-07/live');
 const steps: { step: string; at: string; detail: unknown }[] = [];
 const note = (step: string, detail: unknown) => { steps.push({ step, at: new Date().toISOString(), detail }); mkdirSync(out, { recursive: true }); writeFileSync(path.join(out, 'steps.json'), JSON.stringify(steps, null, 2)); };
 
@@ -60,7 +60,7 @@ test('INT-68 live: upload in the assistant → private highlight plays', async (
   const state = await (await api[0].get(`/api/users/me/highlights/${highlightId}`)).json();
   note('highlight finished', { ...state, playback_url: state.playback_url ? '(signed url)' : null, ms: Date.now() - t0 });
   expect(state.status, `failed with ${state.error_code}`).toBe('ready');
-  expect(state.highlight_seconds).toBeGreaterThan(0);
+  expect(state.highlight_seconds).toBeGreaterThanOrEqual(Number(process.env.INT68_MIN_SECONDS ?? 1)); // INT-69: 60
   expect(state.highlight_seconds).toBeLessThanOrEqual(180);
   const player = card.locator('video');
   await expect.poll(() => player.evaluate((v) => (v as HTMLVideoElement).readyState), { timeout: 60_000 }).toBeGreaterThanOrEqual(1);
