@@ -3,6 +3,8 @@
 Cập nhật + commit sau mỗi bước (`chore(claude-progress): ...`). Phiên mới đọc file này trước TASKS.md.
 
 ## Phiên đang chạy
+- **2026-12-08 ~09:30 (INT-70 DONE):** next 16.5.1, client `int70-64c67dc` deploy. Không task nào IN_PROGRESS. Stack đang chạy:
+  gateway int69-efb1afb, cms int68-b405c01, client int70-64c67dc. Chưa push các commit sau f44f5ec.
 - **2026-12-08 (sau reboot):** C: 12 GB. Stack bật lại (gateway int69-efb1afb). INT-69 DONE (live 63 s, preservation PASS). INT-70 TODO:
   next 16.4.3 → 16.5.1 (6 advisory moderate). 2 highlight thật của "khoa minh" (07/12) giữ nguyên.
 - **2026-12-07 ~16:50 (INT-69 IN_PROGRESS):** user "1 không 2 duyệt 3 tạo task riêng" → INT-67 DEFERRED, INT-69 code + deploy gateway

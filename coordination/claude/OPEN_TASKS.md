@@ -248,7 +248,7 @@ Acceptance: hàm thuần + bảng test (đủ 60 s thì giữ nguyên; lấp đ�
 | Trường | Giá trị |
 |---|---|
 | Owner | CLAUDE |
-| Status | IN_PROGRESS (2026-12-08) |
+| Status | [x] **DONE** (Claude 2026-12-08, VERIFIED-NOW) — `64c67dc` next/eslint-config-next 16.5.1; prod audit 0; tsc/lint/build exit 0; fixture 115/20 skip; image `video-ai-client:int70-64c67dc` (npm ci trong Linux) đã deploy, env hash không đổi; smoke live 4/4 + 5/5. Dev-only cross-spawn/minimatch có từ trước — ngoài phạm vi. `coordination/claude/evidence/INT-70_2026-12-08/README.md` |
 | Advisory (npm audit 2026-12-08) | `next` 16.0.0–16.4.4: 6 lỗ hổng moderate — GHSA-mfr8-8qww-v76h, GHSA-vc7v-qv4w-wrv8 (cache `use cache`/root params), GHSA-7qx7-33qx-rqx2 (SVG image optimizer), GHSA-f3mh-rxg3-f5g2 (HttpOnly cookie, Edge runtime), GHSA-pc58-hwjq-p385 (response injection self-hosted), GHSA-rhh4-g77r-r9qj (cache binary args). Bản vá: **16.5.1** (không phải major). |
 | Yêu cầu user | "3 tạo task riêng" — `next build` (Next 16.4.3) dưới agent dừng với SecurityFatalError: "Your version of Next.js is affected by a known security vulnerability", gợi ý `next upgrade --agent=security`. |
 

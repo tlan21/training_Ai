@@ -12,5 +12,6 @@ services:
   cms:
     image: video-ai-cms:int68-b405c01
   client:
+    # INT-70 client int70-64c67dc (next 16.5.1 security update, fresh npm ci on int11 image; rollback = int68-6863fe4).
     # INT-65 client int65-220b5b5 (Stitch parity fixes + feed rail tile removed; .next rebuilt on int11-843a56e; rollback = feedui-94e6fcf).
-    image: video-ai-client:int68-6863fe4
+    image: video-ai-client:int70-64c67dc

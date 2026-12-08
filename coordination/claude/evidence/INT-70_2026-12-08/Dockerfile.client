@@ -1,0 +1,11 @@
+# INT-70 client: lockfile changed (next 16.5.1) -> fresh npm ci on the int11 node image (no node base pull), then the
+# client/Dockerfile gates (lint + build + tsc). Sources = git archive 64c67dc:client.
+FROM video-ai-client:int11-843a56e
+WORKDIR /src
+RUN rm -rf /src/* /src/.next
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . ./
+ENV NEXT_PUBLIC_API_BASE= GATEWAY_INTERNAL_URL=http://gateway:8000
+RUN npm run lint && npm run build && node node_modules/typescript/bin/tsc --noEmit && node -p "require(\"next/package.json\").version"
+LABEL org.opencontainers.image.revision="64c67dc" overlay.base="video-ai-client:int11-843a56e"
