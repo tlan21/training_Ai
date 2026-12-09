@@ -3,6 +3,7 @@
 Cập nhật + commit sau mỗi bước (`chore(claude-progress): ...`). Phiên mới đọc file này trước TASKS.md.
 
 ## Phiên đang chạy
+- **2026-12-09 (INT-67 DONE):** live trên 2 video CLAUDE-QA (user chọn), 3/3 PASS, preservation PASS. Cài lại Playwright chromium-headless-shell (thư mục ms-playwright mất). CMS phải mở bằng `localhost:5173` (127.0.0.1 → cookie refresh bị Chromium chặn). Không task nào IN_PROGRESS. Nhánh mặc định GitHub = master (đổi qua API).
 - **2026-12-09 (checkpoint vào git):** user "bổ sung cập nhật thư mục model push lên nhánh và merge vào master" (repo public) → chọn: chỉ
   `best.pt` đang dùng + `minigpt/bpe_vocab.json`, git thường (`git add -f`, file lớn nhất 52,6 MB). SHA256 = contract. `highlight_fusion`
   (SoccerNet NDA) KHÔNG push → nén `D:/backup/checkpoints/highlight_fusion_2026-12-09.zip` (+SHA256SUMS) để user chép sang máy khác.

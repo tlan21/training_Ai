@@ -1,0 +1,182 @@
+{
+ "prefix": "CLAUDE-QA-INT67-1796800930940",
+ "videos": {
+  "bongda": "vid_dng0rtgrjpb5",
+  "tintuc": "vid_dng0rw5cdrac"
+ },
+ "steps": [
+  {
+   "step": "uploaded bongda",
+   "at": "2026-12-09T07:22:19.112Z",
+   "detail": {
+    "id": "vid_dng0rtgrjpb5",
+    "title": "CLAUDE-QA-INT67-1796800930940-bongda"
+   }
+  },
+  {
+   "step": "uploaded tintuc",
+   "at": "2026-12-09T07:22:21.826Z",
+   "detail": {
+    "id": "vid_dng0rw5cdrac",
+    "title": "CLAUDE-QA-INT67-1796800930940-tintuc"
+   }
+  },
+  {
+   "step": "pipeline draft bongda",
+   "at": "2026-12-09T07:23:47.092Z",
+   "detail": {
+    "job": "completed",
+    "digest_genre": "match",
+    "summary_status": "draft",
+    "summary": "",
+    "key_moments": [
+     {
+      "timestamp": 174,
+      "text": "Tình huống nổi bật: CỦA TẬT",
+      "label": "",
+      "suggested_label": "Tình huống nổi bật",
+      "minute": "",
+      "quote": "CỦA TẬT",
+      "confirmed": false
+     }
+    ],
+    "ai_clips": 1
+   }
+  },
+  {
+   "step": "pipeline draft tintuc",
+   "at": "2026-12-09T07:24:12.195Z",
+   "detail": {
+    "job": "completed",
+    "digest_genre": "news",
+    "summary_status": "draft",
+    "summary": "",
+    "key_moments": [],
+    "ai_clips": 1
+   }
+  },
+  {
+   "step": "football regenerate",
+   "at": "2026-12-09T07:24:13.154Z",
+   "detail": {
+    "status": 200,
+    "body": {
+     "digest_genre": "match",
+     "key_moments": [
+      {
+       "timestamp": 174,
+       "text": "Tình huống nổi bật: CỦA TẬT",
+       "label": "",
+       "suggested_label": "Tình huống nổi bật",
+       "minute": "",
+       "quote": "CỦA TẬT",
+       "confirmed": false
+      }
+     ],
+     "suggested_title": "",
+     "summary": ""
+    }
+   }
+  },
+  {
+   "step": "public before approve",
+   "at": "2026-12-09T07:24:13.162Z",
+   "detail": {
+    "summary": null,
+    "key_moments": []
+   }
+  },
+  {
+   "step": "approve while unconfirmed",
+   "at": "2026-12-09T07:24:13.172Z",
+   "detail": {
+    "status": 422,
+    "body": {
+     "error": {
+      "code": "MOMENTS_UNCONFIRMED",
+      "message": "Confirm or remove every key moment before approving"
+     }
+    }
+   }
+  },
+  {
+   "step": "football approved",
+   "at": "2026-12-09T07:24:15.286Z",
+   "detail": {
+    "picked": [
+     "Tình huống nổi bật"
+    ],
+    "cms_summary": "Trong 1 pha nổi bật đã xác nhận: 1 tình huống nổi bật.",
+    "summary_status": "approved",
+    "public": {
+     "summary": "Trong 1 pha nổi bật đã xác nhận: 1 tình huống nổi bật.",
+     "key_moments": [
+      {
+       "label": "Tình huống nổi bật",
+       "quote": "CỦA TẬT",
+       "text": "Tình huống nổi bật: CỦA TẬT",
+       "timestamp": 174
+      }
+     ]
+    }
+   }
+  },
+  {
+   "step": "news regenerate",
+   "at": "2026-12-09T07:24:19.482Z",
+   "detail": {
+    "status": 200,
+    "body": {
+     "digest_genre": "news",
+     "key_moments": [
+      {
+       "timestamp": 157.942,
+       "text": "Nhằm hưởng lương hưu, hỗ trợ gia đình, học sinh nghèo trường lớp, Sở GD&ĐT tỉnh Ninh Bình đã tổ chức hội nghị giao ban phòng chống việc cấp bách về phòng chống HIV/AIDS và bảo vệ HIV/AIDS cho người dân tại xã Vĩnh Bình (huyện An Giang,",
+       "label": "",
+       "suggested_label": "",
+       "minute": "",
+       "quote": "Nhằm hưởng lương hưu, hỗ trợ gia đình, học sinh nghèo trường lớp, Sở GD&ĐT tỉnh Ninh Bình đã tổ chức hội nghị giao ban phòng chống việc cấp bách về phòng chống HIV/AIDS và bảo vệ HIV/AIDS cho người dân tại xã Vĩnh Bình (huyện An Giang,",
+       "confirmed": false
+      }
+     ],
+     "suggested_title": "",
+     "summary": "Điểm tin:\n• Nhằm hưởng lương hưu, hỗ trợ gia đình, học sinh nghèo trường lớp, Sở GD&ĐT tỉnh Ninh Bình đã tổ chức hội nghị giao ban phòng chống việc cấp bách về phòng chống HIV/AIDS và bảo vệ HIV/AIDS cho người dân tại xã Vĩnh Bình (huyện An Giang,"
+    }
+   }
+  },
+  {
+   "step": "news approved",
+   "at": "2026-12-09T07:24:20.890Z",
+   "detail": {
+    "lines_before": 1,
+    "public": {
+     "summary": "Điểm tin:\n• Nhằm hưởng lương hưu, hỗ trợ gia đình, học sinh nghèo trường lớp, Sở GD&ĐT tỉnh Ninh Bình đã tổ chức hội nghị giao ban phòng chống việc cấp bách về phòng chống HIV/AIDS và bảo vệ HIV/AIDS cho người dân tại xã Vĩnh Bình (huyện An Giang,",
+     "key_moments": [
+      {
+       "label": "",
+       "quote": "Nhằm hưởng lương hưu, hỗ trợ gia đình, học sinh nghèo trường lớp, Sở GD&ĐT tỉnh Ninh Bình đã tổ chức hội nghị giao ban phòng chống việc cấp bách về phòng chống HIV/AIDS và bảo vệ HIV/AIDS cho người dân tại xã Vĩnh Bình (huyện An Giang,",
+       "text": "Nhằm hưởng lương hưu, hỗ trợ gia đình, học sinh nghèo trường lớp, Sở GD&ĐT tỉnh Ninh Bình đã tổ chức hội nghị giao ban phòng chống việc cấp bách về phòng chống HIV/AIDS và bảo vệ HIV/AIDS cho người dân tại xã Vĩnh Bình (huyện An Giang,",
+       "timestamp": 157.942
+      }
+     ]
+    }
+   }
+  },
+  {
+   "step": "cleanup",
+   "at": "2026-12-09T07:24:23.721Z",
+   "detail": [
+    {
+     "kind": "bongda",
+     "id": "vid_dng0rtgrjpb5",
+     "delete": 204
+    },
+    {
+     "kind": "tintuc",
+     "id": "vid_dng0rw5cdrac",
+     "delete": 204
+    }
+   ]
+  }
+ ]
+}

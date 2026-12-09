@@ -1,0 +1,28 @@
+
+Running 3 tests using 1 worker
+
+[1/3] e2e\int67_summary_live.spec.ts:104:5 › INT-67 live: upload + process football and news QA videos
+[2/3] e2e\int67_summary_live.spec.ts:116:5 › INT-67 live: football — AI suggests, editor confirms in CMS, public only after approval
+  1) e2e\int67_summary_live.spec.ts:116:5 › INT-67 live: football — AI suggests, editor confirms in CMS, public only after approval 
+
+    Error: browserType.launch: Executable doesn't exist at C:\Users\PC\AppData\Local\ms-playwright\chromium_headless_shell-1248\chrome-headless-shell-win64\chrome-headless-shell.exe
+    ╔════════════════════════════════════════════════════════════╗
+    ║ Looks like Playwright was just installed or updated.       ║
+    ║ Please run the following command to download new browsers: ║
+    ║                                                            ║
+    ║     npx playwright install                                 ║
+    ║                                                            ║
+    ║ <3 Playwright Team                                         ║
+    ╚════════════════════════════════════════════════════════════╝
+
+    Error Context: test-results\int67_summary_live-INT-67--a0e57--public-only-after-approval\error-context.md
+
+    Error Context: test-results\int67_summary_live-INT-67--a0e57--public-only-after-approval\error-context.md
+
+
+[3/3] e2e\int67_summary_live.spec.ts:169:5 › INT-67 live: news digest — editor drops a line, digest rebuilt, approved
+  1 failed
+    e2e\int67_summary_live.spec.ts:116:5 › INT-67 live: football — AI suggests, editor confirms in CMS, public only after approval 
+  1 did not run
+  1 passed (2.3m)
+exit=1

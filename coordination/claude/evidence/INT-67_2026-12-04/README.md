@@ -47,3 +47,29 @@ truthful, the user decided: **football labels are AI suggestions an editor confi
 - Real-Mongo `adapters/mongo/store_test.go` (new fields, digest_version, conditional Approve incl. legacy docs without the field).
 - Deploy gateway/CMS/Client and live check: regenerate drafts for existing videos (manifest before/after; drafts are not public), confirm
   labels in the CMS, approve one video, verify the public analysis.
+
+## Live 2026-12-09 (VERIFIED-NOW) — user "làm INT-67" → chose own QA videos (real data untouched)
+Stack: gateway `int69-efb1afb`, CMS `int68-b405c01`, Client `int70-64c67dc`, AI `ai-v3.3-f6bc07f`. Spec `e2e/int67_summary_live.spec.ts`
+(opt-in `E2E_INT67_LIVE=1`): uploads `CLAUDE-QA-INT67-<ts>-bongda` (V.League 5 min) + `-tintuc` (news 250 s) through the CMS API, no users
+created (admin@local), deletes both in afterAll. Run 4 **3 passed** (`live/run4.log`, `live/steps.json`):
+- Pipeline drafts: football `digest_genre=match`, 1 moment @174 s, suggested "Tình huống nổi bật", `confirmed=false`, summary empty; news `news`.
+- Football: category Bóng đá → regenerate 200 (moment unconfirmed); public analysis before approval: no summary, no moments; API approve
+  while unconfirmed → **422 `MOMENTS_UNCONFIRMED`**. CMS (`cms-football-draft-1440.png`): AI hint + "Chưa xác nhận" + "Chọn nhãn…";
+  label chosen + "Lưu bản nháp" → summary rebuilt "Trong 1 pha nổi bật đã xác nhận: 1 tình huống nổi bật." (`cms-football-confirmed-1440.png`)
+  → "Duyệt nội dung" 200 → public summary = CMS summary, public moment has label/quote/text/timestamp only (no `suggested_label`/`confirmed`);
+  Client shows summary + moment 02:54 (`client-football-approved-1440.png`).
+- News: Tin tức → regenerate 200 "Điểm tin:" 1 line; CMS shows "Kiểm tra lại số liệu trước khi duyệt" (`cms-news-draft-1440.png`); approve
+  200 → public = 1 line, Client screenshot. (Only 1 line, so the drop-a-line path was not exercised live; covered by `digest_test.go`.)
+- Cleanup: 2 × DELETE 204 every run. `live/preservation_after.json` **PASS** (0 problems, 0 containers changed); extras = 8 soft-deleted
+  QA video/job rows (4 runs × 2), 0 objects / Mongo docs / vectors left.
+- Runs 1–3 failed on the test harness, not the app (`run1..3.log`, `steps_run1..3.json`): Playwright browsers were gone from
+  `%LOCALAPPDATA%\ms-playwright` (reinstalled `--only-shell chromium`); the CMS opened at `127.0.0.1:5173` while its build calls
+  `localhost:8000`, so current Chromium treats `cms_refresh` as a third-party cookie and drops it → every `page.goto` lands on login. Spec now
+  uses `localhost:5173`. **Ops note:** admins opening the CMS via `127.0.0.1` get the same logout-on-reload; use `localhost`.
+
+### Quality findings (not regressions — the editor gate is the designed safeguard)
+- Football quote comes from ASR on a low-quality transcript (CMS flags "CHẤT LƯỢNG THẤP · 63%"): public moment text "Tình huống nổi bật:
+  CỦA TẬT". Per-segment gates pass on 2 Vietnamese syllables; the editor can drop a moment but cannot edit or hide its quote.
+- News digest is not grounded: the same 250 s video gave a different MiniGPT line each run (run1 "doanh nghiệp nhỏ … vay vốn", run2 "Tiền đạo
+  Nguyễn Công Trờ …", run4 "Sở GD&ĐT tỉnh Ninh Bình … HIV/AIDS … (huyện An Giang," — truncated mid-sentence; pipeline draft of run4 had 0 lines).
+  Number/direction filters do not catch invented names/places; only the editor's review (warning shown) prevents publishing it.

@@ -1,0 +1,85 @@
+{
+ "prefix": "CLAUDE-QA-INT67-1796800214267",
+ "videos": {
+  "bongda": "vid_dng0ioo619ly",
+  "tintuc": "vid_dng0istibyqx"
+ },
+ "steps": [
+  {
+   "step": "uploaded bongda",
+   "at": "2026-12-09T07:10:26.561Z",
+   "detail": {
+    "id": "vid_dng0ioo619ly",
+    "title": "CLAUDE-QA-INT67-1796800214267-bongda"
+   }
+  },
+  {
+   "step": "uploaded tintuc",
+   "at": "2026-12-09T07:10:27.788Z",
+   "detail": {
+    "id": "vid_dng0istibyqx",
+    "title": "CLAUDE-QA-INT67-1796800214267-tintuc"
+   }
+  },
+  {
+   "step": "pipeline draft bongda",
+   "at": "2026-12-09T07:11:55.124Z",
+   "detail": {
+    "job": "completed",
+    "digest_genre": "match",
+    "summary_status": "draft",
+    "summary": "",
+    "key_moments": [
+     {
+      "timestamp": 174,
+      "text": "Tình huống nổi bật: CỦA TẬT",
+      "label": "",
+      "suggested_label": "Tình huống nổi bật",
+      "minute": "",
+      "quote": "CỦA TẬT",
+      "confirmed": false
+     }
+    ],
+    "ai_clips": 1
+   }
+  },
+  {
+   "step": "pipeline draft tintuc",
+   "at": "2026-12-09T07:12:30.244Z",
+   "detail": {
+    "job": "completed",
+    "digest_genre": "news",
+    "summary_status": "draft",
+    "summary": "Điểm tin:\n• Những năm gần đây, rất có thể các doanh nghiệp nhỏ không hề có tiền tiêu và người dân vẫn phải vay vốn.",
+    "key_moments": [
+     {
+      "timestamp": 220.24,
+      "text": "Những năm gần đây, rất có thể các doanh nghiệp nhỏ không hề có tiền tiêu và người dân vẫn phải vay vốn.",
+      "label": "",
+      "suggested_label": "",
+      "minute": "",
+      "quote": "Những năm gần đây, rất có thể các doanh nghiệp nhỏ không hề có tiền tiêu và người dân vẫn phải vay vốn.",
+      "confirmed": false
+     }
+    ],
+    "ai_clips": 1
+   }
+  },
+  {
+   "step": "cleanup",
+   "at": "2026-12-09T07:12:31.768Z",
+   "detail": [
+    {
+     "kind": "bongda",
+     "id": "vid_dng0ioo619ly",
+     "delete": 204
+    },
+    {
+     "kind": "tintuc",
+     "id": "vid_dng0istibyqx",
+     "delete": 204
+    }
+   ]
+  }
+ ]
+}

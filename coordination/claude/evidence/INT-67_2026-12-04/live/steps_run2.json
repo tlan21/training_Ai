@@ -1,0 +1,129 @@
+{
+ "prefix": "CLAUDE-QA-INT67-1796800417514",
+ "videos": {
+  "bongda": "vid_dng0l9a5z90m",
+  "tintuc": "vid_dng0lc3o4h63"
+ },
+ "steps": [
+  {
+   "step": "uploaded bongda",
+   "at": "2026-12-09T07:13:45.073Z",
+   "detail": {
+    "id": "vid_dng0l9a5z90m",
+    "title": "CLAUDE-QA-INT67-1796800417514-bongda"
+   }
+  },
+  {
+   "step": "uploaded tintuc",
+   "at": "2026-12-09T07:13:49.326Z",
+   "detail": {
+    "id": "vid_dng0lc3o4h63",
+    "title": "CLAUDE-QA-INT67-1796800417514-tintuc"
+   }
+  },
+  {
+   "step": "pipeline draft bongda",
+   "at": "2026-12-09T07:14:54.619Z",
+   "detail": {
+    "job": "completed",
+    "digest_genre": "match",
+    "summary_status": "draft",
+    "summary": "",
+    "key_moments": [
+     {
+      "timestamp": 174,
+      "text": "Tình huống nổi bật: CỦA TẬT",
+      "label": "",
+      "suggested_label": "Tình huống nổi bật",
+      "minute": "",
+      "quote": "CỦA TẬT",
+      "confirmed": false
+     }
+    ],
+    "ai_clips": 1
+   }
+  },
+  {
+   "step": "pipeline draft tintuc",
+   "at": "2026-12-09T07:15:19.717Z",
+   "detail": {
+    "job": "completed",
+    "digest_genre": "news",
+    "summary_status": "draft",
+    "summary": "Điểm tin:\n• Tiền đạo Nguyễn Công Trờ, trợ lý cũ của ông Nguyễn Văn Trờ đã chỉ đạo các nhà báo điện tử cho biết anh không chịu ra đi khi mới đây.",
+    "key_moments": [
+     {
+      "timestamp": 220.24,
+      "text": "Tiền đạo Nguyễn Công Trờ, trợ lý cũ của ông Nguyễn Văn Trờ đã chỉ đạo các nhà báo điện tử cho biết anh không chịu ra đi khi mới đây.",
+      "label": "",
+      "suggested_label": "",
+      "minute": "",
+      "quote": "Tiền đạo Nguyễn Công Trờ, trợ lý cũ của ông Nguyễn Văn Trờ đã chỉ đạo các nhà báo điện tử cho biết anh không chịu ra đi khi mới đây.",
+      "confirmed": false
+     }
+    ],
+    "ai_clips": 1
+   }
+  },
+  {
+   "step": "football regenerate",
+   "at": "2026-12-09T07:15:22.580Z",
+   "detail": {
+    "status": 200,
+    "body": {
+     "digest_genre": "match",
+     "key_moments": [
+      {
+       "timestamp": 174,
+       "text": "Tình huống nổi bật: CỦA TẬT",
+       "label": "",
+       "suggested_label": "Tình huống nổi bật",
+       "minute": "",
+       "quote": "CỦA TẬT",
+       "confirmed": false
+      }
+     ],
+     "suggested_title": "",
+     "summary": ""
+    }
+   }
+  },
+  {
+   "step": "public before approve",
+   "at": "2026-12-09T07:15:22.595Z",
+   "detail": {
+    "summary": null,
+    "key_moments": []
+   }
+  },
+  {
+   "step": "approve while unconfirmed",
+   "at": "2026-12-09T07:15:22.609Z",
+   "detail": {
+    "status": 422,
+    "body": {
+     "error": {
+      "code": "MOMENTS_UNCONFIRMED",
+      "message": "Confirm or remove every key moment before approving"
+     }
+    }
+   }
+  },
+  {
+   "step": "cleanup",
+   "at": "2026-12-09T07:15:54.826Z",
+   "detail": [
+    {
+     "kind": "bongda",
+     "id": "vid_dng0l9a5z90m",
+     "delete": 204
+    },
+    {
+     "kind": "tintuc",
+     "id": "vid_dng0lc3o4h63",
+     "delete": 204
+    }
+   ]
+  }
+ ]
+}

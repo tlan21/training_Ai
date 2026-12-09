@@ -1,0 +1,129 @@
+{
+ "prefix": "CLAUDE-QA-INT67-1796800588646",
+ "videos": {
+  "bongda": "vid_dng0nk0m4pks",
+  "tintuc": "vid_dng0nqdm26ku"
+ },
+ "steps": [
+  {
+   "step": "uploaded bongda",
+   "at": "2026-12-09T07:16:53.065Z",
+   "detail": {
+    "id": "vid_dng0nk0m4pks",
+    "title": "CLAUDE-QA-INT67-1796800588646-bongda"
+   }
+  },
+  {
+   "step": "uploaded tintuc",
+   "at": "2026-12-09T07:16:54.902Z",
+   "detail": {
+    "id": "vid_dng0nqdm26ku",
+    "title": "CLAUDE-QA-INT67-1796800588646-tintuc"
+   }
+  },
+  {
+   "step": "pipeline draft bongda",
+   "at": "2026-12-09T07:18:30.224Z",
+   "detail": {
+    "job": "completed",
+    "digest_genre": "match",
+    "summary_status": "draft",
+    "summary": "",
+    "key_moments": [
+     {
+      "timestamp": 174,
+      "text": "Tình huống nổi bật: CỦA TẬT",
+      "label": "",
+      "suggested_label": "Tình huống nổi bật",
+      "minute": "",
+      "quote": "CỦA TẬT",
+      "confirmed": false
+     }
+    ],
+    "ai_clips": 1
+   }
+  },
+  {
+   "step": "pipeline draft tintuc",
+   "at": "2026-12-09T07:19:05.370Z",
+   "detail": {
+    "job": "completed",
+    "digest_genre": "news",
+    "summary_status": "draft",
+    "summary": "Điểm tin:\n• Sách về các nhà khoa học, nhà nghiên cứu và nhà khoa học người Nhật Bản được xem là những cái giá rất đắt.",
+    "key_moments": [
+     {
+      "timestamp": 220.24,
+      "text": "Sách về các nhà khoa học, nhà nghiên cứu và nhà khoa học người Nhật Bản được xem là những cái giá rất đắt.",
+      "label": "",
+      "suggested_label": "",
+      "minute": "",
+      "quote": "Sách về các nhà khoa học, nhà nghiên cứu và nhà khoa học người Nhật Bản được xem là những cái giá rất đắt.",
+      "confirmed": false
+     }
+    ],
+    "ai_clips": 1
+   }
+  },
+  {
+   "step": "football regenerate",
+   "at": "2026-12-09T07:19:07.019Z",
+   "detail": {
+    "status": 200,
+    "body": {
+     "digest_genre": "match",
+     "key_moments": [
+      {
+       "timestamp": 174,
+       "text": "Tình huống nổi bật: CỦA TẬT",
+       "label": "",
+       "suggested_label": "Tình huống nổi bật",
+       "minute": "",
+       "quote": "CỦA TẬT",
+       "confirmed": false
+      }
+     ],
+     "suggested_title": "",
+     "summary": ""
+    }
+   }
+  },
+  {
+   "step": "public before approve",
+   "at": "2026-12-09T07:19:07.029Z",
+   "detail": {
+    "summary": null,
+    "key_moments": []
+   }
+  },
+  {
+   "step": "approve while unconfirmed",
+   "at": "2026-12-09T07:19:07.038Z",
+   "detail": {
+    "status": 422,
+    "body": {
+     "error": {
+      "code": "MOMENTS_UNCONFIRMED",
+      "message": "Confirm or remove every key moment before approving"
+     }
+    }
+   }
+  },
+  {
+   "step": "cleanup",
+   "at": "2026-12-09T07:19:40.080Z",
+   "detail": [
+    {
+     "kind": "bongda",
+     "id": "vid_dng0nk0m4pks",
+     "delete": 204
+    },
+    {
+     "kind": "tintuc",
+     "id": "vid_dng0nqdm26ku",
+     "delete": 204
+    }
+   ]
+  }
+ ]
+}
