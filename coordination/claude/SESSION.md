@@ -3,6 +3,9 @@
 Cập nhật + commit sau mỗi bước (`chore(claude-progress): ...`). Phiên mới đọc file này trước TASKS.md.
 
 ## Phiên đang chạy
+- **2026-12-09 (checkpoint vào git):** user "bổ sung cập nhật thư mục model push lên nhánh và merge vào master" (repo public) → chọn: chỉ
+  `best.pt` đang dùng + `minigpt/bpe_vocab.json`, git thường (`git add -f`, file lớn nhất 52,6 MB). SHA256 = contract. `highlight_fusion`
+  (SoccerNet NDA) KHÔNG push → nén `D:/backup/checkpoints/highlight_fusion_2026-12-09.zip` (+SHA256SUMS) để user chép sang máy khác.
 - **2026-12-08 ~09:30 (INT-70 DONE):** next 16.5.1, client `int70-64c67dc` deploy. Không task nào IN_PROGRESS. Stack đang chạy:
   gateway int69-efb1afb, cms int68-b405c01, client int70-64c67dc. Chưa push các commit sau f44f5ec.
 - **2026-12-08 (sau reboot):** C: 12 GB. Stack bật lại (gateway int69-efb1afb). INT-69 DONE (live 63 s, preservation PASS). INT-70 TODO:
