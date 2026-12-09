@@ -1,0 +1,1 @@
+gateway image=video-ai-gateway:int69-efb1afb env=1001b4bceb7a79b1

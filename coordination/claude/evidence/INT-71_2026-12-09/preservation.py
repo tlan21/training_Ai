@@ -40,7 +40,8 @@ result["postgres"] = {}
 for table, label in (("videos", "title"), ("clips", "title"), ("users", "username"), ("categories", "name"),
                      ("video_processing_jobs", None), ("user_interactions", None)):
     extra = f",'label',t.{label}" if label else ""
-    sql = (f"select jsonb_build_object('id',id,'video_id',to_jsonb(t)->>'video_id','hash',md5((to_jsonb(t)-'visibility')::text){extra})::text "
+    unknown = ",'hash_unknown',md5(((to_jsonb(t)-'visibility')||'{\"training_origin\":\"unknown\"}'::jsonb)::text)" if table in ("users", "videos") else ""
+    sql = (f"select jsonb_build_object('id',id,'video_id',to_jsonb(t)->>'video_id','hash',md5((to_jsonb(t)-'visibility')::text){extra}{unknown})::text "
            f"from {table} t order by id;")
     result["postgres"][table] = [json.loads(r) for r in psql(sql).splitlines()]
 result["postgres"]["system_settings"] = [json.loads(r) for r in psql(
@@ -58,10 +59,10 @@ print(json.dumps({b:[{'key':o.object_name,'size':o.size,'etag':o.etag} for o in 
 result["minio"] = json.loads(call("docker", "exec", "video-ai-ingest-worker-1", "python", "-c", minio))
 req = urllib.request.Request("http://127.0.0.1:19530/v2/vectordb/entities/query", method="POST", headers={"Content-Type": "application/json"},
                              data=json.dumps({"collectionName": "video_frame_embeddings", "filter": "", "outputFields": ["id", "vector", "payload"],
-                                              "limit": 10000, "consistencyLevel": "Strong"}).encode())
+                                              "limit": 16384, "consistencyLevel": "Strong"}).encode())
 with urllib.request.urlopen(req, timeout=30) as r:
     vectors = json.load(r)
-assert vectors["code"] == 0 and len(vectors["data"]) < 10000
+assert vectors["code"] == 0 and len(vectors["data"]) < 16384
 def _video_id(payload):
     if isinstance(payload, str):                    # REST returns JSON fields as strings (sometimes empty)
         try:
@@ -85,16 +86,28 @@ else:
     own_videos = {r["id"] for r in result["postgres"]["videos"] if (r.get("label") or "").startswith(PREFIX)}
     seeded = ROOT / "state.json"
     own_videos |= {v["video_id"] for v in json.loads(seeded.read_text(encoding="utf-8")).values()} if seeded.exists() else set()
+    own_clips = {v["clip_id"] for v in json.loads(seeded.read_text(encoding="utf-8")).values() if v.get("clip_id")} if seeded.exists() else set()
+    deleted = set(psql("select id from videos where deleted_at is not null;").split())
+    existing = set(psql("select id from videos;").split())
     report = {"own_videos": sorted(own_videos), "extras": {}, "problems": []}
     for table, original in before["postgres"].items():
         cur = {r["id"]: r for r in result["postgres"][table]}
         for r in original:
-            if cur.get(r["id"]) != r:
-                report["problems"].append(f"original {table} row changed/removed: {r['id']}")
+            c = cur.get(r["id"]) or {}
+            if c.get("hash") == r["hash"]:
+                continue
+            if c.get("hash_unknown") == r["hash"]:      # INT-71 backfill: only training_origin moved off 'unknown'
+                report.setdefault("origin_backfilled", {}).setdefault(table, 0)
+                report["origin_backfilled"][table] += 1
+                continue
+            report["problems"].append(f"original {table} row changed/removed: {r['id']}")
         ids = {r["id"] for r in original}
         extra = [r for r in cur.values() if r["id"] not in ids]
         for r in extra:
-            ok = (r.get("label") or "").startswith(PREFIX) or r.get("video_id") in own_videos
+            ok = (r.get("label") or "").startswith(PREFIX) or r.get("video_id") in own_videos or (table == "videos" and r["id"] in own_videos)
+            if not ok and table == "user_interactions":    # real users kept using the Client during the seed: append-only activity
+                report["real_activity"] = report.get("real_activity", 0) + 1
+                continue
             if not ok:
                 report["problems"].append(f"unexpected new {table} row: {r['id']}")
         report["extras"][table] = [r["id"] for r in extra]
@@ -110,9 +123,14 @@ else:
         ids = {o["key"] for o in original}
         new = [k for k in cur if k not in ids]
         report["extras"][f"minio.{bucket}"] = new
-        report["problems"] += [f"unexpected object {bucket}/{k}" for k in new if not any(v in k for v in own_videos)]
+        report["problems"] += [f"unexpected object {bucket}/{k}" for k in new if not any(v in k for v in own_videos | own_clips)]
     cur = {v["id"]: v for v in result["milvus"]}
-    report["problems"] += [f"original vector changed: {v['id']}" for v in before["milvus"] if cur.get(v["id"], {}).get("hash") != v["hash"]]
+    for v in before["milvus"]:
+        c = cur.get(v["id"])
+        if c is None and (v["video_id"] in deleted or v["video_id"] not in existing):   # ghost: CMS delete / AI-11 probe cleanup acknowledged earlier
+            report["ghost_vectors_cleared"] = report.get("ghost_vectors_cleared", 0) + 1
+        elif c is None or c["hash"] != v["hash"]:
+            report["problems"].append(f"original vector changed/removed: {v['id']}")
     ids = {v["id"] for v in before["milvus"]}
     report["extras"]["milvus"] = [v["id"] for v in cur.values() if v["id"] not in ids]
     report["problems"] += [f"unexpected vector {v['id']}" for v in cur.values() if v["id"] not in ids and v["video_id"] not in own_videos]

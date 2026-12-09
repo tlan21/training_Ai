@@ -259,7 +259,7 @@ Acceptance: xác định advisory cụ thể + bản vá nhỏ nhất (npm advis
 | Trường | Giá trị |
 |---|---|
 | Owner | CLAUDE |
-| Status | IN_PROGRESS (2026-12-09) |
+| Status | [x] **DONE** (Claude 2026-12-09, VERIFIED-NOW) — 40/40 video xử lý + danh mục + ghi nguồn, 40 clip publish (13 highlight AI, 27 60 s đầu); gateway `int71-ae6c1c8` + `PRODUCT_DATA_ORIGIN=product`, backfill training_origin (không còn unknown); `check_interactions.sh` export thật → 158 tương tác hợp lệ, gate TRAIN_EXPERIMENTAL; preservation PASS (5 699 vector ma của video đã xóa được Milvus dọn). Tiếp: AI-12 train thử khi đủ user thật; INT-03 cờ thử nghiệm. `coordination/claude/evidence/INT-71_2026-12-09/README.md` |
 | Yêu cầu user | "Dữ liệu tương tác thật bạn hãy đẩy lên dần các video thật, publish lên để kiểm tra tính năng gợi ý theo người dùng" → chọn: tương tác do bạn + người thật dùng Client (không sinh tương tác giả vào DB sản phẩm); trộn bộ video có sẵn trên D:; Client hiển thị gợi ý cá nhân bằng cờ thử nghiệm (mặc định tắt) khi chưa qua PRODUCTION_READY. |
 | Phạm vi | 40 video thật (0,89 GB): Tin tức 22, Giáo dục 6, Bóng đá 4, Công nghệ 3, Du lịch 3, Giải trí 2. CC BY / CC BY-SA ghi công trong mô tả; 2 đoạn V.League 5 phút bản quyền VPF ghi "chỉ thử nghiệm nội bộ". Loại bộ test cố định `highlight_news_test_v1`. Không duyệt tóm tắt AI (để biên tập viên). Đợt 10 video, chỉ chạy khi hàng chờ rỗng và C: ≥ 3 GB. |
 | Tiếp theo | Người thật dùng Client → AI-12: export bundle, `TRAIN_EXPERIMENTAL` (sandbox) so với Popularity → INT-03 chế độ thử nghiệm có cờ (OpenAPI + CMS Settings + feed, nhãn "Thử nghiệm"). |

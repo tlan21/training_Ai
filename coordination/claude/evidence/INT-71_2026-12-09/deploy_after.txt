@@ -1,0 +1,2 @@
+gateway image=video-ai-gateway:int71-ae6c1c8 env=f8eb37b5463f4f0b
+env keys changed: PRODUCT_DATA_ORIGIN (value now 'product')

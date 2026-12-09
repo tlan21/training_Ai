@@ -1,0 +1,4 @@
+# INT-71 gateway overlay: host-built linux binary (training_origin CLAUDE-QA rule) on the INT-69 image.
+FROM video-ai-gateway:int69-efb1afb
+COPY gateway /usr/local/bin/gateway
+LABEL org.opencontainers.image.revision="ae6c1c8" overlay.base="video-ai-gateway:int69-efb1afb" overlay.binaries="gateway"
