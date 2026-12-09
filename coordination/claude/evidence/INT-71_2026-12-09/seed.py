@@ -75,7 +75,7 @@ for batch in range(args.batches):
                 save(); log("FAILED", it["key"], st["error"]); continue
             c = s.put(f"{GATEWAY}/api/cms/videos/{st['video_id']}/category", json={"category_id": categories[it["category"]]}, timeout=30)
             m = s.put(f"{GATEWAY}/api/cms/videos/{st['video_id']}", json={"title": it["title"], "description": it["description"], "hashtags": []}, timeout=30)
-            st["status"] = "published" if c.ok and m.ok else f"meta_error category={c.status_code} metadata={m.status_code}"
+            st["status"] = "meta_ok" if c.ok and m.ok else f"meta_error category={c.status_code} metadata={m.status_code}"
             save(); log(st["status"], it["key"], it["category"])
     if pending:
         log("TIMEOUT waiting for", sorted(pending)); sys.exit(3)

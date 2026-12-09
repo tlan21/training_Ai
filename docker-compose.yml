@@ -182,7 +182,7 @@ services:
       AI_SERVICE_KEY: ${AI_SERVICE_KEY:-sk-local-dev-key-change-me}
       AI_BASE_URL: ${AI_BASE_URL:-http://host.docker.internal:8001}
       AI_ALLOW_STUB: ${AI_ALLOW_STUB:-0}
-      PRODUCT_DATA_ORIGIN: ${PRODUCT_DATA_ORIGIN:-unknown}
+      PRODUCT_DATA_ORIGIN: ${PRODUCT_DATA_ORIGIN:-product}   # INT-71 (user 2026-12-09): report project, one environment — real data trains
     depends_on:
       milvus: { condition: service_healthy }
       postgres: { condition: service_healthy }
