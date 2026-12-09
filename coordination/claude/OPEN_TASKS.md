@@ -254,6 +254,18 @@ Acceptance: hàm thuần + bảng test (đủ 60 s thì giữ nguyên; lấp đ�
 
 Acceptance: xác định advisory cụ thể + bản vá nhỏ nhất (npm advisory/Next changelog); nâng `next` (+ `eslint-config-next` nếu cần) trên nhánh/worktree riêng; lockfile mới → image Client build lại từ `client/Dockerfile` (không overlay được vì đổi node_modules; kiểm dung lượng C: trước); Client tsc/lint/build + fixture (assistant 5 + cũ 110) + live smoke; không đổi hành vi.
 
+### INT-71 — Nạp video thật để thu tương tác người dùng thật (gợi ý cá nhân) (user 2026-12-09)
+
+| Trường | Giá trị |
+|---|---|
+| Owner | CLAUDE |
+| Status | IN_PROGRESS (2026-12-09) |
+| Yêu cầu user | "Dữ liệu tương tác thật bạn hãy đẩy lên dần các video thật, publish lên để kiểm tra tính năng gợi ý theo người dùng" → chọn: tương tác do bạn + người thật dùng Client (không sinh tương tác giả vào DB sản phẩm); trộn bộ video có sẵn trên D:; Client hiển thị gợi ý cá nhân bằng cờ thử nghiệm (mặc định tắt) khi chưa qua PRODUCTION_READY. |
+| Phạm vi | 40 video thật (0,89 GB): Tin tức 22, Giáo dục 6, Bóng đá 4, Công nghệ 3, Du lịch 3, Giải trí 2. CC BY / CC BY-SA ghi công trong mô tả; 2 đoạn V.League 5 phút bản quyền VPF ghi "chỉ thử nghiệm nội bộ". Loại bộ test cố định `highlight_news_test_v1`. Không duyệt tóm tắt AI (để biên tập viên). Đợt 10 video, chỉ chạy khi hàng chờ rỗng và C: ≥ 3 GB. |
+| Tiếp theo | Người thật dùng Client → AI-12: export bundle, `TRAIN_EXPERIMENTAL` (sandbox) so với Popularity → INT-03 chế độ thử nghiệm có cờ (OpenAPI + CMS Settings + feed, nhãn "Thử nghiệm"). |
+
+Acceptance: manifest + state (video id từng mục) commit; mọi video `processed`, đúng danh mục, mô tả ghi nguồn/giấy phép, hiện trên Client; preservation: dữ liệu gốc không đổi, chỉ thêm đúng các video đã nạp.
+
 ## Các gate riêng / việc phụ thuộc
 
 | Check | Task | Status | Dependency / giới hạn |
