@@ -22,9 +22,14 @@
   "uploaded_at": "2026-12-09T14:42:30+0700",
   "status": "meta_ok",
   "job": "completed",
-  "clip_source": "auto_highlights",
-  "clip_id": "clp_dng1bxbss5w7",
-  "clip_status": "published"
+  "clip_source": "first_60s",
+  "clip_id": "clp_dng2ctsjdqwq",
+  "clip_status": "published",
+  "replaced": {
+   "clip_id": "clp_dng1bxbss5w7",
+   "seconds": 7.0,
+   "hide_status": 204
+  }
  },
  "3alOLHxOS-Y_5phut": {
   "video_id": "vid_dng17dsjxwu4",
@@ -40,9 +45,14 @@
   "uploaded_at": "2026-12-09T14:42:38+0700",
   "status": "meta_ok",
   "job": "completed",
-  "clip_source": "auto_highlights",
-  "clip_id": "clp_dng1by9k8huy",
-  "clip_status": "published"
+  "clip_source": "first_60s",
+  "clip_id": "clp_dng2d8wp2svi",
+  "clip_status": "published",
+  "replaced": {
+   "clip_id": "clp_dng1by9k8huy",
+   "seconds": 3.0,
+   "hide_status": 204
+  }
  },
  "mHatGR-AoLY": {
   "video_id": "vid_dng17gmjujvs",
@@ -112,9 +122,14 @@
   "uploaded_at": "2026-12-09T14:50:12+0700",
   "status": "meta_ok",
   "job": "completed",
-  "clip_source": "auto_highlights",
-  "clip_id": "clp_dng1is483jxv",
-  "clip_status": "published"
+  "clip_source": "first_60s",
+  "clip_id": "clp_dng2dek4bjgd",
+  "clip_status": "published",
+  "replaced": {
+   "clip_id": "clp_dng1is483jxv",
+   "seconds": 3.0,
+   "hide_status": 204
+  }
  },
  "b3Y2ckFkva0": {
   "video_id": "vid_dng1d9eodujw",
@@ -175,18 +190,28 @@
   "uploaded_at": "2026-12-09T14:50:38+0700",
   "status": "meta_ok",
   "job": "completed",
-  "clip_source": "auto_highlights",
-  "clip_id": "clp_dng1ives7zcp",
-  "clip_status": "published"
+  "clip_source": "first_60s",
+  "clip_id": "clp_dng2dk550c4g",
+  "clip_status": "published",
+  "replaced": {
+   "clip_id": "clp_dng1ives7zcp",
+   "seconds": 4.0,
+   "hide_status": 204
+  }
  },
  "b0PaCZQY7h0": {
   "video_id": "vid_dng1jjkpgbt1",
   "uploaded_at": "2026-12-09T14:58:27+0700",
   "status": "meta_ok",
   "job": "completed",
-  "clip_source": "auto_highlights",
-  "clip_id": "clp_dng1t8j317i8",
-  "clip_status": "published"
+  "clip_source": "first_60s",
+  "clip_id": "clp_dng2dppnywnt",
+  "clip_status": "published",
+  "replaced": {
+   "clip_id": "clp_dng1t8j317i8",
+   "seconds": 7.0,
+   "hide_status": 204
+  }
  },
  "aArTJcMMmTw": {
   "video_id": "vid_dng1jktkdmhe",
@@ -202,9 +227,14 @@
   "uploaded_at": "2026-12-09T14:58:35+0700",
   "status": "meta_ok",
   "job": "completed",
-  "clip_source": "auto_highlights",
-  "clip_id": "clp_dng1t9gq5o4k",
-  "clip_status": "published"
+  "clip_source": "first_60s",
+  "clip_id": "clp_dng2dvav3p78",
+  "clip_status": "published",
+  "replaced": {
+   "clip_id": "clp_dng1t9gq5o4k",
+   "seconds": 11.0,
+   "hide_status": 204
+  }
  },
  "C0FdQDbuP8Q": {
   "video_id": "vid_dng1jogrz05u",
@@ -229,18 +259,28 @@
   "uploaded_at": "2026-12-09T14:58:43+0700",
   "status": "meta_ok",
   "job": "completed",
-  "clip_source": "auto_highlights",
-  "clip_id": "clp_dng1tav5namy",
-  "clip_status": "published"
+  "clip_source": "first_60s",
+  "clip_id": "clp_dng2e0vitlzy",
+  "clip_status": "published",
+  "replaced": {
+   "clip_id": "clp_dng1tav5namy",
+   "seconds": 15.0,
+   "hide_status": 204
+  }
  },
  "NNbXoXEWEfY": {
   "video_id": "vid_dng1jruvmghc",
   "uploaded_at": "2026-12-09T14:58:47+0700",
   "status": "meta_ok",
   "job": "completed",
-  "clip_source": "auto_highlights",
-  "clip_id": "clp_dng1tbbt4svy",
-  "clip_status": "published"
+  "clip_source": "first_60s",
+  "clip_id": "clp_dng2e6gek9qn",
+  "clip_status": "published",
+  "replaced": {
+   "clip_id": "clp_dng1tbbt4svy",
+   "seconds": 7.0,
+   "hide_status": 204
+  }
  },
  "vlSB_Kyx_kA": {
   "video_id": "vid_dng1jtbvumck",
@@ -301,9 +341,14 @@
   "uploaded_at": "2026-12-09T15:12:17+0700",
   "status": "meta_ok",
   "job": "completed",
-  "clip_source": "auto_highlights",
-  "clip_id": "clp_dng21w2yasfs",
-  "clip_status": "published"
+  "clip_source": "first_60s",
+  "clip_id": "clp_dng2ec1bdxcn",
+  "clip_status": "published",
+  "replaced": {
+   "clip_id": "clp_dng21w2yasfs",
+   "seconds": 7.0,
+   "hide_status": 204
+  }
  },
  "sU2aPxHeqGQ": {
   "video_id": "vid_dng1u5v6kuyh",
@@ -346,9 +391,14 @@
   "uploaded_at": "2026-12-09T15:12:27+0700",
   "status": "meta_ok",
   "job": "completed",
-  "clip_source": "auto_highlights",
-  "clip_id": "clp_dng21yf5o9l9",
-  "clip_status": "published"
+  "clip_source": "first_60s",
+  "clip_id": "clp_dng2ehstc0jh",
+  "clip_status": "published",
+  "replaced": {
+   "clip_id": "clp_dng21yf5o9l9",
+   "seconds": 10.0,
+   "hide_status": 204
+  }
  },
  "YNlLf8-cFao": {
   "video_id": "vid_dng1ua6dymgp",

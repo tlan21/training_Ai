@@ -13,6 +13,9 @@ phân biệt môi trường không cần đánh dấu tài khoản nào là unkn
   (`batch*.log`, `state.json`). `publish_clips.py`: one published clip per video — 13 AI highlight compilations, 27 first-60 s
   (no usable AI segment) (`clips*.log`). AI summaries NOT approved (INT-67 showed MiniGPT can invent facts; editor's job).
 - Known limit: 10 of the 13 AI compilations are 3–15 s long (CMS compilations have no 60 s fill; INT-69 fill is personal-highlight only).
+  User "thay" → `replace_short_clips.py` (`replace.log`): the 10 clips < 30 s replaced by first-60 s clips (new clip cut → published →
+  only then old one hidden, CMS DELETE = status rejected, row kept so recorded interactions still export: 158 kept / +6 −16 unchanged).
+  Published seeded clips now 36 × 60 s + 40–66 s; three 7–10 s published clips predate INT-71 and were left alone.
 
 ## Training origin (VERIFIED-NOW)
 Root cause found while building the check: the Two-Tower export only takes `training_origin='product'` users/videos (INT-15), and the
