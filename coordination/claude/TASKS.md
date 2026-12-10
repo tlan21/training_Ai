@@ -37,6 +37,7 @@ Backlog ứng dụng 32 ID INT: `coordination/claude/OPEN_TASKS.md` (tick + evid
 | AI-31 | T1.4 | ASR bóng đá: fine-tune từ active `7c497d43` với 28 đoạn bình luận chép tay (v1 21 + v2 7) + replay news, công thức football-replay-v2 bỏ creator | DONE (2026-11-12) — guard đạt (bước 600) nhưng test bóng đá v2: CER 74,6→74,2%, WER 103,3→106,8%, CI ΔCER [−2,3; +2,0] → FAIL, không thay; `evidence/AI-31_2026-11-12/` | user 2026-11-11 "C. Train ngay với 28 đoạn" |
 | AI-32 | T1.5 | Highlight vòng 9: thêm 30 video tin tức CC BY (7 kênh train) + test 10 video kênh GIỮ RIÊNG, nhãn người, τ theo thể loại | BLOCKED (2026-11-17) — chờ nhãn người; nhãn test 10 + val 5 dùng chung cho AI-33 | user 2026-11-16 "train nhiều video tin tức" (CC BY, 30+10, giữ riêng kênh) |
 | AI-33 | T1.5 | Highlight vòng 10: pretrain Fusion trên Mr.HiSum (1.000 video công khai CC BY 4.0, nhãn Most Replayed) rồi tinh chỉnh bóng đá + tin tức người | BLOCKED (2026-12-07) — pha 1 xong (âm), pha 2 chờ nhãn người test 10 + val 5 | user 2026-11-17 "tìm dataset có sẵn thay vì thủ công" → chọn Mr.HiSum, 1.000 video |
+| AI-34 | T1.4 | ASR chưng cất: model thầy Whisper large-v3 + PhoWhisper-large chép → lọc → nhãn giả `TEACHER_PSEUDO_LABEL` → train lại ASR của dự án; pha 1 = đo thầy nguyên bản trên test người chép | IN_PROGRESS (2026-12-10) — pha 1 | user 2026-12-10 "đồng ý dùng mô hình khác train cho model của tôi" (ngoại lệ pseudo-label chỉ cho ASR, `.claude/CLAUDE.md`) |
 | AI-12 | T1.7 | D18-B: Two-Tower v2 cho sản phẩm (dữ liệu thật → train → quality gate → API) | BLOCKED ⇐ bundle INT-13 (phần độc lập xong 2026-10-26) | dữ liệu tương tác thật từ Codex (đề xuất INT-13) |
 | AI-09 | T1.7 | Two-Tower phía AI: embedding, schema, export, version, kiểm thử dữ liệu; chỉ sandbox (D14) | DONE (2026-10-26; sandbox + artifact; product → AI-12 theo D18) | HC-04 (sandbox READY) |
 | AI-02 | T1.4 | ASR domain: 02a đề xuất 53 clip · 02b người duyệt · 02c intake/train | DONE (02a 2026-10-27 · 02b user duyệt 51/60 2026-10-28 · 02c guard loại, không promote) · D23 dừng cho MVP | — |
@@ -217,6 +218,21 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
   Contract touched: yes (v1.2-rc1, chỉ thêm VisionRequest.video_id)
   Next safe task: release #2 (user duyệt push)
   ```
+
+### AI-34 — ASR chưng cất từ model thầy (Whisper large-v3, PhoWhisper-large)
+- T gốc: T1.4 | Owner: claude | Status: IN_PROGRESS (2026-12-10) — pha 1
+- Quyết định user 2026-12-10 (sau AI-25…AI-31: thêm dữ liệu đọc chuẩn, LM, 28 đoạn chép tay đều không cải thiện bóng đá, CER ~74%):
+  cho phép nhãn giả từ model thầy cho riêng ASR — điều kiện ghi ở `.claude/CLAUDE.md` (test/val 100% người chép; provenance từng nhãn;
+  báo cáo ghi rõ chưng cất; thay ASR chỉ qua cổng đăng ký trước).
+- Giấy phép thầy (HF, 2026-12-10): `openai/whisper-large-v3` apache-2.0; `vinai/PhoWhisper-large` bsd-3-clause.
+- **Pha 1 — đo thầy nguyên bản (không train, không nhãn giả):** cùng tập + cùng hàm chấm (`lm_tune.score`, NFC upper) như AI-30:
+  bóng đá v2 59 đoạn (v1 30 + v2 29, 9 kênh giữ riêng), VIVOS test 760, FLEURS test 857. Báo CER/WER + CI95 bootstrap so với active
+  `7c497d43`, thời gian chạy/giờ âm thanh, VRAM; ghi kèm avg_logprob / no_speech_prob / compression_ratio từng đoạn để chọn ngưỡng lọc.
+  Chạy Kaggle GPU (máy local không có GPU NVIDIA).
+- **Pha 2 (chỉ khi thầy đủ tốt, vd CER bóng đá ≲ 20–30%):** thu âm thanh bình luận có giấy phép rõ (CC BY) hoặc dùng nội bộ đề án,
+  loại mọi kênh/trận của test; 2 thầy chép; giữ đoạn qua lọc (avg_logprob, no_speech_prob, compression_ratio, 2 thầy lệch < 10–15% CER,
+  tốc độ 3–25 ký tự/giây); bắt đầu 50–100 h; manifest `TEACHER_PSEUDO_LABEL` + hash.
+- **Pha 3:** train ASR của dự án (giữ bộ ký tự + giải mã; cân nhắc Conformer / tăng kích thước), cổng đăng ký trước trên test người chép.
 
 ### AI-33 — Highlight vòng 10: pretrain Mr.HiSum (dataset công khai)
 - T gốc: T1.5 | Owner: claude | Status: BLOCKED (2026-12-07) — pha 1 xong `1eb2520` (kết quả âm); pha 2 chờ nhãn người test 10 + val 5 (như AI-32)

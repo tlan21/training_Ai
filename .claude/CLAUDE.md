@@ -46,6 +46,11 @@ Claude = **làn AI**. Codex = **làn Tích hợp** (luật của Codex: `AGENTS.
 - Runtime (quyết định user 2026-11-02, AI-22): runtime AI chính thức = container Docker `inference-service` trong compose. Claude sở hữu image (build từ commit release, label revision) + bằng chứng parity (`coordination/claude/evidence/AI-22_2026-11-02/parity.py`); Codex chạy image đó (đổi tag), checkpoint mount chỉ đọc từ worktree này, không sao chép. Không chạy `docker compose up` (Codex sở hữu stack). Tiến trình host :8001 (AI-07) chỉ là dự phòng dev.
 - Dọn dẹp/xóa dữ liệu: chỉ theo quy trình AI-08 (`coordination/claude/TASKS.md`) — phân lớp KEEP/ARCHIVE/REGENERABLE/UNKNOWN, manifest commit trước, user duyệt từng nhóm, kiểm test/checkpoint/manifest sau dọn. Không xóa nhãn người, frozen test, checkpoint active, bằng chứng metric; không xóa đệ quy thư mục gốc; không đụng path Codex hoặc Docker.
 - Dữ liệu duyệt (AI-02/AI-03): Claude chỉ được gán `MACHINE_DRAFT`/`CLAUDE_PROPOSED`; `HUMAN_VERIFIED` chỉ từ file export của người duyệt. Summary/nhãn do Claude soạn không được làm target train/eval khi chưa `HUMAN_VERIFIED` (cấm pseudo-label từ model ngoài).
+  **Ngoại lệ duy nhất (user 2026-12-10, AI-34: "đồng ý dùng mô hình khác train cho model của tôi"):** ASR được train bằng nhãn giả
+  `TEACHER_PSEUDO_LABEL` do model thầy (Whisper/PhoWhisper) chép, với điều kiện: (1) mọi tập test/val vẫn 100% nhãn người, không bao giờ
+  nhãn giả; kênh/trận của test không xuất hiện trong dữ liệu nhãn giả; (2) mỗi nhãn ghi model thầy + version + ngưỡng lọc + hash;
+  (3) báo cáo ghi rõ model tự train từ đầu nhưng một phần nhãn do model thầy tạo (chưng cất); (4) chỉ thay ASR khi qua cổng đăng ký
+  trước (thắng active trên test người chép, CI95). Summary/MiniGPT, highlight, gợi ý và mọi model khác vẫn cấm pseudo-label.
 
 ## Git (luật cứng)
 
