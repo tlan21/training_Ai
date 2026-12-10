@@ -1,0 +1,26 @@
+{
+ "items": {
+  "fleurs_test": 857,
+  "football": 59,
+  "vivos_test": 760
+ },
+ "teachers": {
+  "whisper_large_v3_vad": {
+   "model": "large-v3",
+   "decode": {
+    "language": "vi",
+    "task": "transcribe",
+    "beam_size": 5,
+    "vad_filter": true,
+    "condition_on_previous_text": false,
+    "word_timestamps": true,
+    "hallucination_silence_threshold": 2.0
+   },
+   "wall_seconds": 1968.1,
+   "audio_seconds": 14679.2,
+   "rtf": 0.1341,
+   "gpu_mb_after_load": 3721,
+   "gpu_mb_peak_sampled": 3863
+  }
+ }
+}

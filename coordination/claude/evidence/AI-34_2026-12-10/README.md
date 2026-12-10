@@ -33,3 +33,18 @@ Runtime on Kaggle T4: real-time factor 0.12 (large-v3) / 0.13 (PhoWhisper); GPU 
 Teachers are far better than the active model on clean speech (FLEURS ~30 pt CER lower). On football the registered numbers do not clear the
 planned "≲ 20–30 % CER" bar, but they are confounded by Whisper hallucination and by reference coverage/number formatting. PhoWhisper is the
 usable football teacher; Whisper large-v3 needs VAD / hallucination filtering before it can serve as the second teacher.
+
+## Kernel v4 — Whisper large-v3 + Silero VAD + hallucination_silence_threshold 2 s (`kaggle_v4/`, report now has 4 systems)
+| set | Whisper v3 (no VAD) | Whisper + VAD | hallucinated clips (no VAD → VAD) |
+|---|---|---|---|
+| football (59) | 74.8 / 89.1 | 71.7 / 85.9 (ΔCER vs active −2.7 [−15.1, +9.8]) | 38 → **25** |
+| VIVOS test | 10.2 / 15.5 | 8.8 / 14.7 | 2 → 1 |
+| FLEURS test | 4.3 / 8.8 | 4.3 / 9.0 | 3 → 1 |
+VAD removes only a third of the football hallucinations → Whisper large-v3 is not usable as a football teacher as is; PhoWhisper-large
+(1/59) stays the primary teacher. RTF 0.134, GPU ≈ 3.7–3.9 GB.
+
+## Football test references (human check, `ref_check_received_khoatm.json`)
+12 clips, check-only page (`build_ref_check_page.py`, shuffled, ratio hidden): 3/3 controls complete; 5/9 suspects (PhoWhisper 2.8–4.9×
+longer) **missing the end**; the other 4 complete — there PhoWhisper's extra text is wrong. One answer ("complete") carries a note saying the
+reference is missing words → re-asked. Completion page (`build_ref_completion_page.py`, 27 clips = 5 confirmed + 1 contradictory + 21
+unchecked with ratio > 1.3, no machine text shown) sent to the user → football test v3, then re-score every system.

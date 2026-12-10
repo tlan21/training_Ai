@@ -46,9 +46,22 @@
     0.1189
    ]
   },
-  "teacher_agreement_cer_lex": {
-   "mean": 0.5985,
-   "share_below_0.15": 0.2203
+  "whisper_large_v3_vad": {
+   "cer": 0.725,
+   "wer": 0.897,
+   "cer_lex": 0.7174,
+   "wer_lex": 0.859,
+   "missing": 0,
+   "delta_cer": -0.0212,
+   "delta_cer_ci95": [
+    -0.1393,
+    0.1006
+   ],
+   "delta_cer_lex": -0.0274,
+   "delta_cer_lex_ci95": [
+    -0.1506,
+    0.0979
+   ]
   }
  },
  "vivos_test": {
@@ -94,9 +107,22 @@
     0.0089
    ]
   },
-  "teacher_agreement_cer_lex": {
-   "mean": 0.0963,
-   "share_below_0.15": 0.9013
+  "whisper_large_v3_vad": {
+   "cer": 0.1028,
+   "wer": 0.2006,
+   "cer_lex": 0.088,
+   "wer_lex": 0.1467,
+   "missing": 0,
+   "delta_cer": -0.0271,
+   "delta_cer_ci95": [
+    -0.0432,
+    -0.0093
+   ],
+   "delta_cer_lex": -0.0419,
+   "delta_cer_lex_ci95": [
+    -0.0577,
+    -0.0237
+   ]
   }
  },
  "fleurs_test": {
@@ -142,34 +168,22 @@
     -0.2871
    ]
   },
-  "teacher_agreement_cer_lex": {
-   "mean": 0.0633,
-   "share_below_0.15": 0.8786
-  }
- },
- "runtime": {
-  "items": {
-   "fleurs_test": 857,
-   "football": 59,
-   "vivos_test": 760
-  },
-  "teachers": {
-   "whisper_large_v3": {
-    "model": "large-v3",
-    "wall_seconds": 1759.9,
-    "audio_seconds": 14679.2,
-    "rtf": 0.1199,
-    "gpu_mb_after_load": 3721,
-    "gpu_mb_peak_sampled": 3863
-   },
-   "phowhisper_large": {
-    "model": "vinai/PhoWhisper-large (ct2 float16)",
-    "wall_seconds": 1898.1,
-    "audio_seconds": 14679.2,
-    "rtf": 0.1293,
-    "gpu_mb_after_load": 3725,
-    "gpu_mb_peak_sampled": 3863
-   }
+  "whisper_large_v3_vad": {
+   "cer": 0.0612,
+   "wer": 0.1568,
+   "cer_lex": 0.0433,
+   "wer_lex": 0.0898,
+   "missing": 0,
+   "delta_cer": -0.2789,
+   "delta_cer_ci95": [
+    -0.2881,
+    -0.2702
+   ],
+   "delta_cer_lex": -0.2958,
+   "delta_cer_lex_ci95": [
+    -0.305,
+    -0.2871
+   ]
   }
  }
 }
