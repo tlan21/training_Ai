@@ -1,0 +1,174 @@
+{
+ "schema": "ai34-football-ref-completion-v1",
+ "rater": "khoatm",
+ "exported_at": "2026-12-10T04:14:44.121Z",
+ "machine_text_shown": false,
+ "answers": [
+  {
+   "id": "fb_vLB4Dj_V4ss_00634",
+   "answer": "completed",
+   "add": {
+    "start": "thiếu phần cuối",
+    "end": "tiếp tục là bàn thắng cho các cầu thủ"
+   }
+  },
+  {
+   "id": "fb_o56u9lB-v_s_00624",
+   "answer": "completed",
+   "add": {
+    "middle": "Tuần vừa rồi những chia sẻ chân thành từ người đồng đội Minh Vương đã gây được nhiều thiện cảm. Điều đáng chú ý Minh vương muốn người bạn Xuân Trường của mình hãy biết trân trọng hoàn cảnh khó khăn này"
+   }
+  },
+  {
+   "id": "fb_o56u9lB-v_s_00761",
+   "answer": "completed",
+   "add": {
+    "middle": "Còn khi mà mổ xong rồi lúc đó tâm lý của em ổn định lại rồi và em cũng định hình được chặng đường sắp tới"
+   }
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01541",
+   "answer": null,
+   "add": {
+    "end": "Xin chào chị 7 Thế Trường, xin chào Chí cường"
+   }
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01201",
+   "answer": "completed",
+   "add": {
+    "end": "Tiếp tục đá đầm với Vinh Đẹp Trai đóng vai trò thủ môn"
+   }
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01881",
+   "answer": "completed",
+   "add": {
+    "end": "Ngũ Kiệt đã bị đau"
+   }
+  },
+  {
+   "id": "fb_0wj7UbonB3Q_00328",
+   "answer": "completed",
+   "add": {
+    "end": "chú trọng đào tạo bóng đá Thiếu niên nhi đồng cấp tỉnh"
+   }
+  },
+  {
+   "id": "fb_3IYKR6FRx_o_00158",
+   "answer": "complete",
+   "add": {}
+  },
+  {
+   "id": "fb_4VpmnSBcwD8_00280",
+   "answer": "complete",
+   "add": {}
+  },
+  {
+   "id": "fb_4VpmnSBcwD8_00388",
+   "answer": "complete",
+   "add": {}
+  },
+  {
+   "id": "fb_4VpmnSBcwD8_00496",
+   "answer": "complete",
+   "add": {}
+  },
+  {
+   "id": "fb_FT4cHDbbTwo_00392",
+   "answer": "complete",
+   "add": {}
+  },
+  {
+   "id": "fb_o56u9lB-v_s_00351",
+   "answer": "complete",
+   "add": {}
+  },
+  {
+   "id": "fb_o56u9lB-v_s_00897",
+   "answer": "complete",
+   "add": {}
+  },
+  {
+   "id": "fb_pTgsfjwqzXk_00528",
+   "answer": "completed",
+   "add": {
+    "end": "so với đối phương, Anh đánh giá như thế nào về cầu thủ nguy hiểm nhất bên phía đội bạn"
+   }
+  },
+  {
+   "id": "fb_pTgsfjwqzXk_00676",
+   "answer": "completed",
+   "add": {
+    "end": "Tôi nghĩ là ĐÌnh Trọng hay Quế Ngọc Hải đều có 1 cái hay riêng"
+   }
+  },
+  {
+   "id": "fb_uTG9wbjfczo_00086",
+   "answer": "complete",
+   "add": {
+    "end": "với màn thể hiện tốt trong 23 phút ít ỏi"
+   }
+  },
+  {
+   "id": "fb_uTG9wbjfczo_00239",
+   "answer": "complete",
+   "add": {}
+  },
+  {
+   "id": "fb_uTG9wbjfczo_00391",
+   "answer": "completed",
+   "add": {
+    "end": "tiền đạo người Bồ Đào Nha tới bến"
+   }
+  },
+  {
+   "id": "fb_uTG9wbjfczo_00544",
+   "answer": "complete",
+   "add": {}
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00520",
+   "answer": "completed",
+   "add": {
+    "end": "1 kết quả bất ngờ trước chúng ta"
+   }
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01314",
+   "answer": "completed",
+   "add": {
+    "end": "và cúng tôi chính là đơn vị đồng hành, đồng tài trợ cho giải đấu lần này và đơn vị tổ chức là cộng đồng bóng đá phủi tp. Cần Thơ"
+   }
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01428",
+   "answer": "completed",
+   "add": {
+    "start": "Như vậy Việt 8 sẽ là người rời sân, vào sân là Quang Huy"
+   }
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01654",
+   "answer": "complete",
+   "add": {}
+  },
+  {
+   "id": "fb_yBXgFoqbh9w_00069",
+   "answer": "complete",
+   "add": {}
+  },
+  {
+   "id": "fb_yBXgFoqbh9w_00186",
+   "answer": "completed",
+   "add": {
+    "end": "phản công, Mạnh Nha chuyền đi"
+   }
+  },
+  {
+   "id": "fb_yBXgFoqbh9w_00303",
+   "answer": "complete",
+   "add": {}
+  }
+ ]
+}

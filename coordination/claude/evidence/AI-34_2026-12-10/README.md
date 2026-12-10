@@ -48,3 +48,20 @@ VAD removes only a third of the football hallucinations → Whisper large-v3 is 
 longer) **missing the end**; the other 4 complete — there PhoWhisper's extra text is wrong. One answer ("complete") carries a note saying the
 reference is missing words → re-asked. Completion page (`build_ref_completion_page.py`, 27 clips = 5 confirmed + 1 contradictory + 21
 unchecked with ratio > 1.3, no machine text shown) sent to the user → football test v3, then re-score every system.
+
+## Football test v3 (human completions, `football_test_v3.py` → `football_test_v3.json`, `football_v3_report.json`)
+User completion export `ref_completion_received.json` (khoatm, machine_text_shown=false, 27 clips): 12 complete, 12 end + 1 start added,
+2 "middle" additions without a position → excluded (57 clips). Interpretations recorded per clip (typed text wins over the radio choice;
+a start field reading "thiếu phần cuối" is a note). CER / WER, punctuation-free (registered scorer in the report):
+| system | CER | WER | median CER | ΔCER vs active (CI95) |
+|---|---|---|---|---|
+| active asr_ctc 7c497d43 | 71.8 | 98.8 | 73.0 | — |
+| PhoWhisper-large | 61.4 | 71.4 | 43.0 | −10.3 [−24.4, +5.1] |
+| Whisper large-v3 | 67.8 | 81.9 | 77.1 | −4.0 [−13.2, +5.6] |
+| Whisper large-v3 + VAD | 61.8 | 75.3 | 69.9 | −10.0 [−19.2, −0.1] |
+PhoWhisper is channel-dependent (median CER: broadcast-like channels 17–33 %, amateur InternShip 71 % / Lê Hiển 68 %) and also loops
+("BỐN BỐN …") or appends channel outros. **Filter calibration on human refs** (PhoWhisper labels kept if max compression_ratio ≤ 2.4, min
+avg_logprob ≥ −1, max no_speech_prob ≤ 0.6, 3–25 chars/s, no outro/subscribe text in either teacher, PhoWhisper vs Whisper-VAD CER < 0.15):
+football keeps 14/57 clips at mean CER 29.8 % (median 20.1 %) vs 61.4 % unfiltered; FLEURS keeps 752/857 at 3.1 %. Small sample (14) —
+indicative only. Candidate pool for phase 2: `football_asr_sources/candidates.json` 366 CC BY videos (94 h); minus the 9 test channels
+→ 347 videos / 87.7 h / 133 channels.

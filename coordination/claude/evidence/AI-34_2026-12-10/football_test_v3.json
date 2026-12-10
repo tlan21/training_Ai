@@ -1,0 +1,642 @@
+{
+ "source": "football v2 (AI-30) + AI-34 human completions (khoatm, no machine text)",
+ "clips": [
+  {
+   "id": "fb_0wj7UbonB3Q_00074",
+   "group": "Truyền hình Lạng Sơn - LSTV",
+   "ref": "ĐIỂM MẠNH GIÚP CÁC CÂU LẠC BỘ(CLB) DUY TRÌ ĐỀU ĐẶN NHIỀU NĂM NAY, VỚI TIÊU CHÍ VUI KHỎE CÁC CLB TRỞ THÀNH ĐIỂM HẸN QUEN THUỘC, CHO NHỮNG NGƯỜI CÙNG ĐAM MÊ BÓNG ĐÁ TRÊN ĐỊA BÀN. \"BÔ MÔN BÓNG ĐÁ LÀ BỘ MÔN THỂ THAO VUA MÀ AI CŨNG YÊU THÍCH, TÔI THÌ CŨNG KHÔNG PHẢI LÀ 1 NGOẠI LỆ NÀO ĐẤY, NÓ CŨNG LÀ 1 BỘ MÔN ĐÃ ĐAM MÊ TỪ NHỎ\"",
+   "ref_v2": "ĐIỂM MẠNH GIÚP CÁC CÂU LẠC BỘ(CLB) DUY TRÌ ĐỀU ĐẶN NHIỀU NĂM NAY, VỚI TIÊU CHÍ VUI KHỎE CÁC CLB TRỞ THÀNH ĐIỂM HẸN QUEN THUỘC, CHO NHỮNG NGƯỜI CÙNG ĐAM MÊ BÓNG ĐÁ TRÊN ĐỊA BÀN. \"BÔ MÔN BÓNG ĐÁ LÀ BỘ MÔN THỂ THAO VUA MÀ AI CŨNG YÊU THÍCH, TÔI THÌ CŨNG KHÔNG PHẢI LÀ 1 NGOẠI LỆ NÀO ĐẤY, NÓ CŨNG LÀ 1 BỘ MÔN ĐÃ ĐAM MÊ TỪ NHỎ\"",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_0wj7UbonB3Q_00200",
+   "group": "Truyền hình Lạng Sơn - LSTV",
+   "ref": "GIẢI U11 TOÀN QUỐC NĂM 2025, THÌ CHÚNG TÔI ĐÃ CÓ NHỮNG CÁI THỜI GIAN CHUẨN BỊ CHO GIẢI ĐẤU THỰC SỰ LÀ KỸ CÀNG, CHÚNG TÔI ĐÃ CHO CÁC CON TẬP NHỮNG BÀI TẤN CÔNG, PHÒNG NGỰ, PHỐI HỢP DI CHUYỂN, XEN KẼ LÀ NHỮNG BÀI TẬP THỂ LỰC, SỨC MẠNH, SỨC NHANH, SỨC BỀN",
+   "ref_v2": "GIẢI U11 TOÀN QUỐC NĂM 2025, THÌ CHÚNG TÔI ĐÃ CÓ NHỮNG CÁI THỜI GIAN CHUẨN BỊ CHO GIẢI ĐẤU THỰC SỰ LÀ KỸ CÀNG, CHÚNG TÔI ĐÃ CHO CÁC CON TẬP NHỮNG BÀI TẤN CÔNG, PHÒNG NGỰ, PHỐI HỢP DI CHUYỂN, XEN KẼ LÀ NHỮNG BÀI TẬP THỂ LỰC, SỨC MẠNH, SỨC NHANH, SỨC BỀN",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_0wj7UbonB3Q_00328",
+   "group": "Truyền hình Lạng Sơn - LSTV",
+   "ref": "LỨA TUỔI THANH THIẾU NIÊN, TRƯỚC MẮT ƯU TIÊN CHO BÓNG ĐÁ NAM, CHÚ TRỌNG ĐÀO TẠO BÓNG ĐÁ CẤP TỈNH CÁC TUYẾN TỪ U10 ĐẾN U13 THEO ĐÓ, HẰNG NĂM THÔNG QUA CÁC LỚP NĂNG KHIẾU HÈ, CÁC GIẢI BÓNG ĐÁ TỪ CẤP TRƯỜNG, CÁC CƠ QUAN CHUYÊN MÔN PHỐI HỢP VỚI NGÀNH GIÁO DỤC, TUYỂN CHỌN CHÚ TRỌNG ĐÀO TẠO BÓNG ĐÁ THIẾU NIÊN NHI ĐỒNG CẤP TỈNH",
+   "ref_v2": "LỨA TUỔI THANH THIẾU NIÊN, TRƯỚC MẮT ƯU TIÊN CHO BÓNG ĐÁ NAM, CHÚ TRỌNG ĐÀO TẠO BÓNG ĐÁ CẤP TỈNH CÁC TUYẾN TỪ U10 ĐẾN U13 THEO ĐÓ, HẰNG NĂM THÔNG QUA CÁC LỚP NĂNG KHIẾU HÈ, CÁC GIẢI BÓNG ĐÁ TỪ CẤP TRƯỜNG, CÁC CƠ QUAN CHUYÊN MÔN PHỐI HỢP VỚI NGÀNH GIÁO DỤC, TUYỂN CHỌN",
+   "change": "completed end"
+  },
+  {
+   "id": "fb_FT4cHDbbTwo_00086",
+   "group": "KỸ THUẬT TRỒNG MÍT",
+   "ref": "ĐÓ LÀ PHA DÂNG CAO CỦA HẬU VỆ BÊN PHẢI VĂN THÀNH, NHƯNG CÚ ĐÁ LÀ HƠI LỆCH VÀ KHẢ NĂNG THÀNH CÔNG LÀ CHƯA THỰC SỰ CAO, NHƯNG RẤT ĐÁNG KHEN CHO TÌNH HUỐNG VỪA RỒI VÀ VĂN THÀNH ĐÃ CÓ 1 PHA DÂNG CAO",
+   "ref_v2": "ĐÓ LÀ PHA DÂNG CAO CỦA HẬU VỆ BÊN PHẢI VĂN THÀNH, NHƯNG CÚ ĐÁ LÀ HƠI LỆCH VÀ KHẢ NĂNG THÀNH CÔNG LÀ CHƯA THỰC SỰ CAO, NHƯNG RẤT ĐÁNG KHEN CHO TÌNH HUỐNG VỪA RỒI VÀ VĂN THÀNH ĐÃ CÓ 1 PHA DÂNG CAO",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_FT4cHDbbTwo_00239",
+   "group": "KỸ THUẬT TRỒNG MÍT",
+   "ref": "KHÔNG ĐƯỢC,",
+   "ref_v2": "KHÔNG ĐƯỢC,",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_FT4cHDbbTwo_00392",
+   "group": "KỸ THUẬT TRỒNG MÍT",
+   "ref": "VĂN TOÀN, HAY, PHA CAN THIỆP RẤT KỊP THỜI TỶ SỐ ĐANG LÀ 1 ĐỀU.",
+   "ref_v2": "VĂN TOÀN, HAY, PHA CAN THIỆP RẤT KỊP THỜI TỶ SỐ ĐANG LÀ 1 ĐỀU.",
+   "change": "checked complete"
+  },
+  {
+   "id": "fb_FT4cHDbbTwo_00544",
+   "group": "KỸ THUẬT TRỒNG MÍT",
+   "ref": "ĐÁ RẤT NHANH, KHÔNG THỂ VƯỢT QUA ĐƯỢC HÀNG PHÒNG NGỰ CỦA CÁC CẦU THỦ ÁO CAM. VĂN LỰC, VĂN THÀNH, NÉM BIÊN DÀNH CHO CÁC CẦU THỦ",
+   "ref_v2": "ĐÁ RẤT NHANH, KHÔNG THỂ VƯỢT QUA ĐƯỢC HÀNG PHÒNG NGỰ CỦA CÁC CẦU THỦ ÁO CAM. VĂN LỰC, VĂN THÀNH, NÉM BIÊN DÀNH CHO CÁC CẦU THỦ",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_NuxXieeTQho_00070",
+   "group": "Bóng đá online",
+   "ref": "VÀ XUYÊN SUỐT KỲ CHUYỂN NHƯỢNG HÈ NÀY, ANH ĐƯỢC ĐỒN ĐOÁN SẼ RỜI KHỎI SÂN VẬN ĐỘNG OLD TRANFORD VỚI ĐIỂM ĐẾN TIỀM NĂNG LÀ TOTTENHAM HOTSPUR NƠI LINGARD CÓ THỂ TÁI NGỘ VỚI ÔNG THẦY CŨ, JOSE MOURINHO . DÙ VẬY, THEO BÁO CHÍ ANH, MU ĐANG CÂN NHẮC KÍCH HOẠT ĐIỀU KHOẢN GIA HẠN 1 NĂM VỚI JESSE LINGARD VTỨC LÀ TỚI TẬN MÙA HÈ NĂM 2022. NẾU ĐIỀU NÀY XẢY RA, ĐÂY SẼ LÀ ĐIỀU CHẲNG MẤY TỐT LÀNH.",
+   "ref_v2": "VÀ XUYÊN SUỐT KỲ CHUYỂN NHƯỢNG HÈ NÀY, ANH ĐƯỢC ĐỒN ĐOÁN SẼ RỜI KHỎI SÂN VẬN ĐỘNG OLD TRANFORD VỚI ĐIỂM ĐẾN TIỀM NĂNG LÀ TOTTENHAM HOTSPUR NƠI LINGARD CÓ THỂ TÁI NGỘ VỚI ÔNG THẦY CŨ, JOSE MOURINHO . DÙ VẬY, THEO BÁO CHÍ ANH, MU ĐANG CÂN NHẮC KÍCH HOẠT ĐIỀU KHOẢN GIA HẠN 1 NĂM VỚI JESSE LINGARD VTỨC LÀ TỚI TẬN MÙA HÈ NĂM 2022. NẾU ĐIỀU NÀY XẢY RA, ĐÂY SẼ LÀ ĐIỀU CHẲNG MẤY TỐT LÀNH.",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_NuxXieeTQho_00192",
+   "group": "Bóng đá online",
+   "ref": "SỐ 9, SAU SƠ ĐỒ 4-2-3-1 KHI HLV RONAL KOEMAN QUAY LẠI VỚI SƠ ĐỒ 4-3-3, TIỀN ĐẠO NÀY CÓ THỂ GIAO VỊ TRÍ Ở BÊN CÁNH TRÁI, RONALDO VÀ MESSI KHÔNG CÓ MẶT TRONG TOP CẦU THỦ HAY NHẤT UEFA",
+   "ref_v2": "SỐ 9, SAU SƠ ĐỒ 4-2-3-1 KHI HLV RONAL KOEMAN QUAY LẠI VỚI SƠ ĐỒ 4-3-3, TIỀN ĐẠO NÀY CÓ THỂ GIAO VỊ TRÍ Ở BÊN CÁNH TRÁI, RONALDO VÀ MESSI KHÔNG CÓ MẶT TRONG TOP CẦU THỦ HAY NHẤT UEFA",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_dqBu7-cakE4_00088",
+   "group": "CHUYỆN WC2026",
+   "ref": "VÀ TOAN TÍNH CỦA SCANOLI CHẮC CHẮN VƯỢT XA 1 CHIẾN THẮNG ĐƠN THUẦN, NẾU BẢO VỆ NGÔI VƯƠNG HỌ SẼ LÀ ĐỘI VÔ ĐỊCH LIÊN TIẾP KỂ TỪ SAU BRAZIL NĂM 1962. MỘT CỘT MỐC VĨ ĐẠI TRONG LỊCH SỬ BÓNG ĐÁ HIỆN ĐẠI. KHI CHÚNG TA CÙNG NHÌN VÀO MÀN TRÌNH DIỄN CỦA ALBISELESTE TẠI GIẢI ĐẤU NĂM NAY, KHÔNG AI GẠCH TÊN HỌ, HỌ VẪN CHO THẤY SỰ ỔN ĐỊNH ĐÁNG KINH NGẠC",
+   "ref_v2": "VÀ TOAN TÍNH CỦA SCANOLI CHẮC CHẮN VƯỢT XA 1 CHIẾN THẮNG ĐƠN THUẦN, NẾU BẢO VỆ NGÔI VƯƠNG HỌ SẼ LÀ ĐỘI VÔ ĐỊCH LIÊN TIẾP KỂ TỪ SAU BRAZIL NĂM 1962. MỘT CỘT MỐC VĨ ĐẠI TRONG LỊCH SỬ BÓNG ĐÁ HIỆN ĐẠI. KHI CHÚNG TA CÙNG NHÌN VÀO MÀN TRÌNH DIỄN CỦA ALBISELESTE TẠI GIẢI ĐẤU NĂM NAY, KHÔNG AI GẠCH TÊN HỌ, HỌ VẪN CHO THẤY SỰ ỔN ĐỊNH ĐÁNG KINH NGẠC",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_dqBu7-cakE4_00242",
+   "group": "CHUYỆN WC2026",
+   "ref": "HỌ RẤT ĐÁNG QUÝ NHƯNG KHÔNG ĐỦ KHỎA LẤP KHOẢNG CÁCH MÊNH MÔNG VỀ ĐẲNG CẤP. KỊCH BẢN TRẬN ĐẤU NÀY THỰC SỰ RẤT DỄ ĐOÁN, KIỂM SOÁT HOÀN TOÀN THẾ TRẬN ARGENTINA SẼ CHỦ ĐỘNG DÃN BIÊN TRƯỚC KHI TUNG RA NHỮNG ĐƯỜNG TRUYỀN XẺ NÁCH TRUNG LỘ HƯỚNG THẲNG VÀO KHI VỰC HOẠT ĐỘNG ƯA THÍCH CỦA MESSI. STEPVERT NHIỀU KHẢ NĂNG CHƠI LÙI SÂU CHỜ ĐỢI KHẢ NĂNG PHẢN CÔNG",
+   "ref_v2": "HỌ RẤT ĐÁNG QUÝ NHƯNG KHÔNG ĐỦ KHỎA LẤP KHOẢNG CÁCH MÊNH MÔNG VỀ ĐẲNG CẤP. KỊCH BẢN TRẬN ĐẤU NÀY THỰC SỰ RẤT DỄ ĐOÁN, KIỂM SOÁT HOÀN TOÀN THẾ TRẬN ARGENTINA SẼ CHỦ ĐỘNG DÃN BIÊN TRƯỚC KHI TUNG RA NHỮNG ĐƯỜNG TRUYỀN XẺ NÁCH TRUNG LỘ HƯỚNG THẲNG VÀO KHI VỰC HOẠT ĐỘNG ƯA THÍCH CỦA MESSI. STEPVERT NHIỀU KHẢ NĂNG CHƠI LÙI SÂU CHỜ ĐỢI KHẢ NĂNG PHẢN CÔNG",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_o56u9lB-v_s_00078",
+   "group": "Trường Đinh (DVT test)",
+   "ref": "Ở CHIẾN DỊCH U23 CHÂU Á TẠI TRUNG QUỐC, CÙNG VỚI ĐÓ CÓ LỤC XUÂN HƯNG NGƯỜI ĐÃ ĐƯỢC TRIỆU TẬP NHƯNG LỠ HẸN ASIAN CUP Ở PHÚT CHÓT DO ĐỨT DÂY CHẰNG. Ở 2 CÁNH CÓ TRỌNG HOÀNG VÀ VĂN THANH NHỮNG CHẤN THƯƠNG CỦA CÁC HẬU VỆ CÁNH ĐÃ KHIẾN HLV PARK HANG SEO ĐAU ĐẦU TRƯỚC KHI BƯỚC VÀO ASIAN CUP. TIỀN VỆ TRUNG TÂM CÓ TRỌNG ĐẠI",
+   "ref_v2": "Ở CHIẾN DỊCH U23 CHÂU Á TẠI TRUNG QUỐC, CÙNG VỚI ĐÓ CÓ LỤC XUÂN HƯNG NGƯỜI ĐÃ ĐƯỢC TRIỆU TẬP NHƯNG LỠ HẸN ASIAN CUP Ở PHÚT CHÓT DO ĐỨT DÂY CHẰNG. Ở 2 CÁNH CÓ TRỌNG HOÀNG VÀ VĂN THANH NHỮNG CHẤN THƯƠNG CỦA CÁC HẬU VỆ CÁNH ĐÃ KHIẾN HLV PARK HANG SEO ĐAU ĐẦU TRƯỚC KHI BƯỚC VÀO ASIAN CUP. TIỀN VỆ TRUNG TÂM CÓ TRỌNG ĐẠI",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_o56u9lB-v_s_00215",
+   "group": "Trường Đinh (DVT test)",
+   "ref": "ĐÃ KHIẾN NHIỀU NGƯỜI CHÁN NẢN. VÀ ĐIỀU ĐÁNG SỢ HƠN LÀ SAU KHI TRẢI QUA TẤT CẢ NHỮNG GIAN NAN ĐÓ, CÁI ĐẦU GÓI VẪN SẼ CHẲNG BAO GIỜ ĐƯỢC NHƯ XƯA. KHI NÓI ĐẾN CHẤN THƯƠNG, ĐIỀU ĐẦU TIÊN LUÔN LÀ SỰ KHÔNG MAY KHÔNG AI MONG MUỐN CŨNG KHÔNG AI BIẾT TRƯỚC ĐƯỢC CẢ. NHƯNG KHI 1 CHUỖI NHỮNG SỰ KIÊN KHÔNG MAY GIỐNG NHAU",
+   "ref_v2": "ĐÃ KHIẾN NHIỀU NGƯỜI CHÁN NẢN. VÀ ĐIỀU ĐÁNG SỢ HƠN LÀ SAU KHI TRẢI QUA TẤT CẢ NHỮNG GIAN NAN ĐÓ, CÁI ĐẦU GÓI VẪN SẼ CHẲNG BAO GIỜ ĐƯỢC NHƯ XƯA. KHI NÓI ĐẾN CHẤN THƯƠNG, ĐIỀU ĐẦU TIÊN LUÔN LÀ SỰ KHÔNG MAY KHÔNG AI MONG MUỐN CŨNG KHÔNG AI BIẾT TRƯỚC ĐƯỢC CẢ. NHƯNG KHI 1 CHUỖI NHỮNG SỰ KIÊN KHÔNG MAY GIỐNG NHAU",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_o56u9lB-v_s_00351",
+   "group": "Trường Đinh (DVT test)",
+   "ref": "ĐÀO TẠO CHUYÊN MÔN THEO ĐÚNG CÁI, CÓ THỂ LÀ KỸ THUẬT VIÊN CŨNG CÓ THỂ LÀ BÁC SĨ HỢP ĐỒNG THEO THỜI VỤ TỪ NHỮNG ĐƠN VỊ KHÁC VÀ HỌ CHƯA QUA ĐÀO TẠO TRONG 1 ĐỘI BÓNG VÀ CƠ CẤU NHÂN VIÊN Y TẾ THÌ PHẢI CÓ KỸ THUẬT VIÊN BÁC SĨ VẬT LÝ TRỊ LIỆU",
+   "ref_v2": "ĐÀO TẠO CHUYÊN MÔN THEO ĐÚNG CÁI, CÓ THỂ LÀ KỸ THUẬT VIÊN CŨNG CÓ THỂ LÀ BÁC SĨ HỢP ĐỒNG THEO THỜI VỤ TỪ NHỮNG ĐƠN VỊ KHÁC VÀ HỌ CHƯA QUA ĐÀO TẠO TRONG 1 ĐỘI BÓNG VÀ CƠ CẤU NHÂN VIÊN Y TẾ THÌ PHẢI CÓ KỸ THUẬT VIÊN BÁC SĨ VẬT LÝ TRỊ LIỆU",
+   "change": "checked complete"
+  },
+  {
+   "id": "fb_o56u9lB-v_s_00488",
+   "group": "Trường Đinh (DVT test)",
+   "ref": "SỐ TRẬN MÀ ANH KHÔNG ĐƯỢC SỬ DỤNG MỘT PHÚT NÀO CHỈ ĐẾM TRÊN ĐẦU NGÓN TAY, ĐIỀU NÀY NÓI LÊN RẰNG VỚI ÔNG PARK XUÂN TRƯỜNG KHÔNG PHẢI LÀ MẪU TIỀN VỆ LÚC NÀO CŨNG ĐỨNG TRÊN SÂN NHƯ HÙNG DŨNG, NHƯNG Ở PHẦN LỚN CÁC TRẬN ĐẤU SẼ CÓ LÚC ÔNG CẦN XUÂN TRƯỜNG TRÊN SÂN TỪ BẢNG SỐ LIỆU NÀY CHO THẤY CÁCH ÔNG PARK SỬ DỤNG XUÂN TRƯỜNG TRONG VÒNG 2 NĂM CŨNG CÓ SỰ THAY ĐỔI",
+   "ref_v2": "SỐ TRẬN MÀ ANH KHÔNG ĐƯỢC SỬ DỤNG MỘT PHÚT NÀO CHỈ ĐẾM TRÊN ĐẦU NGÓN TAY, ĐIỀU NÀY NÓI LÊN RẰNG VỚI ÔNG PARK XUÂN TRƯỜNG KHÔNG PHẢI LÀ MẪU TIỀN VỆ LÚC NÀO CŨNG ĐỨNG TRÊN SÂN NHƯ HÙNG DŨNG, NHƯNG Ở PHẦN LỚN CÁC TRẬN ĐẤU SẼ CÓ LÚC ÔNG CẦN XUÂN TRƯỜNG TRÊN SÂN TỪ BẢNG SỐ LIỆU NÀY CHO THẤY CÁCH ÔNG PARK SỬ DỤNG XUÂN TRƯỜNG TRONG VÒNG 2 NĂM CŨNG CÓ SỰ THAY ĐỔI",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_o56u9lB-v_s_00897",
+   "group": "Trường Đinh (DVT test)",
+   "ref": "LUÔN LUÔN HÔ HÀO RẤT LÀ TUYỆT VỜI. GOOD, YES, VERY GOOD. TRỌNG CÓ THỂ NÓI GÌ VỚI NHỮNG ĐỒNG ĐỘI ĐÃ BỊ CHẤN THƯƠNG GIỐNG NHƯ XUÂN TRƯỜNG MỚI ĐÂY ĐỂ HỌ CÓ THỂ LẠC QUAN NHƯ TRỌNG BÂY GIỜ",
+   "ref_v2": "LUÔN LUÔN HÔ HÀO RẤT LÀ TUYỆT VỜI. GOOD, YES, VERY GOOD. TRỌNG CÓ THỂ NÓI GÌ VỚI NHỮNG ĐỒNG ĐỘI ĐÃ BỊ CHẤN THƯƠNG GIỐNG NHƯ XUÂN TRƯỜNG MỚI ĐÂY ĐỂ HỌ CÓ THỂ LẠC QUAN NHƯ TRỌNG BÂY GIỜ",
+   "change": "checked complete"
+  },
+  {
+   "id": "fb_o56u9lB-v_s_01034",
+   "group": "Trường Đinh (DVT test)",
+   "ref": "ĐÃ QUA KIỂM DUYỆT NƯỚC BẠN TRƯỚC KHI NGỦ ĐI VÀ CHÚNG TÔI CÓ THỂ GIÚP CÁC BẠN HÌNH DUNG KHÁN GIẢ VIỆT NAM ĐÃ XEM TRẬN ĐẤU ĐÓ NHƯ THẾ NÀO",
+   "ref_v2": "ĐÃ QUA KIỂM DUYỆT NƯỚC BẠN TRƯỚC KHI NGỦ ĐI VÀ CHÚNG TÔI CÓ THỂ GIÚP CÁC BẠN HÌNH DUNG KHÁN GIẢ VIỆT NAM ĐÃ XEM TRẬN ĐẤU ĐÓ NHƯ THẾ NÀO",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_o56u9lB-v_s_01170",
+   "group": "Trường Đinh (DVT test)",
+   "ref": "KÍNH CHÀO QUÝ VỊ KHÁN GIẢ",
+   "ref_v2": "KÍNH CHÀO QUÝ VỊ KHÁN GIẢ",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_o56u9lB-v_s_01307",
+   "group": "Trường Đinh (DVT test)",
+   "ref": "ĐẦY KHÁT KHAO ĐỂ KHOÁC LÊN MÀU ÁO ĐỘI TUYỂN QUỐC GIA, TỰ TIN VÀO NĂNG LỰC BẢN THÂN THẾ NHƯNG, CHẤN THƯƠNG ĐÃ KHIẾN TIỀN VỆ NÀY TẬP GIÁO ÁN RIÊNG TỪ NGÀY LÊN ĐỘI TUYỂN ĐỂ THỰC HIỆN GIẤC MƠ. XIN CHÀO TẠM BIỆT, HẸN GẶP LẠI. ĐỒNG CẢNH NGỘ VỚI NHỮNG TUYỂN THỦ TRÊN CÒN CÓ VÕ HUY TOÀN GẦN 3 NĂM",
+   "ref_v2": "ĐẦY KHÁT KHAO ĐỂ KHOÁC LÊN MÀU ÁO ĐỘI TUYỂN QUỐC GIA, TỰ TIN VÀO NĂNG LỰC BẢN THÂN THẾ NHƯNG, CHẤN THƯƠNG ĐÃ KHIẾN TIỀN VỆ NÀY TẬP GIÁO ÁN RIÊNG TỪ NGÀY LÊN ĐỘI TUYỂN ĐỂ THỰC HIỆN GIẤC MƠ. XIN CHÀO TẠM BIỆT, HẸN GẶP LẠI. ĐỒNG CẢNH NGỘ VỚI NHỮNG TUYỂN THỦ TRÊN CÒN CÓ VÕ HUY TOÀN GẦN 3 NĂM",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_pTgsfjwqzXk_00084",
+   "group": "Báo Nghệ An",
+   "ref": "BÀN THUA CỦA HỌ TRONG TRẬN ĐẤU GẶP INDONESIA HỌ ĐÃ THUA TRƯỚC RỒI GẶP ĐỘI TUYỂN CÁC VƯƠNG QUỐC Ả RẬP THỐNG NHẤT THÌ HỌ ĐÃ BỊ THUA NGƯỢC. ĐIỀU ĐẤY ĐÃ CHỨNG MINH ĐƯỢC RẰNG KHÔNG PHẢI LÀ HỌ ĐÃ HOÀN THIỆN ĐƯỢC TẤT NHIÊN, BÓNG ĐÁ LÀ NHƯ THẾ, KHÔNG CÓ NGHĨA LÀ ĐÃ CẢI THIỆN ĐÃ TIẾN BỘ",
+   "ref_v2": "BÀN THUA CỦA HỌ TRONG TRẬN ĐẤU GẶP INDONESIA HỌ ĐÃ THUA TRƯỚC RỒI GẶP ĐỘI TUYỂN CÁC VƯƠNG QUỐC Ả RẬP THỐNG NHẤT THÌ HỌ ĐÃ BỊ THUA NGƯỢC. ĐIỀU ĐẤY ĐÃ CHỨNG MINH ĐƯỢC RẰNG KHÔNG PHẢI LÀ HỌ ĐÃ HOÀN THIỆN ĐƯỢC TẤT NHIÊN, BÓNG ĐÁ LÀ NHƯ THẾ, KHÔNG CÓ NGHĨA LÀ ĐÃ CẢI THIỆN ĐÃ TIẾN BỘ",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_pTgsfjwqzXk_00232",
+   "group": "Báo Nghệ An",
+   "ref": "VÀ ĐÂY LÀ ĐIỂM MÀ ĐỘI BÓNG CỦA CHÚNG TA, ĐỘI BÓNG CỦA PARK HANG SEO BAO GIỜ CŨNG ĐÃ LÀM TỐT NHẤT ĐÓ LÀ CÁI TÍNH ỔN ĐỊNH CƯỜNG ĐỘ CAO",
+   "ref_v2": "VÀ ĐÂY LÀ ĐIỂM MÀ ĐỘI BÓNG CỦA CHÚNG TA, ĐỘI BÓNG CỦA PARK HANG SEO BAO GIỜ CŨNG ĐÃ LÀM TỐT NHẤT ĐÓ LÀ CÁI TÍNH ỔN ĐỊNH CƯỜNG ĐỘ CAO",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_pTgsfjwqzXk_00380",
+   "group": "Báo Nghệ An",
+   "ref": "SAU KHI ĐÃ HOÀN THÀNH NHIỆM VỤ CỦA CLB HÀ NỘI, TẤT CẢ NHƯ GIẢI QUỐC GIA, CŨNG NHƯ LÀ AFC CUP THÌ TÔI NGHĨ ĐÂY LÀ LÚC MÀ HẢI HOÀN TOÀN CÓ THỂ TẬP TRUNG TOÀN TÂM TOÀN Ý VỚI TRẬN ĐẤU CỦA ĐỘI TUYỂN VIỆT NAM, THẾ NÊN TỚI ĐÂY VAI TRÒ CỦA QUANG HẢI ĐƯỢC KỲ VỌNG SẼ KHIẾN ANH LÀM ĐƯỢC NHIỀU HƠN KHÁC VỚI TRẬN ĐẤU Ở THÁI LAN",
+   "ref_v2": "SAU KHI ĐÃ HOÀN THÀNH NHIỆM VỤ CỦA CLB HÀ NỘI, TẤT CẢ NHƯ GIẢI QUỐC GIA, CŨNG NHƯ LÀ AFC CUP THÌ TÔI NGHĨ ĐÂY LÀ LÚC MÀ HẢI HOÀN TOÀN CÓ THỂ TẬP TRUNG TOÀN TÂM TOÀN Ý VỚI TRẬN ĐẤU CỦA ĐỘI TUYỂN VIỆT NAM, THẾ NÊN TỚI ĐÂY VAI TRÒ CỦA QUANG HẢI ĐƯỢC KỲ VỌNG SẼ KHIẾN ANH LÀM ĐƯỢC NHIỀU HƠN KHÁC VỚI TRẬN ĐẤU Ở THÁI LAN",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_pTgsfjwqzXk_00528",
+   "group": "Báo Nghệ An",
+   "ref": "NHỚ RẰNG CHÚNG TA ĐANG ĐẤU Ở TƯ THẾ NHÀ VÔ ĐỊCH CẢU MỘT CÁI ĐỘI BÓNG DÙ SAO ĐI NỮA LÀ ĐỘI BÓNG ĐẲNG CẤP, Ở 1 CÁI TIÊU CHUẨN Ở VỊ THẾ NHỈNH HƠN, SO VỚI ĐỐI PHƯƠNG, ANH ĐÁNH GIÁ NHƯ THẾ NÀO VỀ CẦU THỦ NGUY HIỂM NHẤT BÊN PHÍA ĐỘI BẠN",
+   "ref_v2": "NHỚ RẰNG CHÚNG TA ĐANG ĐẤU Ở TƯ THẾ NHÀ VÔ ĐỊCH CẢU MỘT CÁI ĐỘI BÓNG DÙ SAO ĐI NỮA LÀ ĐỘI BÓNG ĐẲNG CẤP, Ở 1 CÁI TIÊU CHUẨN Ở VỊ THẾ NHỈNH HƠN,",
+   "change": "completed end"
+  },
+  {
+   "id": "fb_pTgsfjwqzXk_00676",
+   "group": "Báo Nghệ An",
+   "ref": "CÓ THỂ TẠO RA ĐƯỢC NHỮNG RẮC RỐI TRƯỚC KHUNG THÀNH CỦA VĂN LÂM, THƯỜNG THÌ NHỮNG QUẢ ĐẤY TRƯỚC ĐÂY CÓ ĐÌNH TRỌNG THÌ BÂY GIỜ ANH CÓ NGHĨ GÌ KHI ĐÌNH TRỌNG VẮNG KHÔNG TÔI NGHĨ LÀ ĐÌNH TRỌNG HAY QUẾ NGỌC HẢI ĐỀU CÓ 1 CÁI HAY RIÊNG",
+   "ref_v2": "CÓ THỂ TẠO RA ĐƯỢC NHỮNG RẮC RỐI TRƯỚC KHUNG THÀNH CỦA VĂN LÂM, THƯỜNG THÌ NHỮNG QUẢ ĐẤY TRƯỚC ĐÂY CÓ ĐÌNH TRỌNG THÌ BÂY GIỜ ANH CÓ NGHĨ GÌ KHI ĐÌNH TRỌNG VẮNG KHÔNG",
+   "change": "completed end"
+  },
+  {
+   "id": "fb_uTG9wbjfczo_00086",
+   "group": "Bóng đá online",
+   "ref": "TRONG NGÀY TRỞ THÀNH NGƯỜI HÀ LAN THỨ 13 RA SÂN CHO MANCHESTER UNITED VAN DE BEEK ĐÃ LẬP TỨC ĐÁNH DẤU SỰ KIỆN NÀY BẰNG MỘT BÀN THẮNG. TUY NHIÊN CHỪNG ĐÓ LÀ KHÔNG ĐỦ ĐỂ MU CÓ ĐƯỢC ĐIỂM ĐẦU TIÊN CỦA HỌ TRONG MÙA GIẢI MỚI 2020-2021, Ở TRẬN ĐẤU KỂ TRÊN THÌ DONY VAN DE BEEK CHỈ RA SÂN TỪ BĂNG GHẾ DỰ BỊ VỚI MÀN THỂ HIỆN TỐT TRONG 23 PHÚT ÍT ỎI",
+   "ref_v2": "TRONG NGÀY TRỞ THÀNH NGƯỜI HÀ LAN THỨ 13 RA SÂN CHO MANCHESTER UNITED VAN DE BEEK ĐÃ LẬP TỨC ĐÁNH DẤU SỰ KIỆN NÀY BẰNG MỘT BÀN THẮNG. TUY NHIÊN CHỪNG ĐÓ LÀ KHÔNG ĐỦ ĐỂ MU CÓ ĐƯỢC ĐIỂM ĐẦU TIÊN CỦA HỌ TRONG MÙA GIẢI MỚI 2020-2021, Ở TRẬN ĐẤU KỂ TRÊN THÌ DONY VAN DE BEEK CHỈ RA SÂN TỪ BĂNG GHẾ DỰ BỊ",
+   "change": "completed end"
+  },
+  {
+   "id": "fb_uTG9wbjfczo_00239",
+   "group": "Bóng đá online",
+   "ref": "ĐÃ KHÔNG CÒN NẰM TRONG KẾ HOẠCH CỦA HLV OLE GUNNAR SOLSKJÆR DÙ HOÀN TOÀN KHỎE MẠNH, BÌNH THƯỜNG NHƯNG ANH ĐÃ KHÔNG GÓP MẶT TRONG TRẬN THI ĐẤU CỦA MU, Ở TRẬN MỞ MÀN PREMIER LEAGUE MÙA GIẢI MỚI TRƯỚC CRYSTAL PALACE. LINGARD ĐÃ CẢM THẤY VÔ CÙNG THẤT VỌNG KHI KHÔNG NẰM TRONG KẾ HOẠCH VÀ MUỐN RA ĐI ĐỂ TÌM CƠ HỘI MỚI",
+   "ref_v2": "ĐÃ KHÔNG CÒN NẰM TRONG KẾ HOẠCH CỦA HLV OLE GUNNAR SOLSKJÆR DÙ HOÀN TOÀN KHỎE MẠNH, BÌNH THƯỜNG NHƯNG ANH ĐÃ KHÔNG GÓP MẶT TRONG TRẬN THI ĐẤU CỦA MU, Ở TRẬN MỞ MÀN PREMIER LEAGUE MÙA GIẢI MỚI TRƯỚC CRYSTAL PALACE. LINGARD ĐÃ CẢM THẤY VÔ CÙNG THẤT VỌNG KHI KHÔNG NẰM TRONG KẾ HOẠCH VÀ MUỐN RA ĐI ĐỂ TÌM CƠ HỘI MỚI",
+   "change": "checked complete"
+  },
+  {
+   "id": "fb_uTG9wbjfczo_00391",
+   "group": "Bóng đá online",
+   "ref": "RONALDO CHỈ ĐỂ LẠI ĐÚNG 1 CẢM XÚC CHỌC GHẸO TRONG PHẦN MÔ TẢ. ẢNH CỦA RONALDO SAU HƠN 10 TIẾNG ĐÃ GIÚP ANH THU VỀ HƠN SÁU TRIỆU LƯỢT THẢ TIM. MỌI THỨ ĐANG RẤT THÀNH CÔNG CHO ĐẾN KHI FAN TÌM ĐƯỢC ĐIỀU BẤT THƯỜNG TRONG PHẦN BÌNH LUẬN, THÔNG THƯỜNG TRONG NHỮNG BỨC ẢNH CỦA CRISTIANO RONALDO FAN SẼ VÀO CA NGỢI TIỀN ĐẠO NGƯỜI BỒ ĐÀO NHA TỚI BẾN",
+   "ref_v2": "RONALDO CHỈ ĐỂ LẠI ĐÚNG 1 CẢM XÚC CHỌC GHẸO TRONG PHẦN MÔ TẢ. ẢNH CỦA RONALDO SAU HƠN 10 TIẾNG ĐÃ GIÚP ANH THU VỀ HƠN SÁU TRIỆU LƯỢT THẢ TIM. MỌI THỨ ĐANG RẤT THÀNH CÔNG CHO ĐẾN KHI FAN TÌM ĐƯỢC ĐIỀU BẤT THƯỜNG TRONG PHẦN BÌNH LUẬN, THÔNG THƯỜNG TRONG NHỮNG BỨC ẢNH CỦA CRISTIANO RONALDO FAN SẼ VÀO CA NGỢI",
+   "change": "completed end"
+  },
+  {
+   "id": "fb_uTG9wbjfczo_00544",
+   "group": "Bóng đá online",
+   "ref": "REAL HÒA NHẠT NHẼO TRONG TRẬN RA QUÂN LALIGA. REAL KHÔNG CÓ SỰ PHỤC VỤ CỦA EDEN HAZARD, LUCAS VAZQUEST, ISCO DO CHẤN THƯƠNG, NGAY TỪ KHI TIẾNG CÒI VANG LÊN REAL SOCIEDAD CHỦ ĐỘNG CHƠI CO CỤM, NHƯỜNG THẾ TRẬN CHO REAL MARID",
+   "ref_v2": "REAL HÒA NHẠT NHẼO TRONG TRẬN RA QUÂN LALIGA. REAL KHÔNG CÓ SỰ PHỤC VỤ CỦA EDEN HAZARD, LUCAS VAZQUEST, ISCO DO CHẤN THƯƠNG, NGAY TỪ KHI TIẾNG CÒI VANG LÊN REAL SOCIEDAD CHỦ ĐỘNG CHƠI CO CỤM, NHƯỜNG THẾ TRẬN CHO REAL MARID",
+   "change": "checked complete"
+  },
+  {
+   "id": "fb_3IYKR6FRx_o_00059",
+   "group": "PHỦI 27",
+   "ref": "BÀN THẮNG CỦA FC MƯỜNG ẲNG VÀO PHÚT THỨ 44 DO CÔNG CỦA PHONG VĂN CHIẾN VÀ NGAY LẬP TỨC THÌ ANH ĐÃ RA SÂN NHƯỜNG VỊ TRÍ CHO SỐ 9",
+   "ref_v2": "BÀN THẮNG CỦA FC MƯỜNG ẲNG VÀO PHÚT THỨ 44 DO CÔNG CỦA PHONG VĂN CHIẾN VÀ NGAY LẬP TỨC THÌ ANH ĐÃ RA SÂN NHƯỜNG VỊ TRÍ CHO SỐ 9",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_3IYKR6FRx_o_00158",
+   "group": "PHỦI 27",
+   "ref": "VÂNG HIỆP THI ĐẤU THỨ 2 CỦA CHÚNG TA CHỈ CÒN 5 PHÚT NỮA MÀ THÔI. VÀO BÀN THẮNG QUÁ ĐẸP, 1 CHÚT MAY MẮN NỮA, ĐÓ LÀ BÀN THẮNG CỦA LÊ CƯỜNG SỐ 66 CỦA 27A",
+   "ref_v2": "VÂNG HIỆP THI ĐẤU THỨ 2 CỦA CHÚNG TA CHỈ CÒN 5 PHÚT NỮA MÀ THÔI. VÀO BÀN THẮNG QUÁ ĐẸP, 1 CHÚT MAY MẮN NỮA, ĐÓ LÀ BÀN THẮNG CỦA LÊ CƯỜNG SỐ 66 CỦA 27A",
+   "change": "checked complete"
+  },
+  {
+   "id": "fb_3IYKR6FRx_o_00256",
+   "group": "PHỦI 27",
+   "ref": "NHỮNG BÀN THẮNG ĐẾN VỚI FC ANH EM TRONG TRẬN NÀY, CỤ THỂ TRONG NHỮNG PHÚT ĐÃ QUA KHÁ ĐƠN GIẢN VÀ THẬT KHÓ ĐỂ CÓ THỂ BỎ LỠ Ở TRONG NHỮNG TÌNH HUỐNG GHI BÀN NHƯ VẬY 1 PHA DỨT ĐIỂM PENATY DÀNH CHO ĐỐI THỦ 2-0 CHO FC ANH EM",
+   "ref_v2": "NHỮNG BÀN THẮNG ĐẾN VỚI FC ANH EM TRONG TRẬN NÀY, CỤ THỂ TRONG NHỮNG PHÚT ĐÃ QUA KHÁ ĐƠN GIẢN VÀ THẬT KHÓ ĐỂ CÓ THỂ BỎ LỠ Ở TRONG NHỮNG TÌNH HUỐNG GHI BÀN NHƯ VẬY 1 PHA DỨT ĐIỂM PENATY DÀNH CHO ĐỐI THỦ 2-0 CHO FC ANH EM",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_3IYKR6FRx_o_00354",
+   "group": "PHỦI 27",
+   "ref": "VÀ TIẾP TỤC CÓ 1 QUẢ PENALTY THỨ 2 Ở TRONG TRẬN NÀY DÀNH CHO CÁC CẦU THỦ FC ANH EM VÀ TỶ SỐ LÀ 5-0 DÀNH CHO FC ANH EM, QUÁ TUYỆT VỜI 1 KHOẢNG CÁCH CÓ THỂ NÓI LÀ QUÁ LỚN MÀ DO ANH EM ĐÃ TẠO RA",
+   "ref_v2": "VÀ TIẾP TỤC CÓ 1 QUẢ PENALTY THỨ 2 Ở TRONG TRẬN NÀY DÀNH CHO CÁC CẦU THỦ FC ANH EM VÀ TỶ SỐ LÀ 5-0 DÀNH CHO FC ANH EM, QUÁ TUYỆT VỜI 1 KHOẢNG CÁCH CÓ THỂ NÓI LÀ QUÁ LỚN MÀ DO ANH EM ĐÃ TẠO RA",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_3IYKR6FRx_o_00452",
+   "group": "PHỦI 27",
+   "ref": "XIN LỖI QUÝ VỊ VÀ CÁC BẠN VỪA RỒI LÀ TÌNH HUỐNG GHI BÀN CỦA CẦU THỦ MANG ÁO SỐ 20 ĐỨC E VÀ NHỮNG SAI LẦM, NHỮNG SỰ MẤT TẬP TRUNG NHƯ VẬY LÀ KHÔNG ĐÁNG CÓ. HOÀNG LONG DỨT ĐIỂM 1 - 1 DÀNH CHO CÁC CẦU THỦ THỤY ĐIỂN 86",
+   "ref_v2": "XIN LỖI QUÝ VỊ VÀ CÁC BẠN VỪA RỒI LÀ TÌNH HUỐNG GHI BÀN CỦA CẦU THỦ MANG ÁO SỐ 20 ĐỨC E VÀ NHỮNG SAI LẦM, NHỮNG SỰ MẤT TẬP TRUNG NHƯ VẬY LÀ KHÔNG ĐÁNG CÓ. HOÀNG LONG DỨT ĐIỂM 1 - 1 DÀNH CHO CÁC CẦU THỦ THỤY ĐIỂN 86",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_3IYKR6FRx_o_00551",
+   "group": "PHỦI 27",
+   "ref": "SAI LẦM CỦA CẦU THỦ ĐƯỢC COI LÀ CHỐT CHẶN, ĐƯỢC COI LÀ THỦ LĨNH CỦA CÁC CẦU THỦ 86 BÁO HẠI CHO CHÍNH ĐỘI BÓNG CỦA ANH. MỘT ĐƯỜNG BÓNG ĐIỆU ĐÀ KHÔNG ĐÁNG CÓ CỦA HOÀNG LONG VÀ NHƯ VẬY, CHỈ CẦN NHƯ VẬY THÔI",
+   "ref_v2": "SAI LẦM CỦA CẦU THỦ ĐƯỢC COI LÀ CHỐT CHẶN, ĐƯỢC COI LÀ THỦ LĨNH CỦA CÁC CẦU THỦ 86 BÁO HẠI CHO CHÍNH ĐỘI BÓNG CỦA ANH. MỘT ĐƯỜNG BÓNG ĐIỆU ĐÀ KHÔNG ĐÁNG CÓ CỦA HOÀNG LONG VÀ NHƯ VẬY, CHỈ CẦN NHƯ VẬY THÔI",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_4VpmnSBcwD8_00064",
+   "group": "Lê Hiển",
+   "ref": "CẦU THỦ NÀY THI ĐẤU TRONG. RẤT NGUY HIỂM CƠ HỘI NHƯ VẬY LÀ TỶ SỐ ĐÃ ĐƯỢC MỞ CHO FC ĐẠI ĐỘ VÀ NGƯỜI GHI BÀN VỪA RỒI ĐÓ LÀ THÀNH LUÂN, BÓNG VỪA RỒI CHẠM XÀ NGANG VÀ SAU ĐÓ NẨY RA ĐÚNG VỊ TRÍ MÀ THÀNH LUÂN ĐÃ CHỌN VÀ CÚ ĐÁNH ĐẦU NHẸ NHÀNG CỦA THÀNH LUÂN",
+   "ref_v2": "CẦU THỦ NÀY THI ĐẤU TRONG. RẤT NGUY HIỂM CƠ HỘI NHƯ VẬY LÀ TỶ SỐ ĐÃ ĐƯỢC MỞ CHO FC ĐẠI ĐỘ VÀ NGƯỜI GHI BÀN VỪA RỒI ĐÓ LÀ THÀNH LUÂN, BÓNG VỪA RỒI CHẠM XÀ NGANG VÀ SAU ĐÓ NẨY RA ĐÚNG VỊ TRÍ MÀ THÀNH LUÂN ĐÃ CHỌN VÀ CÚ ĐÁNH ĐẦU NHẸ NHÀNG CỦA THÀNH LUÂN",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_4VpmnSBcwD8_00172",
+   "group": "Lê Hiển",
+   "ref": "TIẾN MINH, PHA BÓNG 1 CHẠM CỦA CẦU THỦ SAI LẦM, NHƯ VẬY LÀ TỶ SỐ ĐÃ ĐƯỢC NÂNG LÊN LÀ 2 - 0 DÀNH CHO ĐỘI CHỦ NHÀ. SAI LẦM CỦA THỦ THÀNH VĂN CÔNG ĐÃ BIẾU KHÔNG CHO VĂN VƯƠNG MỘT BÀN THẮNG",
+   "ref_v2": "TIẾN MINH, PHA BÓNG 1 CHẠM CỦA CẦU THỦ SAI LẦM, NHƯ VẬY LÀ TỶ SỐ ĐÃ ĐƯỢC NÂNG LÊN LÀ 2 - 0 DÀNH CHO ĐỘI CHỦ NHÀ. SAI LẦM CỦA THỦ THÀNH VĂN CÔNG ĐÃ BIẾU KHÔNG CHO VĂN VƯƠNG MỘT BÀN THẮNG",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_4VpmnSBcwD8_00280",
+   "group": "Lê Hiển",
+   "ref": "THÍCH CHƠI Ở VỊ TRÍ HẬU VỆ BIÊN CÁNH PHẢI. CƠ HỘI CHO TRIỆU MOON, LANH SHIT KHÔNG VÀO, VỪA RỒI LÀ CƠ HỘI ĐẾN TỪ ĐỘI TRƯỞNG LANH SHIT",
+   "ref_v2": "THÍCH CHƠI Ở VỊ TRÍ HẬU VỆ BIÊN CÁNH PHẢI. CƠ HỘI CHO TRIỆU MOON, LANH SHIT KHÔNG VÀO, VỪA RỒI LÀ CƠ HỘI ĐẾN TỪ ĐỘI TRƯỞNG LANH SHIT",
+   "change": "checked complete"
+  },
+  {
+   "id": "fb_4VpmnSBcwD8_00388",
+   "group": "Lê Hiển",
+   "ref": "XÀ NGANG LẠI RUNG CHUYỂN RỒI. ĐÃ HAI LẦN TRONG NGÀY HÔM NAY BÓNG TÌM ĐẾN XÀ NGANG KHUNG THÀNH CỦA THỦ MÔM VĂN CHUNG. MINH HÙNG, HOÀNG MINH MINH HÙNG QUÁ THIẾU CHÍNH XÁC",
+   "ref_v2": "XÀ NGANG LẠI RUNG CHUYỂN RỒI. ĐÃ HAI LẦN TRONG NGÀY HÔM NAY BÓNG TÌM ĐẾN XÀ NGANG KHUNG THÀNH CỦA THỦ MÔM VĂN CHUNG. MINH HÙNG, HOÀNG MINH MINH HÙNG QUÁ THIẾU CHÍNH XÁC",
+   "change": "checked complete"
+  },
+  {
+   "id": "fb_4VpmnSBcwD8_00496",
+   "group": "Lê Hiển",
+   "ref": "CÁCH BIỆT ĐÃ LÀ HAI BÀN, SAU KHI ĐỘI TRƯỞNG VĂN LANH RỜI SÂN THÌ ĐỘI BÓNG SÁP MAI ĐÃ PHẢI NHẬN BÀN THUA THỨ BA",
+   "ref_v2": "CÁCH BIỆT ĐÃ LÀ HAI BÀN, SAU KHI ĐỘI TRƯỞNG VĂN LANH RỜI SÂN THÌ ĐỘI BÓNG SÁP MAI ĐÃ PHẢI NHẬN BÀN THUA THỨ BA",
+   "change": "checked complete"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00067",
+   "group": "InternShip 2024 Xuân Bách",
+   "ref": "PHONG ĐỘ RẤT CAO CỦA LAM SINH VIÊN",
+   "ref_v2": "PHONG ĐỘ RẤT CAO CỦA LAM SINH VIÊN",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00180",
+   "group": "InternShip 2024 Xuân Bách",
+   "ref": "CÁC BẠN KHÁN GIẢ ĐÃ ĐẾN SÂN VÀ CHÚNG TA SẼ TẠM NGHỈ TRƯỚC KHI BƯỚC VÀO HIỆP THI ĐẤU THỨ HAI",
+   "ref_v2": "CÁC BẠN KHÁN GIẢ ĐÃ ĐẾN SÂN VÀ CHÚNG TA SẼ TẠM NGHỈ TRƯỚC KHI BƯỚC VÀO HIỆP THI ĐẤU THỨ HAI",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00520",
+   "group": "InternShip 2024 Xuân Bách",
+   "ref": "HIỆP THỨ HAI ĐÃ BẮT ĐẦU. TRONG HIỆP 2, THÌ CÁC CẦU THỦ HOÀNG HƯƠNG TRONG MÀU ÁO XANH SẼ CHẤN GIỮ KHUNG THÀNH BÊN TAY TRÁI CÁC BẠN VÀ LÂM SPORT TRONG MÀU ÁO CAM SẼ GIỮ KHUNG THÀNH BÊN TAY PHẢI QUÝ VỊ TỶ SỐ HIỆP 1 LÀ 5-1 NGHIÊNG VỀ HOÀNG HƯƠNG 1 KẾT QUẢ BẤT NGỜ TRƯỚC CHÚNG TA",
+   "ref_v2": "HIỆP THỨ HAI ĐÃ BẮT ĐẦU. TRONG HIỆP 2, THÌ CÁC CẦU THỦ HOÀNG HƯƠNG TRONG MÀU ÁO XANH SẼ CHẤN GIỮ KHUNG THÀNH BÊN TAY TRÁI CÁC BẠN VÀ LÂM SPORT TRONG MÀU ÁO CAM SẼ GIỮ KHUNG THÀNH BÊN TAY PHẢI QUÝ VỊ TỶ SỐ HIỆP 1 LÀ 5-1 NGHIÊNG VỀ HOÀNG HƯƠNG",
+   "change": "completed end"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00634",
+   "group": "InternShip 2024 Xuân Bách",
+   "ref": "KHANH LỰC, TRỌNG LÂM LÝ NGÂN ĐỘT PHÁ DỨT ĐIỂM TIẾP TỤC LÀ BÀN THẮNG CHO CÁC CẦU THỦ",
+   "ref_v2": "KHANH LỰC, TRỌNG LÂM LÝ NGÂN ĐỘT PHÁ DỨT ĐIỂM",
+   "change": "completed end"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00747",
+   "group": "InternShip 2024 Xuân Bách",
+   "ref": "CÁC KHÁN GIẢ ĐANG ĐỘNG VIÊN CHO LÂM SPORT VÀ VÀ HÃY SỚM SỬ DỤNG CHIẾN THUẬT BALLEY",
+   "ref_v2": "CÁC KHÁN GIẢ ĐANG ĐỘNG VIÊN CHO LÂM SPORT VÀ VÀ HÃY SỚM SỬ DỤNG CHIẾN THUẬT BALLEY",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00861",
+   "group": "InternShip 2024 Xuân Bách",
+   "ref": "KHÔNG ĐƯỢC, VĂN THUẬN ĐÃ DÀNH CHO LƯƠNG BĂNG VINH, QUANG HUY VÀ THÀNH LUÂN DỨT ĐIỂM, CƠ HỘI, DỨT ĐIỂM",
+   "ref_v2": "KHÔNG ĐƯỢC, VĂN THUẬN ĐÃ DÀNH CHO LƯƠNG BĂNG VINH, QUANG HUY VÀ THÀNH LUÂN DỨT ĐIỂM, CƠ HỘI, DỨT ĐIỂM",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00974",
+   "group": "InternShip 2024 Xuân Bách",
+   "ref": "BÓNG THUỘC VỀ CÁC CẦU THỦ LÂM SPORT, KHÔNG CÓ LỖI TỪ CÁC CẦU THỦ. CƯỜNG ĐEN KHÔNG ĐƯỢC TIẾP TỤC LÀ NÉM BIÊN CHO HOÀNG HƯƠNG",
+   "ref_v2": "BÓNG THUỘC VỀ CÁC CẦU THỦ LÂM SPORT, KHÔNG CÓ LỖI TỪ CÁC CẦU THỦ. CƯỜNG ĐEN KHÔNG ĐƯỢC TIẾP TỤC LÀ NÉM BIÊN CHO HOÀNG HƯƠNG",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01087",
+   "group": "InternShip 2024 Xuân Bách",
+   "ref": "VĂN LỰC KHÔNG ĐƯỢC, VĂN MINH VẪN CHƯA CÓ BÀN THẮNG CHO CÁC CẦU THỦ LÂM SPORT",
+   "ref_v2": "VĂN LỰC KHÔNG ĐƯỢC, VĂN MINH VẪN CHƯA CÓ BÀN THẮNG CHO CÁC CẦU THỦ LÂM SPORT",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01201",
+   "group": "InternShip 2024 Xuân Bách",
+   "ref": "NÉM BIÊN DÀNH CHO CÁC CẦU THỦ LÂM SPORT TIẾP TỤC ĐÁ TIẾP TỤC ĐÁ ĐẦM VỚI VINH ĐẸP TRAI ĐÓNG VAI TRÒ THỦ MÔN",
+   "ref_v2": "NÉM BIÊN DÀNH CHO CÁC CẦU THỦ LÂM SPORT TIẾP TỤC ĐÁ",
+   "change": "completed end"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01314",
+   "group": "InternShip 2024 Xuân Bách",
+   "ref": "CHIA SẺ, CÁC BẠN HÃY TIẾP TỤC CHIA SẺ ĐI. ĐÂY LÀ TRẬN ĐẤU ĐƯỢC PHÁT SÓNG VÀ BÌNH LUẬN TRỰC TIẾP TRÊN TRUYỀN THÔNG VIETTEL VÀ CÚNG TÔI CHÍNH LÀ ĐƠN VỊ ĐỒNG HÀNH, ĐỒNG TÀI TRỢ CHO GIẢI ĐẤU LẦN NÀY VÀ ĐƠN VỊ TỔ CHỨC LÀ CỘNG ĐỒNG BÓNG ĐÁ PHỦI TP. CẦN THƠ",
+   "ref_v2": "CHIA SẺ, CÁC BẠN HÃY TIẾP TỤC CHIA SẺ ĐI. ĐÂY LÀ TRẬN ĐẤU ĐƯỢC PHÁT SÓNG VÀ BÌNH LUẬN TRỰC TIẾP TRÊN TRUYỀN THÔNG VIETTEL",
+   "change": "completed end"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01428",
+   "group": "InternShip 2024 Xuân Bách",
+   "ref": "NHƯ VẬY VIỆT 8 SẼ LÀ NGƯỜI RỜI SÂN, VÀO SÂN LÀ QUANG HUY ĐÓ SẼ LÀ QUANG HUY, BÓNG ĐƯỢC CHIA VỀ TUYẾN HAI.",
+   "ref_v2": "ĐÓ SẼ LÀ QUANG HUY, BÓNG ĐƯỢC CHIA VỀ TUYẾN HAI.",
+   "change": "completed start"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01541",
+   "group": "InternShip 2024 Xuân Bách",
+   "ref": "VẪN LÀ CÁC CẦU THỦ HOÀNG HƯƠNG SỦ DỤNG CẦU THỦ, RẤT CẢM ƠN CÁC KHÁN GIẢ XIN CHÀO CHỊ 7 THẾ TRƯỜNG, XIN CHÀO CHÍ CƯỜNG",
+   "ref_v2": "VẪN LÀ CÁC CẦU THỦ HOÀNG HƯƠNG SỦ DỤNG CẦU THỦ, RẤT CẢM ƠN CÁC KHÁN GIẢ",
+   "change": "completed end"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01654",
+   "group": "InternShip 2024 Xuân Bách",
+   "ref": "VẪN ĐANG THI ĐẤU ĐẦY NỖ LỰC VÀ RẤT XUẤT SẮC TRONG KHUNG THÀNH CỦA HOÀNG HƯƠNG FC",
+   "ref_v2": "VẪN ĐANG THI ĐẤU ĐẦY NỖ LỰC VÀ RẤT XUẤT SẮC TRONG KHUNG THÀNH CỦA HOÀNG HƯƠNG FC",
+   "change": "checked complete"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01768",
+   "group": "InternShip 2024 Xuân Bách",
+   "ref": "CHỈ NÊN XEM KHÔNG NÊN PHÁT BIỂU LINH TINH LÀM ẢNH HƯỞNG ĐẾN THỦ MÔN CÙNG XEM PHA ĐÁ PHẠT NÀY LÀ CỦA CÁC CẦU THỦ HOÀNG HƯƠNG VÀ NGƯỜI THỰC HIỆN PHA ĐÁ PHẠT NÀY LÀ TRẦN LÂM",
+   "ref_v2": "CHỈ NÊN XEM KHÔNG NÊN PHÁT BIỂU LINH TINH LÀM ẢNH HƯỞNG ĐẾN THỦ MÔN CÙNG XEM PHA ĐÁ PHẠT NÀY LÀ CỦA CÁC CẦU THỦ HOÀNG HƯƠNG VÀ NGƯỜI THỰC HIỆN PHA ĐÁ PHẠT NÀY LÀ TRẦN LÂM",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01881",
+   "group": "InternShip 2024 Xuân Bách",
+   "ref": "VĂN LỰC CƠ HỘI KHÔNG VÀO NGŨ KIỆT ĐÃ BỊ ĐAU",
+   "ref_v2": "VĂN LỰC CƠ HỘI KHÔNG VÀO",
+   "change": "completed end"
+  },
+  {
+   "id": "fb_yBXgFoqbh9w_00069",
+   "group": "Lê Hiển",
+   "ref": "HIỆP 1 SẼ KHÉP LẠI VỚI 1 THẬM CHÍ LÀ HÒA HIỂN LA, SÚT XA KHÔNG VÀO. VẪN ĐANG LÀ HIỂN LA CÚ SÚT HƠI NHẸ,",
+   "ref_v2": "HIỆP 1 SẼ KHÉP LẠI VỚI 1 THẬM CHÍ LÀ HÒA HIỂN LA, SÚT XA KHÔNG VÀO. VẪN ĐANG LÀ HIỂN LA CÚ SÚT HƠI NHẸ,",
+   "change": "checked complete"
+  },
+  {
+   "id": "fb_yBXgFoqbh9w_00186",
+   "group": "Lê Hiển",
+   "ref": "NHƯ VẬY THÌ HỌ ĐANG CỰC KỲ GẶP KHÓ KHĂN. ĐÁNH ĐẦU LẠI MỘT LẦN NỮA THÌ CƠ HỘI DỨT ĐIỂM, KHÔNG VÀO PHẢN CÔNG, MẠNH NHA CHUYỀN ĐI",
+   "ref_v2": "NHƯ VẬY THÌ HỌ ĐANG CỰC KỲ GẶP KHÓ KHĂN. ĐÁNH ĐẦU LẠI MỘT LẦN NỮA THÌ CƠ HỘI DỨT ĐIỂM, KHÔNG VÀO",
+   "change": "completed end"
+  },
+  {
+   "id": "fb_yBXgFoqbh9w_00303",
+   "group": "Lê Hiển",
+   "ref": "UI DỒI ÔI, BÀN THẮNG RÚT NGẮN CÁCH BIỆT 1-2 DÀNH CHO ĐOÀN KẾT",
+   "ref_v2": "UI DỒI ÔI, BÀN THẮNG RÚT NGẮN CÁCH BIỆT 1-2 DÀNH CHO ĐOÀN KẾT",
+   "change": "checked complete"
+  }
+ ],
+ "log": [
+  {
+   "id": "fb_0wj7UbonB3Q_00074",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_0wj7UbonB3Q_00200",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_0wj7UbonB3Q_00328",
+   "change": "completed end"
+  },
+  {
+   "id": "fb_FT4cHDbbTwo_00086",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_FT4cHDbbTwo_00239",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_FT4cHDbbTwo_00392",
+   "change": "checked complete"
+  },
+  {
+   "id": "fb_FT4cHDbbTwo_00544",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_NuxXieeTQho_00070",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_NuxXieeTQho_00192",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_dqBu7-cakE4_00088",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_dqBu7-cakE4_00242",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_o56u9lB-v_s_00078",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_o56u9lB-v_s_00215",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_o56u9lB-v_s_00351",
+   "change": "checked complete"
+  },
+  {
+   "id": "fb_o56u9lB-v_s_00488",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_o56u9lB-v_s_00624",
+   "change": "excluded: middle addition without position"
+  },
+  {
+   "id": "fb_o56u9lB-v_s_00761",
+   "change": "excluded: middle addition without position"
+  },
+  {
+   "id": "fb_o56u9lB-v_s_00897",
+   "change": "checked complete"
+  },
+  {
+   "id": "fb_o56u9lB-v_s_01034",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_o56u9lB-v_s_01170",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_o56u9lB-v_s_01307",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_pTgsfjwqzXk_00084",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_pTgsfjwqzXk_00232",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_pTgsfjwqzXk_00380",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_pTgsfjwqzXk_00528",
+   "change": "completed end"
+  },
+  {
+   "id": "fb_pTgsfjwqzXk_00676",
+   "change": "completed end"
+  },
+  {
+   "id": "fb_uTG9wbjfczo_00086",
+   "change": "completed end"
+  },
+  {
+   "id": "fb_uTG9wbjfczo_00239",
+   "change": "checked complete"
+  },
+  {
+   "id": "fb_uTG9wbjfczo_00391",
+   "change": "completed end"
+  },
+  {
+   "id": "fb_uTG9wbjfczo_00544",
+   "change": "checked complete"
+  },
+  {
+   "id": "fb_3IYKR6FRx_o_00059",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_3IYKR6FRx_o_00158",
+   "change": "checked complete"
+  },
+  {
+   "id": "fb_3IYKR6FRx_o_00256",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_3IYKR6FRx_o_00354",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_3IYKR6FRx_o_00452",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_3IYKR6FRx_o_00551",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_4VpmnSBcwD8_00064",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_4VpmnSBcwD8_00172",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_4VpmnSBcwD8_00280",
+   "change": "checked complete"
+  },
+  {
+   "id": "fb_4VpmnSBcwD8_00388",
+   "change": "checked complete"
+  },
+  {
+   "id": "fb_4VpmnSBcwD8_00496",
+   "change": "checked complete"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00067",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00180",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00520",
+   "change": "completed end"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00634",
+   "change": "completed end"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00747",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00861",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00974",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01087",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01201",
+   "change": "completed end"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01314",
+   "change": "completed end"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01428",
+   "change": "completed start"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01541",
+   "change": "completed end"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01654",
+   "change": "checked complete"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01768",
+   "change": "unchanged (not suspected)"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01881",
+   "change": "completed end"
+  },
+  {
+   "id": "fb_yBXgFoqbh9w_00069",
+   "change": "checked complete"
+  },
+  {
+   "id": "fb_yBXgFoqbh9w_00186",
+   "change": "completed end"
+  },
+  {
+   "id": "fb_yBXgFoqbh9w_00303",
+   "change": "checked complete"
+  }
+ ]
+}
