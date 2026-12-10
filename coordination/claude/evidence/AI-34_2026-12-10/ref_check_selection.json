@@ -1,0 +1,53 @@
+{
+ "seed": 34,
+ "clips": [
+  {
+   "id": "fb_pTgsfjwqzXk_00084",
+   "pho_ref_length_ratio": 1.0
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00067",
+   "pho_ref_length_ratio": 2.97
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00634",
+   "pho_ref_length_ratio": 2.82
+  },
+  {
+   "id": "fb_3IYKR6FRx_o_00059",
+   "pho_ref_length_ratio": 3.5
+  },
+  {
+   "id": "fb_o56u9lB-v_s_01170",
+   "pho_ref_length_ratio": 2.92
+  },
+  {
+   "id": "fb_o56u9lB-v_s_00624",
+   "pho_ref_length_ratio": 4.19
+  },
+  {
+   "id": "fb_o56u9lB-v_s_00488",
+   "pho_ref_length_ratio": 1.04
+  },
+  {
+   "id": "fb_o56u9lB-v_s_00761",
+   "pho_ref_length_ratio": 2.94
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01541",
+   "pho_ref_length_ratio": 2.8
+  },
+  {
+   "id": "fb_FT4cHDbbTwo_00239",
+   "pho_ref_length_ratio": 1.0
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01201",
+   "pho_ref_length_ratio": 3.16
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01881",
+   "pho_ref_length_ratio": 4.92
+  }
+ ]
+}
