@@ -1,0 +1,67 @@
+{
+ "schema": "ai34-football-ref-check-v1",
+ "rater": "khoatm",
+ "exported_at": "2026-12-10T03:45:23.745Z",
+ "answers": [
+  {
+   "id": "fb_pTgsfjwqzXk_00084",
+   "answer": "complete",
+   "note": ""
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00067",
+   "answer": "complete",
+   "note": ""
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00634",
+   "answer": "missing_end",
+   "note": "bản máy sai"
+  },
+  {
+   "id": "fb_3IYKR6FRx_o_00059",
+   "answer": "complete",
+   "note": "bản máy sai"
+  },
+  {
+   "id": "fb_o56u9lB-v_s_01170",
+   "answer": "complete",
+   "note": ""
+  },
+  {
+   "id": "fb_o56u9lB-v_s_00624",
+   "answer": "missing_end",
+   "note": "bản máy đủ, bản người thiếu"
+  },
+  {
+   "id": "fb_o56u9lB-v_s_00488",
+   "answer": "complete",
+   "note": ""
+  },
+  {
+   "id": "fb_o56u9lB-v_s_00761",
+   "answer": "missing_end",
+   "note": "bản người thiếu, bản máy đúng"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01541",
+   "answer": "complete",
+   "note": "bản người thiếu, bản máy đủ nhưng sai từ khóa quan trọng"
+  },
+  {
+   "id": "fb_FT4cHDbbTwo_00239",
+   "answer": "complete",
+   "note": ""
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01201",
+   "answer": "missing_end",
+   "note": "bản máy sai đoạn đầu đủ đoạn cuối"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01881",
+   "answer": "missing_end",
+   "note": "bản người thiếu phần sau, bản máy sai phần đầu đúng phần sau"
+  }
+ ]
+}
