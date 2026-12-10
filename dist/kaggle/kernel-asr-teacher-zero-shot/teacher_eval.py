@@ -6,11 +6,20 @@ no previous-text conditioning. Output /kaggle/working/hyps_<teacher>.jsonl: text
 compression_ratio (for phase-2 filter thresholds) and wall seconds; summary.json with real-time factor and GPU memory.
 Scoring is done locally with the same lm_tune.score used for asr_ctc (AI-27/AI-30).
 """
-import io, json, subprocess, sys, time, zipfile
+import io, json, os, subprocess, sys, time, zipfile
 from pathlib import Path
 
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", "faster-whisper>=1.1"], check=True)
+if os.environ.get("AI34_CUDA12") != "1":
+    # v2 failed: CTranslate2 wheels need CUDA 12 cuBLAS/cuDNN 9, absent from the current Kaggle image. Install them from pip and
+    # re-exec with LD_LIBRARY_PATH set (the loader reads it only at process start).
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "faster-whisper>=1.1", "nvidia-cublas-cu12", "nvidia-cudnn-cu12==9.*"], check=True)
+    import nvidia.cublas.lib, nvidia.cudnn.lib  # noqa: E401
+    libs = [list(m.__path__)[0] for m in (nvidia.cublas.lib, nvidia.cudnn.lib)]   # namespace packages: __file__ may be None
+    os.environ["LD_LIBRARY_PATH"] = ":".join(libs + [os.environ.get("LD_LIBRARY_PATH", "")])
+    os.environ["AI34_CUDA12"] = "1"
+    os.execv(sys.executable, [sys.executable] + sys.argv)
 from faster_whisper import WhisperModel  # noqa: E402
+import soundfile as sf  # noqa: E402
 
 root = Path("/kaggle/input")
 items_file = next(root.rglob("eval_items.jsonl"))
@@ -36,7 +45,9 @@ for name, path in (("whisper_large_v3", "large-v3"), ("phowhisper_large", str(ph
     with open(work / f"hyps_{name}.jsonl", "w", encoding="utf-8") as out:
         for n, it in enumerate(items):
             t = time.time()
-            segments, info = model.transcribe(io.BytesIO(read_audio(it["member"])), language="vi", task="transcribe", beam_size=5,
+            wav, sr = sf.read(io.BytesIO(read_audio(it["member"])), dtype="float32")   # v1 failed: Kaggle PyAV lacks metadata_errors
+            assert sr == 16000, (it["member"], sr)                                     # all three tests are 16 kHz (checked locally)
+            segments, info = model.transcribe(wav if wav.ndim == 1 else wav.mean(axis=1), language="vi", task="transcribe", beam_size=5,
                                               vad_filter=False, condition_on_previous_text=False)
             segs = [{"start": round(s.start, 2), "end": round(s.end, 2), "text": s.text, "avg_logprob": s.avg_logprob,
                      "no_speech_prob": s.no_speech_prob, "compression_ratio": s.compression_ratio} for s in segments]

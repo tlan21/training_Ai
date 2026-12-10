@@ -1,0 +1,25 @@
+{
+ "items": {
+  "fleurs_test": 857,
+  "football": 59,
+  "vivos_test": 760
+ },
+ "teachers": {
+  "whisper_large_v3": {
+   "model": "large-v3",
+   "wall_seconds": 1759.9,
+   "audio_seconds": 14679.2,
+   "rtf": 0.1199,
+   "gpu_mb_after_load": 3721,
+   "gpu_mb_peak_sampled": 3863
+  },
+  "phowhisper_large": {
+   "model": "vinai/PhoWhisper-large (ct2 float16)",
+   "wall_seconds": 1898.1,
+   "audio_seconds": 14679.2,
+   "rtf": 0.1293,
+   "gpu_mb_after_load": 3725,
+   "gpu_mb_peak_sampled": 3863
+  }
+ }
+}
