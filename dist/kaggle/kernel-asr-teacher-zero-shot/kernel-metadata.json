@@ -1,0 +1,15 @@
+{
+  "id": "traininghighlight/asr-teacher-zero-shot-v1",
+  "title": "ASR teacher zero-shot v1",
+  "code_file": "teacher_eval.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "traininghighlight/asr-teacher-eval-v1"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}
