@@ -233,6 +233,17 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
   loại mọi kênh/trận của test; 2 thầy chép; giữ đoạn qua lọc (avg_logprob, no_speech_prob, compression_ratio, 2 thầy lệch < 10–15% CER,
   tốc độ 3–25 ký tự/giây); bắt đầu 50–100 h; manifest `TEACHER_PSEUDO_LABEL` + hash.
 - **Pha 3:** train ASR của dự án (giữ bộ ký tự + giải mã; cân nhắc Conformer / tăng kích thước), cổng đăng ký trước trên test người chép.
+- **Pha 1 xong (2026-12-10, `evidence/AI-34_2026-12-10/README.md`):** FLEURS thầy ~4–6 % CER vs active 34 %; bóng đá test v3 (57 đoạn,
+  bổ sung người chép) PhoWhisper 61 % (trung vị 43 %) vs active 72 %; Whisper large-v3 bịa "SUBSCRIBE…" 38/59 (VAD: 25/59) → PhoWhisper
+  là thầy chính, Whisper+VAD kiểm chéo. Lọc chặt giữ 14/57 đoạn bóng đá ở CER 30 % (trung vị 20 %).
+- **Pha 2 — user duyệt 2026-12-10 ("duyệt"):** ~30 h âm thanh bóng đá CC BY từ `football_asr_sources/candidates.json`, loại 9 kênh test
+  v3, giới hạn giờ/kênh; PhoWhisper chép → cắt đoạn → Whisper+VAD chép lại cùng đoạn → giữ khi max compression_ratio ≤ 2.4, min
+  avg_logprob ≥ −1, max no_speech_prob ≤ 0.6, 3–25 ký tự/giây, không câu chào/subscribe ở cả 2 thầy, CER(Pho, Whisper) < 0.15, đoạn 2–30 s.
+  Ngưỡng cố định từ hiệu chỉnh pha 1, không chỉnh theo kết quả train.
+- **Cổng pha 3 (đăng ký trước, 2026-12-10, trước khi có nhãn giả):** ứng viên thay active `7c497d43` chỉ khi (a) bóng đá test v3
+  (57 đoạn, scorer bỏ dấu câu) CER thấp hơn active và CI95 bootstrap ghép cặp (2000, seed 1337) của ΔCER có cận trên < 0; (b) VIVOS test
+  và FLEURS test CER không tăng quá +1,0 điểm so với active; (c) chấm đúng 1 lần trên test sau khi chọn checkpoint bằng val
+  (không dùng test để chọn). Không đạt → không thay, ghi kết quả âm.
 
 ### AI-33 — Highlight vòng 10: pretrain Mr.HiSum (dataset công khai)
 - T gốc: T1.5 | Owner: claude | Status: BLOCKED (2026-12-07) — pha 1 xong `1eb2520` (kết quả âm); pha 2 chờ nhãn người test 10 + val 5 (như AI-32)
