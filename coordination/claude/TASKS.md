@@ -268,6 +268,13 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
   thước đo val sai thiết kế (lỗi của Claude khi đăng ký công thức). Không đổi kết luận sau khi xem kết quả. Hướng tiếp (chờ user):
   user chép bổ sung 28 ref val như test v3 → đăng ký lại luật chọn với val đã bổ sung, train lại (≈ 2,3 h) → chấm test 1 lần.
   Bằng chứng: `phase3_validation_history.json`, report gốc D:/data_training_ai/asr_pseudo_distill_v1_20261211/output (sha `025b74b3…`).
+- **Pha 3 v2 — user duyệt 2026-12-11 ("hãy thực hiện"); đăng ký TRƯỚC khi nhận bản chép bổ sung:** recipe `asr-pseudo-distill-v2` =
+  v1 giữ nguyên mọi thứ (dữ liệu train, nhãn giả 1740, seed 1337, 4000 bước, lr 1e-4, tỉ lệ lấy mẫu, val VIVOS/FLEURS/MLS/news, luật chọn
+  checkpoint, ngưỡng 1,0 điểm, cổng test pha 3) — CHỈ thay ref 28 đoạn val bóng đá bằng bản user chép bổ sung trên trang
+  `build_val_completion_page.py` (ô sửa điền sẵn bản người cũ, không có chữ máy; ref mới = normalize như intake). Đoạn chọn "không nghe
+  rõ" bị loại khỏi val; còn < 20 đoạn → dừng, không train. Đoạn chưa chọn mà không sửa → giữ ref cũ. Train lại từ active, chọn bằng val
+  mới, rồi chấm test v3 đúng 1 lần (`phase3_score.py`). Ghi nhận: kiểm chẩn đoán trên val v1 đã xem chữ máy của 28 đoạn val (không phải
+  test); test v3 chưa bị dùng.
 
 ### AI-33 — Highlight vòng 10: pretrain Mr.HiSum (dataset công khai)
 - T gốc: T1.5 | Owner: claude | Status: BLOCKED (2026-12-07) — pha 1 xong `1eb2520` (kết quả âm); pha 2 chờ nhãn người test 10 + val 5 (như AI-32)
