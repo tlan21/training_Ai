@@ -259,6 +259,15 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
   (57 đoạn, scorer bỏ dấu câu) CER thấp hơn active và CI95 bootstrap ghép cặp (2000, seed 1337) của ΔCER có cận trên < 0; (b) VIVOS test
   và FLEURS test CER không tăng quá +1,0 điểm so với active; (c) chấm đúng 1 lần trên test sau khi chọn checkpoint bằng val
   (không dùng test để chọn). Không đạt → không thay, ghi kết quả âm.
+- **Pha 3 kết quả (2026-12-11): ÂM theo luật đăng ký — giữ active, KHÔNG chấm test (football test v3 chưa bị dùng).** Kernel
+  `traininghighlight/asr-pseudo-distill-guarded-v1` xong (T4, 2,06 h, VRAM đỉnh 1,32 GB), selected_step 0, baseline_retained.
+  CER val: VIVOS 0,1199 → 0,1083, FLEURS 0,3355 → 0,2452, news 0,5809 → 0,3275 (bước 4000, đều tốt hơn) nhưng **bóng đá 28 đoạn
+  0,7448 → 1,06** (mọi bước ≥ 1,0) → không bước nào đủ điều kiện. Chẩn đoán trên val (`phase3_val_diag.py/json`, last.pt bước 4000 sha
+  `26ed4ecc…`): ứng viên thắng 13/28 đoạn; thua nặng ở 9 đoạn ref < 150 ký tự/20 s — ứng viên chép đúng phần ref rồi chép tiếp lời bình
+  phía sau mà **ref val người chép bỏ sót** (bị tính lỗi chèn, CER đến 3,5). Test v3 đã được user chép bổ sung ở pha 1, val thì chưa →
+  thước đo val sai thiết kế (lỗi của Claude khi đăng ký công thức). Không đổi kết luận sau khi xem kết quả. Hướng tiếp (chờ user):
+  user chép bổ sung 28 ref val như test v3 → đăng ký lại luật chọn với val đã bổ sung, train lại (≈ 2,3 h) → chấm test 1 lần.
+  Bằng chứng: `phase3_validation_history.json`, report gốc D:/data_training_ai/asr_pseudo_distill_v1_20261211/output (sha `025b74b3…`).
 
 ### AI-33 — Highlight vòng 10: pretrain Mr.HiSum (dataset công khai)
 - T gốc: T1.5 | Owner: claude | Status: BLOCKED (2026-12-07) — pha 1 xong `1eb2520` (kết quả âm); pha 2 chờ nhãn người test 10 + val 5 (như AI-32)
