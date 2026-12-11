@@ -1,0 +1,126 @@
+{
+ "seed": 3434,
+ "rule": "go to phase 3 iff major + not_commentary <= 6/30",
+ "windows": [
+  {
+   "window_id": "Lgjr2LQZzw4_0033",
+   "channel": "JB.Nguyễn Hùng"
+  },
+  {
+   "window_id": "h3c96K7CPwM_0011",
+   "channel": "Nem Nướng Review"
+  },
+  {
+   "window_id": "t78yw2baAo0_0047",
+   "channel": "Shaymin Ahhh"
+  },
+  {
+   "window_id": "h4uL0K_RVLQ_0001",
+   "channel": "Nhịp Đập Bóng Đá"
+  },
+  {
+   "window_id": "XIZrG8O5oKM_0006",
+   "channel": "Kim Cương Vlogs"
+  },
+  {
+   "window_id": "Lgjr2LQZzw4_0017",
+   "channel": "JB.Nguyễn Hùng"
+  },
+  {
+   "window_id": "1LDBbUenECI_0000",
+   "channel": "Sài Gòn Ăn Chơi 24h"
+  },
+  {
+   "window_id": "Cl2zt68VnMg_0051",
+   "channel": "Hoa lan tv"
+  },
+  {
+   "window_id": "tzA6OOJfuIQ_0062",
+   "channel": "Bóng đá Việt New"
+  },
+  {
+   "window_id": "YS8dSIkr2_o_0020",
+   "channel": "BLV Xóm"
+  },
+  {
+   "window_id": "UWU4KZlJlTU_0005",
+   "channel": "Đoàn Cương Quyết Vlog"
+  },
+  {
+   "window_id": "t66L_9tTDXk_0000",
+   "channel": "Relax"
+  },
+  {
+   "window_id": "RL6FhjPQ0jc_0024",
+   "channel": "Nha Khoa Lan Anh"
+  },
+  {
+   "window_id": "kzyhdmX7fso_0013",
+   "channel": "Hiếu TG"
+  },
+  {
+   "window_id": "drmHLMa0f6E_0008",
+   "channel": "Nem Nướng Review"
+  },
+  {
+   "window_id": "XIZrG8O5oKM_0079",
+   "channel": "Kim Cương Vlogs"
+  },
+  {
+   "window_id": "YIkDiWWXdOE_0034",
+   "channel": "YNN Vlogs"
+  },
+  {
+   "window_id": "9h_crVaNtIM_0045",
+   "channel": "BDVN 365"
+  },
+  {
+   "window_id": "9HYziePFZwk_0004",
+   "channel": "Trường Thể Thao"
+  },
+  {
+   "window_id": "ZGP4jiQuxsc_0006",
+   "channel": "Trường Đại học Thuỷ lợi"
+  },
+  {
+   "window_id": "tqAZHLthkHY_0005",
+   "channel": "Nem Nướng Review"
+  },
+  {
+   "window_id": "vpqhiuQcTd0_0001",
+   "channel": "V League 1"
+  },
+  {
+   "window_id": "tzA6OOJfuIQ_0032",
+   "channel": "Bóng đá Việt New"
+  },
+  {
+   "window_id": "tzA6OOJfuIQ_0096",
+   "channel": "Bóng đá Việt New"
+  },
+  {
+   "window_id": "eD6FP1ZbLDo_0004",
+   "channel": "Cuộc sống quanh ta"
+  },
+  {
+   "window_id": "t78yw2baAo0_0032",
+   "channel": "Shaymin Ahhh"
+  },
+  {
+   "window_id": "Ql5GsKZTdZU_0015",
+   "channel": "Nem Nướng Review"
+  },
+  {
+   "window_id": "SZM6NQbR8vM_0005",
+   "channel": "Thể thao 5.1"
+  },
+  {
+   "window_id": "KCGAh4c2PPA_0020",
+   "channel": "BLV Xóm"
+  },
+  {
+   "window_id": "D62yDj2K4Js_0032",
+   "channel": "Nhịp Đập Bóng Đá"
+  }
+ ]
+}

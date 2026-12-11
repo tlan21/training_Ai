@@ -1,0 +1,112 @@
+{
+ "summary": {
+  "videos": 171,
+  "windows": 4544,
+  "kept": 1896,
+  "kept_seconds": 37634.8663125,
+  "reasons": {
+   "disagree": 2570,
+   "outro": 1182,
+   "rate": 563,
+   "logprob": 33,
+   "compression": 13
+  },
+  "elapsed_s": 20828
+ },
+ "kept_hours": 10.45,
+ "keep_rate": 0.417,
+ "reject_combos_top": [
+  [
+   [
+    "disagree"
+   ],
+   1186
+  ],
+  [
+   [
+    "outro",
+    "disagree"
+   ],
+   828
+  ],
+  [
+   [
+    "rate",
+    "outro",
+    "disagree"
+   ],
+   291
+  ],
+  [
+   [
+    "rate",
+    "disagree"
+   ],
+   220
+  ],
+  [
+   [
+    "outro"
+   ],
+   41
+  ],
+  [
+   [
+    "rate"
+   ],
+   35
+  ],
+  [
+   [
+    "logprob",
+    "outro",
+    "disagree"
+   ],
+   10
+  ],
+  [
+   [
+    "logprob",
+    "disagree"
+   ],
+   8
+  ]
+ ],
+ "kept_teacher_cer_median": 0.0658,
+ "kept_chars_per_s_median": 13.2,
+ "videos_zero_kept": 38,
+ "videos": 171,
+ "channels_kept": 82,
+ "top_channels": [
+  [
+   "Nem Nướng Review",
+   109,
+   0.057
+  ],
+  [
+   "Shaymin Ahhh",
+   88,
+   0.046
+  ],
+  [
+   "Góc Thời Sự",
+   87,
+   0.046
+  ],
+  [
+   "Bóng đá Việt New",
+   82,
+   0.043
+  ],
+  [
+   "BLV Xóm",
+   77,
+   0.041
+  ]
+ ],
+ "sha256": {
+  "summary.json": "9cd5691a479d596d718833ac1cadd1cfdfce34bee0a97b06e5dbb9534d2e02ac",
+  "all_windows.jsonl": "7657b51d55bea30e0801281343d42976736ac68686cda823d87593fab2c3e8f0",
+  "pseudo_labels.jsonl": "f37336d89eef482817034caab6d99dfe1296a5ad3ca8178080f940e1837a2565"
+ }
+}
