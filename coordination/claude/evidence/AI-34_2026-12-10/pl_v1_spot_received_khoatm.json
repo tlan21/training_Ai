@@ -1,0 +1,157 @@
+{
+ "schema": "ai34-pseudo-spot-v1",
+ "rater": "khoatm",
+ "exported_at": "2026-12-11T02:28:52.793Z",
+ "answers": [
+  {
+   "id": "Lgjr2LQZzw4_0033",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "h3c96K7CPwM_0011",
+   "answer": "minor",
+   "note": "không có âm mỹ. trong đoạn ghi âm"
+  },
+  {
+   "id": "t78yw2baAo0_0047",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "h4uL0K_RVLQ_0001",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "XIZrG8O5oKM_0006",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "Lgjr2LQZzw4_0017",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "1LDBbUenECI_0000",
+   "answer": "minor",
+   "note": "\"Bóng cho\" bị chép thành \"bổng trò\""
+  },
+  {
+   "id": "Cl2zt68VnMg_0051",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "tzA6OOJfuIQ_0062",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "YS8dSIkr2_o_0020",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "UWU4KZlJlTU_0005",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "t66L_9tTDXk_0000",
+   "answer": "minor",
+   "note": "\"1-0\" bị chép thành \"một thông\""
+  },
+  {
+   "id": "RL6FhjPQ0jc_0024",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "kzyhdmX7fso_0013",
+   "answer": "major",
+   "note": "\"ở man utd và liverpool bayern munich và juve được tự do quyết định những cầu thủ họ muốn\" thành ở Manchester City và Livepool Peguardiola và Jurgen klopp được tự do quyết định những cầu thủ họ muốn\""
+  },
+  {
+   "id": "drmHLMa0f6E_0008",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "XIZrG8O5oKM_0079",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "YIkDiWWXdOE_0034",
+   "answer": "minor",
+   "note": "\"Trận hòa\" bị chép thành \"trần hoa\""
+  },
+  {
+   "id": "9h_crVaNtIM_0045",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "9HYziePFZwk_0004",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "ZGP4jiQuxsc_0006",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "tqAZHLthkHY_0005",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "vpqhiuQcTd0_0001",
+   "answer": "minor",
+   "note": "Khép góc bị chép thành khép óc"
+  },
+  {
+   "id": "tzA6OOJfuIQ_0032",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "tzA6OOJfuIQ_0096",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "eD6FP1ZbLDo_0004",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "t78yw2baAo0_0032",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "Ql5GsKZTdZU_0015",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "SZM6NQbR8vM_0005",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "KCGAh4c2PPA_0020",
+   "answer": "minor",
+   "note": "\"Mourinho\" bị chép thành \"moreno\", \"Brahim Diaz\" bị chép thành \"brahim giát\""
+  },
+  {
+   "id": "D62yDj2K4Js_0032",
+   "answer": "correct",
+   "note": ""
+  }
+ ]
+}

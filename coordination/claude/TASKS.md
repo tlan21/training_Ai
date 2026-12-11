@@ -244,7 +244,9 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
   **10,45 h** nhãn giả, 82 kênh (kênh lớn nhất 5,7 %), 38/171 video không giữ đoạn nào. Loại: disagree 2570, outro 1182 (Whisper bịa 1027,
   Pho 230), rate 563, logprob 33, compression 13. Đoạn giữ: CER(Pho, Whisper) trung vị 6,6 %. Bản sao nhãn `pl_v1_*.jsonl.gz` (Kaggle chỉ
   giữ output bản mới nhất → không push lại kernel này trước khi audio được chuyển thành dataset). Nghe kiểm 30 đoạn (seed 3434, chốt trước):
-  sang pha 3 khi sai nhiều + không phải lời nói ≤ 6/30 — chờ user nghe `D:/tmp/ai34/review/pl_v1_spot30.html`.
+  sang pha 3 khi sai nhiều + không phải lời nói ≤ 6/30. **Kết quả (khoatm 2026-12-11, `pl_v1_spot_received_khoatm.json`): đúng 23,
+  sai nhẹ 6, sai nhiều 1, không phải lời nói 0 → 1/30, ĐẠT.** Lỗi điển hình: tên riêng (Mourinho→"moreno", Brahim Diaz→"brahim giát"),
+  từ đồng âm ("trận hòa"→"trần hoa", "1-0"→"một thông"); 1 đoạn sai nhiều đổi tên CLB/HLV.
 - **Cổng pha 3 (đăng ký trước, 2026-12-10, trước khi có nhãn giả):** ứng viên thay active `7c497d43` chỉ khi (a) bóng đá test v3
   (57 đoạn, scorer bỏ dấu câu) CER thấp hơn active và CI95 bootstrap ghép cặp (2000, seed 1337) của ΔCER có cận trên < 0; (b) VIVOS test
   và FLEURS test CER không tăng quá +1,0 điểm so với active; (c) chấm đúng 1 lần trên test sau khi chọn checkpoint bằng val
