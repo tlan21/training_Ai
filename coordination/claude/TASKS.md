@@ -247,6 +247,14 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
   sang pha 3 khi sai nhiều + không phải lời nói ≤ 6/30. **Kết quả (khoatm 2026-12-11, `pl_v1_spot_received_khoatm.json`): đúng 23,
   sai nhẹ 6, sai nhiều 1, không phải lời nói 0 → 1/30, ĐẠT.** Lỗi điển hình: tên riêng (Mourinho→"moreno", Brahim Diaz→"brahim giát"),
   từ đồng âm ("trận hòa"→"trần hoa", "1-0"→"một thông"); 1 đoạn sai nhiều đổi tên CLB/HLV.
+- **Pha 3 — user duyệt 2026-12-11 ("duyệt"); công thức đăng ký trước khi viết code/train:** recipe `asr-pseudo-distill-v1`, khởi tạo
+  active `7c497d43`, vocab 135 ký tự không đổi (nhãn giả 0 ký tự lạ), seed 1337, 4000 bước, eval mỗi 500, lr 1e-4 (các run 3e-5 trước
+  chỉ nhích < 0,5 điểm bóng đá), batch 4 × accum 4. Train: VIVOS/FLEURS/MLS train + 81 đoạn news người duyệt + nhãn giả trừ 4 kênh của
+  val bóng đá (1896 − 153 = 1743 đoạn ≈ 9,6 h); lấy mẫu vivos .25 / fleurs .2 / mls .1 / news .1 / nhãn giả .35. Val (100 % người):
+  VIVOS 1093, FLEURS 361, MLS 580, news 10 (đóng băng), **bóng đá 28 đoạn người chép** (14 AI-25 + 14 AI-31, 7 video/4 kênh train, không
+  kênh test; 14 đoạn active đã từng học → nghiêng về active, thận trọng). Chọn checkpoint: CER val bóng đá thấp nhất trong các bước có
+  CER val bóng đá < active và CER val VIVOS, FLEURS, news ≤ active + 1,0 điểm; không bước nào đạt → giữ active, kết quả âm. Sau đó chấm
+  test 1 lần theo cổng pha 3 ở trên (bóng đá v3 57 đoạn scorer bỏ dấu câu, CI95; VIVOS/FLEURS ≤ +1,0 điểm).
 - **Cổng pha 3 (đăng ký trước, 2026-12-10, trước khi có nhãn giả):** ứng viên thay active `7c497d43` chỉ khi (a) bóng đá test v3
   (57 đoạn, scorer bỏ dấu câu) CER thấp hơn active và CI95 bootstrap ghép cặp (2000, seed 1337) của ΔCER có cận trên < 0; (b) VIVOS test
   và FLEURS test CER không tăng quá +1,0 điểm so với active; (c) chấm đúng 1 lần trên test sau khi chọn checkpoint bằng val
