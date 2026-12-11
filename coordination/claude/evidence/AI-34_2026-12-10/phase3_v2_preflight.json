@@ -1,0 +1,37 @@
+{
+  "status": "PACKED_NOT_UPLOADED_OR_TRAINED",
+  "recipe": {
+    "id": "asr-pseudo-distill-v2",
+    "seed": 1337,
+    "steps": 4000,
+    "eval_every": 500,
+    "lr": 0.0001,
+    "sampling_probabilities": {
+      "vivos": 0.25,
+      "fleurs": 0.2,
+      "minilibrispeech": 0.1,
+      "real_domain_user_review": 0.1,
+      "teacher_pseudo": 0.35
+    },
+    "initial_checkpoint_sha256": "7c497d43ce9ca9fbb4d29f80e2d86e777d11f7eea6828062e581fce4aa794934",
+    "vocab_sha256": "f6278933f12b9cf9456397d57d367876e88f249f16af1395a39a7e146cd960b7",
+    "manifest_sha256": "883eea63eab320b3ea3e608d3dc94e907a327a7c271a24e5ba82f535040dfc10",
+    "data_identity_sha256": "7499776498897d728efd24738564689f467b3642d159172cc78ab52026bdca3e",
+    "frozen_validation_sha256": "25b34fb687b01965028cc5b7a796246dcabd8dfc821dbc35fd2fa2e5d605cfa3",
+    "domain_validation_identity_sha256": "6108d9efb8fedaea2489b51e279cde32491088f5bc0ffbdf4011b226a5c87978",
+    "selection": "football-val-cer-improvement-and-vivos-fleurs-news-val-cer-within-1pt"
+  },
+  "football_val": 28,
+  "ref_changes": {
+    "checked complete": 17,
+    "edited": 11
+  },
+  "val_chars_outside_vocab": {},
+  "football_val_completion_sha256": "e02e1b8fb5878c73996e88518f345b6023c6ebeda139f5652b9dccc17f14c534",
+  "mean_ref_chars": {
+    "v1": 190.71428571428572,
+    "v2": 235.07142857142858
+  },
+  "training_started": false,
+  "checkpoint_deployed": false
+}

@@ -40,16 +40,18 @@ CREATOR_ORIGIN = ('CREATOR_SUBTITLE_CHANNEL_VERIFIED', 'NONE')
 FOOTBALL3_RECIPE = 'asr-football-replay-v3'
 # AI-34: distillation. TEACHER_PSEUDO_LABEL rows are train-only; the 28 human football clips become a val source; own selection rule.
 DISTILL_RECIPE, PSEUDO_SOURCE, FOOTBALL_VAL_SOURCE = 'asr-pseudo-distill-v1', 'teacher_pseudo', 'football_human'
+DISTILL2_RECIPE = 'asr-pseudo-distill-v2'  # = v1, only the 28 football val refs completed by the annotator (v1 refs omitted commentary)
+DISTILL_RECIPES = (DISTILL_RECIPE, DISTILL2_RECIPE)
 DISTILL_PROBABILITIES = {'vivos': .25, 'fleurs': .2, 'minilibrispeech': .1, DOMAIN_SOURCE: .1, PSEUDO_SOURCE: .35}
 DISTILL_SPLITS = {'train': THREE_SOURCES + (DOMAIN_SOURCE, PSEUDO_SOURCE),
                   'val': THREE_SOURCES + (DOMAIN_SOURCE, FOOTBALL_VAL_SOURCE), 'test': THREE_SOURCES}
 DISTILL_SELECTION = 'football-val-cer-improvement-and-vivos-fleurs-news-val-cer-within-1pt'
-DOMAIN_TRAIN_CLIPS[DISTILL_RECIPE] = 81
-PARENT_VOCAB = {FOOTBALL_RECIPE: ACTIVE_VOCAB, PUBLIC_RECIPE: 136, FOOTBALL2_RECIPE: 136, FOOTBALL3_RECIPE: 136, DISTILL_RECIPE: 136}
+DOMAIN_TRAIN_CLIPS.update(dict.fromkeys(DISTILL_RECIPES, 81))
+PARENT_VOCAB = {FOOTBALL_RECIPE: ACTIVE_VOCAB, PUBLIC_RECIPE: 136, FOOTBALL2_RECIPE: 136, FOOTBALL3_RECIPE: 136, DISTILL_RECIPE: 136, DISTILL2_RECIPE: 136}
 
 
 def recipe_sources(recipe_id):
-    if recipe_id == DISTILL_RECIPE:
+    if recipe_id in DISTILL_RECIPES:
         return tuple(dict.fromkeys(DISTILL_SPLITS['train'] + DISTILL_SPLITS['val']))
     if recipe_id in DOMAIN_TRAIN_CLIPS:
         return THREE_SOURCES + (DOMAIN_SOURCE,) + (PUBLIC_SOURCES if recipe_id == PUBLIC_RECIPE else ())
@@ -84,6 +86,7 @@ def validate_distill(recipe, payload, vocab_sha, initial_sha, steps):
     assert recipe['vocab_sha256'] == vocab_sha
     assert recipe['data_identity_sha256'] == data_identity(payload), 'labels/splits/source identity changed'
     assert recipe['selection'] == DISTILL_SELECTION and recipe['sampling_probabilities'] == DISTILL_PROBABILITIES
+    assert recipe['id'] == DISTILL_RECIPE or payload['meta'].get('football_val_completion_sha256'), 'v2 needs the completed val refs'
     rows = payload['items']
     assert len({r['path'] for r in rows}) == len(rows), 'duplicate audio path'
     for split, sources in DISTILL_SPLITS.items():
@@ -120,7 +123,7 @@ def distill_selection(domains, baseline, tolerance=.01):
 
 
 def validate_recipe(recipe, payload, vocab_sha, initial_sha, steps):
-    if recipe['id'] == DISTILL_RECIPE:
+    if recipe['id'] in DISTILL_RECIPES:
         return validate_distill(recipe, payload, vocab_sha, initial_sha, steps)
     domain = recipe['id'] in DOMAIN_TRAIN_CLIPS
     assert domain or recipe['id'] == 'asr-three-source-v1'
@@ -173,7 +176,7 @@ def check_domain_vocab(recipe_id, source_itos, vocab_itos):
     Parent = parent133, except the football recipe which starts from the active 93-symbol ASR."""
     parent = PARENT_VOCAB.get(recipe_id, 133)
     assert len(source_itos) == parent and list(vocab_itos[:parent]) == list(source_itos)
-    assert len(vocab_itos) > parent or recipe_id in (FOOTBALL3_RECIPE, DISTILL_RECIPE)  # their training text adds no symbol
+    assert len(vocab_itos) > parent or recipe_id in (FOOTBALL3_RECIPE,) + DISTILL_RECIPES  # their training text adds no symbol
     if recipe_id == 'asr-domain-replay-v1':
         assert list(vocab_itos[133:]) == ['?']
 
@@ -320,7 +323,7 @@ def main():
     domain = recipe is not None and recipe['id'] in DOMAIN_TRAIN_CLIPS
     sources = recipe_sources(recipe['id']) if recipe else ('vivos', 'fleurs')
     wer_exempt = ('minilibrispeech',) if recipe and recipe['id'] in (FOOTBALL2_RECIPE, FOOTBALL3_RECIPE) else ()
-    distill = recipe is not None and recipe['id'] == DISTILL_RECIPE
+    distill = recipe is not None and recipe['id'] in DISTILL_RECIPES
 
     def select(domains):  # (value, eligible) against the original-model validation baseline
         if distill:

@@ -285,9 +285,14 @@ def distill_bundle():
 
 
 @pytest.mark.parametrize('change', ['none', 'pseudo_in_val', 'pseudo_excluded_channel', 'pseudo_shares_val_video',
-                                    'football_val_not_human', 'pseudo_without_teacher', 'lr'])
+                                    'football_val_not_human', 'pseudo_without_teacher', 'lr', 'v2', 'v2_without_completion'])
 def test_distill_recipe_keeps_pseudo_labels_train_only_and_away_from_human_val_test(change):
     payload, recipe = distill_bundle()
+    if change.startswith('v2'):
+        recipe['id'] = 'asr-pseudo-distill-v2'
+        if change == 'v2':
+            payload['meta']['football_val_completion_sha256'] = 'completion'
+            change = 'none'
     pseudo = next(r for r in payload['items'] if r['extra']['source'] == 'teacher_pseudo')
     football = next(r for r in payload['items'] if r['extra']['source'] == 'football_human')
     if change == 'pseudo_in_val':
