@@ -1,0 +1,294 @@
+{
+ "summary": {
+  "active": {
+   "cer": 0.7420627227624144,
+   "wer": 1.064376678527165
+  },
+  "cand4000": {
+   "cer": 1.0636633821713395,
+   "wer": 1.6275484393340933
+  }
+ },
+ "rows": [
+  {
+   "id": "domain_audio/fb_6X3Q1TiueZw_00081.wav",
+   "channel": "MAX Ball",
+   "sec": 20.0,
+   "ref": "ĐỪNG GỬI NHỮNG BÀN THUA ĐẦU TIÊN CỦA CHÚNG TÔI VÀ CŨNG LÀ BÀN THẮNG GỠ HÒA CỦA ĐỐI THỦ, VÌ NÓ XUẤT PHÁT TỪ 1 ĐƯỜNG CĂNG NGANG ĐI XUYÊN QUA 4 CẦU THỦ MÀ ĐÁNG LẼ RA BẤT CỨ AI TRONG 4 SỐ HỌ ĐỀU CÓ THỂ PHÁ RA ĐƯỜNG BIÊN, VỚI THẾ TRẬN ÁP ĐẢO MANCHESTER CITY CÓ CHIẾN THẮNG ÁP ĐẢO TRƯỚC WATFORD",
+   "active": "ẾN  HING BÀ I  H  À CŨNGLÀ BN THẢM TOÀO S  TG BỘT ĐƯỜG CN SIN C BUỐI H MÀDMỨT LRA CHONG SỬ HỌ CỦA T PHỎ GIẢNG ƯỢNG VỚI COLO THƠN THỂTSENỖ TONG CÔN S  TON H",
+   "cand": "LỚN NỮ ĐẾN THƯN NHỮNG BÀN THI HU TIÊ ỦA CHÚNG TÔI VÀ CŨNG LÀM BÀNG THẮNG ĐẾ HÀO ĐỐI THỦ TKHÌ NO SN PHÁ TNG BỘT ĐƯỜNG CĂN NANG ĐIA SƠN CÒN BỐN CÔU THỦ MÀ RAN LRẼ RIA BC GAI TRONG SỐ HỌ Y VỚI THỂ PHÁ RẢN HỆ ĐỒUG BIÊN VỚI THÁN TRN A VÀ THƯƠNG THẤ THÌ MAN CHẼ SEI SI TÂ NÓI TRNG CŨNG SN ĐÁ V HIẾN THỐNG A M CHN PHÁ PHOA AI H.",
+   "cer_active": 0.674,
+   "cer_cand": 0.528
+  },
+  {
+   "id": "domain_audio/fb_6X3Q1TiueZw_00222.wav",
+   "channel": "MAX Ball",
+   "sec": 20.0,
+   "ref": "ĐÓ LÀ TẤT CẢ, BẠN PHẢI CHẤP NHẬN PHẢN ỨNG TỪ NGƯỜI HÂM MỘ, PHẢI TÔN TRỌNG Ý KIẾN CỦA HỌ. CHÚNG TÔI CÁC ĐỒNG ĐỘI CŨNG NHƯ TOÀN THỂ THÀNH VIÊN CỦA CLB ĐANG DÀNH CHO COUTINHO SỰ HỖ TRỢ TUYỆT NHẤT",
+   "active": "N M T V ẾN T TICHÚNG TÔI CĐỒNG ĐỘI N NHƯ ÒM TH HEN IN C LON DAN I N TO TỔI ỨNG C ANÓ R CON ĐỒ ĐÌN CAO I ÀN CỦ TAI CN DĐIU ĐN",
+   "cand": "CÓ RN O DIẾN Đ LÀ TẤN CẢ MVÀ ÀH THƯN Ệ PHẢ ĐẤN TỪN NHƯ HN MỘ PHẢI TÂN TRỌN Y TIẾN HÒỌ CHÚNG TÔI CÓ ĐỘNG ĐỘI CŨNG NHƯ POÀN THỂ PHÀNH RIÊN CỦA CÂO LÒNG BỘ ĐAN DÀN ĐƯ CÓ THIN NHO SỰ HỖI TRỢ TUYN VIẾ SI ỚI CHÚNG CÔI CẢ AY AY Ẽ ƯỢC PHN ĐỘI ĐÌN CAO Ở DỚI ON CỐN MỘA GIẢI CỦ HÌNH CHẮ CA HN NH SẼ LÀ ĐỘI ĐU ĐÓI  KH N.",
+   "cer_active": 0.677,
+   "cer_cand": 0.984
+  },
+  {
+   "id": "domain_audio/fb_6X3Q1TiueZw_00363.wav",
+   "channel": "MAX Ball",
+   "sec": 20.0,
+   "ref": "KHI MÌNH CÓ MÀN CHÀO SÂN Ở GIẢI K-LEAGUE MÙA GIẢI 2019 DÙ CHỈ ĐƯỢC THI ĐẤU KHOẢNG 2 PHÚT",
+   "active": " TEE MÀ TRO S L DAI A  CO  TIỂ S   HAI ĐỢC  BO  KHI T LHN ÚE A HIỆ T LO CƠ RE NA TN N RON  MI O TT ADOTE ỐI HU    HỔI VMTNGRRNE TO DA  H T H",
+   "cand": "N U HI MN O GÀI CÁE I A GẢ HÃ HÔNG MA CHÍẾN DÙ CHỦ ĐƯC KHI ĐẤU HOẢ HAI PHÚT T BIẾN MI ĐƯỢC CHƠI BÓG ỘT KH LC LÀ HẠNH PÚCĐẶC VIỆT Ợ NHỮN THỂI LA CƠ VRỆT NAM MAI TRỪ HÁN ĐÀI TỰ SINH CÓ MN NGHỆ M ĐÃ ĐẾN KHNG MHỐ TÔ TÔI TÔNG ƯNC GA SÂN THÌ ĐẤU HIU HƠN Ở NHỮNG TRẬN ĐỐ TỚI VÀ MỘT TUYN B HÂN NỮA TÔN ĐỒNG NGHI VỐN RUONG VIÊN TÔ HẾ N THÊN THỜA GIA ĐỂ CH THẤT HƠN.",
+   "cer_active": 1.102,
+   "cer_cand": 3.466
+  },
+  {
+   "id": "domain_audio/fb_6X3Q1TiueZw_00504.wav",
+   "channel": "MAX Ball",
+   "sec": 20.0,
+   "ref": "ANH CÔNG VINH ƠI, ANH CÔNG VINH ƠI VẬY LÀ ĐỘI NÀO CHIẾN THẮNG ĐÂY",
+   "active": "L À",
+   "cand": "Đ ÀI A ẢNILÀ Đ  IN TC CN TẠN ĐY ĐẤ QA ",
+   "cer_active": 0.954,
+   "cer_cand": 0.754
+  },
+  {
+   "id": "domain_audio/fb_83Lx4s-c1Ts_00080.wav",
+   "channel": "MAX Ball",
+   "sec": 20.0,
+   "ref": "REAL MADRID ĐÃ TRẢI QUA 90 PHÚT KINH HOÀNG TRÊN SVĐ BENABEU LÉP VỀ HOÀN TOÀN SO VỚI 1 AJAX ĐẦY KHÁT KHAO",
+   "active": "DO  AI QUA TE  I ÀN T S E  VE OỌT TOÀN SR MỘT AI GIẤ N HCHAUN NHN C  EN Đ HI OI KHOIE Đ LOLILLMỘT TRO C  TỜ CÓ HẤÓ KH NHẦN NE  A",
+   "cand": "RA N ĐÃN CHẢI QA CHI MIỊ PHÚT KỸN HOÀN CRI SN EAVM M NÀM VÉ HOẠN TOÀN SO RẼ MỘT AI RAP ĐỂY KHÁC KHAO NỮNG HA ĐƠNG CIM U ĐỊ SIM Đ H LẠI KHẢI THM E LIN MỦA NÀY CHÚNG ĐU KHƠ TA DU ĐẼ LON LỚI TỪI ỐN LẦN NHƯNG VỚ LÀN MỘT THẮN CẦU HỦ TRỜN TỐ HẤT ĐỘI CHỦ NIA KHI CÓ KHÁ NHIỀU PHA TÀN PHAN NAN CHUÍ HAI TIỂN VỆ BA NGƯỜI .",
+   "cer_active": 0.885,
+   "cer_cand": 2.481
+  },
+  {
+   "id": "domain_audio/fb_83Lx4s-c1Ts_00220.wav",
+   "channel": "MAX Ball",
+   "sec": 20.0,
+   "ref": "BẠN CHỈ CẦN THOẢI MÁI VÀ TẬN HƯỞNG TRẬN ĐẤU CỦA MÌNH. VỚI THẤT BẠI 0-3 Ở LƯỢT ĐI DORTMUND ĐÃ CHƠI NỖ LỰC Ở TRẬN LƯỢT VỀ TRÊN SÂN NHÀ",
+   "active": "M THI MI VAVỚI TMI KHÔNG BA LĐO MÙN ĐÃ CHO NN LƯC OI T LÀ V TRSN P ÔNG VO N CO TẤN CÔNG Ó NT NMTMVSLÀ CAN HỚ TÂTA V  L",
+   "cand": "MÀ CHỈ CN THẢI MÁI VÀ TH THƯỜI TR V VỚI THẤT BẠI KHÔNG BÀ LE DĐI ĐONG MÔN ĐÃ CHỜ ĐẤU LƯỰC CỞI TRẬN LƯỢ VỀ CHO SÁNH NHÀ CUỐ UN VÊN NUÔI SEM PHAVE ĐÃ THÔNG RA SAN HỮNG MÙI SAO TẤN CÔNG VẤN NHẤT THU ĐHI HÌN NHƯ MẮC COUROR MÀI LIO GO RỜ HA LÀ PA CỐ ANH CA HƠ VỚI CỚI TẦN RẤT CAO ĐOI CHỦỈ HA TẠO TO SẼ TÁN LÀ . ",
+   "cer_active": 0.742,
+   "cer_cand": 1.78
+  },
+  {
+   "id": "domain_audio/fb_83Lx4s-c1Ts_00361.wav",
+   "channel": "MAX Ball",
+   "sec": 20.0,
+   "ref": "MU CÒN KHÔNG CÓ SỰ PHỤC VỤ CỦA JESE LINGARD, ANDER HERRERA, MATIC, JUAN MATA VÀ ALEXIS SANCHEZ CŨNG BỊ CHẤN THƯƠNG KHÔNG CHỈ 6 CẦU THỦ TRÊN OLE CŨNG KHÔNG CÓ ĐƯỢC SỰ PHỤC VỤ CỦA PAUL POGBA",
+   "active": " PHO CÒN THÔ B S PH  GI SLRMÀTÀTV S EM TS THIN TN ÔN TS  HTMLSOHNG C THSAU ĐAM C KHONG ĐỘ DỚ CABBA ĐẤT HOS TL O TO YÔNG C  SN NU DN Ổ",
+   "cand": "PHÁP MU CÒN THÔNG BÓI SỰ PHÙN HỤ CỦA Ở GIA SELI AS AND ĐEI HERRA HA MATA MATI VÀ AY SE HEM CRE CŨN VỆ TRÂN THƯƠNG KHÔNG THỈ SÁU CỦ THỔI TRÊN MỖ LUẬT VISOGER KHÔNG CÓ CHỦ CỘT MOA SAO ĐANG CÓ PHONG ĐỘI RẤT CAO PHỒN BAN BA VÌ BỊ CHAO GÒ ĐỀU BI ĐẮ CHO SỰ THÍ HUN LÀ LƯỢNG TRẦM TRỌNG NÀY NHÀ CÔMG QUẤN NÔI VÀ BỘ XUN NHIỀU NHÂN TỐ",
+   "cer_active": 0.702,
+   "cer_cand": 1.144
+  },
+  {
+   "id": "domain_audio/fb_83Lx4s-c1Ts_00501.wav",
+   "channel": "MAX Ball",
+   "sec": 20.0,
+   "ref": "TẠI SEAGAME 30 ÔNG PARK HANG SEO KHÔNG TRỰC TIẾP DẪN DẮT ĐỘI TUYỂN VIỆT NAM NHƯNG VẪN CÓ MẶT Ở PHILIPINE LÀM GIÁM ĐỐC KỸ THUẬT CHO HLV LEE JONG JEAN. DO BÓNG ĐÁ NAM VIỆT NAM CHƯA TỪNG DÀNH HUY CHƯƠNG VÀNG(HCV) TẠI ĐẠI HỘI BÓNG ĐÁ ĐÔNG NAM Á NÊN VFF RẤT KỲ VỌNG",
+   "active": "TETAN SHNG TH CHO DIẢM IÁT UB VEN NHNG VẪN CMT  LÀM O  T THN TRO  RN ROBONG ĐÃ NAMVIỆ NAMTHO TƯỪN AN HIY HUNG VÀN L I  TH T HE  O ERTRỢC I Đ RC DON HN UỐC NAE ST  TE TH AN N VIN",
+   "cand": "TẠI SI GEO ÔNG QUA HÀNG SHE KHÔNG CHỦ TIẾC DN RẤT CỦAHA BA VIỆT NAM NHƯNG VẪN CÓ MẶT Ở PHÍA LIẾP PIE LÀ GI NẤC KỶ THẬT TRON LUỢNG VIÊỀN LONG GI GÒN BNG ĐÁ NAM VIỆ NMTHO TƯNG DIN HUY TRNG VÀN ỞI ĐÃI H THỂ HO N Á NN VERER RẤT KỲ VỌNG SẼ ĐAT ĐƯỢC Ở GIẢI ĐẤU RĂM NAY CHỨNG LƯỢC DÂN HÀN CỐ ĐÃ Đ C TH HỜ GAN CHUỂN BỊ .",
+   "cer_active": 0.65,
+   "cer_cand": 0.685
+  },
+  {
+   "id": "domain_audio/fb_9Z2xP1uS6F0_00082.wav",
+   "channel": "Chất Bóng Đá VN",
+   "sec": 20.0,
+   "ref": "PHẢI THẮNG CÁC TIỂU VƯƠNG QUỐC Ả RẬP THỐNG NHẤT VÌ ĐÂY CHƯA PHẢI ĐỐI THỦ MẠNH NHẤT MÀ TA TỪNG GẶP. TUYỂN VIỆT NAM VẪN ĐANG TẠM DẪN BẢNG G VỚI 17 ĐIỂM NHƯNG LỢI THẾ VẪN CHƯA HOÀN TOÀN CHẮC CHẮN NẾU THUA UAE VÀO TRẬN ĐẤU VÀO TỐI NGÀY HÔM NAY THẦY TRÒ HLV PARK HANG SEO SẼ MẤT NGÔI ĐẦU BẢNG VÀO TAY CỦA ĐỐI THỦ CÓ NGUY CƠ MẤT QUYỀN TỰ QUYẾT",
+   "active": "TÀI THN CÁC TI  UA O HI ĐỦ T MI DÁC À TỪ VEAM ANG TẠO E V E N LĐNHƯNG THN CHƯONON O TM ĐIỂU   N SR À T   T CHOTE A SO SO MẤT NỮ BN VAE L CVIIEE  V RA  E Đ NG  UN O LO TAI ỦA NE IN  A",
+   "cand": "THẢI THÁN C TỂ CA NH I CHƯA PHẢI ĐỐI THỦ MẠI NHT À TA T LẠM TỪ VIỆN NAM MƠN ĐANG TẠ RỞ ĐÂU VÀN GỜO VỚI L ĐIM NHƯNG NG I THỜI ĐÓ VẪN CHƯA HOÀN TOÀN CHẤT CHẮN VÌ ĐNẾU CUA GOA TRON SR Ấ VÀ TỐ NGHÈM NÀY THỂ CHO H SIA VAR SƠ SẼ MẤT NGƯI BẢN VÀ TC Ố THỦ Ủ NGYI CƠ ĐỂ MỚT CỬ TỰC QUYẾT HO VIÊN PA SƠ BAY TCỎ E HAY I T I VI RAN S A TR ĐNG CUỐI N C H N N",
+   "cer_active": 0.674,
+   "cer_cand": 0.611
+  },
+  {
+   "id": "domain_audio/fb_9Z2xP1uS6F0_00226.wav",
+   "channel": "Chất Bóng Đá VN",
+   "sec": 20.0,
+   "ref": "TOÀN ĐỘ SẼ TUÂN THỦ ĐẤU PHÁP CỦA BAN HUẤN LUYỆN ĐỂ CÓ KẾT QUẢ TỐT NHẤT. TRẬN ĐẤU NGÀY MAI RẤT KHÓ KHĂN VỚI ĐỘI TUYỂN VIỆT NAM",
+   "active": "N C N SE TON TỤ O A   T LĐEMA HANT T E Â VA CUNG T LÀ TH AI MÀ T T RC ĐTTÊU  T TT TH  HO HN ON ON  ĐỘ VO O  LỢ  CVT CT ANST  TO TI ",
+   "cand": "CÁI HẠN ĐN OÁ Ộ SẼỞ TÂN THỦ ĐỘ PHÁ PỦA BAO LỆ ĐỂ CỦA KẾC QUẠ TÔẤ NHẤT TRN NĐ NGHE MAY SẼA KCÓ KHAM VÔI TIỂM VIỆT NM ĐY SẼ ĐU UỦA CÙNG THỦ Ộ OẠI THỨ HAI MÀ CHÚNG TI THẢI GẶP ĐỘ THỦ NHÀ THƯỜ YIYU ĐƯ HINH CẤ CỦA THƯN ĐẤ À RẤ C KHAN Ộ SO LGN TÔI THỦ ĐỘT PHÁ MÀ BAO LỢ ĐI GIA ĐÓ VI NHÀOU ĐỂ CHƯA THỐT VÀ Đ NHỮNG KH CÒ T CƠ HN NO CŨNG CẦN CÓ Ự THƯN B Đ C H H HN",
+   "cer_active": 0.752,
+   "cer_cand": 2.216
+  },
+  {
+   "id": "domain_audio/fb_9Z2xP1uS6F0_00370.wav",
+   "channel": "Chất Bóng Đá VN",
+   "sec": 20.0,
+   "ref": "THƯA QUÝ VỊ BAN ĐẦU TRẬN ĐẤU GIỮA ĐỘI TUYỂN AUSTRALIA VÀ ĐỘI TUYỂN JORDAN DIỄN RA VÀO LÚC 2H NGÀY 16-06 THEO GIỜ VIỆT NAM TỨC LÀ SAU KHI TRẬN ĐẤU GIỮA ĐỘI TUYỂN VIỆT NAM VÀ UAE KHÉP LẠI. TUY NHIÊN, THEO THÔNG BÁO MỚI NHẤT FIFA ĐÃ THAY ĐỔI THỜI GIAN DIỄN RA TRẬN ĐẤU NÀY",
+   "active": "VÀSUVAN ĐẦU HO T O TI O E  THN S ANGRALU AIDNM N SU  TC LO EUH TO Đ  THỜN HIỆ  VLI   T  O TNNIN T NẮT PA THA I TANE CHÀY T TO Đ O SOVÀUS SO LC L  TO HE N S S I ",
+   "cand": "VÀO VÒNG SAU TƯC LV A AN ĐẦU CRỞ ĐẤ DỚI TỪ ẤU CRUI A VỘ TUN ĐUN ĐAN GDỄA RA LÚC Ó HA GIỜ NGÀY MƯỜ SAN Á Á THE SÂN VIỆT NAM TỰC LÀ SAUKHI TRẬNĐU DƯN THYỂ VIỆT NAM VÀ U CÁCLẠI ĐÓ GN SỰ CHUỚC H MỚI RÂO SÂN GỮY NHIÊN H TÔG BA MUI NHẤT PHÍA PHA CÃ THA ĐỔI THỜI RA DỄ DAN CAM ĐẤU NÀY CHỦ THỂ TRỞ ĐẤU DA SOT AM VÀ ẤU SOINIA SẼ S N L H T H A S H I ĐI ",
+   "cer_active": 0.706,
+   "cer_cand": 0.803
+  },
+  {
+   "id": "domain_audio/fb_AKqRhSVSlRc_00080.wav",
+   "channel": "MAX Ball",
+   "sec": 20.0,
+   "ref": "BAYERN MUNICH ĐÃ TẮT LỊM HY VỌNG ĐI TIẾP Ở PHÚT 84 KHI MANE GHI BÀN CHO ĐỘI KHÁCH",
+   "active": " L  ÃBONGI TỨ  TT T ĐTHONG O CỐI TÔNG TI L OĐMI ONIN M T",
+   "cand": "CA LÀ THỨ H M LÊ ẬN TRƯỚ N MÙ NIN ĐÃ THN LỆN VHI BỌNG ĐI TIẾT Ở KHỐ THÁM VÂY TE KHI MANI H BÀN TĂNG THỨ BA CHO ĐƯỘIG HÁN THÊ HN TRNG HUỘ VỚI THỒNG TỪ SỐ SOU HAI LẦN TRÀ LÀ MAN MỘT NEVU ĐÃ VỢN VÀO LO MỘN ĐỊN ĐỂ GINH VỚY HÀO HÒNG CỚN KẾT",
+   "cer_active": 0.728,
+   "cer_cand": 2.21
+  },
+  {
+   "id": "domain_audio/fb_AKqRhSVSlRc_00220.wav",
+   "channel": "MAX Ball",
+   "sec": 20.0,
+   "ref": "BÀN THẮNG THỨ 2 CỦA MESSI ĐẾN TỪ TÌNH HUỐNG SỞ TRƯỜNG TRƯỚC MẶT LÀ 2 HẬU VỆ LYON MESSI KHÉO LÉO DÙNG ĐỘNG TÁC GIẢ LOẠI BỎ CẢ 2 TRƯỚC KHI DỨT ĐIỂM TUNG LƯỚI GHI BÀN",
+   "active": "NE H ST O MẶT  THEO RONON Ở M  HIU N LMÀ KHÔNG T VSL   IN TN VÀ TL T TI",
+   "cand": "QU HN CA ĐIỀU  MÀ THÒNG THỨ HA TUỦ MESE ĐẾN THƯ TÌNH HUỐNG SRẬN TRƯỜNG TRÚN MẶT LÀ HAI HẬU BỆ LION MAEXÂY KHÈO RÁO SU LỘN TONG GIẢ LI BÀO TÁ HA CHỨ KH DẤT ĐIỂU CÙNG LỚ GHI BA CHÔNG CHÊ ĐỦ VO SAOG LẠI HAN THE A Ở LẦP THÊM CẢ HỐ LÚC KIẾN TẠO HAY HIEM VẪN THƯN HƯỢC LỢI NM VKE VÀ EL VÀ BAN TỎ SÁN THỪ MASI THNC CẦỘ NG VÊNBA SA NAIG.",
+   "cer_active": 0.748,
+   "cer_cand": 1.337
+  },
+  {
+   "id": "domain_audio/fb_AKqRhSVSlRc_00361.wav",
+   "channel": "MAX Ball",
+   "sec": 20.0,
+   "ref": "TỶ SỐ 3-0 NHỜ CÁC PHA LẬP CÔNG CỦA PEDRO, WILLIAM, VÀ TÀI NĂNG TRẺ HUDSON ODOI CÚ KHẢI HOÀN TRÊN GIÚP ĐẠI DIỆN PREMIER LEAGUE MỞ TOANG CÁNH CỬA VÀO TỨ KẾT EUROPA LEAGUE",
+   "active": " SB Ó ALÔNG TAN ASN  Ố CO AN C T  DMNTA BO TRẬN  COI THẨMETH CS ÁTTANTTSP M  ",
+   "cand": "ĐH Ố B HÔNG NH C PHA LẦ N CỦ E O HUYE LÊN VÀN THAI NĂNG TRẺ HA SỨC ĐO ROI KHŨNG KHOẢN HOAN TRÊN GIÚP ĐẠI DIỆM VI MAN LIN Ở TO CÁNH TCỞA VÀO TỪN KIẾT RO VÀ LI MA IẢ HAI KHÔNG ỜI TÁ HA KCỦA M CH HAYI IỆ BỐỚI VÀI TRẬN NỚI MỘ TƯA PHẢI THÁN HÊ TRẬ LI NÊ ĐẾ VEG THẦY CHÓ LUN HIÊN BAR I DO SARE ĐỘC PHÁC THỦ KHÁNH ĐỂ HA BÀN THỰC CHÍ LÀ BA BÀ H CHÚ TỦ CUN THỦ MÀ C Ỷ O BN KÉ.",
+   "cer_active": 0.762,
+   "cer_cand": 1.613
+  },
+  {
+   "id": "domain_audio/fb_AKqRhSVSlRc_00501.wav",
+   "channel": "MAX Ball",
+   "sec": 20.0,
+   "ref": "TAY VỢT NGƯỜI ROMANI THUA ĐỐI THỦ 19 TUỔI NGƯỜI CỘNG HÒA SEC MAKETA VONDROUSOVA SAU 3 SÉC 6-2, 3-6 VÀ 6-2 ĐÂY LÀ LẦN ĐẦU TIÊN TAY VỢT CH SEC DÀNH CHIẾN THẮNG ĐỐI THỦ TRONG TOP 50 THẾ GIỚI",
+   "active": "A SAILAN M THỮ  M C  KIARSBSSIẢSA RON  VÀ SEN THOẢN SA Ự HOMM ĐỐI  TONG   TA A A T",
+   "cand": " LÀN TÂY BR SỐ AI SH MÀN RAN MA LE THENY VỘN GI RO BA NY TCHUA ĐỐ THỦ MỚI CHỨNG THỔI LƯNG CÓ PHA XÉP MA KI CRA VÔO DRO SÂ BA SAU MASÁC SÁU HAI BA S6 VÀ SÁU AI ĐÂY LÀ LÀ NON DIÊN AY VÀ SỨT THOẢNG SÁ MỐT RORO SO RA GIAY RI THÁM MỘT ĐỐI THỦ TRONG TO VÀN GIỜ GIẤIĐỘI THỜỂN TRẺ CHÁC RAS TAN.",
+   "cer_active": 0.754,
+   "cer_cand": 0.947
+  },
+  {
+   "id": "domain_audio/fb_AswM44ARlS0_00086.wav",
+   "channel": "Tin tức Bóng Đá Tháng",
+   "sec": 20.0,
+   "ref": "LIVERPOOL THÌ KHÔNG CÓ ĐƯỢC SỰ THOẢI MÁI NHƯ ĐỘI BÓNG ĐỒNG HƯƠNG, TRẬN HÒA 3-3 TRƯỚC SEVILLA CÁCH ĐÂY HAI TUẦN KHIẾN ĐỘI CHỦ SÂN ANFIELD CHƯA THỂ SỚM DÀNH QUYỀN ĐI TIẾP VÀ HỌ CẦN ÍT NHẤT LÀ 1 ĐIỂM TRONG CUỘC TIẾP ĐÓN SPARK MASCOVA ĐỂ ĐẢM BẢO CHẮC CHẮN ĐIỀU ĐÓ. TUY NHIÊN, MỤC TIÊU MÀ THẦY TRÒ JUGEN KLOP HƯỚNG TỚI SẼ LÀ 3 ĐIỂM Ở BẢNG E",
+   "active": "YU N  HNG  S PHOE M ON ĐUN LNEO E SEÁC AE HA ON THIN  S S EM TE T TE SN ET  TIT  NN N E IM TO CO TH S  TA M O VÀ ĐM BA SE SN L N  TE SO PIN SU N L  TI E OVE ĐAS",
+   "cand": "ỐI TI NÀY LHIÊU UÔNG TH KHÔNG CỦÓ ĐỘI SỰ THẢI MÁI NHƯ ĐỘ ĐÓN ĐỒG HƯỜNG TRẬN HA BA ĐIỀU CHOC E VIA CÁCH ĐI HAI TUẦN THIẾN ĐỘI CHỦ SÂN EM THỀU CHA THỂ SÁN DNH CUÝ Ý TIẾP VÀ VỌ C H NHÂ LÀ MỘT ĐIỂM TRONG CỔ TIỆT ĐỐI BAÁ TA MAS CÂO VÀ ĐỂ GÀẢM BÁO RẮ CHÁN ĐẦU NÓ TUY NHIÊN MỘC TIÊA MÀ THẦY CHỐ HI PIÊN CHU VỀN GÓ HỪN TỚI SÂN LA BAI ĐIỂM TRỌN VỆN VÀ NGỒI ĐẦ VẰN A Ở SẬ EII.",
+   "cer_active": 0.704,
+   "cer_cand": 0.49
+  },
+  {
+   "id": "domain_audio/fb_AswM44ARlS0_00239.wav",
+   "channel": "Tin tức Bóng Đá Tháng",
+   "sec": 20.0,
+   "ref": "VỚI REAL MADRID VÒNG BẢNG CHAMPION LEAGUE MÙA NÀY COI NHƯ ĐÃ KẾT THÚC Ở TRẬN TRƯỚC KHI HỌ ĐÃ CHẮC CHẮN ĐI TIẾP VÀ CŨNG KHÔNG CÒN CƠ HỘI CẠNH TRANH NGÔI ĐẦU BẢNG H. TUY NHIÊN, CHIẾN THẮNG VẪN LÀ ĐIỀU MÀ HLV ZINEDINE ZIDANE VÀ CÁC HỌC TRÒ HƯỚNG TỚI TRONG TRẬN ĐẤU VỚI BORUSSSIA DORTMUND",
+   "active": "VM TON BN EO E I MO NAY CON  C THUC S L TRHOT RƯỚC EEE N I TIẾT VÀ H CỘN  HO CẢN SAN COM   N E THĂNG VON OU MN LN E EIN SE DAN VÀ CA O TỔI O S ĐẦU VỞERA ECSTENAN I Đ",
+   "cand": "VỚI RE AM MAN T VONG BNG THE VỆT SUYCH NGỒ NÀY CÓ NH ĐÃ KẾ THUÚC SẢO LỜI TRẬT TRƯẾC H VỘ ĐÃ CRHNC CHAN I TIẾT ÀO ŨNG KHÔNG CN CƠ HỘI CẢIH TRÀNH CHO MÔI ĐẦO BÀ HÁP TUY NHIÊN THÊẾ THẮNG VÀ LA ĐIU N VIÊN SILE L SI ĐAN À CÁO CHO HỚNG TỚI TRONG TRẬN ĐẤU HÀI BO LỐI CRE ĐẤUG MÔN TẠO GA PHÓ ĐỊC UÔ SAO TEY MAN NHA ĐI ÀN LIÝ HIỆN ĐN .",
+   "cer_active": 0.648,
+   "cer_cand": 0.574
+  },
+  {
+   "id": "domain_audio/fb_AswM44ARlS0_00392.wav",
+   "channel": "Tin tức Bóng Đá Tháng",
+   "sec": 20.0,
+   "ref": "Ở MÙA GIẢI 2013-2014 VÀ RÕ RÀNG VỚI RONALDO LÚC NÀY TRẬN ĐẤU NÀO CŨNG ĐỀU CÓ Ý NGHĨA VỚI ANH CẢ. NHIỀU THÔNG TIN ĐANG CHO RẰNG CRISTIANO RONALDO NHIỀU KHẢ NĂNG SẼ VƯỢT MESSI ĐỂ GIÀNH QBV THẾ GIỚI NĂM NAY",
+   "active": "N  M SẼ A H THONG HB BNHHIN HNG SOVÀSOAN VỚ RARAN  LU NÀY  ĐAO  IỀU A E AN RNHOU CÓN TI TAN SOA DAN ENOA SẼ VÀI TOÁT SY ĐA AN DAN D VÀ O VA NIỀU AY E N L ON T C ",
+   "cand": "ÀN Ở MÙ HẢI HAHÌ THÔNG CHO  BA ANH N KÔNG CR  ỐN VÀ GRÕ RÀNG VỚI RON AN ĐÂU LÚC NÀY SRẬN ĐẤU NÀO CŨNG ĐIỀU CỦ NHĨ LANH GẢ NHIỀU NGTINAN CHO RẰNG RISLNO HN ANĐÔ SẼ VÀ QUA MESH ĐỂ GÀNH DAN HIỆG QÀ BÓNG BAN THI GIỚI NĂM MAY ĐIỀU N  ",
+   "cer_active": 0.695,
+   "cer_cand": 0.581
+  },
+  {
+   "id": "domain_audio/fb_AswM44ARlS0_00545.wav",
+   "channel": "Tin tức Bóng Đá Tháng",
+   "sec": 20.0,
+   "ref": "TẠI LIAM BRAHAM NGƯỜI SINH RA VÀ LỚN LÊN TẠI CÁC TIỂU VƯƠNG QUỐC Ả RẬP THỐNG NHẤT VÀ VỚI ANH ĐÂY GIỐNG NHƯ MỘT CHUYẾN TRỞ VỀ. TẤT NHIÊN, LIAM CŨNG MONG MUỐN CÓ ĐƯỢC CHIẾN THẮNG VÀ CHƠI NHIỀU TRẬN HƠN Ở GIẢI ĐẤU NÀY THAY VÌ DỪNG BƯỚC TẠI VÒNG PLAYOFF NHƯNG ĐÂY LÀ THỬ THÁCH KHÁ KHÓ KHĂN KHI MÀ ĐỐI THỦ ANDORRA",
+   "active": "A AH SIN GIA VÀ L LÊN TAI CÁ TIỂU VEN UỐC L L TH NC S VI ANH T  M HUY HO VETNNC ON MN CÓ  TIEN THONG VSE  SAN HOĐO SI NU NÀY THEI SIN HƯỚC TE TON TEN  L T THÁC HA KCO KHANH HI T ANA HAĐỢ THIEU NM S M TÊ TE H PHÁP ",
+   "cand": " LI A RA HÂM G SINH RIA VÀ LỚN LÊN ĐẠI CÁC TIỂU VƯNG QUỐC À ẠP THNG NHT SA VỚI ANH ĐÂY RHÚNG NHÊU MỘT CHUYN CHẬ VỀ THẤN NGHIÊN LÝY LON CÁ BÓNG MUÔN CÓ ĐƯỢC TRIẾN THẮNG VÀ CRỞ NHIỀU TRẬN HƠN NỜI GIẢI ĐẤU NÀY THAY VÌ SÂN BƯỐT TẺP PHÒNG TEY NHIƯNG ĐÂ LÀ THÌ THÁCH KHÁ KHÓ KHĂNG KHI MÀ ĐỔI THỦ AN IARRA ĐỂU ĐẦU TUI NHIỀU HƠN HỌO MỚI CHÊU MỘI TIÊN VỆ NGHỜI PHÁP LÀ SÂ.",
+   "cer_active": 0.601,
+   "cer_cand": 0.464
+  },
+  {
+   "id": "domain_audio/fb_MXY6F6wINVY_00076.wav",
+   "channel": "MAX Ball",
+   "sec": 20.0,
+   "ref": "XONG 2-0 LÀ MỘT KẾT QUẢ KHIẾN TÔI HÀI LÒNG VẪN CÒN 90 PHÚT Ở TRẬN LƯỢT VỀ VÀ CHÚNG TÔI PHẢI HÀNH QUÂN TỚI BỒ ĐÀO NHA VỚI QUYẾT TÂM CAO NHẤT. HLV SERGIO CONCEICAO PHÁT BIỂU SAU TRẬN LIVERPOOL VÀ PORTO ÔNG THẦY 44 TUỔI KHẲNG ĐỊNH",
+   "active": "AU H L KV TỨ ĐỘN ỚN CO T H Ở C CHONG T N N CĐỘNG NA  C TNG  INASÔ TÌR P IỀ SO TẬN VNT  TÔI PHẬN ĐIT ÓAEC TÔMA TRƯỜNG TIN T HÚNG ",
+   "cand": "SANG THAI KHÔNGLÀ MỘT KẾC QUẢ KIẾN THÔ ẠI NLÒNG MẪN CÒN CHÍN MƠ PHÚT ỞI TRẬN LÂM VỀ VÀ CHÚNG TÔI HÀNH QUN TỚI BỘI ĐẦU NHA NƠN CH TỒNG CẢI NHẤT HUYẬN VIÊNSE RO CÙNG KẾ CA PHÔN MIỂU SÓ TRẬN LÊA VÔN VÀ BÓNC TO HÔNG THỜ BỘI BỐN TUỔI PHẢM ĐỊNH ĐƯI BÓNG CỦ ỒA NA NHA SẼ CÚNG TÂM SAN CHRUỂN TINH THẾ Ở TRN LÂN VỀ CHÚNG TÔ.",
+   "cer_active": 0.714,
+   "cer_cand": 0.789
+  },
+  {
+   "id": "domain_audio/fb_MXY6F6wINVY_00209.wav",
+   "channel": "MAX Ball",
+   "sec": 20.0,
+   "ref": "MÙA GIẢI NÀY HARRY KANE VẪN CHƠI CỰC TỐT. TRUNG PHONG NGƯỜI ANH ĐÃ CÓ 17 BÀN Ở NGOẠI HẠNG ANH. NẾU TÍNH TRÊN MỌI MẶT TRẬN ANH CÓ 23 BÀN CHO SPUR. ĐÊM NAY, RẠNG SÁNG NGÀY MAI NGÀY 11/04 TÂM ĐIỂM LÀ TRẬN ĐỐI ĐẦU GIỮA MU VÀ BARCENOLA, CẶP ĐẤU CÒN LẠI LÀ CHỦ NHÀ AJAX TIẾP ĐÓN BÀ ĐẦM GIÀ THÀNH TURIN TRÊN SÂN NHÀ CỦA MÌNH",
+   "active": " AR TÊN  THẬM S C T TOG THÔN A THBÀY L KI M M THẢI AVÀN ENA AEYDIAEE EEĐAALALD",
+   "cand": "V I R I Ẫ ĐNG T N C T CHÚNG THN GIAI Ã CÓ MI BY A Đ G I HA NAN ĐỢC TÍNH THRÊN MỞ MĂN TRẬN THẢIH CÓ HAI BA OÀN HO S NAIỄN RĐĐẠĐ",
+   "cer_active": 0.849,
+   "cer_cand": 0.754
+  },
+  {
+   "id": "domain_audio/fb_17a1wyZnUw8_00066.wav",
+   "channel": "CHEMGIO tv",
+   "sec": 20.0,
+   "ref": "DỨT ĐIỂM KHÔNG VÀO 1 TÌNH HUỐNG NÉM BÓNG RẤT MẠNH, ĐÁNH ĐẦU.",
+   "active": "NCANAT  TLE BÁN ĐÓMẢN ÃESBỐNMÀNÀO SỖ BÀNH QUAN M HỌC TÓY OAVÊN DY CÓ Ì",
+   "cand": "DẤT LÀ C TÀỦ PHA RẬT MỘT TÌY NHỐG NÀY BÁNG ĐẤT MẠNH ĐÃI SỐ B4N MÀ NÀO SỐ 3 ĐÌNH QUẰNG Ố NĂM ỌC TÀICÓ HI CHO BÁO TỦ VÊN A PHÁ .",
+   "cer_active": 0.9,
+   "cer_cand": 1.583
+  },
+  {
+   "id": "domain_audio/fb_17a1wyZnUw8_00290.wav",
+   "channel": "CHEMGIO tv",
+   "sec": 20.0,
+   "ref": "KHUNG THÀNH BÊN PHÍA TAY PHẢI, VÀ HIỆM 2 CỦA TRẬN ĐẤU NÀY THÌ HOÀNG FC SẼ LÀ ĐỘI GIAO BÓNG",
+   "active": "ANHBÊHTTHẢI AIĐOAY Ô CHO L T AÔIN",
+   "cand": "ĐÔNG HÀNH VỂ TẾ TH THẢYIVÀ HIỆP HAI CỦA CH ĐẤ LÂY TÌ HOẶNG GẮC CI SẼ LÀ ĐÔI GA BÓNG",
+   "cer_active": 0.756,
+   "cer_cand": 0.422
+  },
+  {
+   "id": "domain_audio/fb_17a1wyZnUw8_00402.wav",
+   "channel": "CHEMGIO tv",
+   "sec": 20.0,
+   "ref": "BÓNG HƯỚNG ĐẾN VỊ TRÍ CỦA SỐ 9. TRỌNG TÀI, CÁC CẦU THỦ BÊN PHÍA HOÀNG FC CHỦ ĐỘNG CHƠI PRESSING TẦM CAO, HỌ ĐANG CHOI ÁP SÁT BÊN PHÍA PHẦN SÂN ĐỐI PHƯƠNG",
+   "active": "BỎ NHƯĐẾN M  Ô O THOC BẠI CỞ ÊMỀUDU ĐỒN TỒI VỚTI ĐỒNG CO B CHU R Ề B  Đ VỰ",
+   "cand": "BÓN HƯỚC ĐẾN LỊ HẾ CỦNG GỐ CHẾN TRỌNG TẠI  Á CÁ THỦ VÊN VIỮU  ATRÌ CHỦ ĐỒNG CHƠI TẾT TRINH TÔM ẬU. Ọ ĐAN CHỚI ĐÁ SAN N NAY ĐỀ VÀ TRÊN ĐỘI ĐỐ VỰ",
+   "cer_active": 0.739,
+   "cer_cand": 0.484
+  },
+  {
+   "id": "domain_audio/fb_17a1wyZnUw8_00513.wav",
+   "channel": "CHEMGIO tv",
+   "sec": 20.0,
+   "ref": "VĂN KHỈ, BÂY GIỜ LÀ QUẢ NÉM BIÊN DÀNH CHO CÁC CẦU THỦ TUẤN LINH FC. NGỌC TÀI, ĐỪNG CHUYỀN CỦA SỐ 3 ĐÌNH QUANG ĐÃ KHÔNG THỂ VƯỢT QUA ĐƯỢC CÁC CẦU THỦ HOÀNG FC",
+   "active": "ML L LÀ CÒ ĐÃ BILOAI NDO CÁO T  LT ÁNY  ĐỢC TRƯỜNG CÓ U  N QUAN ĐÃ CN TEVI QA ĐỢC N TNG ",
+   "cand": "BÀÁT THỊH. BUẪN GIỜ LÀ CÒ ĐÁ BIỆN DOÀNH CHO GÁO THỦ TẤ LƯ IEC SÌHHÓ TẢIĐỢ THN CẦ SỐ BA ĐÌNH QUAN ĐÃ CẤC VỀ VỢI QUA ĐƯỢNCG CAO TÙ ANG GA G. H KHÔN HỂ C.",
+   "cer_active": 0.65,
+   "cer_cand": 0.554
+  },
+  {
+   "id": "domain_audio/fb_17a1wyZnUw8_00625.wav",
+   "channel": "CHEMGIO tv",
+   "sec": 20.0,
+   "ref": "TRONG CHÂN CÁC CẦU THỦ ÁO ĐỎ. THÁI TRỌNG CHUYỀN BÓNG CHO NGỌC TÀI, ĐƯỜNG TRUYỀN CỦA NGỌC TÀI HƯỚNG ĐẾN VỊ TRÍ CỦA ĐÌNH QUANG ĐỂ CÁC HẬU VỆ BÊN PHÍA HOÀNG FC ĐANG THEO KÈM RẤT SÁT HỌ ĐANG THI ĐẤU VỚI MỘT LỐI CHƠI PHÒNG NGỰ ĐẦY KÍN KẼ",
+   "active": " N ĐAN  D N CHA BNU TẠI ĐỢNG TRƯN VNGON TOI HƯN N V CA ĐẾN QUẨN C NH NIRAÊN LẰNG TAO BAM NỚT ANMỚI B LCHOBIA",
+   "cand": "TỌNG CRÂN ĐAN HÓ ĐỘ HẢ TỌNG  CHƯA BÓNG CHO MẮC TẠI ĐỘNG TƯN GÒ NGÒN GẠI HƯN ĐẾ VỊ CHÍ CỦ ĐỊN QUẢN TỐI NHỢT ĐƯ RA VỀ BÊN GQUẢN Á CRI LÀ NG TEO KÈM RẤT THẮNA BANG KIĐẤUVỚI VỘN LỖI CHỜI BÓNG NĐÂY KIẾN Đ.",
+   "cer_active": 0.681,
+   "cer_cand": 0.461
+  },
+  {
+   "id": "domain_audio/fb_17a1wyZnUw8_00737.wav",
+   "channel": "CHEMGIO tv",
+   "sec": 20.0,
+   "ref": "VẬY LÀ SỐ 3 LÂM ĐỖ ĐÌNH QUANG, CÒN BÊN PHÍA HOÀNG FC NGƯỜI GHI BÀN LÀ SỐ 3 NGUYỄN PHƯỚC CHÔNG. LÚC NÀY THÌ SỐ 7 BÊN PHÍA HOÀNG FC VẪN CHƯA THỂ DỨNG DẬY. TRẬN ĐẤU VẪN CHƯA THỂ TIẾP TỤC",
+   "active": "VÀN LÀ TÀL NÓINH QON NĐADÌ  R BÀ LÀNỚI TẤT TỘLÚU VÀY Ì LUÀYRNU THẤN CHOT ĐẾN Ạ COVAN COE CHẤT",
+   "cand": "VÀ LÀ SỐU À LẬP ĐỐ ĐÌNH QUẦN CÓN ĐÊN VÌA PHÁN E GÌ GƯỜI I BÀN LÀ GỐNG A NUYỚI PHẤC THỤNG LỖC NÀY VÌ GIỐN ÀY LÊNTBÁ CHÌ VẪN CHO THỜ ĐỨNG DẬẠYHTR ĐẤU VĂN CHO THỜỂ THƯỚC TỤC",
+   "cer_active": 0.721,
+   "cer_cand": 0.415
+  },
+  {
+   "id": "domain_audio/fb_17a1wyZnUw8_00849.wav",
+   "channel": "CHEMGIO tv",
+   "sec": 20.0,
+   "ref": "CẢ 2 ĐỘI ĐỀU ĐANG ĐẦY NỖ LỰC, ĐẦY QUYẾT TÂM VÀ CỐNG HIẾN CHO KHÁN GIẢ NHỮNGKHOẢNH KHẮC CỦA CÁC CẦU THỦ. BÓNG NẰM TRONG CHÂN CÁC CẦU THỦ HOÀNG FC",
+   "active": "DNTH A ĐI ĐIỀU ĐANG ĐÂY ĐỐI LỰC B T TÔN V CÓ HYÊN CO Đ NHỮNG VÀ NBÁTBỌN BA Đ I ĐIỢC CON CÔ ÁN ÔN  C TCỦA AN IO ÂN ĐÂU ỒA",
+   "cand": "N THỈ CẢ ĐỒI ĐỀU ĐANG ĐẦY ĐỐI LỰC ĐÂI KẾ TM VÀ CÓ HUYẾN CRÒN OAN GIẢ NHỮNG VÀI À NÓN BẮT BÓN BÀN ĐỘC VUỜN ĐIỆP RON CÔ GÁNG TÙI N BÓN BAN DÀN TRÂN CÂO THỦ  RA THỈ.",
+   "cer_active": 0.611,
+   "cer_cand": 0.653
+  }
+ ]
+}

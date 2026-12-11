@@ -1,0 +1,437 @@
+[
+  {
+    "step": 0,
+    "phase": "original_baseline",
+    "domains": {
+      "vivos": {
+        "samples": 1093,
+        "wer": 0.309371533423982,
+        "cer": 0.11994303461393165,
+        "corpus_wer": 0.2891226548096736,
+        "corpus_cer": 0.11006077831774752
+      },
+      "fleurs": {
+        "samples": 361,
+        "wer": 0.7000416550113053,
+        "cer": 0.3354892163786074,
+        "corpus_wer": 0.7153186156367493,
+        "corpus_cer": 0.3468368720420303
+      },
+      "minilibrispeech": {
+        "samples": 580,
+        "wer": 1.1373720154060194,
+        "cer": 0.6851258053220238,
+        "corpus_wer": 1.0810755125167404,
+        "corpus_cer": 0.6801992625715855
+      },
+      "real_domain_user_review": {
+        "samples": 10,
+        "wer": 0.9384040891361545,
+        "cer": 0.5808681834358105,
+        "corpus_wer": 0.9375591296121097,
+        "corpus_cer": 0.5824784571194092
+      },
+      "football_human": {
+        "samples": 28,
+        "wer": 1.0628238834961095,
+        "cer": 0.7447843031993414,
+        "corpus_wer": 1.0236087689713322,
+        "corpus_cer": 0.7136704119850187
+      }
+    }
+  },
+  {
+    "step": 0,
+    "phase": "expanded_initial",
+    "domains": {
+      "vivos": {
+        "samples": 1093,
+        "wer": 0.309371533423982,
+        "cer": 0.11994303461393165,
+        "corpus_wer": 0.2891226548096736,
+        "corpus_cer": 0.11006077831774752
+      },
+      "fleurs": {
+        "samples": 361,
+        "wer": 0.7000416550113053,
+        "cer": 0.3354892163786074,
+        "corpus_wer": 0.7153186156367493,
+        "corpus_cer": 0.3468368720420303
+      },
+      "minilibrispeech": {
+        "samples": 580,
+        "wer": 1.1373720154060194,
+        "cer": 0.6851258053220238,
+        "corpus_wer": 1.0810755125167404,
+        "corpus_cer": 0.6801992625715855
+      },
+      "real_domain_user_review": {
+        "samples": 10,
+        "wer": 0.9384040891361545,
+        "cer": 0.5808681834358105,
+        "corpus_wer": 0.9375591296121097,
+        "corpus_cer": 0.5824784571194092
+      },
+      "football_human": {
+        "samples": 28,
+        "wer": 1.0628238834961095,
+        "cer": 0.7447843031993414,
+        "corpus_wer": 1.0236087689713322,
+        "corpus_cer": 0.7136704119850187
+      }
+    },
+    "selection_wer": 0.7447843031993414
+  },
+  {
+    "step": 500,
+    "phase": "finetune",
+    "domains": {
+      "vivos": {
+        "samples": 1093,
+        "wer": 0.30981274082262106,
+        "cer": 0.11997684754583375,
+        "corpus_wer": 0.2914542891226548,
+        "corpus_cer": 0.11106317646013882
+      },
+      "fleurs": {
+        "samples": 361,
+        "wer": 0.6368858492967744,
+        "cer": 0.29014672098012867,
+        "corpus_wer": 0.6423406921816254,
+        "corpus_cer": 0.29325691459337416
+      },
+      "minilibrispeech": {
+        "samples": 580,
+        "wer": 1.2288248448115138,
+        "cer": 0.6416403308694625,
+        "corpus_wer": 1.1931595755640259,
+        "corpus_cer": 0.6306189691692163
+      },
+      "real_domain_user_review": {
+        "samples": 10,
+        "wer": 0.8584430188712828,
+        "cer": 0.40850664417638727,
+        "corpus_wer": 0.8543046357615894,
+        "corpus_cer": 0.404185473943373
+      },
+      "football_human": {
+        "samples": 28,
+        "wer": 1.7551046569113828,
+        "cer": 1.0810498541286282,
+        "corpus_wer": 1.5075885328836425,
+        "corpus_cer": 0.898501872659176
+      }
+    },
+    "raw_mean_wer": 1.0810498541286282,
+    "guard_eligible": false,
+    "selection_wer": 0.7447843031993414
+  },
+  {
+    "step": 1000,
+    "phase": "finetune",
+    "domains": {
+      "vivos": {
+        "samples": 1093,
+        "wer": 0.3034109621097971,
+        "cer": 0.11764688540387655,
+        "corpus_wer": 0.28310378483895454,
+        "corpus_cer": 0.10809404778520765
+      },
+      "fleurs": {
+        "samples": 361,
+        "wer": 0.6059683651157002,
+        "cer": 0.2781503032525404,
+        "corpus_wer": 0.6115877759568109,
+        "corpus_cer": 0.2808388693500065
+      },
+      "minilibrispeech": {
+        "samples": 580,
+        "wer": 1.1088080089496972,
+        "cer": 0.5959946089898351,
+        "corpus_wer": 1.0733491294941795,
+        "corpus_cer": 0.5850788420804895
+      },
+      "real_domain_user_review": {
+        "samples": 10,
+        "wer": 0.790338401389702,
+        "cer": 0.38155212245842873,
+        "corpus_wer": 0.7899716177861873,
+        "corpus_cer": 0.37935986869101357
+      },
+      "football_human": {
+        "samples": 28,
+        "wer": 1.6107522421494462,
+        "cer": 1.0067491252415117,
+        "corpus_wer": 1.4005059021922428,
+        "corpus_cer": 0.8460674157303371
+      }
+    },
+    "raw_mean_wer": 1.0067491252415117,
+    "guard_eligible": false,
+    "selection_wer": 0.7447843031993414
+  },
+  {
+    "step": 1500,
+    "phase": "finetune",
+    "domains": {
+      "vivos": {
+        "samples": 1093,
+        "wer": 0.30414558628442423,
+        "cer": 0.11621571218239324,
+        "corpus_wer": 0.2842967140223403,
+        "corpus_cer": 0.10687594371344102
+      },
+      "fleurs": {
+        "samples": 361,
+        "wer": 0.6041308103769928,
+        "cer": 0.2716944581231474,
+        "corpus_wer": 0.6115877759568109,
+        "corpus_cer": 0.2759758586253311
+      },
+      "minilibrispeech": {
+        "samples": 580,
+        "wer": 1.0516414951250967,
+        "cer": 0.5542214516455638,
+        "corpus_wer": 1.025548573194602,
+        "corpus_cer": 0.5435396563897388
+      },
+      "real_domain_user_review": {
+        "samples": 10,
+        "wer": 0.7392600293917796,
+        "cer": 0.3580107164970471,
+        "corpus_wer": 0.7369914853358562,
+        "corpus_cer": 0.3547394337299959
+      },
+      "football_human": {
+        "samples": 28,
+        "wer": 1.6441843255318365,
+        "cer": 1.0527180775305816,
+        "corpus_wer": 1.4215851602023608,
+        "corpus_cer": 0.8786516853932584
+      }
+    },
+    "raw_mean_wer": 1.0527180775305816,
+    "guard_eligible": false,
+    "selection_wer": 0.7447843031993414
+  },
+  {
+    "step": 2000,
+    "phase": "finetune",
+    "domains": {
+      "vivos": {
+        "samples": 1093,
+        "wer": 0.29526377414741184,
+        "cer": 0.11358753141603409,
+        "corpus_wer": 0.2750244008242056,
+        "corpus_cer": 0.10409714379972339
+      },
+      "fleurs": {
+        "samples": 361,
+        "wer": 0.5727104102157086,
+        "cer": 0.25748424216436994,
+        "corpus_wer": 0.579292393714451,
+        "corpus_cer": 0.26171247449090357
+      },
+      "minilibrispeech": {
+        "samples": 580,
+        "wer": 1.0655728703783292,
+        "cer": 0.5452566100255605,
+        "corpus_wer": 1.0352323065828783,
+        "corpus_cer": 0.5319094688946419
+      },
+      "real_domain_user_review": {
+        "samples": 10,
+        "wer": 0.7461168878693072,
+        "cer": 0.35076020717526285,
+        "corpus_wer": 0.7455061494796594,
+        "corpus_cer": 0.3487894952810833
+      },
+      "football_human": {
+        "samples": 28,
+        "wer": 1.627108867876684,
+        "cer": 1.0543994887232844,
+        "corpus_wer": 1.4055649241146713,
+        "corpus_cer": 0.8773408239700374
+      }
+    },
+    "raw_mean_wer": 1.0543994887232844,
+    "guard_eligible": false,
+    "selection_wer": 0.7447843031993414
+  },
+  {
+    "step": 2500,
+    "phase": "finetune",
+    "domains": {
+      "vivos": {
+        "samples": 1093,
+        "wer": 0.294703156229523,
+        "cer": 0.11243687847235519,
+        "corpus_wer": 0.27426526407114193,
+        "corpus_cer": 0.1031201228254939
+      },
+      "fleurs": {
+        "samples": 361,
+        "wer": 0.5692891258718222,
+        "cer": 0.2520045842298776,
+        "corpus_wer": 0.5730261255181722,
+        "corpus_cer": 0.2545916373583431
+      },
+      "minilibrispeech": {
+        "samples": 580,
+        "wer": 1.0597621431259716,
+        "cer": 0.5174185994137916,
+        "corpus_wer": 1.03039043988874,
+        "corpus_cer": 0.5058837373499647
+      },
+      "real_domain_user_review": {
+        "samples": 10,
+        "wer": 0.7252430487966264,
+        "cer": 0.3431672220823291,
+        "corpus_wer": 0.7209082308420057,
+        "corpus_cer": 0.3370947886745999
+      },
+      "football_human": {
+        "samples": 28,
+        "wer": 1.649418816731919,
+        "cer": 1.0723632592363244,
+        "corpus_wer": 1.4232715008431702,
+        "corpus_cer": 0.8876404494382022
+      }
+    },
+    "raw_mean_wer": 1.0723632592363244,
+    "guard_eligible": false,
+    "selection_wer": 0.7447843031993414
+  },
+  {
+    "step": 3000,
+    "phase": "finetune",
+    "domains": {
+      "vivos": {
+        "samples": 1093,
+        "wer": 0.285392760373595,
+        "cer": 0.10859394201365122,
+        "corpus_wer": 0.26613165600260275,
+        "corpus_cer": 0.09985915671670198
+      },
+      "fleurs": {
+        "samples": 361,
+        "wer": 0.5534247167702554,
+        "cer": 0.24515461318445403,
+        "corpus_wer": 0.5608792056300009,
+        "corpus_cer": 0.24872997264556468
+      },
+      "minilibrispeech": {
+        "samples": 580,
+        "wer": 1.0649007971562934,
+        "cer": 0.5073574583489348,
+        "corpus_wer": 1.0337900484186668,
+        "corpus_cer": 0.4946654114693653
+      },
+      "real_domain_user_review": {
+        "samples": 10,
+        "wer": 0.6918799876041076,
+        "cer": 0.32793646044502456,
+        "corpus_wer": 0.6896877956480606,
+        "corpus_cer": 0.3235535494460402
+      },
+      "football_human": {
+        "samples": 28,
+        "wer": 1.6184823619585547,
+        "cer": 1.0500460059789212,
+        "corpus_wer": 1.4005059021922428,
+        "corpus_cer": 0.8700374531835205
+      }
+    },
+    "raw_mean_wer": 1.0500460059789212,
+    "guard_eligible": false,
+    "selection_wer": 0.7447843031993414
+  },
+  {
+    "step": 3500,
+    "phase": "finetune",
+    "domains": {
+      "vivos": {
+        "samples": 1093,
+        "wer": 0.28539409957076495,
+        "cer": 0.10852676000147925,
+        "corpus_wer": 0.26618588005639304,
+        "corpus_cer": 0.09983377954854018
+      },
+      "fleurs": {
+        "samples": 361,
+        "wer": 0.5559971097230834,
+        "cer": 0.24635518644711382,
+        "corpus_wer": 0.5610720138821942,
+        "corpus_cer": 0.24942468846337545
+      },
+      "minilibrispeech": {
+        "samples": 580,
+        "wer": 1.07523840212364,
+        "cer": 0.505967948344463,
+        "corpus_wer": 1.04048624703822,
+        "corpus_cer": 0.4936651761198713
+      },
+      "real_domain_user_review": {
+        "samples": 10,
+        "wer": 0.6947364704335974,
+        "cer": 0.3244529715006933,
+        "corpus_wer": 0.6934720908230843,
+        "corpus_cer": 0.32088633565859664
+      },
+      "football_human": {
+        "samples": 28,
+        "wer": 1.6332018772339858,
+        "cer": 1.0756560931238923,
+        "corpus_wer": 1.4038785834738616,
+        "corpus_cer": 0.8889513108614232
+      }
+    },
+    "raw_mean_wer": 1.0756560931238923,
+    "guard_eligible": false,
+    "selection_wer": 0.7447843031993414
+  },
+  {
+    "step": 4000,
+    "phase": "finetune",
+    "domains": {
+      "vivos": {
+        "samples": 1093,
+        "wer": 0.2843585785135688,
+        "cer": 0.10833884888865515,
+        "corpus_wer": 0.26428803817373386,
+        "corpus_cer": 0.09928817043306137
+      },
+      "fleurs": {
+        "samples": 361,
+        "wer": 0.5550158763274736,
+        "cer": 0.24517135177298974,
+        "corpus_wer": 0.5610720138821942,
+        "corpus_cer": 0.2485345838218054
+      },
+      "minilibrispeech": {
+        "samples": 580,
+        "wer": 1.0669942743737817,
+        "cer": 0.5051288142168604,
+        "corpus_wer": 1.0353353250231792,
+        "corpus_cer": 0.4927826155173766
+      },
+      "real_domain_user_review": {
+        "samples": 10,
+        "wer": 0.6943081035402365,
+        "cer": 0.3275442153983725,
+        "corpus_wer": 0.6915799432355724,
+        "corpus_cer": 0.32314320886335657
+      },
+      "football_human": {
+        "samples": 28,
+        "wer": 1.6294845984131097,
+        "cer": 1.0648077325980274,
+        "corpus_wer": 1.4055649241146713,
+        "corpus_cer": 0.8816479400749063
+      }
+    },
+    "raw_mean_wer": 1.0648077325980274,
+    "guard_eligible": false,
+    "selection_wer": 0.7447843031993414
+  }
+]
