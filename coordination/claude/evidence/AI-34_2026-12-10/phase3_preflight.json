@@ -1,0 +1,62 @@
+{
+  "status": "PACKED_NOT_UPLOADED_OR_TRAINED",
+  "recipe": {
+    "id": "asr-pseudo-distill-v1",
+    "seed": 1337,
+    "steps": 4000,
+    "eval_every": 500,
+    "lr": 0.0001,
+    "sampling_probabilities": {
+      "vivos": 0.25,
+      "fleurs": 0.2,
+      "minilibrispeech": 0.1,
+      "real_domain_user_review": 0.1,
+      "teacher_pseudo": 0.35
+    },
+    "initial_checkpoint_sha256": "7c497d43ce9ca9fbb4d29f80e2d86e777d11f7eea6828062e581fce4aa794934",
+    "vocab_sha256": "f6278933f12b9cf9456397d57d367876e88f249f16af1395a39a7e146cd960b7",
+    "manifest_sha256": "d0f4d7711057820c736d8d5598a6abc9f825e2bad7e5bcc993fe1b9aea7daa58",
+    "data_identity_sha256": "b2b7ef24db75c885f6f3fc5305cf9958e9f568237cf162cc8a1eaa0e6fe89662",
+    "frozen_validation_sha256": "25b34fb687b01965028cc5b7a796246dcabd8dfc821dbc35fd2fa2e5d605cfa3",
+    "domain_validation_identity_sha256": "6108d9efb8fedaea2489b51e279cde32491088f5bc0ffbdf4011b226a5c87978",
+    "selection": "football-val-cer-improvement-and-vivos-fleurs-news-val-cer-within-1pt"
+  },
+  "football_val": 28,
+  "pseudo_rows": 1740,
+  "pseudo_dropped_by_channel": {
+    "Chất Bóng Đá VN": 50,
+    "MAX Ball": 46,
+    "Tin tức Bóng Đá Tháng": 48,
+    "CHEMGIO tv": 9
+  },
+  "pseudo_hours": 9.59,
+  "ctc_retained_training_by_source": {
+    "vivos": 10563,
+    "fleurs": 2994,
+    "minilibrispeech": 1519,
+    "real_domain_user_review": 81,
+    "teacher_pseudo": 1740
+  },
+  "excluded_total": 7,
+  "pseudo_excluded_channels": [
+    "Báo Nghệ An",
+    "Bóng đá online",
+    "CHEMGIO tv",
+    "CHUYỆN WC2026",
+    "Chất Bóng Đá VN",
+    "InternShip 2024 Xuân Bách",
+    "KỸ THUẬT TRỒNG MÍT",
+    "Lê Hiển",
+    "MAX Ball",
+    "PHỦI 27",
+    "Tin tức Bóng Đá Tháng",
+    "Truyền hình Lạng Sơn - LSTV",
+    "Trường Đinh (DVT test)"
+  ],
+  "training_started": false,
+  "checkpoint_deployed": false,
+  "limitations": [
+    "Football val = 28 clips / 7 videos / 4 channels; 14 of them were in the active model training set (favours active).",
+    "Football test v3 (57) is scored once outside the kernel, after selection."
+  ]
+}

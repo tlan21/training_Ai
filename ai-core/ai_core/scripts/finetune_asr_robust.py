@@ -38,10 +38,19 @@ FOOTBALL2_PROBABILITIES = {'vivos': .35, 'fleurs': .25, 'minilibrispeech': .2, '
 CREATOR_ORIGIN = ('CREATOR_SUBTITLE_CHANNEL_VERIFIED', 'NONE')
 # AI-31: v2 budget/sampling/guard, domain = v1 rows + 14 more football clips typed from audio (28 total); no creator rows.
 FOOTBALL3_RECIPE = 'asr-football-replay-v3'
-PARENT_VOCAB = {FOOTBALL_RECIPE: ACTIVE_VOCAB, PUBLIC_RECIPE: 136, FOOTBALL2_RECIPE: 136, FOOTBALL3_RECIPE: 136}
+# AI-34: distillation. TEACHER_PSEUDO_LABEL rows are train-only; the 28 human football clips become a val source; own selection rule.
+DISTILL_RECIPE, PSEUDO_SOURCE, FOOTBALL_VAL_SOURCE = 'asr-pseudo-distill-v1', 'teacher_pseudo', 'football_human'
+DISTILL_PROBABILITIES = {'vivos': .25, 'fleurs': .2, 'minilibrispeech': .1, DOMAIN_SOURCE: .1, PSEUDO_SOURCE: .35}
+DISTILL_SPLITS = {'train': THREE_SOURCES + (DOMAIN_SOURCE, PSEUDO_SOURCE),
+                  'val': THREE_SOURCES + (DOMAIN_SOURCE, FOOTBALL_VAL_SOURCE), 'test': THREE_SOURCES}
+DISTILL_SELECTION = 'football-val-cer-improvement-and-vivos-fleurs-news-val-cer-within-1pt'
+DOMAIN_TRAIN_CLIPS[DISTILL_RECIPE] = 81
+PARENT_VOCAB = {FOOTBALL_RECIPE: ACTIVE_VOCAB, PUBLIC_RECIPE: 136, FOOTBALL2_RECIPE: 136, FOOTBALL3_RECIPE: 136, DISTILL_RECIPE: 136}
 
 
 def recipe_sources(recipe_id):
+    if recipe_id == DISTILL_RECIPE:
+        return tuple(dict.fromkeys(DISTILL_SPLITS['train'] + DISTILL_SPLITS['val']))
     if recipe_id in DOMAIN_TRAIN_CLIPS:
         return THREE_SOURCES + (DOMAIN_SOURCE,) + (PUBLIC_SOURCES if recipe_id == PUBLIC_RECIPE else ())
     return THREE_SOURCES
@@ -53,7 +62,66 @@ def data_identity(payload):
     return hashlib.sha256(json.dumps(rows, sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
 
 
+def frozen_domain_validation_identity(domain_rows):
+    references = [{'sample_id': Path(r['path']).stem, 'audio_sha256': r['extra']['audio_sha256'],
+                   'transcript': r['extra']['transcript']} for r in sorted(domain_rows, key=lambda r: Path(r['path']).stem)
+                  if r['split'] == 'val']
+    return hashlib.sha256(json.dumps(references, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
+def assert_no_split_leakage(rows):
+    for a, b in [('train', 'val'), ('train', 'test'), ('val', 'test')]:
+        for key in ('group', 'audio_sha256'):
+            def values(split):
+                return {r[key] if key == 'group' else r['extra'][key] for r in rows if r['split'] == split}
+            assert not values(a) & values(b), f'{key} leakage across {a}/{b}'
+
+
+def validate_distill(recipe, payload, vocab_sha, initial_sha, steps):
+    """AI-34 (.claude/CLAUDE.md exception): pseudo labels only in train, every val/test row human; no channel shared with human val/test."""
+    assert recipe['seed'] == 1337 and recipe['steps'] == steps == 4000 and recipe['eval_every'] == 500 and recipe['lr'] == 1e-4
+    assert recipe['initial_checkpoint_sha256'] == initial_sha == payload['meta']['source_checkpoint_sha256']
+    assert recipe['vocab_sha256'] == vocab_sha
+    assert recipe['data_identity_sha256'] == data_identity(payload), 'labels/splits/source identity changed'
+    assert recipe['selection'] == DISTILL_SELECTION and recipe['sampling_probabilities'] == DISTILL_PROBABILITIES
+    rows = payload['items']
+    assert len({r['path'] for r in rows}) == len(rows), 'duplicate audio path'
+    for split, sources in DISTILL_SPLITS.items():
+        assert {r['extra']['source'] for r in rows if r['split'] == split} == set(sources), f'{split} sources'
+    of = lambda source: [r for r in rows if r['extra']['source'] == source]  # noqa: E731
+    news, football, pseudo = of(DOMAIN_SOURCE), of(FOOTBALL_VAL_SOURCE), of(PSEUDO_SOURCE)
+    assert collections.Counter(r['split'] for r in news) == {'train': 81, 'val': 10}
+    assert all((r['extra']['label_origin'], r['extra']['draft_origin']) == ('human_reviewed_external_asr', 'EXTERNAL_ASR_DRAFT_UNVERIFIED')
+               and r['extra']['annotator'].strip() for r in news), 'missing news attestation'
+    assert len(football) == 28 and all((r['extra']['label_origin'], r['extra']['draft_origin']) == ('HUMAN_VERIFIED', 'NONE')
+                                       and r['extra']['annotator'].strip() for r in football), 'football val must be human typed'
+    assert pseudo and all(r['extra']['label_origin'] == 'TEACHER_PSEUDO_LABEL' and r['extra']['teacher'] and r['extra']['filter']
+                          for r in pseudo), 'pseudo-label provenance missing'
+    digest = frozen_domain_validation_identity(news)
+    assert digest == recipe['domain_validation_identity_sha256'] == payload['meta']['domain_validation_identity_sha256'], 'frozen domain references changed'
+    assert recipe['frozen_validation_sha256'] == payload['meta']['frozen_validation_sha256']
+    excluded = set(payload['meta']['pseudo_excluded_channels'])  # football test v3 channels + football val channels
+    assert {r['extra']['channel_id'] for r in football} <= excluded
+    held_out = football + [r for r in news if r['split'] == 'val']
+    for key in ('video_id', 'channel_id'):
+        trained = {r['extra'][key] for r in pseudo + news if r['split'] == 'train' and r['extra'].get(key)}
+        assert not trained & {r['extra'][key] for r in held_out if r['extra'].get(key)}, f'{key} domain leakage'
+    assert not {r['extra']['channel_id'] for r in pseudo} & excluded, 'channel_id pseudo-label leakage'
+    assert_no_split_leakage(rows)
+
+
+def distill_selection(domains, baseline, tolerance=.01):
+    assert set(domains) == set(baseline) == set(DISTILL_SPLITS['val'])
+    assert all(math.isfinite(v['cer']) and v['cer'] >= 0 for s in (domains, baseline) for v in s.values()), 'invalid validation metrics'
+    value = domains[FOOTBALL_VAL_SOURCE]['cer']
+    eligible = (value < baseline[FOOTBALL_VAL_SOURCE]['cer']
+                and all(domains[s]['cer'] <= baseline[s]['cer'] + tolerance for s in ('vivos', 'fleurs', DOMAIN_SOURCE)))
+    return value, eligible
+
+
 def validate_recipe(recipe, payload, vocab_sha, initial_sha, steps):
+    if recipe['id'] == DISTILL_RECIPE:
+        return validate_distill(recipe, payload, vocab_sha, initial_sha, steps)
     domain = recipe['id'] in DOMAIN_TRAIN_CLIPS
     assert domain or recipe['id'] == 'asr-three-source-v1'
     sources = recipe_sources(recipe['id'])
@@ -105,7 +173,7 @@ def check_domain_vocab(recipe_id, source_itos, vocab_itos):
     Parent = parent133, except the football recipe which starts from the active 93-symbol ASR."""
     parent = PARENT_VOCAB.get(recipe_id, 133)
     assert len(source_itos) == parent and list(vocab_itos[:parent]) == list(source_itos)
-    assert len(vocab_itos) > parent or recipe_id == FOOTBALL3_RECIPE  # v3 training text adds no symbol
+    assert len(vocab_itos) > parent or recipe_id in (FOOTBALL3_RECIPE, DISTILL_RECIPE)  # their training text adds no symbol
     if recipe_id == 'asr-domain-replay-v1':
         assert list(vocab_itos[133:]) == ['?']
 
@@ -252,6 +320,12 @@ def main():
     domain = recipe is not None and recipe['id'] in DOMAIN_TRAIN_CLIPS
     sources = recipe_sources(recipe['id']) if recipe else ('vivos', 'fleurs')
     wer_exempt = ('minilibrispeech',) if recipe and recipe['id'] in (FOOTBALL2_RECIPE, FOOTBALL3_RECIPE) else ()
+    distill = recipe is not None and recipe['id'] == DISTILL_RECIPE
+
+    def select(domains):  # (value, eligible) against the original-model validation baseline
+        if distill:
+            return distill_selection(domains, baseline)
+        return guarded_selection(domains, baseline, DOMAIN_SOURCE if domain else 'minilibrispeech', sources, wer_exempt)
     assert {i['extra']['source'] for i in payload['items']} == set(sources)
     expected = payload['meta']['source_checkpoint_sha256']
     assert hashlib.sha256(args.initial.read_bytes()).hexdigest() == expected
@@ -308,7 +382,8 @@ def main():
     source_model.cpu()
     model.to(device)
     expanded = brief(score_domains(model, val_loaders, vocab))
-    initial_metric = sum(v['wer'] for v in (baseline if domain else expanded).values()) / len(sources)
+    initial_metric = (baseline[FOOTBALL_VAL_SOURCE]['cer'] if distill
+                      else sum(v['wer'] for v in (baseline if domain else expanded).values()) / len(sources))
     if recipe and not domain:
         assert expanded == baseline, 'unchanged133 head must preserve same-GPU baseline'
     history.append({'step': 0, 'phase': 'original_baseline', 'domains': baseline})
@@ -326,7 +401,10 @@ def main():
     if domain:
         metadata.update(youtube_or_whisper_labels_used=True, label_origin='human_reviewed_external_asr',
                         external_asr_drafts_used=True, unreviewed_pseudo_labels_used=False)
-    tcfg = TrainConfig(model='asr_ctc', lr=3e-5 if domain else 1e-4, weight_decay=.01, batch_size=4, grad_accum=4,
+    if distill:  # AI-34: trained from scratch by us earlier; part of the new train labels come from teacher models (distillation)
+        metadata.update(label_origin='human + TEACHER_PSEUDO_LABEL (train only)', unreviewed_pseudo_labels_used=True,
+                        teacher_models=payload['meta']['pseudo_label_teachers'], pseudo_label_kernel=payload['meta']['pseudo_label_kernel'])
+    tcfg = TrainConfig(model='asr_ctc', lr=recipe['lr'] if distill else 3e-5 if domain else 1e-4, weight_decay=.01, batch_size=4, grad_accum=4,
                        max_steps=args.steps, warmup_ratio=.03, precision=precision_name, seed=1337,
                        eval_every=recipe['eval_every'] if recipe else 500, metric_name='wer', ckpt_dir=str(output), log_dir=str(output / 'runs'))
     save_checkpoint(str(output / 'asr_ctc/best.pt'), source_model if domain else model,
@@ -341,7 +419,7 @@ def main():
         value = sum(v['wer'] for v in domains.values()) / len(sources)
         eligible = True
         if recipe:
-            value, eligible = guarded_selection(domains, baseline, DOMAIN_SOURCE if domain else 'minilibrispeech', sources, wer_exempt)
+            value, eligible = select(domains)
         # Rejected metrics return the initial score, which can never replace an eligible best.
         selection_score = value if eligible else initial_metric
         history.append({'step': evaluation_calls * tcfg.eval_every, 'phase': 'finetune', 'domains': domains,
@@ -386,7 +464,7 @@ def main():
               'checkpoint_sha256': hashlib.sha256((output / 'asr_ctc/best.pt').read_bytes()).hexdigest(),
               'youtube_human_wer_cer': None, 'limitation': 'Read speech still does not certify noisy YouTube performance; frozen video human references remain required.'}
     if recipe:
-        report.update(recipe=recipe, recommended_by_validation=guarded_selection(candidate_val, baseline, DOMAIN_SOURCE if domain else 'minilibrispeech', sources, wer_exempt)[1],
+        report.update(recipe=recipe, recommended_by_validation=select(candidate_val)[1],
                       baseline_retained=candidate['metrics']['step'] == 0)
     if domain:
         report.update(label_origin='human_reviewed_external_asr', selected_vocab_size=selected_vocab.size,

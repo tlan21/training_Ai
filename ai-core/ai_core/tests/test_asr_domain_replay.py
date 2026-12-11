@@ -258,3 +258,69 @@ def test_football_recipe_starts_from_active_93_symbols():
     for parent, new in ((active + ['x'] * 40, active + ['x'] * 41), (active, active), (active, ['?'] + active)):
         with pytest.raises(AssertionError):
             check_domain_vocab('asr-football-replay-v1', parent, new)
+
+
+def distill_bundle():
+    """AI-34: domain bundle + 51 news (81 train) + 28 human football val clips + teacher pseudo-labelled train rows."""
+    from ai_core.scripts.finetune_asr_robust import (DISTILL_PROBABILITIES, DISTILL_RECIPE, DISTILL_SELECTION,
+                                                     FOOTBALL_VAL_SOURCE, PSEUDO_SOURCE)
+    payload, recipe = domain_bundle()
+    template = next(r for r in reversed(payload['items']) if r['extra']['source'] == DOMAIN_SOURCE and r['split'] == 'train')
+    for i in range(51):
+        payload['items'].append({**copy.deepcopy(template), 'path': f'domain_audio/n_{i}.wav'})
+        payload['items'][-1]['extra'].update(audio_sha256=f'n_{i}', video_id=f'n{i}')
+    for i in range(28):
+        payload['items'].append({'path': f'domain_audio/fb_{i}.wav', 'label': 'vi', 'split': 'val', 'group': 'fb_video',
+            'extra': {'source': FOOTBALL_VAL_SOURCE, 'transcript': 'VÀO', 'audio_sha256': f'fb_{i}', 'label_origin': 'HUMAN_VERIFIED',
+                      'draft_origin': 'NONE', 'annotator': 'khoatm', 'channel_id': 'fb_channel', 'video_id': 'fb_video'}})
+    for i in range(3):
+        payload['items'].append({'path': f'windows/p_{i}.flac', 'label': 'vi', 'split': 'train', 'group': 'pseudo_p',
+            'extra': {'source': PSEUDO_SOURCE, 'transcript': 'BÓNG', 'audio_sha256': f'p_{i}', 'label_origin': 'TEACHER_PSEUDO_LABEL',
+                      'draft_origin': 'NONE', 'teacher': 'vinai/PhoWhisper-large', 'filter': {'max_teacher_cer': .15},
+                      'channel_id': 'pseudo_channel', 'video_id': 'p'}})
+    payload['meta'].update(source_checkpoint_sha256='parent', pseudo_excluded_channels=['fb_channel', 'test_channel'])
+    recipe.update(id=DISTILL_RECIPE, steps=4000, eval_every=500, lr=1e-4, selection=DISTILL_SELECTION,
+                  sampling_probabilities=DISTILL_PROBABILITIES, data_identity_sha256=data_identity(payload))
+    return payload, recipe
+
+
+@pytest.mark.parametrize('change', ['none', 'pseudo_in_val', 'pseudo_excluded_channel', 'pseudo_shares_val_video',
+                                    'football_val_not_human', 'pseudo_without_teacher', 'lr'])
+def test_distill_recipe_keeps_pseudo_labels_train_only_and_away_from_human_val_test(change):
+    payload, recipe = distill_bundle()
+    pseudo = next(r for r in payload['items'] if r['extra']['source'] == 'teacher_pseudo')
+    football = next(r for r in payload['items'] if r['extra']['source'] == 'football_human')
+    if change == 'pseudo_in_val':
+        pseudo['split'] = 'val'
+    elif change == 'pseudo_excluded_channel':
+        pseudo['extra']['channel_id'] = 'test_channel'
+    elif change == 'pseudo_shares_val_video':
+        pseudo['extra']['video_id'] = 'fb_video'
+    elif change == 'football_val_not_human':
+        football['extra']['label_origin'] = 'TEACHER_PSEUDO_LABEL'
+    elif change == 'pseudo_without_teacher':
+        pseudo['extra']['teacher'] = ''
+    elif change == 'lr':
+        recipe['lr'] = 3e-5
+    recipe['data_identity_sha256'] = data_identity(payload)
+    if change == 'none':
+        validate_recipe(recipe, payload, 'vocab', 'parent', 4000)
+    else:
+        with pytest.raises(AssertionError):
+            validate_recipe(recipe, payload, 'vocab', 'parent', 4000)
+
+
+def test_distill_selection_needs_football_gain_and_caps_vivos_fleurs_news_cer_loss_at_1pt():
+    from ai_core.scripts.finetune_asr_robust import FOOTBALL_VAL_SOURCE, distill_selection
+    baseline = {s: {'wer': .5, 'cer': .2} for s in (*THREE_SOURCES, DOMAIN_SOURCE, FOOTBALL_VAL_SOURCE)}
+    candidate = copy.deepcopy(baseline)
+    assert distill_selection(candidate, baseline) == (.2, False)
+    candidate[FOOTBALL_VAL_SOURCE]['cer'] = .15
+    candidate['minilibrispeech'] = {'wer': .9, 'cer': .9}        # English is reported only
+    for source in ('vivos', 'fleurs', DOMAIN_SOURCE):
+        candidate[source]['cer'] = .2 + .0099
+    assert distill_selection(candidate, baseline) == (.15, True)
+    for source in ('vivos', 'fleurs', DOMAIN_SOURCE):
+        bad = copy.deepcopy(candidate)
+        bad[source]['cer'] = .2 + .0101
+        assert not distill_selection(bad, baseline)[1]
