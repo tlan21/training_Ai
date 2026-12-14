@@ -1,0 +1,45 @@
+{
+ "A": [
+  {
+   "path": "D:/tmp/npm-cache",
+   "files": 4913,
+   "bytes": 1037530188
+  }
+ ],
+ "B": [
+  {
+   "path": "D:/tmp/ai34/pseudo_audio",
+   "files": 173,
+   "bytes": 3182615446
+  }
+ ],
+ "C": [
+  {
+   "path": "D:/tmp/ai21",
+   "files": 68,
+   "bytes": 163626490
+  },
+  {
+   "path": "D:/tmp/int59",
+   "files": 26,
+   "bytes": 94396502
+  },
+  {
+   "path": "D:/tmp/int66_gw",
+   "files": 2,
+   "bytes": 62898659
+  },
+  {
+   "path": "D:/tmp/oapi-codegen.exe",
+   "files": 1,
+   "bytes": 21997568
+  }
+ ],
+ "D": [
+  {
+   "path": "D:/tmp/cmsv2",
+   "files": 1694733,
+   "bytes": 9365046585
+  }
+ ]
+}
