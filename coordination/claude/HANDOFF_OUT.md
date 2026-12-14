@@ -481,6 +481,11 @@ job queue) sở hữu toàn bộ dữ liệu. AI phía Claude đã xong (REL tr�
 - Bằng chứng: `coordination/claude/evidence/AI-25_2026-11-05_asr/README.md` (cổng 3/3, parity 44/44). Rollback: `ai-core/checkpoints/_archive/asr_ctc_8f879867/`.
 - Phía ứng dụng không phải đổi gì; video cũ giữ phụ đề cũ, video mới dùng ASR mới.
 
+## 2026-12-14 REL AI-API v3.4 — checkpoint ASR chưng cất (AI-34, user "duyệt hãy cập nhật"; trên `claude/ai-core`)
+- Chỉ đổi checkpoint `asr_ctc` `7c497d43…` → `a0e54b66…` (bộ ký tự 136 không đổi); path/schema/status code không đổi; image `ai-v3.3-f6bc07f` giữ nguyên, container đã restart.
+- Bằng chứng: `coordination/claude/evidence/AI-34_2026-12-10/` (cổng pha 3 PASS: bóng đá CER 71,78 → 63,35 %, parity 57/57). Rollback: `ai-core/checkpoints/_archive/asr_ctc_7c497d43/`.
+- Phía ứng dụng không phải đổi gì; CMS tự hiện SHA mới qua `/health.models[]`; video cũ giữ phụ đề cũ.
+
 ## 2026-11-13 REL AI-API v3.3 — `/health.models[]` (checkpoint + SHA256 từng model; user "Làm đầy đủ"; trên `claude/ai-core`)
 - Chỉ thêm field (tương thích ngược): `GET /health.models = [{name, file, sha256}]`, worker từ xa trả qua `/info.checkpoints`. Checkpoint, path, status code không đổi.
 - Phía ứng dụng: API 0.12.0 `SystemHealth.ai_models` (gateway chuyển tiếp), CMS Dashboard + popover "Trạng thái hệ thống" hiện 6 model + SHA rút gọn. Client chỉ sinh lại types.

@@ -65,3 +65,15 @@ avg_logprob ≥ −1, max no_speech_prob ≤ 0.6, 3–25 chars/s, no outro/subsc
 football keeps 14/57 clips at mean CER 29.8 % (median 20.1 %) vs 61.4 % unfiltered; FLEURS keeps 752/857 at 3.1 %. Small sample (14) —
 indicative only. Candidate pool for phase 2: `football_asr_sources/candidates.json` 366 CC BY videos (94 h); minus the 9 test channels
 → 347 videos / 87.7 h / 133 channels.
+
+## Phase 3 — distillation student, gate, promotion (2026-12-11 … 12-14)
+- v1 (`pack_distill_v1.py`, kernel `asr-pseudo-distill-guarded-v1`): NEGATIVE per registered rule — football val CER ≥ 1.0 at every step;
+  diagnosis (`phase3_val_diag.*`): 9/28 val refs omitted commentary the candidate transcribed. Test not scored.
+- v2 (registered before the completions arrived): val refs completed by khoatm (`build_val_completion_page.py`,
+  `val_completion_received_khoatm.json`, 11 edited / 17 checked); `pack_distill_v2.py`, kernel `asr-pseudo-distill-guarded-v2`; step 1500
+  selected (`phase3_v2_validation_history.json`). Test scored once (`phase3_score.py` → `phase3_test_report.json`): football v3 CER
+  71.78 → 63.35 % (ΔCER CI95 [−12.68, −3.94] pt), VIVOS 12.99 → 12.87 %, FLEURS 33.91 → 27.45 % — gate PASS. Football WER 98.8 → 100.9 %.
+- Promotion (user "duyệt hãy cập nhật"): serving copy `a0e54b66` = scored `84c2d54a` minus 2 default ablation config fields the image
+  `ai-v3.3-f6bc07f` does not know (tensors identical, `phase3_promote.py serving`); container parity 57/57, container CER 63.35 %
+  (`phase3_parity.json`). AI-API v3.4. Rollback: `_archive/asr_ctc_7c497d43/best.pt` → `asr_ctc/best.pt`, restart the container.
+- Provenance: model trained from scratch by this project; part of its training labels were written by teacher models (distillation).

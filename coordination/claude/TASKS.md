@@ -220,7 +220,7 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
   ```
 
 ### AI-34 — ASR chưng cất từ model thầy (Whisper large-v3, PhoWhisper-large)
-- T gốc: T1.4 | Owner: claude | Status: IN_PROGRESS (2026-12-10) — pha 1
+- T gốc: T1.4 | Owner: claude | Status: DONE (2026-12-14) — ASR active `a0e54b66` (AI-API v3.4), bóng đá test v3 CER 71,78 → 63,35 %
 - Quyết định user 2026-12-10 (sau AI-25…AI-31: thêm dữ liệu đọc chuẩn, LM, 28 đoạn chép tay đều không cải thiện bóng đá, CER ~74%):
   cho phép nhãn giả từ model thầy cho riêng ASR — điều kiện ghi ở `.claude/CLAUDE.md` (test/val 100% người chép; provenance từng nhãn;
   báo cáo ghi rõ chưng cất; thay ASR chỉ qua cổng đăng ký trước).
@@ -283,6 +283,14 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
   → (a) ✓ (b) ✓ (c) ✓. Lưu ý: WER bóng đá 98,8 → 100,9 % (nhiều chữ chèn/sai một phần chữ; cổng đăng ký theo CER). Model tự train từ
   đầu, một phần nhãn train do model thầy chép (chưng cất: PhoWhisper-large + kiểm bằng Whisper large-v3). Thay active cần: user duyệt →
   AI API contract (model SHA), parity image inference-service, changelog/REL.
+- **Thay active (user 2026-12-14 "duyệt hãy cập nhật") — VERIFIED-NOW:** lần 1 lắp thẳng `84c2d54a` → container không khởi động
+  (ai_core trong image `ai-v3.3-f6bc07f` không biết field cấu hình `block_style`) → rollback ngay về `7c497d43`, healthy (gián đoạn ~4 phút).
+  Sửa: bản phục vụ `a0e54b66` = `84c2d54a` bỏ 2 field ablation mặc định (`block_style='prenorm'`, `pos_encoding='rope'` chỉ MiniGPT dùng),
+  81 tensor giống hệt (`phase3_promote.py serving`); thử nạp trong container trước khi lắp. Lắp → healthy, 6 model thật, `/health.models`
+  asr_ctc = `a0e54b66…`. Parity (`phase3_promote.py parity`, `phase3_parity.json`): `/v2/asr` container = decode host của `84c2d54a`
+  57/57 (chỉ khác khoảng trắng đầu/cuối do API strip), CER container 63,35 % = điểm test. Cũ ở `ai-core/checkpoints/_archive/asr_ctc_7c497d43/`.
+  Contract v3.4 + REL HANDOFF_OUT + `examples/v2_asr.response.json` (cùng `clip.wav`, checkpoint cũ tái tạo đúng ví dụ cũ) + SHA trong
+  `e2e/cms_ai_models_live.spec.ts`. Việc sau (không chặn): build image mới từ ai_core hiện tại để checkpoint train sau nạp không cần bản phục vụ.
 
 ### AI-33 — Highlight vòng 10: pretrain Mr.HiSum (dataset công khai)
 - T gốc: T1.5 | Owner: claude | Status: BLOCKED (2026-12-07) — pha 1 xong `1eb2520` (kết quả âm); pha 2 chờ nhãn người test 10 + val 5 (như AI-32)

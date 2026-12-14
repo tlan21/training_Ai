@@ -1,0 +1,296 @@
+{
+ "container": "video-ai-inference-service-1",
+ "scored_checkpoint_sha256": "84c2d54a180457e4b92e4aea5d39088f39b26936e32cd0907c42441e01a1fe87",
+ "serving_checkpoint_sha256": "a0e54b667333f9056a3d691641e1ff90f2adb22c9e141db7ee06aeb543b1cd96",
+ "identical": 57,
+ "n": 57,
+ "container_cer_lex": 0.6335,
+ "scored_cer_lex": 0.6335,
+ "rows": [
+  {
+   "id": "fb_0wj7UbonB3Q_00074",
+   "container": "ĐIỂM MÀ KH ÚC LỘC Ộ VI CHÌ ĐỀU ĐẠN NHỀU NĂMNAY VỚI TIỀU CHÍ VU HE CÁC CÓ LỘT ĐỘ TRỞ THÀNH ĐIỂM HẸN GAN THUỘỢC CHÒ NHỮNG NGƯỜI CÙNG ĐAM MÊ BÔNG ĐÁ TRÌNH VIỆA ÀN TLÔÒM ĐÁ LÀ VỘỘ MÔT THỜI ĐÁOVO ÀA NHÊU THÍTH ÔI CŨNG KHÔNG PHẢI LÀM MỘT KHOẢI LỆ NAO ĐẤY NÓ LÀM MỘT BỘ MÔ LÀ ĐẠO BAMÊY THỪNG NHỎ  ĐĂNG",
+   "host_scored_ckpt": "ĐIỂM MÀ KH ÚC LỘC Ộ VI CHÌ ĐỀU ĐẠN NHỀU NĂMNAY VỚI TIỀU CHÍ VU HE CÁC CÓ LỘT ĐỘ TRỞ THÀNH ĐIỂM HẸN GAN THUỘỢC CHÒ NHỮNG NGƯỜI CÙNG ĐAM MÊ BÔNG ĐÁ TRÌNH VIỆA ÀN TLÔÒM ĐÁ LÀ VỘỘ MÔT THỜI ĐÁOVO ÀA NHÊU THÍTH ÔI CŨNG KHÔNG PHẢI LÀM MỘT KHOẢI LỆ NAO ĐẤY NÓ LÀM MỘT BỘ MÔ LÀ ĐẠO BAMÊY THỪNG NHỎ  ĐĂNG"
+  },
+  {
+   "id": "fb_0wj7UbonB3Q_00200",
+   "container": "Ở GIẢI ÚN ỘT Ờ VHÀN QUỐC ĂAHÔGILMI THONG LƠI CŨNG ĐÃ CÓ NHN CẢI IN HỜ LAN NA CẬN BIỊN CHO GIẢI ĐẤU CHẬC SỰ LÀ LÀKI CANG CHỦ VO ĐÃ ONG CA QOÒN TẬP NHỮNG BẠI TẤN CÔNG PHÒN NGƯỰ  PHỐI ỢP DI CHUYỂN HÙNG  SANG THRE ĐÓ LỞI NIỆN BÀI TỌC  THỂ LỰC SỨC MẠH SẤP NANH Ứ MỀNV",
+   "host_scored_ckpt": "Ở GIẢI ÚN ỘT Ờ VHÀN QUỐC ĂAHÔGILMI THONG LƠI CŨNG ĐÃ CÓ NHN CẢI IN HỜ LAN NA CẬN BIỊN CHO GIẢI ĐẤU CHẬC SỰ LÀ LÀKI CANG CHỦ VO ĐÃ ONG CA QOÒN TẬP NHỮNG BẠI TẤN CÔNG PHÒN NGƯỰ  PHỐI ỢP DI CHUYỂN HÙNG  SANG THRE ĐÓ LỞI NIỆN BÀI TỌC  THỂ LỰC SỨC MẠH SẤP NANH Ứ MỀNV"
+  },
+  {
+   "id": "fb_0wj7UbonB3Q_00328",
+   "container": "TUỘI THN THIỂU ĐIÊN TRƯỨNG MẮP YÊU TIÊN CHO BÓNG ĐÃ NAM CHÚ TRỌNG XÂY DỰN HỆ THUẬNG ĐẠO TẠO BÓNG ĐÃ THIẾNG DIÊN DỊ ĐỒNG CẤC TÌNH CÁC TUYẾN TỪ CU MỜ ĐỊN CỦA 1IA THEO ĐÓ HÀN NĂMTHÔNG QUA CÁC LƯỚP NĂNG KHIỂU HÈ CÁC GIẢI BÓNG ĐÃ TỪ CẤP TRƯỜNG CÁC CƯỜN QUAN TRUYN MÔN PHỐI HỢP VẪI NGÀNH GIÁO VỤN VÀ ĐAO TẠO TUYỀN TRÒNG BỘI GDỠNG CÁ EM CÓ NĂNG KIỂU THAN",
+   "host_scored_ckpt": " TUỘI THN THIỂU ĐIÊN TRƯỨNG MẮP YÊU TIÊN CHO BÓNG ĐÃ NAM CHÚ TRỌNG XÂY DỰN HỆ THUẬNG ĐẠO TẠO BÓNG ĐÃ THIẾNG DIÊN DỊ ĐỒNG CẤC TÌNH CÁC TUYẾN TỪ CU MỜ ĐỊN CỦA 1IA THEO ĐÓ HÀN NĂMTHÔNG QUA CÁC LƯỚP NĂNG KHIỂU HÈ CÁC GIẢI BÓNG ĐÃ TỪ CẤP TRƯỜNG CÁC CƯỜN QUAN TRUYN MÔN PHỐI HỢP VẪI NGÀNH GIÁO VỤN VÀ ĐAO TẠO TUYỀN TRÒNG BỘI GDỠNG CÁ EM CÓ NĂNG KIỂU THAN"
+  },
+  {
+   "id": "fb_FT4cHDbbTwo_00086",
+   "container": "Đ ĐỘI TI BẢN TÊ CHƯƠ LÀ BÀI ĐIẾN VY BẮT TỀN  HN LÓ L LẬC LÔI LẬP VÀ TH ĐANGTHẢI CHÂN LÀ CHN TỰN TƠN C Ó HN SUẤT LĐ HUỀN HÀI BÓNG NHỜI KHI Ã THỂ ĐƯT CÓ VÀ ẤN CAN BN Ị U T NON CẦN T NHAM THUẤY H",
+   "host_scored_ckpt": " Đ ĐỘI TI BẢN TÊ CHƯƠ LÀ BÀI ĐIẾN VY BẮT TỀN  HN LÓ L LẬC LÔI LẬP VÀ TH ĐANGTHẢI CHÂN LÀ CHN TỰN TƠN C Ó HN SUẤT LĐ HUỀN HÀI BÓNG NHỜI KHI Ã THỂ ĐƯT CÓ VÀ ẤN CAN BN Ị U T NON CẦN T NHAM THUẤY H"
+  },
+  {
+   "id": "fb_FT4cHDbbTwo_00239",
+   "container": "THẾ ĐNỐ",
+   "host_scored_ckpt": "THẾ ĐNỐ "
+  },
+  {
+   "id": "fb_FT4cHDbbTwo_00392",
+   "container": "T  BNẪN ẬN À CẢ THỂN ST TỀ THỜ  CƠ TẤ ĐNẢNTỚI SỚ ĐƠN LA ĐÁ ĐỪ ĐON B ĐAY Ã PHÂN BÉLTẮN ĐN",
+   "host_scored_ckpt": "T  BNẪN ẬN À CẢ THỂN ST TỀ THỜ  CƠ TẤ ĐNẢNTỚI SỚ ĐƠN LA ĐÁ ĐỪ ĐON B ĐAY Ã PHÂN BÉLTẮN ĐN"
+  },
+  {
+   "id": "fb_FT4cHDbbTwo_00544",
+   "container": "T SẤT ÌN NG THNM THỘ THỜN ƯỰC TÔ ĐƯỢCHẢN THẢN HỚN BỆT THỂ TÔ TH CỂM VỚ BẬPHN ÀNHÉ BANÀY CHỜ TỪ THỜI AEM SUN BIẾN",
+   "host_scored_ckpt": "T SẤT ÌN NG THNM THỘ THỜN ƯỰC TÔ ĐƯỢCHẢN THẢN HỚN BỆT THỂ TÔ TH CỂM VỚ BẬPHN ÀNHÉ BANÀY CHỜ TỪ THỜI AEM SUN BIẾN "
+  },
+  {
+   "id": "fb_NuxXieeTQho_00070",
+   "container": "HN GH HI M MÀ SI UẤT TI TRU ĐƯN À NÀY Á  ĐƠN ON SẼ XỚM KHĂN GÓ IỜI KHỎ THA PHÓP VỚ IỆ ĐẾ TÌM NANG TÔ TH AM OA T NẾI LI GÁC CÓ CÂU Ộ TẠI NGỦ ĐƯỢU TH  OS MÙNHO DÙ VẢ I THÁA BO CRI ANH MẤU H ĐANG CÁT NHẮT KH HỌA IỆC HOẢN RA ĐẦU ĐẦN CỦ N NAM VỚI SI SID T ĐỂ TẬN MỦN H MANH NHN KHUN  NÀ HÍ I LAY SA A T TIN THN MỚI TỐ LẠNY",
+   "host_scored_ckpt": "HN GH HI M MÀ SI UẤT TI TRU ĐƯN À NÀY Á  ĐƠN ON SẼ XỚM KHĂN GÓ IỜI KHỎ THA PHÓP VỚ IỆ ĐẾ TÌM NANG TÔ TH AM OA T NẾI LI GÁC CÓ CÂU Ộ TẠI NGỦ ĐƯỢU TH  OS MÙNHO DÙ VẢ I THÁA BO CRI ANH MẤU H ĐANG CÁT NHẮT KH HỌA IỆC HOẢN RA ĐẦU ĐẦN CỦ N NAM VỚI SI SID T ĐỂ TẬN MỦN H MANH NHN KHUN  NÀ HÍ I LAY SA A T TIN THN MỚI TỐ LẠNY"
+  },
+  {
+   "id": "fb_NuxXieeTQho_00192",
+   "container": "SÍN SAU SHẬN ĐỒ BỐHA BANG MỘ KHI HƯẾN VIÊN THU NA KUÊM MAÀN QUAI LẠI VỚI SE ĐỒ BÚ VA BÀ TIRAY CÓ ĐỂ RAO VỪ CHÍ Ở VỚ KÁH CRÁIY RO ÀMAS KHÔNG CÓ MẠ TRONG TỐN NHỮ CÂU HỦ HI NHT NGUƯ PHÀ  H VI VÀ C",
+   "host_scored_ckpt": "SÍN SAU SHẬN ĐỒ BỐHA BANG MỘ KHI HƯẾN VIÊN THU NA KUÊM MAÀN QUAI LẠI VỚI SE ĐỒ BÚ VA BÀ TIRAY CÓ ĐỂ RAO VỪ CHÍ Ở VỚ KÁH CRÁIY RO ÀMAS KHÔNG CÓ MẠ TRONG TỐN NHỮ CÂU HỦ HI NHT NGUƯ PHÀ  H VI VÀ C"
+  },
+  {
+   "id": "fb_dqBu7-cakE4_00088",
+   "container": "BA T TÍNH Ự CALNYHẮC THẮN VIỢS SA MỘT TRẬN THẮNG ĐHƠN HUN NẾU BẢO VỆ NGUÔI VƯƠNG HỌ SẼ LÀ Ộ ĐỢC NIÊN VÔ DỊ IÊN TIẾP KỂ TỪ SO RAIÊU NÀ MỘ ÍNÂU A MỘT CỘ MỐC VĨ ĐẠI TRONG LỊH SỰ BÓNG Á HIỆN ĐẠI KHI HÚNG TA CÙNG NHÊN CÒO MAN TRNH IỄN CỦC AS LES TẠI GIẢI ĐẤU NĂMNAY KHÔNG AI CÓ THỂ HẠC TÊN HỌ HỌ VẪN NANG CHO THẤY SỰ CẦN BẰNG VÀ ỒN ĐỊNH NÁNG KINHNHẠP SAU KHI",
+   "host_scored_ckpt": "BA T TÍNH Ự CALNYHẮC THẮN VIỢS SA MỘT TRẬN THẮNG ĐHƠN HUN NẾU BẢO VỆ NGUÔI VƯƠNG HỌ SẼ LÀ Ộ ĐỢC NIÊN VÔ DỊ IÊN TIẾP KỂ TỪ SO RAIÊU NÀ MỘ ÍNÂU A MỘT CỘ MỐC VĨ ĐẠI TRONG LỊH SỰ BÓNG Á HIỆN ĐẠI KHI HÚNG TA CÙNG NHÊN CÒO MAN TRNH IỄN CỦC AS LES TẠI GIẢI ĐẤU NĂMNAY KHÔNG AI CÓ THỂ HẠC TÊN HỌ HỌ VẪN NANG CHO THẤY SỰ CẦN BẰNG VÀ ỒN ĐỊNH NÁNG KINHNHẠP SAU KHI"
+  },
+  {
+   "id": "fb_dqBu7-cakE4_00242",
+   "container": "HỌ DẤT ĐÁNG QUÝ NHÊNG KHÔNG ĐỦ ĐỂ KHỎ ẤP KHOẢN CÁCH NINH MÔNG VỀ ĐẰNG ẤP KỊCH BẢN TRẬN ĐẤU NÀY THỰC SỰ RẤT DỆ OÁN KIỂM PHOÁ HOÀNG TOÀN THẾY CHẬN ARENKINA SẼ THỦ ĐỘNG GIẢN BIÊN TRƯỚC KHI TUNG GIA NHỮNG ĐƯỜNG CHUYN SẼ NACT TRUNG LỘ CƯỚN THẲNG VÀO KHU VỰC HOẠT ĐỘC QU THÍCH CỦA MYS KẾP VOR NHIỀU KHẢ NĂNG CHƠ LỒI SAU ĐỂ PHONG TẢ MEXI CHỞ ĐỢI THỜI CƠ PHẢN CÔNG",
+   "host_scored_ckpt": "HỌ DẤT ĐÁNG QUÝ NHÊNG KHÔNG ĐỦ ĐỂ KHỎ ẤP KHOẢN CÁCH NINH MÔNG VỀ ĐẰNG ẤP KỊCH BẢN TRẬN ĐẤU NÀY THỰC SỰ RẤT DỆ OÁN KIỂM PHOÁ HOÀNG TOÀN THẾY CHẬN ARENKINA SẼ THỦ ĐỘNG GIẢN BIÊN TRƯỚC KHI TUNG GIA NHỮNG ĐƯỜNG CHUYN SẼ NACT TRUNG LỘ CƯỚN THẲNG VÀO KHU VỰC HOẠT ĐỘC QU THÍCH CỦA MYS KẾP VOR NHIỀU KHẢ NĂNG CHƠ LỒI SAU ĐỂ PHONG TẢ MEXI CHỞ ĐỢI THỜI CƠ PHẢN CÔNG"
+  },
+  {
+   "id": "fb_o56u9lB-v_s_00078",
+   "container": "C HIN IT A A H Ạ THN UỐ CÙNG VỚI ĐÓ CÓ LỰC SÂN HƯNG NGƯỜI Ã ĐƯỢC TRƯÊU TẬP NHƯNG LỚ HẠ ÂY IN GÁP Ở PHÚT CHO RO ĐỨC GỜI TRN CỞ HAI CÁNH CÓ TRỌG NGOÀNG VÀO VHĂN THANH HỮNG RƯÂN TƯƠN CỦACÓ VỆ TÁNH GÃ THỪ TIỂN LHI VIỆN PA HANG SƠ VÔ CÙNG ĐAU ĐẦU TCHƯỚC KHI BVỚI VÀO A DỰ CẮT TIỀN VỆ TRUNG TÂM CÓ TRỌNG ĐẠTỚI RA À HN .",
+   "host_scored_ckpt": "C HIN IT A A H Ạ THN UỐ CÙNG VỚI ĐÓ CÓ LỰC SÂN HƯNG NGƯỜI Ã ĐƯỢC TRƯÊU TẬP NHƯNG LỚ HẠ ÂY IN GÁP Ở PHÚT CHO RO ĐỨC GỜI TRN CỞ HAI CÁNH CÓ TRỌG NGOÀNG VÀO VHĂN THANH HỮNG RƯÂN TƯƠN CỦACÓ VỆ TÁNH GÃ THỪ TIỂN LHI VIỆN PA HANG SƠ VÔ CÙNG ĐAU ĐẦU TCHƯỚC KHI BVỚI VÀO A DỰ CẮT TIỀN VỆ TRUNG TÂM CÓ TRỌNG ĐẠTỚI RA À HN ."
+  },
+  {
+   "id": "fb_o56u9lB-v_s_00215",
+   "container": "ĐÃ KIẾN NHIỀU NGƯỜI TRẮN NÀ VÀ ĐIỀU ĐÁNG SỞ HƠN LÀ SAU KHI TRẢI QUA TẤT CẢI NNRA NAM ĐÓ KẾ ĐẦỦU HỐI VẪN SẼ TRỌNG BAO GỜ ĐƯỢCH S KHI NOI ĐƠNG THÂN HƯỜNG ĐIỀU ĐU TIÊN LUÔN LÀ SỰ KHÔNG MÀY KHÔNG AI MONG NGUỐN CỦ KHNG ẠI IẾC TRƯỢC ĐỢC CẢ NHƯNG KHI MỘT CHỐ NHỮNG SỰ KIẾN KHÔNG AY DIỐNG NHAO LIÊN TIẾP ĐẾN VỚI NHỮNG CẦU THỦ ĐÃ CHNH CHIẾN NỞ NHƯ",
+   "host_scored_ckpt": "ĐÃ KIẾN NHIỀU NGƯỜI TRẮN NÀ VÀ ĐIỀU ĐÁNG SỞ HƠN LÀ SAU KHI TRẢI QUA TẤT CẢI NNRA NAM ĐÓ KẾ ĐẦỦU HỐI VẪN SẼ TRỌNG BAO GỜ ĐƯỢCH S KHI NOI ĐƠNG THÂN HƯỜNG ĐIỀU ĐU TIÊN LUÔN LÀ SỰ KHÔNG MÀY KHÔNG AI MONG NGUỐN CỦ KHNG ẠI IẾC TRƯỢC ĐỢC CẢ NHƯNG KHI MỘT CHỐ NHỮNG SỰ KIẾN KHÔNG AY DIỐNG NHAO LIÊN TIẾP ĐẾN VỚI NHỮNG CẦU THỦ ĐÃ CHNH CHIẾN NỞ NHƯ "
+  },
+  {
+   "id": "fb_o56u9lB-v_s_00351",
+   "container": "ĐÀO TẠ CHUY MÔN THEO ĐÚNG KHÁC HÓ THỂ THỈ LÀ Í TỔI GUIÊN CŨNG CÓ THỂ ĐÀ RÍỊH LI BẮT PHÍ HỌP ĐỒNG THEO TẦI BỤ TỪ NHỮNG KẾ ĐÔNG BỊ KHÁ ĐÃ TA ĐÀ BỤN V VÀ HỌ CHƯA QUAN TÁI NẠO TRẬN TRONG MỘ ĐỘI BÓN VỀ MOẶT CƠ CỨU NHIÊN VIÊ  TẾ HÌ PÀI KHÓ Ế TY TIYN TẦN HÍNH CHỊ ĐỆC VÀ VAT SĨ VÀ TÍ TI ĐIỂN ĐIỀU NÀY VÔ CỦ UAN TRỌN MỞI TU ĐY Đ Ư CHỨC TIẾT",
+   "host_scored_ckpt": "ĐÀO TẠ CHUY MÔN THEO ĐÚNG KHÁC HÓ THỂ THỈ LÀ Í TỔI GUIÊN CŨNG CÓ THỂ ĐÀ RÍỊH LI BẮT PHÍ HỌP ĐỒNG THEO TẦI BỤ TỪ NHỮNG KẾ ĐÔNG BỊ KHÁ ĐÃ TA ĐÀ BỤN V VÀ HỌ CHƯA QUAN TÁI NẠO TRẬN TRONG MỘ ĐỘI BÓN VỀ MOẶT CƠ CỨU NHIÊN VIÊ  TẾ HÌ PÀI KHÓ Ế TY TIYN TẦN HÍNH CHỊ ĐỆC VÀ VAT SĨ VÀ TÍ TI ĐIỂN ĐIỀU NÀY VÔ CỦ UAN TRỌN MỞI TU ĐY Đ Ư CHỨC TIẾT"
+  },
+  {
+   "id": "fb_o56u9lB-v_s_00488",
+   "container": "SỐ TRẬN MAI KHÔNG ĐƯỢC SỬ DỤNG MỘT PHỐT NẠO CHỈ ĐẾU TRIÊN ĐẦUG MÓN TÀY ĐƯNG NAÀI NÓ LÊN GIẢNO VỚI HÔNG PBÁ VỪ TRIỀU THÔNG PHẢI LÀ MT TIỀN VỆ LÚC NÀO QUÚC CẦN TỨNG TRIÊN RAN NHƯUỒN DÚNG NHƯNG HỌ PHĂN LỚN CÁC TRIỆN ĐẤU SẼ Ó LÚC HỦN HẢN SN TRUỂN TN HÂN ĐỪNG BÀN UỐ LIỆM NÀY CŨG CÓ THỂ THÁI CÁC CHẦG PAC SỰỬ DỤNG PHẢN TRIỂN TRONG HAI NẰM CŨNG CÓ SỰ THE ĐỘI",
+   "host_scored_ckpt": " SỐ TRẬN MAI KHÔNG ĐƯỢC SỬ DỤNG MỘT PHỐT NẠO CHỈ ĐẾU TRIÊN ĐẦUG MÓN TÀY ĐƯNG NAÀI NÓ LÊN GIẢNO VỚI HÔNG PBÁ VỪ TRIỀU THÔNG PHẢI LÀ MT TIỀN VỆ LÚC NÀO QUÚC CẦN TỨNG TRIÊN RAN NHƯUỒN DÚNG NHƯNG HỌ PHĂN LỚN CÁC TRIỆN ĐẤU SẼ Ó LÚC HỦN HẢN SN TRUỂN TN HÂN ĐỪNG BÀN UỐ LIỆM NÀY CŨG CÓ THỂ THÁI CÁC CHẦG PAC SỰỬ DỤNG PHẢN TRIỂN TRONG HAI NẰM CŨNG CÓ SỰ THE ĐỘI"
+  },
+  {
+   "id": "fb_o56u9lB-v_s_00897",
+   "container": "HHÀ ẾI TTONG THI ÓI Ì VỚ NHỮNG ỒN ĐỘI ĐÃ BỊ TRÂN HƯƠN IỐNG NHI SÂN TRƯỜNG LỚI LÂY ĐỂI HỌ CÓ TH LẠC QUAN GIỐNG NHƯ LÀ RỌN MƯ  THÚNG M AMHCT IỆN AY  CÁN Ó",
+   "host_scored_ckpt": " HHÀ ẾI TTONG THI ÓI Ì VỚ NHỮNG ỒN ĐỘI ĐÃ BỊ TRÂN HƯƠN IỐNG NHI SÂN TRƯỜNG LỚI LÂY ĐỂI HỌ CÓ TH LẠC QUAN GIỐNG NHƯ LÀ RỌN MƯ  THÚNG M AMHCT IỆN AY  CÁN Ó  "
+  },
+  {
+   "id": "fb_o56u9lB-v_s_01034",
+   "container": "ĐÃ QUÁ TIỂM TUYỆN CỦA NƯỚC BẠN TCHO TÌNH GÌ À CHUNG TÔ LÃ CÓ THỂN DUỐC CÁC BẢN HINH DUNG KHÁN GIÀ VIỆT NAM ĐÃ XAN TRẬN ĐẤU ĐÓ NHƯ TIẾN",
+   "host_scored_ckpt": "ĐÃ QUÁ TIỂM TUYỆN CỦA NƯỚC BẠN TCHO TÌNH GÌ À CHUNG TÔ LÃ CÓ THỂN DUỐC CÁC BẢN HINH DUNG KHÁN GIÀ VIỆT NAM ĐÃ XAN TRẬN ĐẤU ĐÓ NHƯ TIẾN "
+  },
+  {
+   "id": "fb_o56u9lB-v_s_01170",
+   "container": "ẢN N LẢ",
+   "host_scored_ckpt": "ẢN N LẢ"
+  },
+  {
+   "id": "fb_o56u9lB-v_s_01307",
+   "container": "T NÔNG ĐỂY KHÁC KHAO ĐỘI KCÓ MẶC TRONG MỮA ĐỘI TUYỂN PỐA IA TỰ TIM PHẢI RẤN LƯỆC BẢN THÂN THẤY NHƯNG CRẤN TƯƠNG ĐÃ KIẾM THIỂN VIỆT NÀY DU PHẢI THẬP SẢO ÁN XIÊN TỪ NÀY NƯI ĐỢC TIYỂN SỨC MA SINH CHO TẬP HIỆT AY ỌC LẠI ĐỐNG CẦNH MỘI VỚI ỚC TỪ TỦ TÊ CHÒNG CÓ VÓ TOAN ÂN ANNĂM TỂ",
+   "host_scored_ckpt": "T NÔNG ĐỂY KHÁC KHAO ĐỘI KCÓ MẶC TRONG MỮA ĐỘI TUYỂN PỐA IA TỰ TIM PHẢI RẤN LƯỆC BẢN THÂN THẤY NHƯNG CRẤN TƯƠNG ĐÃ KIẾM THIỂN VIỆT NÀY DU PHẢI THẬP SẢO ÁN XIÊN TỪ NÀY NƯI ĐỢC TIYỂN SỨC MA SINH CHO TẬP HIỆT AY ỌC LẠI ĐỐNG CẦNH MỘI VỚI ỚC TỪ TỦ TÊ CHÒNG CÓ VÓ TOAN ÂN ANNĂM TỂ"
+  },
+  {
+   "id": "fb_pTgsfjwqzXk_00084",
+   "container": "HỌ T H N Đ I A Ở THÙI CHƯỚC GAMĐỪ TUYỂN CÁC TIỂN CỦ Ạ NHẤT T ĐÃ ÍN THUNG N  ĐƯ L À CHỨNH MINH RẰNG VÀHỌ KHÔNG PHẢILAĐÃ HOẶC THUYỆT ĐƯỢC TẤT NHIÊN BÓNG ĐÁ LÀ NHỮNH TẾHÔNG CÓ NGHĨA LÀĐÃTẢI TUYỂN ĐÃ CÍ BỘ HÌ Ỏ",
+   "host_scored_ckpt": " HỌ T H N Đ I A Ở THÙI CHƯỚC GAMĐỪ TUYỂN CÁC TIỂN CỦ Ạ NHẤT T ĐÃ ÍN THUNG N  ĐƯ L À CHỨNH MINH RẰNG VÀHỌ KHÔNG PHẢILAĐÃ HOẶC THUYỆT ĐƯỢC TẤT NHIÊN BÓNG ĐÁ LÀ NHỮNH TẾHÔNG CÓ NGHĨA LÀĐÃTẢI TUYỂN ĐÃ CÍ BỘ HÌ Ỏ"
+  },
+  {
+   "id": "fb_pTgsfjwqzXk_00232",
+   "container": "YTÊ LÀ ĐIỂM ĐỘI BÓNG QUỐN CÁCHĐỘI BÓNG HA SO BÁGIỜ CŨLÀM TỐ NHẤT BÓ LÀT TÍNH CUỐA ĐHỊ CÚNG ĐÚNG CAO DỚ TI",
+   "host_scored_ckpt": "YTÊ LÀ ĐIỂM ĐỘI BÓNG QUỐN CÁCHĐỘI BÓNG HA SO BÁGIỜ CŨLÀM TỐ NHẤT BÓ LÀT TÍNH CUỐA ĐHỊ CÚNG ĐÚNG CAO DỚ TI"
+  },
+  {
+   "id": "fb_pTgsfjwqzXk_00380",
+   "container": "SU KH ĐÓ HN DINM VHN ỦỞ C BỘ HNỘ  TI CẢ N CỦA TẢM ĐNG RA ÓN GỪA LẠ SI CÚ H TNG ƯỢN ĐI L LÚC À H Ó CÓ ỚI HAN TÂM T VỚ CHÁ ĐNG Ủ TTU ĐÊN Ở TRẬN ĐẤU TỚI ĐÂY PHAI TRÒO N CỘN THÌ BỌNG GÀ HANH TRẬ LÀ  VÀ KÁ HNG TRẬN ĐẤU M KHÁ   DỀ TÍOVÀ Ó",
+   "host_scored_ckpt": "SU KH ĐÓ HN DINM VHN ỦỞ C BỘ HNỘ  TI CẢ N CỦA TẢM ĐNG RA ÓN GỪA LẠ SI CÚ H TNG ƯỢN ĐI L LÚC À H Ó CÓ ỚI HAN TÂM T VỚ CHÁ ĐNG Ủ TTU ĐÊN Ở TRẬN ĐẤU TỚI ĐÂY PHAI TRÒO N CỘN THÌ BỌNG GÀ HANH TRẬ LÀ  VÀ KÁ HNG TRẬN ĐẤU M KHÁ   DỀ TÍOVÀ Ó"
+  },
+  {
+   "id": "fb_pTgsfjwqzXk_00528",
+   "container": "I NỮA RẬN CHÚNG TA ĐĂNG ĐẤU Ế C NHÁ H ÌNH  MỘT TRẾN ĐƯỜI BÓNG ÙN SAĐIĐỮA LÀĐỘ BÓNG Ở K ĐẠC ẤT À ŨNG KY THU TRỌNTHẾ MÓNG ÌN  NỂ A VHỆN ẤT",
+   "host_scored_ckpt": " I NỮA RẬN CHÚNG TA ĐĂNG ĐẤU Ế C NHÁ H ÌNH  MỘT TRẾN ĐƯỜI BÓNG ÙN SAĐIĐỮA LÀĐỘ BÓNG Ở K ĐẠC ẤT À ŨNG KY THU TRỌNTHẾ MÓNG ÌN  NỂ A VHỆN ẤT "
+  },
+  {
+   "id": "fb_pTgsfjwqzXk_00676",
+   "container": "TẠ RA GÁ DỖ CHỈ THƯỜN KHÌẢH ẦN ỜI LN NN L TÌNH TRỌNG VỚN HẢI TH ĐỀU CÓ MUỐ NGƯỜI ĐIỂ CÓ CỘ Í HAY",
+   "host_scored_ckpt": "TẠ RA GÁ DỖ CHỈ THƯỜN KHÌẢH ẦN ỜI LN NN L TÌNH TRỌNG VỚN HẢI TH ĐỀU CÓ MUỐ NGƯỜI ĐIỂ CÓ CỘ Í HAY "
+  },
+  {
+   "id": "fb_uTG9wbjfczo_00086",
+   "container": "ĐÚN H N RỞ THN HÀ H A RA SÂN TR NG AN TRẾ S TẤT PHA LÀ MỆNH ĐÁ LẬP TỨC ĐNH DIẤ SỰ KIẾN NÀY BAN À THẮNG GUY NHIÊN TRƯỜNG ĐÓI LÀ KHÔNG ĐÙ ĐẾ MU CÓ Ấ ĐIỂM CHO TRẬNĐẤU ĐẦU TIN Ở MẠI HAN CỦ TRONG MÙI ĐIỆN MỚI HAI KHÔNG AI MƯỜI HI HỜI MỐT Ở TRƯN ẤU KỂ TRÊN TI ĐÔI NI PVA Ã BNTH CH VÀ SÂ T VA BỊ VỚI M H HỆ T CHO HAM BA PHÚ ĐI ĐÀY IỚ CÓ THỂ MÔA SAU ALAM",
+   "host_scored_ckpt": "ĐÚN H N RỞ THN HÀ H A RA SÂN TR NG AN TRẾ S TẤT PHA LÀ MỆNH ĐÁ LẬP TỨC ĐNH DIẤ SỰ KIẾN NÀY BAN À THẮNG GUY NHIÊN TRƯỜNG ĐÓI LÀ KHÔNG ĐÙ ĐẾ MU CÓ Ấ ĐIỂM CHO TRẬNĐẤU ĐẦU TIN Ở MẠI HAN CỦ TRONG MÙI ĐIỆN MỚI HAI KHÔNG AI MƯỜI HI HỜI MỐT Ở TRƯN ẤU KỂ TRÊN TI ĐÔI NI PVA Ã BNTH CH VÀ SÂ T VA BỊ VỚI M H HỆ T CHO HAM BA PHÚ ĐI ĐÀY IỚ CÓ THỂ MÔA SAU ALAM"
+  },
+  {
+   "id": "fb_uTG9wbjfczo_00239",
+   "container": "NƯ H N S SA  DHÚ HOA TOÀN PH MẠN BINH THƯỜNG NƯNG A CHN Ó MÀ CH IẼ SẼI AN TI ĐU C Ở TRẬỂN BỞ MAN VỀ LIYN MỦA HM MỚI TRƯỚC HUY SHỦU LẠ THEO TỜ ĐÃ ĐIXA NIÊN CÁC ÁÃ CẢ THẤ VỤT CỦN THT HỌNG KHI M BA HƠI VÀ MỐN RA ĐI ĐỂ KIN CHỔ MỚI LÀ MỘT CÔ THỦ THỪ THANH TƯ OTẠO CỦA MA CHE SỞ THỨCT ESIN CÁC ĐÃ RĂN BÓ ỘI TH S",
+   "host_scored_ckpt": "NƯ H N S SA  DHÚ HOA TOÀN PH MẠN BINH THƯỜNG NƯNG A CHN Ó MÀ CH IẼ SẼI AN TI ĐU C Ở TRẬỂN BỞ MAN VỀ LIYN MỦA HM MỚI TRƯỚC HUY SHỦU LẠ THEO TỜ ĐÃ ĐIXA NIÊN CÁC ÁÃ CẢ THẤ VỤT CỦN THT HỌNG KHI M BA HƠI VÀ MỐN RA ĐI ĐỂ KIN CHỔ MỚI LÀ MỘT CÔ THỦ THỪ THANH TƯ OTẠO CỦA MA CHE SỞ THỨCT ESIN CÁC ĐÃ RĂN BÓ ỘI TH S "
+  },
+  {
+   "id": "fb_uTG9wbjfczo_00391",
+   "container": "ÀI THY ĐIỆM RONO CHỈ ĐỊ ĐÃ ĐÚN ỘT IỂ TƯỢN CẢM SÚC TRONG REO Ở HÂN ĐÔA  ANH CỐ LOM LO SAU HƠN MỜI TIẾN Ã GỰ ANH THU VỀ HƠN ÁU TRỈU LƯỢC THẠT TIM MỌI THỨ RƠI RIẤ THÀNH CÔNG THEN KHI PHE TINM ĐƯỢN ĐỀA BẤT THƯỞNG TRON HN ỊUHỆN THÔNG THƯƠN TRONG CÓ M HTHIN NÀY CỦA CSTIN NO RO ĐO PHE SAẼ VÀO CA NGỜI THỂ ĐẢO GƯỜI BỒÔ HA TÂI ẾN VỚ SẼ SE ÀY NĂM NÀY ĐÃ AM NHAN TÔY VẪN IỚ ĐC .",
+   "host_scored_ckpt": "ÀI THY ĐIỆM RONO CHỈ ĐỊ ĐÃ ĐÚN ỘT IỂ TƯỢN CẢM SÚC TRONG REO Ở HÂN ĐÔA  ANH CỐ LOM LO SAU HƠN MỜI TIẾN Ã GỰ ANH THU VỀ HƠN ÁU TRỈU LƯỢC THẠT TIM MỌI THỨ RƠI RIẤ THÀNH CÔNG THEN KHI PHE TINM ĐƯỢN ĐỀA BẤT THƯỞNG TRON HN ỊUHỆN THÔNG THƯƠN TRONG CÓ M HTHIN NÀY CỦA CSTIN NO RO ĐO PHE SAẼ VÀO CA NGỜI THỂ ĐẢO GƯỜI BỒÔ HA TÂI ẾN VỚ SẼ SE ÀY NĂM NÀY ĐÃ AM NHAN TÔY VẪN IỚ ĐC ."
+  },
+  {
+   "id": "fb_uTG9wbjfczo_00544",
+   "container": "VỚA NHAI NA HÉẼU HON TRẬN RAT CUNLA ĐIH A REN KHÔN CÓ SƯN VUN VÔ CỦI ÊN A GIA LU CASAS RET O Ỹ BA CÙNG HU LY SI TIẾN HƯỜNG NGAY TỪ KHI TC CÓ KHAI CỦA BA LÊN RE SO SEN ĐÁC THỦ ĐOẠNG TRƯỜI CÓ CỤ ĐỂ NHIƯ TH TRỆN HOA TOAN CHO RE VÀA ĐẾT VỚI SÂN ĐẦỦ BỐN MỐN AI VE SO SEN ĐÁ TẠO RÀ BÁ LỞ PHÒNG GỰ TRONG NIỀM B CÓ HÔ THỞ",
+   "host_scored_ckpt": "VỚA NHAI NA HÉẼU HON TRẬN RAT CUNLA ĐIH A REN KHÔN CÓ SƯN VUN VÔ CỦI ÊN A GIA LU CASAS RET O Ỹ BA CÙNG HU LY SI TIẾN HƯỜNG NGAY TỪ KHI TC CÓ KHAI CỦA BA LÊN RE SO SEN ĐÁC THỦ ĐOẠNG TRƯỜI CÓ CỤ ĐỂ NHIƯ TH TRỆN HOA TOAN CHO RE VÀA ĐẾT VỚI SÂN ĐẦỦ BỐN MỐN AI VE SO SEN ĐÁ TẠO RÀ BÁ LỞ PHÒNG GỰ TRONG NIỀM B CÓ HÔ THỞ "
+  },
+  {
+   "id": "fb_3IYKR6FRx_o_00059",
+   "container": "GŨ Ố A BÁN VA GỜI ÀN VÀ ÚTƠNEDO N DỒ PHÂN VẬN DIẾN VÀN Ề VỨT BỊ ANH ĐÃO GAO HUN ĐƯỜNG CH NHƯỜNG VỆ CHI TÒ VAC DẾN",
+   "host_scored_ckpt": "GŨ Ố A BÁN VA GỜI ÀN VÀ ÚTƠNEDO N DỒ PHÂN VẬN DIẾN VÀN Ề VỨT BỊ ANH ĐÃO GAO HUN ĐƯỜNG CH NHƯỜNG VỆ CHI TÒ VAC DẾN"
+  },
+  {
+   "id": "fb_3IYKR6FRx_o_00158",
+   "container": "BỘ DIỰ Á HỐ MỘ ĐẦNG ĐỘ MÀI MÀN NẤT VẢI TH ẤN VĐÔNG TH CIẤ NUỘI TUAN HAM HIẾC TIN LÀ DI HAI Ủ H N THẢN AM HỐ ỘN THTA CMẾT SÚC NĐAN GỚIĐÓ LÀ TỔI TẢI  V HỐ CÓ HƠI Á T",
+   "host_scored_ckpt": "BỘ DIỰ Á HỐ MỘ ĐẦNG ĐỘ MÀI MÀN NẤT VẢI TH ẤN VĐÔNG TH CIẤ NUỘI TUAN HAM HIẾC TIN LÀ DI HAI Ủ H N THẢN AM HỐ ỘN THTA CMẾT SÚC NĐAN GỚIĐÓ LÀ TỔI TẢI  V HỐ CÓ HƠI Á T"
+  },
+  {
+   "id": "fb_3IYKR6FRx_o_00256",
+   "container": "HN TẮNG ĐẾN VỚI CC ỦI Ấ SẼAN NAM TRONG TRẬN NGÀY TRONG NG PÚ KHỂ LÀ TRONG HƯ Ố ÁÓ QA H ĐÀN GIẢN MÀTẬT HÓ CÓ THỂ BỎ LỞ C TRN HỮNG TÌNH NGỐN IBÀ NP P GỚT ĐIỂM VỀNAĐ LẠI DƯNG VỐN SỦ ÂY ĐNG VI CHO CAU TUỘI NGHẺM",
+   "host_scored_ckpt": "HN TẮNG ĐẾN VỚI CC ỦI Ấ SẼAN NAM TRONG TRẬN NGÀY TRONG NG PÚ KHỂ LÀ TRONG HƯ Ố ÁÓ QA H ĐÀN GIẢN MÀTẬT HÓ CÓ THỂ BỎ LỞ C TRN HỮNG TÌNH NGỐN IBÀ NP P GỚT ĐIỂM VỀNAĐ LẠI DƯNG VỐN SỦ ÂY ĐNG VI CHO CAU TUỘI NGHẺM"
+  },
+  {
+   "id": "fb_3IYKR6FRx_o_00354",
+   "container": "VÀ CÉP TỤC CÓ MỘNT QUẢ PHỚI NÔI ĐI THỨ HAY ĐỪA TRONG TRẬN NÀY DÂ HNG CHO CÁC THỦI Ẽ A NEMẾA TÌ Ố NÀ NĂN KHÔNG DỚI CH L PHA VIỆ VỜI MỘT PHÒNG CÁCH CÓ THUỂN NÓI LÀ QUÁ ỚN MÀ  THỘI NGỀM NÓ TẠO RÀ",
+   "host_scored_ckpt": "VÀ CÉP TỤC CÓ MỘNT QUẢ PHỚI NÔI ĐI THỨ HAY ĐỪA TRONG TRẬN NÀY DÂ HNG CHO CÁC THỦI Ẽ A NEMẾA TÌ Ố NÀ NĂN KHÔNG DỚI CH L PHA VIỆ VỜI MỘT PHÒNG CÁCH CÓ THUỂN NÓI LÀ QUÁ ỚN MÀ  THỘI NGỀM NÓ TẠO RÀ"
+  },
+  {
+   "id": "fb_3IYKR6FRx_o_00452",
+   "container": "S TÓ TÚ R CÓ BÀN VỪI ĐỒI LÀ TÌNH HUỐN HÍ TÀN CỦA C THỦ ÁU SỐ HI MỚI NHỨCG HẺ PHÁ NHỮNG SÀI LẦM VÀ NHỮNG  H HÚNG ẤT T THUNG NHƯ I À HN HÓ HAN LSMỚT  Ớ CHẮ H HN THƯ VIỂN RÁ S",
+   "host_scored_ckpt": "S TÓ TÚ R CÓ BÀN VỪI ĐỒI LÀ TÌNH HUỐN HÍ TÀN CỦA C THỦ ÁU SỐ HI MỚI NHỨCG HẺ PHÁ NHỮNG SÀI LẦM VÀ NHỮNG  H HÚNG ẤT T THUNG NHƯ I À HN HÓ HAN LSMỚT  Ớ CHẮ H HN THƯ VIỂN RÁ S"
+  },
+  {
+   "id": "fb_3IYKR6FRx_o_00551",
+   "container": "A L QUÊN TÓ THỜ ĐỚC B À THẤT TI ĐƯỢC QHAN LÀ TỜ NY ĐHỨ CA VN TÁ SÁ TA HÁI  R THỚC MN AH TƯNG CHƯNG THÁN THIÊU TA PH L CÓ THỂ HÀN NAI THÌV SỰ ÂM VỚI MÀI V NH ĐỊ THỦC CHỦ ĐỘC BẢU THỪ BÓM TH TRON ĐƯN Đ TH  CIÚ ỘC VÔI ĐỤ ĐỘI TÍNH VỞ ĐÃ RỘN NIẾP T",
+   "host_scored_ckpt": "A L QUÊN TÓ THỜ ĐỚC B À THẤT TI ĐƯỢC QHAN LÀ TỜ NY ĐHỨ CA VN TÁ SÁ TA HÁI  R THỚC MN AH TƯNG CHƯNG THÁN THIÊU TA PH L CÓ THỂ HÀN NAI THÌV SỰ ÂM VỚI MÀI V NH ĐỊ THỦC CHỦ ĐỘC BẢU THỪ BÓM TH TRON ĐƯN Đ TH  CIÚ ỘC VÔI ĐỤ ĐỘI TÍNH VỞ ĐÃ RỘN NIẾP T"
+  },
+  {
+   "id": "fb_4VpmnSBcwD8_00064",
+   "container": "CỦ HỦ HÀ TỂ ĐẤU THNG GẤP T HÔM TNƯN NƯ TI SỐ   Ở CHƯI  SBAVÀ GỚI ĐI BÀN MƯỘI DỒ ĐẾ LÀ THÁNH BÓN MỘ Ộ Ộ RAM GIÁN AN RANG LÓ ĐỔI GIỜ ĐÚNG GY CHÍ VÀ TẤNH MÀ RẤT RỌ ÓN CHỦN ĐNH ĐẦU NÊ NÀ NHƯ HỂ SIA N VÀ TÀNH UÂN ĐÁ ĐÊM BỀ BN BỞ TH SỐ H N SƠM BÓNG ĐỜI T",
+   "host_scored_ckpt": "CỦ HỦ HÀ TỂ ĐẤU THNG GẤP T HÔM TNƯN NƯ TI SỐ   Ở CHƯI  SBAVÀ GỚI ĐI BÀN MƯỘI DỒ ĐẾ LÀ THÁNH BÓN MỘ Ộ Ộ RAM GIÁN AN RANG LÓ ĐỔI GIỜ ĐÚNG GY CHÍ VÀ TẤNH MÀ RẤT RỌ ÓN CHỦN ĐNH ĐẦU NÊ NÀ NHƯ HỂ SIA N VÀ TÀNH UÂN ĐÁ ĐÊM BỀ BN BỞ TH SỐ H N SƠM BÓNG ĐỜI T"
+  },
+  {
+   "id": "fb_4VpmnSBcwD8_00172",
+   "container": "TẾN MÌNH CŨNG CỦA TRẠNG RẢ CÓ HỦ ÁI LA LÀ TÌ SỐ À ĐỨ NƠN LỆ MÃ AI KHÔNG VẪN GIO Đ THÍH GÀ GÃI LÀ CỦA TỦ ẦNH VĂN CƠN VỊ QÔN Ò VẪN VƠ ĐỘ BAN TÁNỘT NÓNG QUẢ ĐÂI",
+   "host_scored_ckpt": "TẾN MÌNH CŨNG CỦA TRẠNG RẢ CÓ HỦ ÁI LA LÀ TÌ SỐ À ĐỨ NƠN LỆ MÃ AI KHÔNG VẪN GIO Đ THÍH GÀ GÃI LÀ CỦA TỦ ẦNH VĂN CƠN VỊ QÔN Ò VẪN VƠ ĐỘ BAN TÁNỘT NÓNG QUẢ ĐÂI"
+  },
+  {
+   "id": "fb_4VpmnSBcwD8_00280",
+   "container": "TỊH CHỜI Ở ỘC CH H VỆ HỀ CÁC HẢ VỚI Ư CRỜ BỚI N MAY ST BNSHT RỐ LÀ THÓ HỘI ĐẾN TỪ ĐỘ THƯ NH SIN À DẤ ĐỂM BĂT TRÂN HÚSN ĐÓNG CHỜI BÀ ĐỦ",
+   "host_scored_ckpt": "TỊH CHỜI Ở ỘC CH H VỆ HỀ CÁC HẢ VỚI Ư CRỜ BỚI N MAY ST BNSHT RỐ LÀ THÓ HỘI ĐẾN TỪ ĐỘ THƯ NH SIN À DẤ ĐỂM BĂT TRÂN HÚSN ĐÓNG CHỜI BÀ ĐỦ "
+  },
+  {
+   "id": "fb_4VpmnSBcwD8_00388",
+   "container": "XAA MÀI DNG TRIYỆN NGỘA ĐÃ NHAY LẦN TRONG LÀ NÀY BÓNG TIẾN ĐẾN SẢ GÀN CŨNG TỆNH CỦA CỦA VỐN VĂN THNG BNH LT VÀ LÝ QUTHƯO CHÍNH SAC V HIN N TRNG ĐẠI SẼ HÓ DỰ TẦ ĐN",
+   "host_scored_ckpt": "XAA MÀI DNG TRIYỆN NGỘA ĐÃ NHAY LẦN TRONG LÀ NÀY BÓNG TIẾN ĐẾN SẢ GÀN CŨNG TỆNH CỦA CỦA VỐN VĂN THNG BNH LT VÀ LÝ QUTHƯO CHÍNH SAC V HIN N TRNG ĐẠI SẼ HÓ DỰ TẦ ĐN"
+  },
+  {
+   "id": "fb_4VpmnSBcwD8_00496",
+   "container": "CẢIH BIỆT ĐÃ LÀ A  VÀN Y SAU QUY ĐỘI SỮA VẮT LẠNH DỜI SÂN MÌ ĐÓ NÁO SỐT AI ĐÃ VÀI  NHẬT BAN THÚI TỨ VÀN MỘT C HỐNĐỂN BÊN VÀ ĐẢM ĐÃ Ế THÁN SỤN HẢNG VIỆT ĐI CÓ THỰ T TH SA SÂNV LÝT",
+   "host_scored_ckpt": "CẢIH BIỆT ĐÃ LÀ A  VÀN Y SAU QUY ĐỘI SỮA VẮT LẠNH DỜI SÂN MÌ ĐÓ NÁO SỐT AI ĐÃ VÀI  NHẬT BAN THÚI TỨ VÀN MỘT C HỐNĐỂN BÊN VÀ ĐẢM ĐÃ Ế THÁN SỤN HẢNG VIỆT ĐI CÓ THỰ T TH SA SÂNV LÝT "
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00067",
+   "container": "TẤN LÀM LẾC CỪ C LÀN DÂN VÌN",
+   "host_scored_ckpt": "TẤN LÀM LẾC CỪ C LÀN DÂN VÌN"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00180",
+   "container": "CÚNG VHỚ CHN LÀN HAN IA ĐÃ ĐẾT THÂNVÀ CHÚNG TÀ SẼ PHAẾT HIÚC TKHẾA ĐƯẤC L  KI ĐẤUG TH",
+   "host_scored_ckpt": " CÚNG VHỚ CHN LÀN HAN IA ĐÃ ĐẾT THÂNVÀ CHÚNG TÀ SẼ PHAẾT HIÚC TKHẾA ĐƯẤC L  KI ĐẤUG TH"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00520",
+   "container": "TỨ ĐỂ ẤT ĐU TRONG ÊTỀ TH CẾC CO Đ MÀN HƯƠNG TRONG  SẤN DIAU ĐA HUN ĐÊN  TẢM NIƯN ẦN ƠN V TH LÀ MÀ LÀN SXỐT CH MO  CĂN CH NDỮNG TẦN VỪI TỪ HÁI MÀỨA TỈ SỐ VỂ BÒNG LÀ NĂM BÀ TIÊN VÊLÀ ƠNG LÀP CẬTH NA LÀM BẤT TỜ TẤT CẢ CHỤC TỜ THI BA LẬP SỐC",
+   "host_scored_ckpt": "TỨ ĐỂ ẤT ĐU TRONG ÊTỀ TH CẾC CO Đ MÀN HƯƠNG TRONG  SẤN DIAU ĐA HUN ĐÊN  TẢM NIƯN ẦN ƠN V TH LÀ MÀ LÀN SXỐT CH MO  CĂN CH NDỮNG TẦN VỪI TỪ HÁI MÀỨA TỈ SỐ VỂ BÒNG LÀ NĂM BÀ TIÊN VÊLÀ ƠNG LÀP CẬTH NA LÀM BẤT TỜ TẤT CẢ CHỤC TỜ THI BA LẬP SỐC"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00634",
+   "container": "TH ỰCTHẬN LẦN IỆP NN TỜ C LÀY HỂA ẮN CỦ LÀM SỨN",
+   "host_scored_ckpt": "TH ỰCTHẬN LẦN IỆP NN TỜ C LÀY HỂA ẮN CỦ LÀM SỨN"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00747",
+   "container": "HÁ KHÁI DÁ ĐEN ĐÁN VÊN CHƠ LÀM SÁTR TH CHÂO ĐÓN NÀY HẤY Ớ SỚN DN CHỨ TỰC BÁ LỜI VÀN LI NHƯNG TTIÊM TÀSẼLVNG HÁP ĐÁ ĐĂM NGƯỜVẢI GIỜ TÌÀM ÁP ÂNN",
+   "host_scored_ckpt": "HÁ KHÁI DÁ ĐEN ĐÁN VÊN CHƠ LÀM SÁTR TH CHÂO ĐÓN NÀY HẤY Ớ SỚN DN CHỨ TỰC BÁ LỜI VÀN LI NHƯNG TTIÊM TÀSẼLVNG HÁP ĐÁ ĐĂM NGƯỜVẢI GIỜ TÌÀM ÁP ÂNN"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00861",
+   "container": "HẤN HN À CŨNGV SẼ TE HỚNKHN NC THỐ VỜI DẦN TRA LƯI BÁM HẦN VHNGUY ĐÓ THẮN MNDI",
+   "host_scored_ckpt": " HẤN HN À CŨNGV SẼ TE HỚNKHN NC THỐ VỜI DẦN TRA LƯI BÁM HẦN VHNGUY ĐÓ THẮN MNDI "
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00974",
+   "container": "MŨNG TÔN VỀ TA Ữ LÀNKHÔN LẼ Ế CƠ ĐICÓ ĐỢCN N NÃ ƯỜN DHU NĂN  CẢ BÒ CÁ TÁN GÀ VẮNG ĐAN THỚI NÓI CHỨNG NẤU Đ",
+   "host_scored_ckpt": "MŨNG TÔN VỀ TA Ữ LÀNKHÔN LẼ Ế CƠ ĐICÓ ĐỢCN N NÃ ƯỜN DHU NĂN  CẢ BÒ CÁ TÁN GÀ VẮNG ĐAN THỚI NÓI CHỨNG NẤU Đ"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01087",
+   "container": "C TH ĐỰCB CHỜA ỚI ĐÀO DÁNH THỜ TC NƯ P SỐ",
+   "host_scored_ckpt": "  C TH ĐỰCB CHỜA ỚI ĐÀO DÁNH THỜ TC NƯ P SỐ"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01201",
+   "container": "NỜI ÁN DN CHO TÁCÓ THỨ LÀM Ó Ộ TỰP THỤC ĐÁ ĐẬM GỒII VÂN ĐỢP TRỜI ĐÓNG TÀI CHO THÚG ÀM BAỜ V Ấ  RỜNG LÀM XUỐT  I V PÁY",
+   "host_scored_ckpt": "NỜI ÁN DN CHO TÁCÓ THỨ LÀM Ó Ộ TỰP THỤC ĐÁ ĐẬM GỒII VÂN ĐỢP TRỜI ĐÓNG TÀI CHO THÚG ÀM BAỜ V Ấ  RỜNG LÀM XUỐT  I V PÁY"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01314",
+   "container": "Ủ CỚC BA VỚ TIẾT TỤC THI ẾỂY LÀ THẬ ĐẤ LƯỢC HÁC SỐN À VÀN ĐNG TRỰC TIẾN Đ Ể IẾP EN ĐO B A CHỦ THANG THẾ N VÀ TCHN THẦN CHÍNH LÀ ĐƯỚN VY ĐỌN THẦN ĐÔN TAYCHỜ THỜ H ĐÓU LẠ NỀ CŨNG HỚI KHẮC SÁNG HỐN VÀ ĐỘ VY THỔ CHỨC LÀ CÔNG ĐỒNG BÓNG ĐÔ HƠ TỚT THẦN THẾT CEN THỜ À THỨ H.",
+   "host_scored_ckpt": " Ủ CỚC BA VỚ TIẾT TỤC THI ẾỂY LÀ THẬ ĐẤ LƯỢC HÁC SỐN À VÀN ĐNG TRỰC TIẾN Đ Ể IẾP EN ĐO B A CHỦ THANG THẾ N VÀ TCHN THẦN CHÍNH LÀ ĐƯỚN VY ĐỌN THẦN ĐÔN TAYCHỜ THỜ H ĐÓU LẠ NỀ CŨNG HỚI KHẮC SÁNG HỐN VÀ ĐỘ VY THỔ CHỨC LÀ CÔNG ĐỒNG BÓNG ĐÔ HƠ TỚT THẦN THẾT CEN THỜ À THỨ H."
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01428",
+   "container": "H MỜ HIỆT LÁM ÚN TÂ  SƠM MNG SÂM LÀN PHÉT Ể MÓNG ĐƯỢC THIÊN NI THNH",
+   "host_scored_ckpt": "H MỜ HIỆT LÁM ÚN TÂ  SƠM MNG SÂM LÀN PHÉT Ể MÓNG ĐƯỢC THIÊN NI THNH "
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01541",
+   "container": "N Á NÓ ÁÀN CÁC HÁ  A HÍN CHAU CH B THẾ TƯ ĐÃ À HA ĐÀY KHN THÁICÍ  M CẦ CỦ THẤN CỐ LÀNH HƠỜN ÔNG CHÚG HỚ SO BÓNG SẼ",
+   "host_scored_ckpt": "N Á NÓ ÁÀN CÁC HÁ  A HÍN CHAU CH B THẾ TƯ ĐÃ À HA ĐÀY KHN THÁICÍ  M CẦ CỦ THẤN CỐ LÀNH HƠỜN ÔNG CHÚG HỚ SO BÓNG SẼ"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01654",
+   "container": "ŨN KHỆT HĂN NÊ TÌ ĐÓN ĐẦY NÓ LỰC VÀ LẤT SỐC ÁCT TRONG CNG THẦN ÀHƯƠN C SRỚCCÀ CÁ THÁY GIA HUN TÀA ĐỨC KÊ HÂM TẤ",
+   "host_scored_ckpt": "ŨN KHỆT HĂN NÊ TÌ ĐÓN ĐẦY NÓ LỰC VÀ LẤT SỐC ÁCT TRONG CNG THẦN ÀHƯƠN C SRỚCCÀ CÁ THÁY GIA HUN TÀA ĐỨC KÊ HÂM TẤ"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01768",
+   "container": "TH EM T H HT N ẦN N Đ LƯI THỨN N THẬNG RÊM HA N HẠ NAYCỦA CÁ  TN LÀ HƯỜNG VÀ MỚI THỰ HIN NHIỀU HÁ LĂN SẼ LÀ TÉ NÀM",
+   "host_scored_ckpt": " TH EM T H HT N ẦN N Đ LƯI THỨN N THẬNG RÊM HA N HẠ NAYCỦA CÁ  TN LÀ HƯỜNG VÀ MỚI THỰ HIN NHIỀU HÁ LĂN SẼ LÀ TÉ NÀM"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01881",
+   "container": "MNG TIYỆT ĐÀ VI ĐÀ TÔNG T ĐÀ NÓI THỜI C TỨC TẬN BÓN Đ",
+   "host_scored_ckpt": "MNG TIYỆT ĐÀ VI ĐÀ TÔNG T ĐÀ NÓI THỜI C TỨC TẬN BÓN Đ"
+  },
+  {
+   "id": "fb_yBXgFoqbh9w_00069",
+   "container": "MỘI THÙNG SẼ TÉ BẢI VỚI ĐP THẬP CHỈ ĐẬNG NÀ VỂ LA À SIỨC  THẬN VẢO VẪN ĐO  ĐỂ NÀ ĐÀ LĨNG DUNG ĐÓ Ờ NHHN MASIƠMĐƯNG BÀNG ĐANG THÀI RẤT ĐỚ",
+   "host_scored_ckpt": "MỘI THÙNG SẼ TÉ BẢI VỚI ĐP THẬP CHỈ ĐẬNG NÀ VỂ LA À SIỨC  THẬN VẢO VẪN ĐO  ĐỂ NÀ ĐÀ LĨNG DUNG ĐÓ Ờ NHHN MASIƠMĐƯNG BÀNG ĐANG THÀI RẤT ĐỚ"
+  },
+  {
+   "id": "fb_yBXgFoqbh9w_00186",
+   "container": "Đ  Y MÌN NGỂY ĐỎ ĐẰNG CỰP KỶ ĐẶP VĂN THẢN BÃY ỨN  BẠ LẦN NGƯỜ ĐÌĐỚ TÊ PẢN KƠNĐỚIMAT HỰU TRẬC DẢI ĐỀU THẢN THN ƯỚ CẢ BỎN LỰC N",
+   "host_scored_ckpt": "Đ  Y MÌN NGỂY ĐỎ ĐẰNG CỰP KỶ ĐẶP VĂN THẢN BÃY ỨN  BẠ LẦN NGƯỜ ĐÌĐỚ TÊ PẢN KƠNĐỚIMAT HỰU TRẬC DẢI ĐỀU THẢN THN ƯỚ CẢ BỎN LỰC N"
+  },
+  {
+   "id": "fb_yBXgFoqbh9w_00303",
+   "container": "CÍNH TBĐÃ BN CÚN TƠ ĐÁNH ĐẤC  NAI AN CHO À TẾNHỮN",
+   "host_scored_ckpt": " CÍNH TBĐÃ BN CÚN TƠ ĐÁNH ĐẤC  NAI AN CHO À TẾNHỮN "
+  }
+ ]
+}

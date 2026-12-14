@@ -1,66 +1,34 @@
 {
  "http_status": 200,
  "body": {
-  "id": "asr-primitive-63a652bfafef",
+  "id": "asr-primitive-36e754096d3e",
   "object": "asr_completion",
-  "created": 1793861391,
+  "created": 1797214614,
   "model": "primitive-asr-transformer",
-  "full_transcript": "SUT T  ĐẦU ĐACHOSA SUT ỐN H V ĐƯỢC THƯ CHO TRIN SNG PHÀI THNG RO  IN THỂI HIN TA T S TIN TUN SỨC MSUYU VÀ TÁT ĐỢC VUA CÓC CUN SỐT ĐƯỘC NA",
+  "full_transcript": "STT  Đ TẠO A CHO SẢN XUẤT SẤT KHẬUG CÓ ĐƯU TỪ PUÁT TRIỂN DÙNG PHẢI CỐNG CHỌ ẠN VỚ ÌNH THÁI TINTA ĐỊH SỬỰ VỞ VIỀN TRUNG SỨC MÙ SU YẾU VÀ TÁT ĐỘCG CỦA CÁC CŨN SỐC ĐẦU NĂM",
   "segments": [
    {
     "id": 0,
-    "start_time": 0.0,
-    "end_time": 0.639,
-    "text": "SUT T",
-    "confidence": 0.511,
+    "start_time": 0.04,
+    "end_time": 0.439,
+    "text": "STT",
+    "confidence": 0.654,
     "warning": null
    },
    {
     "id": 1,
-    "start_time": 1.078,
-    "end_time": 2.156,
-    "text": "ĐẦU ĐACHOSA SUT",
-    "confidence": 0.511,
+    "start_time": 0.679,
+    "end_time": 7.026,
+    "text": "Đ TẠO A CHO SẢN XUẤT SẤT KHẬUG CÓ ĐƯU TỪ PUÁT TRIỂN DÙNG PHẢI CỐNG CHỌ ẠN VỚ ÌNH THÁI TINTA ĐỊH SỬỰ VỞ VIỀN TRUNG",
+    "confidence": 0.654,
     "warning": null
    },
    {
     "id": 2,
-    "start_time": 2.435,
-    "end_time": 3.832,
-    "text": "ỐN H V ĐƯỢC THƯ CHO TRIN",
-    "confidence": 0.511,
-    "warning": null
-   },
-   {
-    "id": 3,
-    "start_time": 4.112,
-    "end_time": 6.148,
-    "text": "SNG PHÀI THNG RO  IN THỂI HIN TA T S",
-    "confidence": 0.511,
-    "warning": null
-   },
-   {
-    "id": 4,
-    "start_time": 6.387,
-    "end_time": 6.946,
-    "text": "TIN TUN",
-    "confidence": 0.511,
-    "warning": null
-   },
-   {
-    "id": 5,
     "start_time": 7.226,
-    "end_time": 7.824,
-    "text": "SỨC MSUY",
-    "confidence": 0.511,
-    "warning": null
-   },
-   {
-    "id": 6,
-    "start_time": 8.024,
-    "end_time": 9.9,
-    "text": "U VÀ TÁT ĐỢC VUA CÓC CUN SỐT ĐƯỘC NA",
-    "confidence": 0.511,
+    "end_time": 9.94,
+    "text": "SỨC MÙ SU YẾU VÀ TÁT ĐỘCG CỦA CÁC CŨN SỐC ĐẦU NĂM",
+    "confidence": 0.654,
     "warning": null
    }
   ]
