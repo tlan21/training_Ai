@@ -1,0 +1,2149 @@
+{
+ "excluded_channels": 146,
+ "candidates": [
+  {
+   "id": "auXLnDCsth4",
+   "genre": "tin_tuc",
+   "query": "bản tin thời sự",
+   "channel": "BÁO ĐIỆN TỬ ĐẢNG CỘNG SẢN VIỆT NAM",
+   "title": "BẢN TIN THỜI SỰ NGÀY 21/08/2020",
+   "duration_s": 773
+  },
+  {
+   "id": "RP6UNSJzRzg",
+   "genre": "tin_tuc",
+   "query": "bản tin thời sự",
+   "channel": "BÁO ĐIỆN TỬ ĐẢNG CỘNG SẢN VIỆT NAM",
+   "title": "BẢN TIN THỜI SỰ NGÀY 25/08/2020",
+   "duration_s": 709
+  },
+  {
+   "id": "f6iiYwx9Vwc",
+   "genre": "tin_tuc",
+   "query": "bản tin thời sự",
+   "channel": "ONTV - Muôn màu cuộc sống",
+   "title": "Bản tin thời sự 19h ngày 24/10/2020",
+   "duration_s": 2601
+  },
+  {
+   "id": "hlVlUbJMBZI",
+   "genre": "tin_tuc",
+   "query": "bản tin thời sự",
+   "channel": "BÁO ĐIỆN TỬ ĐẢNG CỘNG SẢN VIỆT NAM",
+   "title": "BẢN TIN THỜI SỰ NGÀY 21/07/2020",
+   "duration_s": 881
+  },
+  {
+   "id": "zC67DRElhUE",
+   "genre": "tin_tuc",
+   "query": "bản tin thời sự",
+   "channel": "BÁO ĐIỆN TỬ ĐẢNG CỘNG SẢN VIỆT NAM",
+   "title": "BẢN TIN THỜI SỰ NGÀY 17/11/2019",
+   "duration_s": 905
+  },
+  {
+   "id": "mQCFbP7FhM4",
+   "genre": "tin_tuc",
+   "query": "bản tin thời sự",
+   "channel": "BÁO ĐIỆN TỬ ĐẢNG CỘNG SẢN VIỆT NAM",
+   "title": "BẢN TIN THỜI SỰ NGÀY 17/07/2020",
+   "duration_s": 914
+  },
+  {
+   "id": "iC7TXQWPQs8",
+   "genre": "tin_tuc",
+   "query": "bản tin thời sự",
+   "channel": "Thông Tin Cơ Sở Phường Phú Lợi TP Cần Thơ",
+   "title": "BẢN TIN THỜI SỰ NGÀY 17/05/2019",
+   "duration_s": 1793
+  },
+  {
+   "id": "D0z8_SeYF1A",
+   "genre": "tin_tuc",
+   "query": "bản tin thời sự",
+   "channel": "Thông Tin Cơ Sở Phường Phú Lợi TP Cần Thơ",
+   "title": "Bản tin thời sự ngày 21/03/2020",
+   "duration_s": 1764
+  },
+  {
+   "id": "t_flxhtLJ2I",
+   "genre": "tin_tuc",
+   "query": "bản tin thời sự",
+   "channel": "BÁO ĐIỆN TỬ ĐẢNG CỘNG SẢN VIỆT NAM",
+   "title": "BẢN TIN THỜI SỰ NGÀY 17/12/2019",
+   "duration_s": 885
+  },
+  {
+   "id": "yTTmwHlv1ME",
+   "genre": "tin_tuc",
+   "query": "bản tin thời sự",
+   "channel": "BÁO ĐIỆN TỬ ĐẢNG CỘNG SẢN VIỆT NAM",
+   "title": "BẢN TIN THỜI SỰ NGÀY 24/08/2020",
+   "duration_s": 947
+  },
+  {
+   "id": "YOtZa3Vsjo0",
+   "genre": "tin_tuc",
+   "query": "bản tin thời sự",
+   "channel": "BÁO ĐIỆN TỬ ĐẢNG CỘNG SẢN VIỆT NAM",
+   "title": "BẢN TIN THỜI SỰ NGÀY 30/8/2020",
+   "duration_s": 892
+  },
+  {
+   "id": "BQjJ-W_U_vI",
+   "genre": "tin_tuc",
+   "query": "bản tin thời sự",
+   "channel": "BÁO ĐIỆN TỬ ĐẢNG CỘNG SẢN VIỆT NAM",
+   "title": "BẢN TIN THỜI SỰ NGÀY 02/09/2020",
+   "duration_s": 1114
+  },
+  {
+   "id": "b790yQv1TX0",
+   "genre": "tin_tuc",
+   "query": "bản tin thời sự",
+   "channel": "BÁO ĐIỆN TỬ ĐẢNG CỘNG SẢN VIỆT NAM",
+   "title": "BẢN TIN THỜI SỰ NGÀY 3/9/2020",
+   "duration_s": 930
+  },
+  {
+   "id": "rwqYqbyCVe4",
+   "genre": "tin_tuc",
+   "query": "bản tin thời sự",
+   "channel": "BÁO ĐIỆN TỬ ĐẢNG CỘNG SẢN VIỆT NAM",
+   "title": "BẢN TIN THỜI SỰ NGÀY 25/03/2020",
+   "duration_s": 984
+  },
+  {
+   "id": "zPFldvw6wSY",
+   "genre": "tin_tuc",
+   "query": "bản tin thời sự",
+   "channel": "BÁO ĐIỆN TỬ ĐẢNG CỘNG SẢN VIỆT NAM",
+   "title": "BẢN TIN THỜI SỰ NGÀY 01/09/2020",
+   "duration_s": 765
+  },
+  {
+   "id": "kU0yWkBl_dc",
+   "genre": "tin_tuc",
+   "query": "bản tin thời sự",
+   "channel": "BÁO ĐIỆN TỬ ĐẢNG CỘNG SẢN VIỆT NAM",
+   "title": "BẢN TIN THỜI SỰ NGÀY 06/03/2020",
+   "duration_s": 888
+  },
+  {
+   "id": "GLiNAl6OwpI",
+   "genre": "tin_tuc",
+   "query": "bản tin thời sự",
+   "channel": "BÁO ĐIỆN TỬ ĐẢNG CỘNG SẢN VIỆT NAM",
+   "title": "BẢN TIN THỜI SỰ NGÀY 19/05/2020",
+   "duration_s": 903
+  },
+  {
+   "id": "OfU95zT0kIw",
+   "genre": "tin_tuc",
+   "query": "bản tin thời sự",
+   "channel": "BÁO ĐIỆN TỬ ĐẢNG CỘNG SẢN VIỆT NAM",
+   "title": "BẢN TIN THỜI SỰ NGÀY 18/08/2020",
+   "duration_s": 825
+  },
+  {
+   "id": "KcOOF9GdqQM",
+   "genre": "tin_tuc",
+   "query": "bản tin thời sự",
+   "channel": "BÁO ĐIỆN TỬ ĐẢNG CỘNG SẢN VIỆT NAM",
+   "title": "BẢN TIN THỜI SỰ NGÀY 20/8/2020",
+   "duration_s": 723
+  },
+  {
+   "id": "PydEKisKgG4",
+   "genre": "tin_tuc",
+   "query": "bản tin thời sự",
+   "channel": "BÁO ĐIỆN TỬ ĐẢNG CỘNG SẢN VIỆT NAM",
+   "title": "BẢN TIN THỜI SỰ NGÀY 14/04/2020",
+   "duration_s": 1017
+  },
+  {
+   "id": "UZH4d1_NlI8",
+   "genre": "tin_tuc",
+   "query": "bản tin thời sự",
+   "channel": "BÁO ĐIỆN TỬ ĐẢNG CỘNG SẢN VIỆT NAM",
+   "title": "BẢN TIN THỜI SỰ NGÀY 23/08/2020",
+   "duration_s": 855
+  },
+  {
+   "id": "nH4ki2OUqiU",
+   "genre": "tin_tuc",
+   "query": "bản tin thời sự",
+   "channel": "BÁO ĐIỆN TỬ ĐẢNG CỘNG SẢN VIỆT NAM",
+   "title": "BẢN TIN THỜI SỰ NGÀY 22/09/2020",
+   "duration_s": 870
+  },
+  {
+   "id": "QNjaq89P2fU",
+   "genre": "tin_tuc",
+   "query": "tin tức hôm nay",
+   "channel": "Phạm Văn Tí",
+   "title": "Tin Tức 24h Mới Nhất Hôm Nay 17-10-2017",
+   "duration_s": 813
+  },
+  {
+   "id": "6lH4uJITwAM",
+   "genre": "tin_tuc",
+   "query": "tin tức hôm nay",
+   "channel": "Phạm Văn Tí",
+   "title": "Tin Tức 24h Mới Nhất Hôm Nay Ngày 25-10-2017",
+   "duration_s": 757
+  },
+  {
+   "id": "72qIP-r6t3Q",
+   "genre": "tin_tuc",
+   "query": "tin tức hôm nay",
+   "channel": "Sâu Kén",
+   "title": "Chu kỳ kinh tế và bong bóng tài sản: Làm thế nào để chiến thắng thị trường? | SonyKieu | Tiền Tài",
+   "duration_s": 3514
+  },
+  {
+   "id": "bUKll_t_EBk",
+   "genre": "tin_tuc",
+   "query": "bản tin địa phương",
+   "channel": "Văn Tuyên Land -  Soi Quy Hoạch & BĐS Vùng Thủ Đô",
+   "title": "Hanoi City Council Chairwoman Questions More Aggressively Than the Press: Why Have Residents Not ...",
+   "duration_s": 3006
+  },
+  {
+   "id": "Rf7Ll04vI24",
+   "genre": "tin_tuc",
+   "query": "bản tin địa phương",
+   "channel": "Bất Động Sản Làm Tử Tế - LTTland",
+   "title": "ĐỊA PHƯƠNG KIẾN NGHỊ SỬA LUẬT ĐẤT ĐAI - BẢN TIN TCKD TỐI 14-5-2021",
+   "duration_s": 421
+  },
+  {
+   "id": "8-WJkK1lYTk",
+   "genre": "tin_tuc",
+   "query": "bản tin địa phương",
+   "channel": "Thông Tin Cơ Sở Phường Phú Lợi TP Cần Thơ",
+   "title": "Bản tin thời sự ngày 18/4/2023",
+   "duration_s": 1191
+  },
+  {
+   "id": "oDAnR8_hOYY",
+   "genre": "tin_tuc",
+   "query": "bản tin địa phương",
+   "channel": "YeaH1 Channel",
+   "title": "QUÁN NHÀ HAHA | Dàn Cast Nô Nức ĐÓN KHÁCH và Loạt Thoại Ê Hề Cười Không Ngớt",
+   "duration_s": 1515
+  },
+  {
+   "id": "w6hXtQxUl3w",
+   "genre": "tin_tuc",
+   "query": "bản tin địa phương",
+   "channel": "Thông Tin Cơ Sở Phường Phú Lợi TP Cần Thơ",
+   "title": "Bản tin thời sự ngày 18/7/2024",
+   "duration_s": 1154
+  },
+  {
+   "id": "TPbV0igTnZU",
+   "genre": "tin_tuc",
+   "query": "bản tin địa phương",
+   "channel": "Thông Tin Cơ Sở Phường Phú Lợi TP Cần Thơ",
+   "title": "Bản tin thời sự ngày 4/9/2024",
+   "duration_s": 1133
+  },
+  {
+   "id": "_JcYdc0VX0o",
+   "genre": "tin_tuc",
+   "query": "bản tin địa phương",
+   "channel": "YeaH1 Channel",
+   "title": "QUÁN NHÀ HAHA | Má Bảo Chia Sẻ Tâm Tình Và Cái Kết Lạnh Ngắt",
+   "duration_s": 1233
+  },
+  {
+   "id": "VUUPRe18t2U",
+   "genre": "tin_tuc",
+   "query": "bản tin địa phương",
+   "channel": "Thông Tin Cơ Sở Phường Phú Lợi TP Cần Thơ",
+   "title": "Bản tin thời sự ngày 16/6/2025",
+   "duration_s": 920
+  },
+  {
+   "id": "NjInU61XvtU",
+   "genre": "noi_chuyen",
+   "query": "podcast tiếng Việt",
+   "channel": "Sâu Kén",
+   "title": "Một lịch sử ĐẦY THĂNG TRẦM của chữ Việt Nam | Duc Huy Nguyen | Thế giới",
+   "duration_s": 1236
+  },
+  {
+   "id": "-7UH5KqE6yU",
+   "genre": "noi_chuyen",
+   "query": "podcast tiếng Việt",
+   "channel": "Dương Trần Văn",
+   "title": "[podcast] VIẾT 3 TRANG BUỔI SÁNG - KHAI PHÁ TIỀM THỨC",
+   "duration_s": 694
+  },
+  {
+   "id": "yKkMDGIR2D0",
+   "genre": "noi_chuyen",
+   "query": "podcast tiếng Việt",
+   "channel": "Dương Trần Văn",
+   "title": "[podcast] BỐ MẸ VIỆT DẠY CON VỀ TIỀN - QUAN TÂM NHƯNG THIẾU TỰ TIN",
+   "duration_s": 657
+  },
+  {
+   "id": "DRtUWBT79bI",
+   "genre": "noi_chuyen",
+   "query": "podcast tiếng Việt",
+   "channel": "ConnecToYou (C2U_Coaching)",
+   "title": "Hành trình trở về Việt Nam ở tuổi 50s | Du Học Chữa Lành - Tập 10 (Tập đặc biệt bằng Tiếng Anh)",
+   "duration_s": 3057
+  },
+  {
+   "id": "Z63FteI6EeE",
+   "genre": "noi_chuyen",
+   "query": "podcast tiếng Việt",
+   "channel": "Sâu Kén",
+   "title": "Madam Nguyễn Thị Bình - Nhà nữ ngoại giao kiệt xuất của Việt Nam | yesimquynh | Thế Giới",
+   "duration_s": 1753
+  },
+  {
+   "id": "NOF9vh-tw2E",
+   "genre": "noi_chuyen",
+   "query": "podcast tiếng Việt",
+   "channel": "Nhật Ngữ 365",
+   "title": "Shadowing Tiếng Nhật N4 - Luyện nghe nói Tiếng Nhật N4 (Sub Nhật-Việt- Rất hay)",
+   "duration_s": 1879
+  },
+  {
+   "id": "rs7JQltFdxU",
+   "genre": "noi_chuyen",
+   "query": "podcast tiếng Việt",
+   "channel": "Sâu Kén",
+   "title": "Vì sao tiếng Ý được mệnh danh là NGÔN NGỮ LÃNG MẠN NHẤT THẾ GIỚI? | Thế giới",
+   "duration_s": 1182
+  },
+  {
+   "id": "RDwo7UATrOs",
+   "genre": "noi_chuyen",
+   "query": "podcast tiếng Việt",
+   "channel": "Sâu Kén",
+   "title": "Trăm năm thăng trầm PHỞ VIỆT  | Thảo anh ơi | Thế giới",
+   "duration_s": 1187
+  },
+  {
+   "id": "2gtZpukMrn0",
+   "genre": "noi_chuyen",
+   "query": "podcast tiếng Việt",
+   "channel": "Sâu Kén",
+   "title": "Bác Hồ đã giải phóng Việt Nam như thế nào? | Johnny Buoi Trua | Thế Giới",
+   "duration_s": 2400
+  },
+  {
+   "id": "ijrBRSZ6YQQ",
+   "genre": "noi_chuyen",
+   "query": "podcast tiếng Việt",
+   "channel": "Sâu Kén",
+   "title": "TÓM TẮT LỊCH SỬ VIỆT NAM: Từ Hùng Vương đến giai đoạn Bắc thuộc | Hải Stark",
+   "duration_s": 1985
+  },
+  {
+   "id": "NDSh8UOZ4Bs",
+   "genre": "noi_chuyen",
+   "query": "podcast tiếng Việt",
+   "channel": "Học Văn Cô Minh Hiên",
+   "title": "HƯỚNG DẪN VIẾT 1 BÀI VĂN PHÂN TÍCH, ĐÁNH GIÁ 1 BÀI THƠ SONG THẤT LỤC BÁT - LỚP 9 || HỌC VĂN CHỊ HIÊN",
+   "duration_s": 2664
+  },
+  {
+   "id": "1BjnJnOuvkg",
+   "genre": "noi_chuyen",
+   "query": "podcast tiếng Việt",
+   "channel": "Nhật Ngữ 365",
+   "title": "Hội thoại Tiếng Nhật Nhà Hàng – Tiếng Nhật giao tiếp Tiếp Thực Tế cho người mới (phiên âm + dịch)",
+   "duration_s": 908
+  },
+  {
+   "id": "WuHcx7UUFWQ",
+   "genre": "noi_chuyen",
+   "query": "podcast tiếng Việt",
+   "channel": "Sâu Kén",
+   "title": "Tóm tắt lịch sử Việt Nam: Nhà Nguyễn - Dấu chấm hết của nền quân chủ chuyên chế | Hải Stark",
+   "duration_s": 3317
+  },
+  {
+   "id": "ZRpgQ1vLWhI",
+   "genre": "noi_chuyen",
+   "query": "podcast tiếng Việt",
+   "channel": "Sâu Kén",
+   "title": "Cẩm nang về LLMs dành cho những người không muốn tối cổ về AI | Minh Triết",
+   "duration_s": 1927
+  },
+  {
+   "id": "fZpOic6JjQ8",
+   "genre": "noi_chuyen",
+   "query": "phỏng vấn",
+   "channel": "G 87",
+   "title": "Phỏng vấn Đại tá Tư Cang - Nguyễn Văn Tàu - Tập 2: Về Nam chiến đấu và chiến dịch Mậu Thân 1968",
+   "duration_s": 1988
+  },
+  {
+   "id": "BOIHJYJCLB8",
+   "genre": "noi_chuyen",
+   "query": "phỏng vấn",
+   "channel": "SHINE Academy",
+   "title": "Thực hành phỏng vấn Anket - Bạo lực học đường (Thanh Lâm, Hà Chi, Minh Đức, Bảo Khánh, Minh Anh)",
+   "duration_s": 376
+  },
+  {
+   "id": "AWNWRM4nERQ",
+   "genre": "noi_chuyen",
+   "query": "phỏng vấn",
+   "channel": "G 87",
+   "title": "Ông Phạm Nhật Vượng nói về con đường Vingroup đang đi",
+   "duration_s": 2177
+  },
+  {
+   "id": "Kv1FzgyQ9CU",
+   "genre": "noi_chuyen",
+   "query": "phỏng vấn",
+   "channel": "G 87",
+   "title": "Phỏng vấn độc quyền Đại tá Tư Cang - Tập 1 - Từ làng quê lên Sài Gòn học tập",
+   "duration_s": 1475
+  },
+  {
+   "id": "_tl0x5VDuPU",
+   "genre": "noi_chuyen",
+   "query": "phỏng vấn",
+   "channel": "G 87",
+   "title": "Phỏng vấn Trung tướng Khuất Duy Tiến - Tập 1: Cuộc đời binh nghiệp",
+   "duration_s": 2058
+  },
+  {
+   "id": "i0kYmgwmsJY",
+   "genre": "noi_chuyen",
+   "query": "phỏng vấn",
+   "channel": "NTN Vlog",
+   "title": "NTN - Phỏng Vấn 100 Người Có Biết NTN ???",
+   "duration_s": 951
+  },
+  {
+   "id": "CRVQFkGDtHk",
+   "genre": "noi_chuyen",
+   "query": "phỏng vấn",
+   "channel": "Người Trong Muôn Nghề",
+   "title": "4 NGUYÊN TẮC VÀNG KHI ĐI PHỎNG VẤN TẠI CÁC CÔNG TY ĐA QUỐC GIA | Kỹ Năng Muôn Nghề | PhuongClark",
+   "duration_s": 303
+  },
+  {
+   "id": "NNTzPbHtlRY",
+   "genre": "noi_chuyen",
+   "query": "phỏng vấn",
+   "channel": "G 87",
+   "title": "Ông Nguyễn Cao Kỳ chia sẻ về ngày đi và ngày về Việt Nam",
+   "duration_s": 211
+  },
+  {
+   "id": "d_SygTkXrMI",
+   "genre": "noi_chuyen",
+   "query": "phỏng vấn",
+   "channel": "G 87",
+   "title": "Phỏng vấn ông Nguyễn Hữu Thái về buổi trưa ngày 30/4/1975 tại Dinh Độc Lập",
+   "duration_s": 742
+  },
+  {
+   "id": "8RJipfF25SE",
+   "genre": "noi_chuyen",
+   "query": "phỏng vấn",
+   "channel": "BoringPPL - Xây dựng portfolio Data và Product",
+   "title": "My Favorite Interview Question for Product Manager Roles",
+   "duration_s": 244
+  },
+  {
+   "id": "BvdtpKGNq0w",
+   "genre": "noi_chuyen",
+   "query": "phỏng vấn",
+   "channel": "ChaKy",
+   "title": "9 câu hỏi quan trọng Đài truyền hình Wion phỏng vấn thầy Minh Tuệ",
+   "duration_s": 780
+  },
+  {
+   "id": "T_XCvMIcc88",
+   "genre": "noi_chuyen",
+   "query": "phỏng vấn",
+   "channel": "Huy Bân | Marketing Giản Đơn",
+   "title": "Phỏng vấn vị trí Marketing, thiếu sót khiến bạn khó có thể deal lương",
+   "duration_s": 441
+  },
+  {
+   "id": "cSrjncYvcfU",
+   "genre": "noi_chuyen",
+   "query": "phỏng vấn",
+   "channel": "phoenix",
+   "title": "Hotgirl Linda - Cười Chết ngất với clip phỏng vấn người đẹp Thủy Tiên lậu!!!",
+   "duration_s": 399
+  },
+  {
+   "id": "jw4qoQDMf9o",
+   "genre": "noi_chuyen",
+   "query": "phỏng vấn",
+   "channel": "Tuấn Thành chuyện đi làm",
+   "title": "Cách trả lời phỏng vấn khi đi du học Đài ! Giành cho người Vừa TỐT NGHIỆP THPT và người đã đi làm",
+   "duration_s": 1226
+  },
+  {
+   "id": "RMtahlDGS7A",
+   "genre": "noi_chuyen",
+   "query": "phỏng vấn",
+   "channel": "Roy's Wings1",
+   "title": "[Roy's Wings][Vietsub] TFBOYS Phỏng vấn QQ Video",
+   "duration_s": 921
+  },
+  {
+   "id": "gmJbuXr7hnc",
+   "genre": "noi_chuyen",
+   "query": "phỏng vấn",
+   "channel": "ChaKy",
+   "title": "Tóm tắt thầy Minh Tuệ 09 tháng 12 năm 2026 Đài truyền hình Wion Ấn Độ phỏng vấn thầy",
+   "duration_s": 501
+  },
+  {
+   "id": "fAp0vxATdVM",
+   "genre": "noi_chuyen",
+   "query": "phỏng vấn",
+   "channel": "Drukpa Vietnam TV",
+   "title": "VTV1 Talk Vietnam - Phỏng vấn Đức Gyalwang Drukpa",
+   "duration_s": 2512
+  },
+  {
+   "id": "UrhVMZ8cmb4",
+   "genre": "noi_chuyen",
+   "query": "phỏng vấn",
+   "channel": "Careerfinder Việt Nam",
+   "title": "Các câu hỏi thường gặp khi phỏng vấn Visa J1 với host company giúp bạn chuẩn bị đúng trọng tâm",
+   "duration_s": 443
+  },
+  {
+   "id": "pAsHZCcdOoQ",
+   "genre": "noi_chuyen",
+   "query": "phỏng vấn",
+   "channel": "NGUYÊN DŨNG ",
+   "title": "THẦY THÍCH PHÁP HÒA TRẢ LỜI PHỎNG VẤN ĐÀI BBC TẠI THÁI LAN",
+   "duration_s": 1466
+  },
+  {
+   "id": "gor0gcWARp8",
+   "genre": "noi_chuyen",
+   "query": "phỏng vấn",
+   "channel": "Diviners Vietnam",
+   "title": "Phỏng vấn trực tiếp CEO Diviners trên chương trình Thế Hệ Số - VTV6",
+   "duration_s": 1929
+  },
+  {
+   "id": "eP3RMliGMa8",
+   "genre": "noi_chuyen",
+   "query": "tọa đàm",
+   "channel": "Trung Tâm Giáo Dục Đặc Biệt",
+   "title": "Tọa đàm 13 : Nhận biết học sinh khuyết tật trí tuệ THCS",
+   "duration_s": 2082
+  },
+  {
+   "id": "kzEZt8PwGL4",
+   "genre": "noi_chuyen",
+   "query": "tọa đàm",
+   "channel": "Cọng rơm cuối mùa",
+   "title": "Discussion on Four Palaces Mother Goddess Worship, Pantheon, and Rituals",
+   "duration_s": 1205
+  },
+  {
+   "id": "TkiGR-oBho4",
+   "genre": "noi_chuyen",
+   "query": "tọa đàm",
+   "channel": "mSystem",
+   "title": "Đối thoại - Tọa đàm: Bác bỏ chủ quyền phi pháp của Trung Quốc trên biển Đông (Đài TH KTS VTC - 2020)",
+   "duration_s": 2698
+  },
+  {
+   "id": "alXJfJLPOwY",
+   "genre": "noi_chuyen",
+   "query": "tọa đàm",
+   "channel": "Truyền Hình Pháp Luật",
+   "title": "Tọa Đàm",
+   "duration_s": 1040
+  },
+  {
+   "id": "supOFWL38Ok",
+   "genre": "noi_chuyen",
+   "query": "tọa đàm",
+   "channel": "Truyền Hình Pháp Luật",
+   "title": "Tọa Đàm",
+   "duration_s": 974
+  },
+  {
+   "id": "qwH9Kveb2YI",
+   "genre": "vlog",
+   "query": "vlog du lịch Việt Nam",
+   "channel": "Bò Giải Mã",
+   "title": "FIRST TIME RIDING A VIETNAMESE TRAIN – FOREIGNERS STUNNED BY HOW DIFFERENT IT IS FROM EXPECTATION...",
+   "duration_s": 707
+  },
+  {
+   "id": "ZlzZlPZX_hM",
+   "genre": "vlog",
+   "query": "vlog du lịch Việt Nam",
+   "channel": "Bò Giải Mã",
+   "title": "TIMES FOREIGN TOURISTS WERE MOVED BY VIETNAMESE PEOPLE TREATING THEM LIKE FAMILY | BO GIAI MA",
+   "duration_s": 573
+  },
+  {
+   "id": "qw-bHxiIMe8",
+   "genre": "vlog",
+   "query": "vlog du lịch Việt Nam",
+   "channel": "Bò Giải Mã",
+   "title": "VIETNAMESE EXPERIENCES THAT LEAVE FOREIGN TOURISTS \"SPEECHLESS\" | PART 2 | BO GIAI MA",
+   "duration_s": 656
+  },
+  {
+   "id": "IY5rHXTM1xc",
+   "genre": "vlog",
+   "query": "vlog du lịch Việt Nam",
+   "channel": "Bò Giải Mã",
+   "title": "FOREIGN TOURISTS VISIT A VIETNAMESE HOME FOR THE FIRST TIME AND DISCOVER MANY SURPRISES | BÒ GIẢI MÃ",
+   "duration_s": 595
+  },
+  {
+   "id": "RMbkg9anbdM",
+   "genre": "vlog",
+   "query": "vlog du lịch Việt Nam",
+   "channel": "Phong Cận Tv",
+   "title": "TRAVELING TO DA NANG AND BA NA HILLS ADVENTURE RIDES | Phong Long Nhong #2",
+   "duration_s": 2190
+  },
+  {
+   "id": "pARJxlXG--A",
+   "genre": "vlog",
+   "query": "vlog du lịch Việt Nam",
+   "channel": "Bò Giải Mã",
+   "title": "WHY ARE SOUTH KOREAN TOURISTS FLOCKING TO VIETNAM IN RECORD-BREAKING RANKS? | DECODED BY COW",
+   "duration_s": 813
+  },
+  {
+   "id": "_v4JB42F_zw",
+   "genre": "vlog",
+   "query": "vlog du lịch Việt Nam",
+   "channel": "Bò Giải Mã",
+   "title": "[NÊN XEM] NHỮNG LẦN DU KHÁCH XÚC ĐỘNG KHI ĐƯỢC HIỂU VỀ VIỆT NAM | BÒ GIẢI MÃ",
+   "duration_s": 594
+  },
+  {
+   "id": "SuHpcGDIOiU",
+   "genre": "vlog",
+   "query": "vlog du lịch Việt Nam",
+   "channel": "Bò Giải Mã",
+   "title": "WESTERN TOURISTS SHOCKED BY 3 EARLY MORNING EXPERIENCES IN VIETNAM: SO MUCH FUN THEY DON'T WANT T...",
+   "duration_s": 663
+  },
+  {
+   "id": "QWhJSxEf5to",
+   "genre": "vlog",
+   "query": "vlog du lịch Việt Nam",
+   "channel": "Phong Cận Tv",
+   "title": "PHÚ QUỐC DAY 1: TẮM BIỂN THÔI | Phong Long Nhong #15",
+   "duration_s": 1097
+  },
+  {
+   "id": "LHbiDRfekeY",
+   "genre": "vlog",
+   "query": "vlog du lịch Việt Nam",
+   "channel": "Phong Cận Tv",
+   "title": "PHU QUOC DAY 3: DATE NIGHT | Wandering Around #17",
+   "duration_s": 1189
+  },
+  {
+   "id": "MeV_jrmH1Gg",
+   "genre": "vlog",
+   "query": "vlog du lịch Việt Nam",
+   "channel": "Phong Cận Tv",
+   "title": "SINGAPORE DATE | Wandering Around #14",
+   "duration_s": 1997
+  },
+  {
+   "id": "mf3hxbIfaRc",
+   "genre": "vlog",
+   "query": "vlog du lịch Việt Nam",
+   "channel": "Bò Giải Mã",
+   "title": "FIRST TIME BEING INVITED TO DRINK IN VIETNAM, TOURISTS ARE SURPRISED BY THIS | BO GIAI MA",
+   "duration_s": 579
+  },
+  {
+   "id": "rWmxiaJvoog",
+   "genre": "vlog",
+   "query": "vlog du lịch Việt Nam",
+   "channel": "Du Lịch Việt Nam Vietnam Travel",
+   "title": "Hà nội ngày nay hay hà LỘI ngày nay - Du lịch việt nam vietnam travel",
+   "duration_s": 1053
+  },
+  {
+   "id": "RdRyi_m58no",
+   "genre": "vlog",
+   "query": "vlog du lịch Việt Nam",
+   "channel": "Thoibao News ",
+   "title": "Du lịch Việt Nam – một đi không trở lại",
+   "duration_s": 671
+  },
+  {
+   "id": "tgfXR5KV3_I",
+   "genre": "vlog",
+   "query": "vlog du lịch Việt Nam",
+   "channel": "Phong Cận Tv",
+   "title": "THAILAND S2: WITH SKSP DAY 1 | Wandering Around #11",
+   "duration_s": 1827
+  },
+  {
+   "id": "QCO3KdJg8C8",
+   "genre": "vlog",
+   "query": "vlog du lịch Việt Nam",
+   "channel": "Bò Giải Mã",
+   "title": "Tourists \"Culture Shocked\" By How Unexpectedly Friendly Vietnamese People Are | Bo Giai Ma",
+   "duration_s": 731
+  },
+  {
+   "id": "nIYGo9Sd6Z0",
+   "genre": "vlog",
+   "query": "vlog du lịch Việt Nam",
+   "channel": "Bò Giải Mã",
+   "title": "FOREIGNERS STUNNED BY THIS ONE-OF-A-KIND VIETNAMESE DINING STYLE! | BO GIAI MA",
+   "duration_s": 671
+  },
+  {
+   "id": "8LR8RZuolLc",
+   "genre": "vlog",
+   "query": "vlog du lịch Việt Nam",
+   "channel": "Bò Giải Mã",
+   "title": "Tourists Shocked to Discover What Vietnamese People Drink Every Day | Bo Giai Ma",
+   "duration_s": 771
+  },
+  {
+   "id": "M6MXqCqpM_g",
+   "genre": "vlog",
+   "query": "vlog du lịch Việt Nam",
+   "channel": "Phong Cận Tv",
+   "title": "I got to see the map of Vietnam that ranked #1 in Mr. Beast's video.",
+   "duration_s": 1003
+  },
+  {
+   "id": "k6dOj78BDXM",
+   "genre": "vlog",
+   "query": "vlog du lịch Việt Nam",
+   "channel": "LAND ĐÔ THỊ OFFICIAL",
+   "title": "SO SÁNH NHA TRANG VÀ ĐÀ NẴNG 2026 | ĐÂU LÀ THÀNH PHỐ ĐÁNG SỐNG HƠN?",
+   "duration_s": 1967
+  },
+  {
+   "id": "-mZngQfWDK4",
+   "genre": "vlog",
+   "query": "vlog du lịch Việt Nam",
+   "channel": "Bò Giải Mã",
+   "title": "WESTERN TOURISTS FLOCK TO FARMING IN VIETNAM – PAYING TO... HERD DUCKS AND RIDE BUFFALO!",
+   "duration_s": 777
+  },
+  {
+   "id": "AtT6GDfE9uQ",
+   "genre": "vlog",
+   "query": "vlog du lịch Việt Nam",
+   "channel": "Bò Giải Mã",
+   "title": "Western Tourists Surprised by Super Ordinary Experiences Only Found in Vietnam | BO GIAI MA",
+   "duration_s": 576
+  },
+  {
+   "id": "XQXZfLbQc3k",
+   "genre": "vlog",
+   "query": "vlog du lịch Việt Nam",
+   "channel": "Sâu Kén",
+   "title": "LỊCH SỬ PHÁT TRIỂN của PHẬT GIÁO VIỆT NAM | Spiderum | THẾ GIỚI",
+   "duration_s": 2516
+  },
+  {
+   "id": "RgwHfutdtD0",
+   "genre": "vlog",
+   "query": "vlog cuộc sống",
+   "channel": "Tien Le",
+   "title": "MOVING OUT SERIES: Cuộc Sống tại Nhà Mới, Vlog Mỹ,... | TIEN LE",
+   "duration_s": 1667
+  },
+  {
+   "id": "JJNmymjpT68",
+   "genre": "vlog",
+   "query": "vlog cuộc sống",
+   "channel": "Phạm Hùng Tivi",
+   "title": "Cuộc sống của Hùng Vlog. Phần 1",
+   "duration_s": 1484
+  },
+  {
+   "id": "RMyYuWKtjGA",
+   "genre": "vlog",
+   "query": "vlog cuộc sống",
+   "channel": "TRAN OANH LIET - OFFICIAL",
+   "title": "Vlog cuộc sống hằng ngày của Helen và mẹ Linh Lan những ngày chống dịch Covid-19",
+   "duration_s": 620
+  },
+  {
+   "id": "QAzE0dpaNBA",
+   "genre": "vlog",
+   "query": "vlog cuộc sống",
+   "channel": "Phạm Hùng Tivi",
+   "title": "Cuộc sống của Hùng Vlog. Phần 4",
+   "duration_s": 1800
+  },
+  {
+   "id": "b5FoLKJTGsA",
+   "genre": "vlog",
+   "query": "vlog cuộc sống",
+   "channel": "Phạm Hùng Tivi",
+   "title": "Cuộc sống của Hùng Vlog. Phần 2",
+   "duration_s": 1800
+  },
+  {
+   "id": "er8-jIuSjJc",
+   "genre": "vlog",
+   "query": "vlog cuộc sống",
+   "channel": "TONY DOAN TV",
+   "title": "Cuộc Sống Mỹ Vlog 55: Làm Youtube ở Mỹ Khó hay Dễ hơn Việt Nam????",
+   "duration_s": 665
+  },
+  {
+   "id": "vVgDCX5ZWmI",
+   "genre": "vlog",
+   "query": "vlog cuộc sống",
+   "channel": "Bình vlog",
+   "title": "Bình vlog Video cuộc sống xa quê https://youtu.be/G5Il0zAjFuM",
+   "duration_s": 321
+  },
+  {
+   "id": "rbEoWBf7TFs",
+   "genre": "vlog",
+   "query": "vlog cuộc sống",
+   "channel": "TONY DOAN TV",
+   "title": "Cuộc Sống Mỹ. Vlog 68: Tại Sao Du Học Sinh không muốn về nước?",
+   "duration_s": 775
+  },
+  {
+   "id": "0xDiSFC197I",
+   "genre": "vlog",
+   "query": "vlog cuộc sống",
+   "channel": "Phạm Hùng Tivi",
+   "title": "Cuộc sống của Hùng Vlog. Phần 11",
+   "duration_s": 570
+  },
+  {
+   "id": "6ZGArwP87Lo",
+   "genre": "vlog",
+   "query": "vlog cuộc sống",
+   "channel": "TONY DOAN TV",
+   "title": "Cuộc Sống Mỹ. Vlog 54: Các Youtuber Cuộc Sống Mỹ  Nói Trật Lất?????",
+   "duration_s": 632
+  },
+  {
+   "id": "73Y84BiDllA",
+   "genre": "vlog",
+   "query": "vlog cuộc sống",
+   "channel": "Phạm Hùng Tivi",
+   "title": "Cuộc sống của Hùng Vlog. Phần 9",
+   "duration_s": 2194
+  },
+  {
+   "id": "6U6EENTfUqk",
+   "genre": "vlog",
+   "query": "vlog cuộc sống",
+   "channel": "Phạm Hùng Tivi",
+   "title": "Cuộc sống của Hùng Vlog. Phần 7",
+   "duration_s": 1800
+  },
+  {
+   "id": "pDNyfXXn3Ns",
+   "genre": "vlog",
+   "query": "vlog cuộc sống",
+   "channel": "TONY DOAN TV",
+   "title": "Cuộc Sống Mỹ.Vlog 57: Ở Mỹ Thiếu Gì??!!",
+   "duration_s": 1276
+  },
+  {
+   "id": "TqrB4JBHDfY",
+   "genre": "vlog",
+   "query": "vlog cuộc sống",
+   "channel": "Phạm Hùng Tivi",
+   "title": "Cuộc sống của Hùng Vlog. Phần 8",
+   "duration_s": 1800
+  },
+  {
+   "id": "j1PkoojaJ8M",
+   "genre": "vlog",
+   "query": "vlog cuộc sống",
+   "channel": "TONY DOAN TV",
+   "title": "Cuộc Sống Mĩ .Vlog 21\" Khu Tôi Sống ở Mỹ\" | TONY DOAN TV",
+   "duration_s": 629
+  },
+  {
+   "id": "kqTxeIYdaiU",
+   "genre": "vlog",
+   "query": "vlog cuộc sống",
+   "channel": "TONY DOAN TV",
+   "title": "Cuộc sống Mỹ ! Vlog 10: Live Stream: Tôi Là Ai, Lý Do Làm Kênh Cuộc Sống Mỹ\" | TONY DOAN TV",
+   "duration_s": 1871
+  },
+  {
+   "id": "8KDU48SxzFI",
+   "genre": "vlog",
+   "query": "vlog cuộc sống",
+   "channel": "TONY DOAN TV",
+   "title": "Cuộc Sống Mỹ Vlog 64: Du Học Sinh giỏi hơn Việt Kiều Trẻ bên Mỹ??",
+   "duration_s": 805
+  },
+  {
+   "id": "-ti5ajiSsb0",
+   "genre": "vlog",
+   "query": "vlog cuộc sống",
+   "channel": "TONY DOAN TV",
+   "title": "Cuộc Sống Mỹ !Vlog 18.Live Stream \"Giao Lưu Cuối Tuần Q&A Về Cs Mỹ Và Tony Doan\" | TONY DOAN TV",
+   "duration_s": 991
+  },
+  {
+   "id": "CZkaaW5A0eI",
+   "genre": "vlog",
+   "query": "vlog cuộc sống",
+   "channel": "Huy Tích Cực",
+   "title": "Cuộc sống ở Nhật | 1 giờ làm việc bên Nhật mua được những gì | xkld nhật bản",
+   "duration_s": 805
+  },
+  {
+   "id": "U87jU4C4l-Q",
+   "genre": "vlog",
+   "query": "vlog cuộc sống",
+   "channel": "Bình vlog",
+   "title": "Bình vlog Video nghe nhạc và cuộc sống https://youtu.be/G5Il0zAjFuM",
+   "duration_s": 1053
+  },
+  {
+   "id": "at7OMPeOTV8",
+   "genre": "vlog",
+   "query": "vlog cuộc sống",
+   "channel": "Cuộc sống ở phương xa",
+   "title": "Vlog 02 cuộc sống ở Mỹ: Người Việt ở  Houston, Texas, Hoa Kỳ chuẩn bị ăn Tết như thế nào?",
+   "duration_s": 368
+  },
+  {
+   "id": "1mZq1wCG1IM",
+   "genre": "vlog",
+   "query": "vlog cuộc sống",
+   "channel": "TONY DOAN TV",
+   "title": "Cuộc Sống Mĩ .VLog 19: \"Sống ở Mỹ Sướng hay Khổ\" | TONY DOAN TV",
+   "duration_s": 504
+  },
+  {
+   "id": "_8Jxaqt1nhY",
+   "genre": "vlog",
+   "query": "vlog cuộc sống",
+   "channel": "Cherry Tran Advance Life",
+   "title": "Cuộc Sống Canada Vlog 6 || ĐI DẠO MỘT VÒNG SIÊU THỊ ORGANIC Ở OAKVILLE MISSISSAUGA.",
+   "duration_s": 379
+  },
+  {
+   "id": "uwo3zVmztC8",
+   "genre": "vlog",
+   "query": "nấu ăn tại nhà",
+   "channel": "Hướng Dẫn Nấu Ăn Ngon",
+   "title": "Hướng Dẫn Cách Nấu Ăn Món Tôm Rim Thịt Ba Chỉ   Món Ngon Mỗi Ngày",
+   "duration_s": 438
+  },
+  {
+   "id": "OcLzESkbdeM",
+   "genre": "vlog",
+   "query": "nấu ăn tại nhà",
+   "channel": "Hana House Kitchen",
+   "title": "Easy and Fast Cooking Recipe- Macaroni Pork Ribs Soup- Delicious and Simple Breakfast",
+   "duration_s": 378
+  },
+  {
+   "id": "mSdIAeCjj0A",
+   "genre": "vlog",
+   "query": "nấu ăn tại nhà",
+   "channel": "Mẫn Mẫn",
+   "title": "Nấu ăn cùng Tiktok - Douyin | CÔNG THỨC NẤU ĂN ĐƠN GIẢN DỄ THỰC HIỆN #4",
+   "duration_s": 271
+  },
+  {
+   "id": "goBjhsAYNjY",
+   "genre": "vlog",
+   "query": "nấu ăn tại nhà",
+   "channel": "Hướng Dẫn Nấu Ăn Ngon",
+   "title": "Hướng Dẫn Cách Nấu Ăn Món Canh Thanh Long   Món Ngon Mỗi Ngày",
+   "duration_s": 427
+  },
+  {
+   "id": "atCRxBAT5Ng",
+   "genre": "vlog",
+   "query": "nấu ăn tại nhà",
+   "channel": "Hướng Dẫn Nấu Ăn Ngon",
+   "title": "Hướng Dẫn Cách Nấu Ăn Món Tôm Nướng Bánh Hỏi   Món Ngon Mỗi Ngày",
+   "duration_s": 423
+  },
+  {
+   "id": "5EpBP9wdCdE",
+   "genre": "vlog",
+   "query": "nấu ăn tại nhà",
+   "channel": "Hướng Dẫn Nấu Ăn Ngon",
+   "title": "Hướng Dẫn Cách Nấu Ăn Món Rau Củ Nhúng Bột Chiên Giòn   Món Ngon Mỗi Ngày",
+   "duration_s": 420
+  },
+  {
+   "id": "JcP8Q5GMydM",
+   "genre": "vlog",
+   "query": "nấu ăn tại nhà",
+   "channel": "Nấu Ăn Tại Nhà",
+   "title": "Nấu ăn tại nhà - Cách làm gà rán giòn thơm ngon",
+   "duration_s": 521
+  },
+  {
+   "id": "e70u56Na-8U",
+   "genre": "vlog",
+   "query": "nấu ăn tại nhà",
+   "channel": "Bin ở Sài Gòn ",
+   "title": "Nấu ăn tại nhà |Alex&Nikon",
+   "duration_s": 1405
+  },
+  {
+   "id": "wOIfFhPl6gw",
+   "genre": "vlog",
+   "query": "nấu ăn tại nhà",
+   "channel": "Nấu Ăn Tại Nhà",
+   "title": "Nấu ăn tại nhà - Cách làm cá kèo chiên giòn thơm ngon",
+   "duration_s": 231
+  },
+  {
+   "id": "jDkO9Gq-wAM",
+   "genre": "vlog",
+   "query": "nấu ăn tại nhà",
+   "channel": "Nấu Ăn Tại Nhà",
+   "title": "Nấu ăn tại nhà - Cách nấu món bò kho cực ngon đơn giản",
+   "duration_s": 499
+  },
+  {
+   "id": "x7MVz29J2ic",
+   "genre": "vlog",
+   "query": "nấu ăn tại nhà",
+   "channel": "Nấu Ăn Tại Nhà",
+   "title": "Nấu ăn tại nhà - Cách làm bánh xèo cực ngon",
+   "duration_s": 633
+  },
+  {
+   "id": "US0ubI_2iWI",
+   "genre": "vlog",
+   "query": "nấu ăn tại nhà",
+   "channel": "Nấu Ăn Tại Nhà",
+   "title": "Nấu ăn tại nhà - Cánh gà chiên bơ sốt me",
+   "duration_s": 488
+  },
+  {
+   "id": "3OC8Jg4FTms",
+   "genre": "vlog",
+   "query": "nấu ăn tại nhà",
+   "channel": "Hướng Dẫn Nấu Ăn Ngon",
+   "title": "Hướng Dẫn Cách Nấu Ăn Món Rau Càng Cua Trộn Cá Mòi   Món Ngon Mỗi Ngày",
+   "duration_s": 412
+  },
+  {
+   "id": "Jcnp1Y6TiOk",
+   "genre": "vlog",
+   "query": "nấu ăn tại nhà",
+   "channel": "Nấu Ăn Tại Nhà",
+   "title": "Nấu ăn tại nhà - Ba rọi nướng chao sa tế thơm nức mũi né l Món ngon cho ngày mưa",
+   "duration_s": 1028
+  },
+  {
+   "id": "8cs5rMqvrOs",
+   "genre": "vlog",
+   "query": "nấu ăn tại nhà",
+   "channel": "Phong Cận Tv",
+   "title": "MOM PHUONG COOKS KOREAN BIBIMBAP | Phong Can Cook #2",
+   "duration_s": 885
+  },
+  {
+   "id": "nbb2IB_EaOA",
+   "genre": "vlog",
+   "query": "nấu ăn tại nhà",
+   "channel": "Hướng Dẫn Nấu Ăn Ngon",
+   "title": "Hướng Dẫn Cách Nấu Ăn Món Ốc Lác Xào Cay   Món Ngon Mỗi Ngày",
+   "duration_s": 424
+  },
+  {
+   "id": "oNHBwSDdA_s",
+   "genre": "vlog",
+   "query": "nấu ăn tại nhà",
+   "channel": "Hướng Dẫn Nấu Ăn Ngon",
+   "title": "Hướng Dẫn Cách Nấu Ăn Món Gỏi Miến Thịt Băm   Món Ngon Mỗi Ngày",
+   "duration_s": 417
+  },
+  {
+   "id": "oUH6um8FBVA",
+   "genre": "vlog",
+   "query": "nấu ăn tại nhà",
+   "channel": "Hana House Kitchen",
+   "title": "Cách nấu bún gân bò thơm ngon đơn giản | Bữa ăn sáng đơn giản tại nhà | Món ngon dễ làm",
+   "duration_s": 318
+  },
+  {
+   "id": "CHpw5X0kwog",
+   "genre": "vlog",
+   "query": "nấu ăn tại nhà",
+   "channel": "Nấu Ăn Tại Nhà",
+   "title": "Nấu Ăn Tại Nhà - Hột vịt xào me cực ngon đơn giản dể làm",
+   "duration_s": 587
+  },
+  {
+   "id": "ptnAEdxJUZA",
+   "genre": "vlog",
+   "query": "nấu ăn tại nhà",
+   "channel": "Hướng Dẫn Nấu Ăn Ngon",
+   "title": "Hướng Dẫn Cách Nấu Ăn Món Phá Lấu   Món Ngon Mỗi Ngày",
+   "duration_s": 392
+  },
+  {
+   "id": "rzTNA19Lt30",
+   "genre": "vlog",
+   "query": "nấu ăn tại nhà",
+   "channel": "KIẾN THỨC CẦN BIẾT",
+   "title": "30 CẶP MÓN ĂN KỴ NHAU BẠN NHẤT ĐỊNH PHẢI NHỚ - Kiến Thức Cần Biết | Kienthuccanbiet.com",
+   "duration_s": 519
+  },
+  {
+   "id": "INSAoGYUG8I",
+   "genre": "vlog",
+   "query": "nấu ăn tại nhà",
+   "channel": "Hướng Dẫn Nấu Ăn Ngon",
+   "title": "Hướng Dẫn Cách Nấu Ăn Món Gà Chiên Giòn   Món Ngon Mỗi Ngày",
+   "duration_s": 392
+  },
+  {
+   "id": "ayu2adIi7ag",
+   "genre": "vlog",
+   "query": "nấu ăn tại nhà",
+   "channel": "Hướng Dẫn Nấu Ăn Ngon",
+   "title": "Hướng Dẫn Cách Nấu Ăn Món Bún Thịt Xào Sả Ớt   Món Ngon Mỗi Ngày",
+   "duration_s": 398
+  },
+  {
+   "id": "_xU4ncpjFKw",
+   "genre": "review_man_hinh",
+   "query": "hướng dẫn sử dụng phần mềm",
+   "channel": "Tranh tường Tam Nông",
+   "title": "Hướng dẫn sử dụng phần mềm phổ cập giáo dục",
+   "duration_s": 1550
+  },
+  {
+   "id": "ZxfbZ40lQQg",
+   "genre": "review_man_hinh",
+   "query": "hướng dẫn sử dụng phần mềm",
+   "channel": "Tin Le Trung",
+   "title": "Hướng dẫn cơ bản cách sử dụng các phần mềm AutoVPro",
+   "duration_s": 388
+  },
+  {
+   "id": "86g89YTdDD4",
+   "genre": "review_man_hinh",
+   "query": "hướng dẫn sử dụng phần mềm",
+   "channel": "CAG Pro Team | Chia Sẻ Diskless Bootrom Thực Chiến",
+   "title": "Hướng Dẫn Sử Dụng CAG Billing Free | Phần Mềm Tính Tiền Phòng Game Có Bản Quyền, Phát Hành Miễn Phí",
+   "duration_s": 309
+  },
+  {
+   "id": "xOt-IeTRTsQ",
+   "genre": "review_man_hinh",
+   "query": "hướng dẫn sử dụng phần mềm",
+   "channel": "Nhật Anh AI",
+   "title": "Claude 2.0: Tất Cả Những Gì Bạn Cần Biết",
+   "duration_s": 1381
+  },
+  {
+   "id": "BpG4KrSfwlk",
+   "genre": "review_man_hinh",
+   "query": "hướng dẫn sử dụng phần mềm",
+   "channel": "Audio Thiên Hà-Sự Lựa Chọn Đúng Nhất. ",
+   "title": "Hướng Dẫn Chi Tiết Tải Phần Mềm + Kết Nối + Sử Dụng Phần Mềm HEOS Điều Khiển Thiết Bị DENON+ MARANTZ",
+   "duration_s": 381
+  },
+  {
+   "id": "utdrENZIF14",
+   "genre": "review_man_hinh",
+   "query": "hướng dẫn sử dụng phần mềm",
+   "channel": "macone",
+   "title": "MacBook Tutorial for Beginners - (Part 1)",
+   "duration_s": 524
+  },
+  {
+   "id": "xYR03V2leaY",
+   "genre": "review_man_hinh",
+   "query": "hướng dẫn sử dụng phần mềm",
+   "channel": "Hoàng Phúc Photo",
+   "title": "Tự học Photoshop Cấp Tốc - BÀI 1 - Chỉnh Ảnh Nhanh",
+   "duration_s": 1923
+  },
+  {
+   "id": "kee_V44beRg",
+   "genre": "review_man_hinh",
+   "query": "hướng dẫn sử dụng phần mềm",
+   "channel": "INVENTOR 1978",
+   "title": "Hướng dẫn sử dụng phần mềm FULL LITE, Tự Học Nghề Lập Nghệp",
+   "duration_s": 1402
+  },
+  {
+   "id": "qdrfFeH8HPs",
+   "genre": "review_man_hinh",
+   "query": "hướng dẫn sử dụng phần mềm",
+   "channel": "ATP Software",
+   "title": "Hướng dẫn sử dụng phần mềm Simple Threads (phần 1) | ATP Software",
+   "duration_s": 1223
+  },
+  {
+   "id": "nzIXrheBPxU",
+   "genre": "review_man_hinh",
+   "query": "hướng dẫn sử dụng phần mềm",
+   "channel": "Huy Nguyễn - Mr AI",
+   "title": "Gemini Notebook (NotebookLM) từ A-Z: Cách dùng AI để học & nghiên cứu hiệu quả",
+   "duration_s": 1504
+  },
+  {
+   "id": "08B753B0mOA",
+   "genre": "review_man_hinh",
+   "query": "hướng dẫn sử dụng phần mềm",
+   "channel": "Media Tin Lành",
+   "title": "Hướng dẫn sử dụng phần mềm Trình Chiếu Cơ Đốc phiên bản 2.0",
+   "duration_s": 1210
+  },
+  {
+   "id": "0cCoiupC68I",
+   "genre": "review_man_hinh",
+   "query": "hướng dẫn sử dụng phần mềm",
+   "channel": "Nguyễn Ngọc Trường Official",
+   "title": "Hướng dẫn sử dụng NetSupport School cho giáo viên | Quản lý lớp học hiệu quả",
+   "duration_s": 1084
+  },
+  {
+   "id": "toUtK0mnGXQ",
+   "genre": "review_man_hinh",
+   "query": "hướng dẫn sử dụng phần mềm",
+   "channel": "Nguyễn Quốc Tuấn - NQT - Học hoá dễ mà",
+   "title": "CÀI ĐẶT YENKA - Phần mềm thí nghiệm ảo",
+   "duration_s": 222
+  },
+  {
+   "id": "mM0YzxgeyJQ",
+   "genre": "review_man_hinh",
+   "query": "hướng dẫn sử dụng phần mềm",
+   "channel": "Nhật Anh AI",
+   "title": "16 Bài Học Sau 1000 Giờ Sử Dụng Claude",
+   "duration_s": 2651
+  },
+  {
+   "id": "X6xlKntNK9k",
+   "genre": "review_man_hinh",
+   "query": "hướng dẫn sử dụng phần mềm",
+   "channel": "sxCAD - Vẽ Nhanh Shop Thép Xuất khối lượng tự động",
+   "title": "Hướng dẫn Appload phần mềm vẽ nhanh và đo bóc khối lượng tự động sxCAD vào AutoCAD",
+   "duration_s": 605
+  },
+  {
+   "id": "y276StD_tEU",
+   "genre": "review_man_hinh",
+   "query": "hướng dẫn sử dụng phần mềm",
+   "channel": "Nhật Anh AI",
+   "title": "Tự Động Hoá 80% Công Việc Văn Phòng Với Claude (Artifacts)",
+   "duration_s": 3253
+  },
+  {
+   "id": "n_6RwXxrx44",
+   "genre": "review_man_hinh",
+   "query": "review điện thoại",
+   "channel": "TECH LAB",
+   "title": "Samsung Galaxy S26 Ultra sau nửa năm: Giá hợp lý rồi nhưng có đáng mua chưa?!?",
+   "duration_s": 817
+  },
+  {
+   "id": "vayiwaEStJ0",
+   "genre": "review_man_hinh",
+   "query": "review điện thoại",
+   "channel": "Duy Ngông Kệ",
+   "title": "Hơn 1 năm dùng Samsung Galaxy Z Flip 5, tớ mới thấy thất vọng khi mua nó...",
+   "duration_s": 811
+  },
+  {
+   "id": "KhpGrRcJEPo",
+   "genre": "review_man_hinh",
+   "query": "review điện thoại",
+   "channel": "TECH LAB",
+   "title": "Trải nghiệm nhanh Motorola Moto Edge 60 Fusion: Làn gió mới từ thương hiệu biểu tượng một thời",
+   "duration_s": 847
+  },
+  {
+   "id": "fJvbRpnIw5s",
+   "genre": "review_man_hinh",
+   "query": "review điện thoại",
+   "channel": "dao hung",
+   "title": "Review - Điện thoại OPPO F1s",
+   "duration_s": 424
+  },
+  {
+   "id": "n5JZ9sBlp-U",
+   "genre": "review_man_hinh",
+   "query": "review điện thoại",
+   "channel": "TH REVIEW",
+   "title": "Review iPhone Xs Max trong năm 2026 | Còn đáng mua ?",
+   "duration_s": 1055
+  },
+  {
+   "id": "fLKmEiRPQcQ",
+   "genre": "review_man_hinh",
+   "query": "review điện thoại",
+   "channel": "TECH LAB",
+   "title": "Trải nghiệm nhanh Realme P4 Power 5G: Pin miễn bàn còn độ dày, màn hình, hiệu năng thì sao?!?",
+   "duration_s": 411
+  },
+  {
+   "id": "FeNaQ3YgZQg",
+   "genre": "review_man_hinh",
+   "query": "review điện thoại",
+   "channel": "Thích Phá CÁCH",
+   "title": "[Review] Thích phá cách bỏ 2 triệu đồng mua điện thoại trên mạng và cái kết quá đắng",
+   "duration_s": 569
+  },
+  {
+   "id": "u6HlH9UQMeA",
+   "genre": "review_man_hinh",
+   "query": "review điện thoại",
+   "channel": "TECH LAB",
+   "title": "Trải nghiệm Samsung Galaxy S26 FE: Giá hợp lý để sử dụng lâu dài nhưng lưu ý 1 điểm rất quan trọng!!",
+   "duration_s": 763
+  },
+  {
+   "id": "AJcUzQ4f78Q",
+   "genre": "review_man_hinh",
+   "query": "review điện thoại",
+   "channel": "Tokyo Camera",
+   "title": "Gimbal điện thoại giá rẻ: Aochuan Smart X Pro vs DJI Osmo Mobile 6 | Tokyo Camera",
+   "duration_s": 224
+  },
+  {
+   "id": "V6nN6WYhwak",
+   "genre": "review_man_hinh",
+   "query": "review điện thoại",
+   "channel": "Nhạc Phạm Tân",
+   "title": "Review Điện Thoại TPlus 3310 chất nhất 2018 trên KHE SANH TV",
+   "duration_s": 667
+  },
+  {
+   "id": "HZLlZjTQ7nc",
+   "genre": "review_man_hinh",
+   "query": "review điện thoại",
+   "channel": "TECH LAB",
+   "title": "Samsung Galaxy S25 FE có đáng mua trong giai đoạn đầu năm 2026 không?!?",
+   "duration_s": 477
+  },
+  {
+   "id": "wdHC1NPm848",
+   "genre": "review_man_hinh",
+   "query": "review điện thoại",
+   "channel": "TECH LAB",
+   "title": "Trải nghiệm Motorola Moto G86 Power: Endgame smartphone chính hãng phân khúc 6 triệu đồng?",
+   "duration_s": 1245
+  },
+  {
+   "id": "ezpXFScfWu8",
+   "genre": "review_man_hinh",
+   "query": "review điện thoại",
+   "channel": "Tokyo Camera",
+   "title": "Review Gimbal điện thoại DJI Osmo Mobile 8 | Tokyo Camera",
+   "duration_s": 343
+  },
+  {
+   "id": "2bRmZEvwsCE",
+   "genre": "review_man_hinh",
+   "query": "review điện thoại",
+   "channel": "Phong Cận Tv",
+   "title": "PHONG CAN EAT IPHONE 12 | SAMMY BROKEN TEETH BECAUSE OF JAPANESE CANDY | EAT THE WORLD WITH HERO ...",
+   "duration_s": 1306
+  },
+  {
+   "id": "cCHRIaPf9Xw",
+   "genre": "review_man_hinh",
+   "query": "review điện thoại",
+   "channel": "Enh Sang",
+   "title": "Is the Samsung Galaxy S20 FE still worth buying in 2026? | Enh Sang",
+   "duration_s": 223
+  },
+  {
+   "id": "G6VjDcogbJ8",
+   "genre": "review_man_hinh",
+   "query": "review điện thoại",
+   "channel": "TECH LAB",
+   "title": "Chơi game với Motorola Moto G86 Power 5G: Chip MediaTek Dimensity 7400 có mạnh không?",
+   "duration_s": 2779
+  },
+  {
+   "id": "L-uwvKaLZI4",
+   "genre": "review_man_hinh",
+   "query": "review điện thoại",
+   "channel": "Toman Vietsub",
+   "title": "Full Tập 1 - 2 | Chiếc Điện Thoại Âm Dương | Toman Vietsub",
+   "duration_s": 932
+  },
+  {
+   "id": "aSSGO-DLUVA",
+   "genre": "review_man_hinh",
+   "query": "review điện thoại",
+   "channel": "BẮC KẠN TV",
+   "title": "Review điện thoại Sam Sung A7 / văn hồng tv",
+   "duration_s": 321
+  },
+  {
+   "id": "qm_QAqJJav8",
+   "genre": "review_man_hinh",
+   "query": "review điện thoại",
+   "channel": "Toman Vietsub",
+   "title": "Full Tập 3 | Chiếc Điện Thoại Âm Dương | Toman Vietsub",
+   "duration_s": 526
+  },
+  {
+   "id": "ssowgWt92z4",
+   "genre": "review_man_hinh",
+   "query": "review điện thoại",
+   "channel": "A2 Mê Review",
+   "title": "🎬REVIEW PHIM: Người cháu bỏ điện thoại vào quan tài của ông và điều kì lạ đã xảy ra",
+   "duration_s": 379
+  },
+  {
+   "id": "vsD5GoUDmA8",
+   "genre": "review_man_hinh",
+   "query": "review điện thoại",
+   "channel": "Toman Vietsub",
+   "title": "Full Tập 3 | Chiếc Điện Thoại Âm Dương | Toman Vietsub",
+   "duration_s": 378
+  },
+  {
+   "id": "IX4IxnXEVqM",
+   "genre": "review_man_hinh",
+   "query": "review điện thoại",
+   "channel": "Hành Trình Tỉnh Thức",
+   "title": "Review Nhanh: Galaxy M51 - Chiếc điện thoại cho dân cày PHIM !!!",
+   "duration_s": 373
+  },
+  {
+   "id": "RXLyifC2l3A",
+   "genre": "review_man_hinh",
+   "query": "review điện thoại",
+   "channel": "Tokyo Camera",
+   "title": "Review Gimbal điện thoại DJI Osmo Mobile 7P và OM 7 | Tokyo Camera",
+   "duration_s": 346
+  },
+  {
+   "id": "K38eWzM1XOQ",
+   "genre": "review_man_hinh",
+   "query": "review điện thoại",
+   "channel": "Sâu Kén",
+   "title": "TẤT TẦN TẬT CHIP BÁN DẪN: Cuộc chiến công nghệ định hình tương lai con người | SonyKieu",
+   "duration_s": 3107
+  },
+  {
+   "id": "YQl4R4xwK24",
+   "genre": "review_man_hinh",
+   "query": "hướng dẫn excel",
+   "channel": "Đạt phan",
+   "title": "Hướng dẫn cách sử dụng Excel cơ bản",
+   "duration_s": 494
+  },
+  {
+   "id": "0gt1G7pvueQ",
+   "genre": "review_man_hinh",
+   "query": "hướng dẫn excel",
+   "channel": "Tin Học Cơ Bản",
+   "title": "Tự Học Excel 2007 -- Hướng Dẫn Sử Dụng Excel 2007",
+   "duration_s": 987
+  },
+  {
+   "id": "MxBADNUBHxk",
+   "genre": "review_man_hinh",
+   "query": "hướng dẫn excel",
+   "channel": "HỌC EXCEL ỨNG DỤNG CHO NGƯỜI ĐI LÀM",
+   "title": "HƯỚNG DẪN CÁCH VẼ BIỂU ĐỒ TRONG EXCEL",
+   "duration_s": 386
+  },
+  {
+   "id": "aXKKqIDoBbE",
+   "genre": "review_man_hinh",
+   "query": "hướng dẫn excel",
+   "channel": "Tin Học Cơ Bản",
+   "title": "Tự Học Microshop Excel 2010 Trong 4 Giờ - Phần 6. Hướng Dẫn Đặt Mật Khẩu Trong Excel P1",
+   "duration_s": 316
+  },
+  {
+   "id": "h1-Ty8GVpK0",
+   "genre": "review_man_hinh",
+   "query": "hướng dẫn excel",
+   "channel": "HỌC EXCEL ỨNG DỤNG CHO NGƯỜI ĐI LÀM",
+   "title": "HƯỚNG DẪN SỬ DỤNG HÀM VLOOKUP TRONG EXCEL",
+   "duration_s": 538
+  },
+  {
+   "id": "SKEe4O_kwZY",
+   "genre": "review_man_hinh",
+   "query": "hướng dẫn excel",
+   "channel": "Tin Học & Dạy Học Sáng Tạo",
+   "title": "Cách sắp xếp theo thứ tự abc trong excel",
+   "duration_s": 538
+  },
+  {
+   "id": "X46jEzyoyfY",
+   "genre": "review_man_hinh",
+   "query": "hướng dẫn excel",
+   "channel": "Kỹ năng Office",
+   "title": "Cách Dùng Hàm LEFT Trong Excel | Hàm #6 | Kỹ Năng Excel",
+   "duration_s": 205
+  },
+  {
+   "id": "ObAlpfwMa8A",
+   "genre": "review_man_hinh",
+   "query": "hướng dẫn excel",
+   "channel": "HỌC EXCEL ỨNG DỤNG CHO NGƯỜI ĐI LÀM",
+   "title": "HƯỚNG DẪN SỬ DỤNG HÀM LEFT RIGHT TRONG EXCEL",
+   "duration_s": 420
+  },
+  {
+   "id": "YX9TXqGU224",
+   "genre": "review_man_hinh",
+   "query": "hướng dẫn excel",
+   "channel": "OMG! Ông Mười Giáo",
+   "title": "Hướng dẫn sử dụng các hàm Excel cơ bản DAY, MONTH, YEAR, DATE, TODAY",
+   "duration_s": 1151
+  },
+  {
+   "id": "rjZnVyJtXHY",
+   "genre": "review_man_hinh",
+   "query": "hướng dẫn excel",
+   "channel": "HỌC EXCEL ỨNG DỤNG CHO NGƯỜI ĐI LÀM",
+   "title": "HƯỚNG DẪN NGẮT DÒNG TRONG Ô EXCEL VÀ KỸ THUẬT TÁCH MỘT Ô THÀNH NHIỀU Ô",
+   "duration_s": 756
+  },
+  {
+   "id": "tU9C3dpXkQw",
+   "genre": "review_man_hinh",
+   "query": "hướng dẫn excel",
+   "channel": "ĐÀO TẠO KẾ TOÁN - BMO TEAM",
+   "title": "ĐÀO TẠO KẾ TOÁN - Hướng dẫn EXCEL - 01 - Nhập dữ liệu và tính toán đơn giản",
+   "duration_s": 293
+  },
+  {
+   "id": "QzpGwPn9xeI",
+   "genre": "review_man_hinh",
+   "query": "hướng dẫn excel",
+   "channel": "Dang Thanh",
+   "title": "Hướng dẫn cài ADDIN chuyển đổi Font chữ trong Excel đơn giản hiệu quả",
+   "duration_s": 262
+  },
+  {
+   "id": "NCCMxEz4EB8",
+   "genre": "bai_giang",
+   "query": "bài giảng",
+   "channel": "BÀI GIẢNG MỖI NGÀY - JOSH QUAN MEDIA",
+   "title": "NHẪN NHỤC NHƯỜNG NHỊN BÀI GIẢNG LỄ HÔN PHỐI CỰC HAY KHÔNG THỂ BỎ QUA | BGMN",
+   "duration_s": 875
+  },
+  {
+   "id": "OUJqlOba9TU",
+   "genre": "bai_giang",
+   "query": "bài giảng",
+   "channel": "Lm Lê Tuyến - Chia sẻ Đức Tin",
+   "title": "Ở Lại Trong Tình Yêu - Bài giảng Lễ Cưới hay và ý nghĩa nhất | Lm. Lê Tuyến",
+   "duration_s": 448
+  },
+  {
+   "id": "GSXI7KF_29U",
+   "genre": "bai_giang",
+   "query": "bài giảng",
+   "channel": "Lại Văn Sao",
+   "title": "Fr. FX. Tran Truyen Giao - Sermon on Thanksgiving Mass for the Grace of Eternal Vows Sour Anna Da...",
+   "duration_s": 945
+  },
+  {
+   "id": "a-E6vERqUtY",
+   "genre": "bai_giang",
+   "query": "bài giảng",
+   "channel": "Giáo Xứ Ngô Khê",
+   "title": "THÁNH GIÁ LÀ GÌ ??? | Bài giảng của Cha Baotixita Nguyễn Xuân Toàn",
+   "duration_s": 1555
+  },
+  {
+   "id": "AfgBk5gZ3Kk",
+   "genre": "bai_giang",
+   "query": "bài giảng",
+   "channel": "Bé yêu BabyTIT",
+   "title": "Bài giảng tổng quan về bệnh trĩ của Thầy giáo - BS LÊ HÙNG",
+   "duration_s": 1483
+  },
+  {
+   "id": "fDP1mmW6-jc",
+   "genre": "bai_giang",
+   "query": "bài giảng",
+   "channel": "Tri Thức Mở by The Compiler",
+   "title": "Bài giảng #1 MIT - Trí Tuệ Nhân Tạo: Giới Thiệu Tổng Quan  Lịch Sử AI | Patrick Winston | Song Ng...",
+   "duration_s": 2854
+  },
+  {
+   "id": "pM47pTqfw0E",
+   "genre": "bai_giang",
+   "query": "bài giảng",
+   "channel": "CGVN Tv",
+   "title": "Homily for the Feast of the Vietnamese Martyrs - Father Matthew Nguyen Khac Hy",
+   "duration_s": 854
+  },
+  {
+   "id": "WpzD6nKaeEM",
+   "genre": "bai_giang",
+   "query": "bài giảng",
+   "channel": "BÀI GIẢNG MỖI NGÀY - JOSH QUAN MEDIA",
+   "title": "BGMN BÀI GIẢNG LỄ CHÚA NHẬT 16 THƯỜNG NIÊN A | ĐỨC CHA KHẢM",
+   "duration_s": 547
+  },
+  {
+   "id": "ePTvD70901U",
+   "genre": "bai_giang",
+   "query": "bài giảng",
+   "channel": "Tri Thức Mở by The Compiler",
+   "title": "Vật lý Chất rắn Oxford | Bài giảng 2: Mô hình Debye | Song Ngữ by The Compiler Việt Nam",
+   "duration_s": 2759
+  },
+  {
+   "id": "lZ9RhrZ54uc",
+   "genre": "bai_giang",
+   "query": "bài giảng",
+   "channel": "Tri Thức Mở by The Compiler",
+   "title": "Bài giảng 18: Rối Loạn Tâm Thần Phần 1 - Trầm Cảm  Rối Loạn Lưỡng Cực | Tâm lý học Đại học Yale |...",
+   "duration_s": 3281
+  },
+  {
+   "id": "kzKWJ3dP0o4",
+   "genre": "bai_giang",
+   "query": "bài giảng",
+   "channel": "Tri Thức Mở by The Compiler",
+   "title": "Bài giảng 2: Khử Gauss với Ma trận | Đại số Tuyến tính MIT 18.06 của Gilbert Strang | Song Ngữ by...",
+   "duration_s": 2876
+  },
+  {
+   "id": "nkVamJ1n1QU",
+   "genre": "bai_giang",
+   "query": "chia sẻ kinh nghiệm học tập",
+   "channel": "Dũng Mori",
+   "title": "Kinh nghiệm học tiếng Nhật 30 năm của cô Trần Thị Thu Thủy",
+   "duration_s": 359
+  },
+  {
+   "id": "-hGHSCwhrQA",
+   "genre": "bai_giang",
+   "query": "chia sẻ kinh nghiệm học tập",
+   "channel": "Dũng BKA Official",
+   "title": "Động Lực Học Tập Khi Chán Nản - Ngu Hèn Là Tủi Nhục | Nghe nổi da gà",
+   "duration_s": 359
+  },
+  {
+   "id": "_Pgop9yJj8Y",
+   "genre": "bai_giang",
+   "query": "chia sẻ kinh nghiệm học tập",
+   "channel": "Học cùng Ji",
+   "title": "Practice concentration in studying and calmness in the exam room",
+   "duration_s": 483
+  },
+  {
+   "id": "O38kJiIMUpg",
+   "genre": "bai_giang",
+   "query": "chia sẻ kinh nghiệm học tập",
+   "channel": "HỒ SƠ TÂM LÝ HỌC",
+   "title": "10.000 giờ KHÔNG làm bạn giỏi — Tâm lý học về sự bứt phá kỹ năng",
+   "duration_s": 796
+  },
+  {
+   "id": "9MKAdiebRrs",
+   "genre": "bai_giang",
+   "query": "chia sẻ kinh nghiệm học tập",
+   "channel": "Dart In Progress",
+   "title": "Từ suýt đúp đến kiếm cơm bằng tiếng Anh | Mình đã học lại từ đâu?",
+   "duration_s": 510
+  },
+  {
+   "id": "bYKQE_xw0hw",
+   "genre": "bai_giang",
+   "query": "chia sẻ kinh nghiệm học tập",
+   "channel": "Học cùng Ji",
+   "title": "Ôn thi trong vòng 1 tuần??? - Thiết lập thời gian ôn tập trong 1 ngày//study",
+   "duration_s": 480
+  },
+  {
+   "id": "C5whyyMkFO0",
+   "genre": "bai_giang",
+   "query": "chia sẻ kinh nghiệm học tập",
+   "channel": "Sức Mạnh Tiềm Thức",
+   "title": "Rèn Luyện Tâm Trí - Giữ Bình Tĩnh Trong Mọi Tình Huống | Động Lực Từ Tiến Sĩ Joe Dispenza",
+   "duration_s": 2830
+  },
+  {
+   "id": "rhPfO3MTcHo",
+   "genre": "bai_giang",
+   "query": "chia sẻ kinh nghiệm học tập",
+   "channel": "Dũng Mori",
+   "title": "What is your motivation for learning Japanese? - What inspired you to study it?",
+   "duration_s": 409
+  },
+  {
+   "id": "q5Y7S2mDjSo",
+   "genre": "bai_giang",
+   "query": "chia sẻ kinh nghiệm học tập",
+   "channel": "Bài Học Tỷ Phú",
+   "title": "Bài 8: Cho đi cũng cần rèn luyện và học tập.",
+   "duration_s": 286
+  },
+  {
+   "id": "DlUS7gSOzjg",
+   "genre": "bai_giang",
+   "query": "chia sẻ kinh nghiệm học tập",
+   "channel": "Học Tiếng Đức cùng PRIMA",
+   "title": "Vlog 5 💎 Kinh nghiệm học tiếng Đức cho người định cư 💠",
+   "duration_s": 1111
+  },
+  {
+   "id": "4b_VZj-rbno",
+   "genre": "bai_giang",
+   "query": "chia sẻ kinh nghiệm học tập",
+   "channel": "Khám Phá Mỗi Ngày",
+   "title": "Why Do You Freeze When People Watch You, Even If You’re A Pro?",
+   "duration_s": 1095
+  },
+  {
+   "id": "42qIe5wDNwE",
+   "genre": "bai_giang",
+   "query": "chia sẻ kinh nghiệm học tập",
+   "channel": "Novaedu - Nhân Lực Thời Kỳ 4.0",
+   "title": "Tâm thái học tập và con đường thành công _Viện ĐH Mở chào đón tân sinh viên 2018",
+   "duration_s": 258
+  },
+  {
+   "id": "lGO3lYLoXwE",
+   "genre": "bai_giang",
+   "query": "chia sẻ kinh nghiệm học tập",
+   "channel": "Hành Trình Thành Công",
+   "title": "Hãy Âm Thầm Rèn Luyện Chính Mình, Thành Công Sẽ Lên Tiếng | Động Lực Từ Jim Rohn",
+   "duration_s": 2785
+  },
+  {
+   "id": "V-A11czBq_8",
+   "genre": "bai_giang",
+   "query": "chia sẻ kinh nghiệm học tập",
+   "channel": "Đặng Tuấn Thành",
+   "title": "Chia sẻ kinh nghiệm thi vào Chuyên Tin - các trường THPT Chuyên - Thầy Đặng Tuấn Thành",
+   "duration_s": 1837
+  },
+  {
+   "id": "DEjYfWCR8zM",
+   "genre": "bai_giang",
+   "query": "chia sẻ kinh nghiệm học tập",
+   "channel": "Stuna",
+   "title": "Sự thật phía sau những thí nghiệm tâm lý kinh điển",
+   "duration_s": 1303
+  },
+  {
+   "id": "aWrZweZBOTk",
+   "genre": "bai_giang",
+   "query": "chia sẻ kinh nghiệm học tập",
+   "channel": "Unordinary Researcher",
+   "title": "CHIẾN LƯỢC tiếp cận một ĐỀ TÀI NGHIÊN CỨU KHOA HỌC và tìm bài báo phù hợp với chủ đề📝 |💡 STUDY 101 |",
+   "duration_s": 855
+  },
+  {
+   "id": "SguC6NTdxJU",
+   "genre": "bai_giang",
+   "query": "chia sẻ kinh nghiệm học tập",
+   "channel": "Multimedia club of VFU",
+   "title": "Bí quyết học tập của \"con nhà người ta\" - CLB Truyền thông Lâm Nghiệp MCV",
+   "duration_s": 470
+  },
+  {
+   "id": "dcwO3dTQPqk",
+   "genre": "bai_giang",
+   "query": "chia sẻ kinh nghiệm học tập",
+   "channel": "vụn vặt của Minh Quý",
+   "title": "CHIA SẺ KINH NGHIỆM HỌC VÀ THI LÁI XE TRONG HÌNH HẠNG B2 - SÁT HẠCH LÁI XE Ô TÔ HẠNG B2",
+   "duration_s": 1357
+  },
+  {
+   "id": "D54kFTPjhyY",
+   "genre": "bai_giang",
+   "query": "chia sẻ kinh nghiệm học tập",
+   "channel": "Doan Nguyen",
+   "title": "Livestream chia sẻ kinh nghiệm học tập, làm việc, du học với group FB ACE",
+   "duration_s": 3546
+  },
+  {
+   "id": "pxPq71KI4JQ",
+   "genre": "bai_giang",
+   "query": "chia sẻ kinh nghiệm học tập",
+   "channel": "Dũng Mori",
+   "title": "Học hết ngữ pháp N5 trong 19 phút - dành cho người mới bắt đầu| Tự học tiếng Nhật Online miễn phí",
+   "duration_s": 1153
+  },
+  {
+   "id": "9krPUOSwIPs",
+   "genre": "bai_giang",
+   "query": "chia sẻ kinh nghiệm học tập",
+   "channel": "DẠY TRẺ THÔNG MINH SỚM",
+   "title": "Dạy bé học toán | phép cộng cho trẻ mầm non | em tập làm toán lớp 1 | dạy trẻ thông minh sớm",
+   "duration_s": 666
+  },
+  {
+   "id": "uV0sdwHCBtw",
+   "genre": "bai_giang",
+   "query": "chia sẻ kinh nghiệm học tập",
+   "channel": "Sâu Kén",
+   "title": "Isaac Newton - Nhà khoa học thay đổi toàn bộ thế giới | Viết Cùng Tiểu Hy | Thế Giới",
+   "duration_s": 925
+  },
+  {
+   "id": "_vFAj3rTtCc",
+   "genre": "binh_luan",
+   "query": "bình luận game tiếng Việt",
+   "channel": "Caster Tùng Lâm",
+   "title": "BLG vs JDG | Game 5 | Bình Luận Tiếng Việt | PLAYOFFS LPL 2026 - SPLIT 1",
+   "duration_s": 2260
+  },
+  {
+   "id": "2LkvXFa9kF4",
+   "genre": "binh_luan",
+   "query": "bình luận game tiếng Việt",
+   "channel": "Caster Tùng Lâm",
+   "title": "BLG vs JDG | Game 4 | Vietnamese Commentary | LPL 2026 Playoffs - Split 1",
+   "duration_s": 2265
+  },
+  {
+   "id": "EUCZzIobK84",
+   "genre": "binh_luan",
+   "query": "bình luận game tiếng Việt",
+   "channel": "Caster Tùng Lâm",
+   "title": "BLG vs JDG | Game 1 | Bình Luận Tiếng Việt | PLAYOFFS LPL 2026 - SPLIT 1",
+   "duration_s": 2787
+  },
+  {
+   "id": "_eVZV1A0OIw",
+   "genre": "binh_luan",
+   "query": "bình luận game tiếng Việt",
+   "channel": "Caster Tùng Lâm",
+   "title": "[Bình luận Tiếng Việt] AL vs WBG | Ván 5 | Round 1 Playoff LPL 2025 Split 3",
+   "duration_s": 2401
+  },
+  {
+   "id": "4n5kCPUAmoE",
+   "genre": "binh_luan",
+   "query": "bình luận game tiếng Việt",
+   "channel": "Caster Tùng Lâm",
+   "title": "BLG vs JDG | Game 2 | Vietnamese Commentary | LPL 2026 Playoffs - Split 1",
+   "duration_s": 2436
+  },
+  {
+   "id": "KfREQQ0RkN8",
+   "genre": "binh_luan",
+   "query": "bình luận game tiếng Việt",
+   "channel": "Caster Tùng Lâm",
+   "title": "BLG vs JDG | Game 3 | Bình Luận Tiếng Việt | PLAYOFFS LPL 2026 - SPLIT 1",
+   "duration_s": 2597
+  },
+  {
+   "id": "Vs3BgllOLmE",
+   "genre": "binh_luan",
+   "query": "bình luận game tiếng Việt",
+   "channel": "Caster Tùng Lâm",
+   "title": "[Bình luận tiếng Việt] AL vs IG | Ván 1 | LPL 2025 Split 2 Rumble Stage Tuần 5 Ngày 4",
+   "duration_s": 2215
+  },
+  {
+   "id": "ZATH1VAUMYw",
+   "genre": "binh_luan",
+   "query": "bình luận game tiếng Việt",
+   "channel": "PN Gaming",
+   "title": "Bình luận tiếng việt SKT and Gen.G Ván 1",
+   "duration_s": 3189
+  },
+  {
+   "id": "u_qhCgDAnbY",
+   "genre": "binh_luan",
+   "query": "bình luận game tiếng Việt",
+   "channel": "Caster Tùng Lâm",
+   "title": "[Bình luận tiếng Việt] BLG vs JDG | Ván 1 | LPL 2025 Split 2 Rumble Stage Tuần 7 Ngày 6",
+   "duration_s": 2277
+  },
+  {
+   "id": "1TWGc2XHWs8",
+   "genre": "binh_luan",
+   "query": "bình luận game tiếng Việt",
+   "channel": "Caster Tùng Lâm",
+   "title": "[Bình luận tiếng Việt] WE vs TT | Ván 1 | LPL 2025 Split 2 Rumble Stage Tuần 7 Ngày 4",
+   "duration_s": 2135
+  },
+  {
+   "id": "Rx6vu9dCeqo",
+   "genre": "binh_luan",
+   "query": "bình luận game tiếng Việt",
+   "channel": "GAME HAY GIẢI TRÍ",
+   "title": "Bình luận tiếng việt dream league soccer. Việt Nam vs Bolton",
+   "duration_s": 557
+  },
+  {
+   "id": "24l9e0PyXy4",
+   "genre": "binh_luan",
+   "query": "bình luận game tiếng Việt",
+   "channel": "Caster Tùng Lâm",
+   "title": "[Bình luận tiếng Việt] TT vs WBG | Ván 1 | LPL 2025 Split 2 Rumble Stage Ngày 6",
+   "duration_s": 2066
+  },
+  {
+   "id": "eW0yeBEc9UY",
+   "genre": "binh_luan",
+   "query": "bình luận game tiếng Việt",
+   "channel": "Caster Tùng Lâm",
+   "title": "[Bình luận Tiếng Việt] AL vs WBG | Ván 2 | Round 1 Playoff LPL 2025 Split 3",
+   "duration_s": 2204
+  },
+  {
+   "id": "namXTGEPT8g",
+   "genre": "binh_luan",
+   "query": "bình luận game tiếng Việt",
+   "channel": "Cyber Hunter Việt Nam",
+   "title": "🔴Cyber Hunter VN: Bình Luận Bá Đạo Game Cyber Hunter Tiếng Việt l Cách Tải Chơi Cyber Hunter 2019",
+   "duration_s": 719
+  },
+  {
+   "id": "L-FUmIwvhGY",
+   "genre": "binh_luan",
+   "query": "bình luận game tiếng Việt",
+   "channel": "Caster Tùng Lâm",
+   "title": "[Bình luận tiếng Việt] WBG vs NIP | Ván 1 | LPL 2025 Split 2 Rumble Stage Tuần 3 Ngày 4",
+   "duration_s": 2388
+  },
+  {
+   "id": "IdkaQ_dUaqE",
+   "genre": "binh_luan",
+   "query": "bình luận game tiếng Việt",
+   "channel": "Tế Ai Đồ",
+   "title": "Mortal Kombat 11 (PS4) Gameplay Chơi game PS4 #2",
+   "duration_s": 243
+  },
+  {
+   "id": "ZCKWPURNddc",
+   "genre": "binh_luan",
+   "query": "bình luận game tiếng Việt",
+   "channel": "Caster Tùng Lâm",
+   "title": "[Bình luận Tiếng Việt] UP vs TT | Ván 1| LPL 2025 Split 3 Tuần 2 Ngày 1",
+   "duration_s": 1656
+  },
+  {
+   "id": "HdpfWocduXA",
+   "genre": "binh_luan",
+   "query": "bình luận game tiếng Việt",
+   "channel": "Caster Tùng Lâm",
+   "title": "[Bình luận tiếng Việt] IG vs WE| Ván 1 | LPL 2025 Split 2 Rumble Stage Tuần 6 Ngày 5",
+   "duration_s": 1801
+  },
+  {
+   "id": "z8sedQGQze4",
+   "genre": "binh_luan",
+   "query": "bình luận game tiếng Việt",
+   "channel": "LucFake",
+   "title": "Bình luận tiếng Việt PES2020 mobile",
+   "duration_s": 661
+  },
+  {
+   "id": "N3fIMzhArG8",
+   "genre": "binh_luan",
+   "query": "bình luận game tiếng Việt",
+   "channel": "Caster Tùng Lâm",
+   "title": "[Bình luận tiếng Việt] BLG vs JDG | Ván 1 | LPL 2025 Split 2 Rumble Stage Tuần 2 Ngày 6",
+   "duration_s": 1925
+  },
+  {
+   "id": "5Ua4c8KgDPQ",
+   "genre": "binh_luan",
+   "query": "bình luận game tiếng Việt",
+   "channel": "Caster Tùng Lâm",
+   "title": "[Bình luận tiếng Việt] NIP vs JDG | Ván 1 | LPL 2025 Split 2 Rumble Stage Tuần 8 Ngày 1",
+   "duration_s": 2061
+  },
+  {
+   "id": "gjch2Bo72sQ",
+   "genre": "binh_luan",
+   "query": "bình luận game tiếng Việt",
+   "channel": "Caster Tùng Lâm",
+   "title": "[Bình luận tiếng Việt] JDG vs NIP | Ván 1 | LPL 2025 Split 2 Rumble Stage Ngày 2",
+   "duration_s": 2519
+  },
+  {
+   "id": "UWEXbRjWep8",
+   "genre": "binh_luan",
+   "query": "bình luận game tiếng Việt",
+   "channel": "Caster Tùng Lâm",
+   "title": "[Bình luận Tiếng Việt] TES vs WBG | Ván 1 | Round 2 Playoff LPL 2025 Split 3",
+   "duration_s": 2398
+  },
+  {
+   "id": "LvVVQ_3qzZo",
+   "genre": "binh_luan",
+   "query": "bình luận game tiếng Việt",
+   "channel": "Caster Tùng Lâm",
+   "title": "[Bình luận Tiếng Việt] AL vs WBG | Ván 1 | Round 1 Playoff LPL 2025 Split 3",
+   "duration_s": 1219
+  },
+  {
+   "id": "M6eF2uxKlCU",
+   "genre": "binh_luan",
+   "query": "bình luận game tiếng Việt",
+   "channel": "Du lịch bụi NT",
+   "title": "Dream league bình luận tiếng việt 2020",
+   "duration_s": 470
+  },
+  {
+   "id": "meAYIhnIpHA",
+   "genre": "binh_luan",
+   "query": "livestream bình luận",
+   "channel": "Chuyện Chưa Được Kể",
+   "title": "Mia Lê là ai. Có quan hệ gì với Đan Thy?",
+   "duration_s": 234
+  },
+  {
+   "id": "qaRVaqyPMYE",
+   "genre": "binh_luan",
+   "query": "livestream bình luận",
+   "channel": "view4k",
+   "title": "Cách Tăng Bình Luận Bài Viết Facebook Mới Nhất |Hướng Dẫn Tăng Comment Facebook Trên Điện Thoại",
+   "duration_s": 442
+  },
+  {
+   "id": "ZcuFbpXnKVE",
+   "genre": "binh_luan",
+   "query": "livestream bình luận",
+   "channel": "Bayr",
+   "title": "StoneBlock4|Trời ơi game này làm nổ não tôi rồi...(tập 1)",
+   "duration_s": 1684
+  },
+  {
+   "id": "R_soabF7-VQ",
+   "genre": "binh_luan",
+   "query": "livestream bình luận",
+   "channel": "NUU EDU - Đào Tạo Bán Hàng Online",
+   "title": "Bước 4: Tăng bình luận livestream (Bình luận seeding livestream)",
+   "duration_s": 195
+  },
+  {
+   "id": "1ABkkuvDYJY",
+   "genre": "binh_luan",
+   "query": "livestream bình luận",
+   "channel": "Solidsmm Panel",
+   "title": "Hướng Dẫn Cách Tăng Comment Tiktok Livestream -  Mẹo Tăng Comment  Livestream Tiktok Nhanh nhất",
+   "duration_s": 278
+  },
+  {
+   "id": "rG3hgecK-Hg",
+   "genre": "binh_luan",
+   "query": "livestream bình luận",
+   "channel": "view4k",
+   "title": "Cách Tăng Bình Luận Video TikTok 2024|Tăng Comment TikTok|Hướng Dẫn Tăng Bình Luận trên TikTok",
+   "duration_s": 439
+  },
+  {
+   "id": "lVY5xEzUOys",
+   "genre": "binh_luan",
+   "query": "livestream bình luận",
+   "channel": "NUU EDU - Đào Tạo Bán Hàng Online",
+   "title": "App Ứng Dụng Làm Đẹp Khi Livestream Facebook | HƯỚNG DẪN CHI TIẾT TỪ A-Z cùng NUU EDU",
+   "duration_s": 973
+  },
+  {
+   "id": "BasCNwWZfFY",
+   "genre": "binh_luan",
+   "query": "livestream bình luận",
+   "channel": "TỐNG NGỌC ĐIỆP ",
+   "title": "✅ Cách Tăng Mắt Livestream TikTok Nhanh Hiệu Quả",
+   "duration_s": 322
+  },
+  {
+   "id": "OFoM9cki4-Q",
+   "genre": "binh_luan",
+   "query": "livestream bình luận",
+   "channel": "Trang MMO",
+   "title": "✅Điều Kiện Để Bật Livestream ,Live Studio Tiktok Trên Điện Thoại |✅Cách Mua 1000 Follow Trên TikTok",
+   "duration_s": 467
+  },
+  {
+   "id": "9U7kdB4nhLk",
+   "genre": "binh_luan",
+   "query": "livestream bình luận",
+   "channel": "Solidsmm Panel",
+   "title": "Cách tăng mắt xem livestream Tiktok để chốt được nhiều đơn",
+   "duration_s": 231
+  },
+  {
+   "id": "EcJsrJ38jjQ",
+   "genre": "binh_luan",
+   "query": "livestream bình luận",
+   "channel": "HACOM",
+   "title": "Đột Nhập Góc Livestream Mới Của Động Chủ \"Bình Be\" - Nhiều Đồ Chơi BẤT NGỜ",
+   "duration_s": 854
+  },
+  {
+   "id": "DaBK3IS3CAI",
+   "genre": "binh_luan",
+   "query": "livestream bình luận",
+   "channel": "TỐNG NGỌC ĐIỆP ",
+   "title": "✅ Cách Tăng Mắt Livestream TikTok Mới Nhất Không Tụt",
+   "duration_s": 273
+  },
+  {
+   "id": "ekIzQJV2-wA",
+   "genre": "binh_luan",
+   "query": "livestream bình luận",
+   "channel": "Tống Ngọc Điệp",
+   "title": "✅ Bí Quyết Livestream TikTok Đạt Doanh Số 1 Tỷ: Học Cách Livestream Đơn Giản Và Hiệu Quả!",
+   "duration_s": 647
+  },
+  {
+   "id": "U_XPSALXD0Y",
+   "genre": "binh_luan",
+   "query": "livestream bình luận",
+   "channel": "TỐNG NGỌC ĐIỆP ",
+   "title": "✅ Cách Tăng Mắt Livestream TikTok Mới Nhất Uy Tín",
+   "duration_s": 322
+  },
+  {
+   "id": "krzYwZb7fY0",
+   "genre": "binh_luan",
+   "query": "livestream bình luận",
+   "channel": "thoibao.de",
+   "title": "Tại sao Đảng cấm ‘livestream’ trên Facebook?",
+   "duration_s": 955
+  },
+  {
+   "id": "3zbVoNkTwFc",
+   "genre": "binh_luan",
+   "query": "livestream bình luận",
+   "channel": "NÔNG NGHIỆP HAI LÚA VÀNG",
+   "title": "Phát lại Livestream Nhịp Sống Mùa Vụ kỳ 18 | Hai Lúa Vàng",
+   "duration_s": 1509
+  },
+  {
+   "id": "g1gInIvSVHo",
+   "genre": "binh_luan",
+   "query": "livestream bình luận",
+   "channel": "NÔNG NGHIỆP HAI LÚA VÀNG",
+   "title": "Phát lại Livestream Nhịp Sống Mùa Vụ kỳ 14 | Hai Lúa Vàng",
+   "duration_s": 1870
+  }
+ ]
+}

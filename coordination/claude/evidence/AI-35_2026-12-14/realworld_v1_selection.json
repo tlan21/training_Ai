@@ -1,0 +1,591 @@
+{
+ "videos": [
+  {
+   "id": "TPbV0igTnZU",
+   "genre": "tin_tuc",
+   "channel": "Thông Tin Cơ Sở Phường Phú Lợi TP Cần Thơ",
+   "title": "Bản tin thời sự ngày 4/9/2024",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "duration_s": 1132,
+   "status": "ok"
+  },
+  {
+   "id": "auXLnDCsth4",
+   "genre": "tin_tuc",
+   "channel": "BÁO ĐIỆN TỬ ĐẢNG CỘNG SẢN VIỆT NAM",
+   "title": "BẢN TIN THỜI SỰ NGÀY 21/08/2020",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "duration_s": 772,
+   "status": "ok"
+  },
+  {
+   "id": "Rf7Ll04vI24",
+   "genre": "tin_tuc",
+   "channel": "Bất Động Sản Làm Tử Tế - LTTland",
+   "title": "ĐỊA PHƯƠNG KIẾN NGHỊ SỬA LUẬT ĐẤT ĐAI - BẢN TIN TCKD TỐI 14-5-2021",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "duration_s": 421,
+   "status": "ok"
+  },
+  {
+   "id": "-7UH5KqE6yU",
+   "genre": "noi_chuyen",
+   "channel": "Dương Trần Văn",
+   "title": "[podcast] VIẾT 3 TRANG BUỔI SÁNG - KHAI PHÁ TIỀM THỨC",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "duration_s": 694,
+   "status": "ok"
+  },
+  {
+   "id": "gor0gcWARp8",
+   "genre": "noi_chuyen",
+   "channel": "Diviners Vietnam",
+   "title": "Phỏng vấn trực tiếp CEO Diviners trên chương trình Thế Hệ Số - VTV6",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "duration_s": 1929,
+   "status": "ok"
+  },
+  {
+   "id": "er8-jIuSjJc",
+   "genre": "vlog",
+   "channel": "TONY DOAN TV",
+   "title": "Cuộc Sống Mỹ Vlog 55: Làm Youtube ở Mỹ Khó hay Dễ hơn Việt Nam????",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "duration_s": 665,
+   "status": "ok"
+  },
+  {
+   "id": "JcP8Q5GMydM",
+   "genre": "vlog",
+   "channel": "Nấu Ăn Tại Nhà",
+   "title": "Nấu ăn tại nhà - Cách làm gà rán giòn thơm ngon",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "duration_s": 520,
+   "status": "ok"
+  },
+  {
+   "id": "u6HlH9UQMeA",
+   "genre": "review_man_hinh",
+   "channel": "TECH LAB",
+   "title": "Trải nghiệm Samsung Galaxy S26 FE: Giá hợp lý để sử dụng lâu dài nhưng lưu ý 1 điểm rất quan trọng!!",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "duration_s": 763,
+   "status": "ok"
+  },
+  {
+   "id": "0cCoiupC68I",
+   "genre": "review_man_hinh",
+   "channel": "Nguyễn Ngọc Trường Official",
+   "title": "Hướng dẫn sử dụng NetSupport School cho giáo viên | Quản lý lớp học hiệu quả",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "duration_s": 1083,
+   "status": "ok"
+  },
+  {
+   "id": "a-E6vERqUtY",
+   "genre": "bai_giang",
+   "channel": "Giáo Xứ Ngô Khê",
+   "title": "THÁNH GIÁ LÀ GÌ ??? | Bài giảng của Cha Baotixita Nguyễn Xuân Toàn",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "duration_s": 1555,
+   "status": "ok"
+  },
+  {
+   "id": "9MKAdiebRrs",
+   "genre": "bai_giang",
+   "channel": "Dart In Progress",
+   "title": "Từ suýt đúp đến kiếm cơm bằng tiếng Anh | Mình đã học lại từ đâu?",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "duration_s": 510,
+   "status": "ok"
+  },
+  {
+   "id": "_vFAj3rTtCc",
+   "genre": "binh_luan",
+   "channel": "Caster Tùng Lâm",
+   "title": "BLG vs JDG | Game 5 | Bình Luận Tiếng Việt | PLAYOFFS LPL 2026 - SPLIT 1",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "duration_s": 2259,
+   "status": "ok"
+  },
+  {
+   "id": "3zbVoNkTwFc",
+   "genre": "binh_luan",
+   "channel": "NÔNG NGHIỆP HAI LÚA VÀNG",
+   "title": "Phát lại Livestream Nhịp Sống Mùa Vụ kỳ 18 | Hai Lúa Vàng",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "duration_s": 1508,
+   "status": "ok"
+  }
+ ],
+ "clips": [
+  {
+   "id": "TPbV0igTnZU_0",
+   "video": "TPbV0igTnZU",
+   "genre": "tin_tuc",
+   "channel": "Thông Tin Cơ Sở Phường Phú Lợi TP Cần Thơ",
+   "start_s": 226,
+   "seconds": 20,
+   "wav_sha256": "f2cb059e8be30ca99d167428baec6ef705730b222ca188f243dbe20a475d9b09"
+  },
+  {
+   "id": "TPbV0igTnZU_1",
+   "video": "TPbV0igTnZU",
+   "genre": "tin_tuc",
+   "channel": "Thông Tin Cơ Sở Phường Phú Lợi TP Cần Thơ",
+   "start_s": 452,
+   "seconds": 20,
+   "wav_sha256": "b5ed82e991440984da4445aaade3d96b8ea1265d28b81a3b80b28125538a2482"
+  },
+  {
+   "id": "TPbV0igTnZU_2",
+   "video": "TPbV0igTnZU",
+   "genre": "tin_tuc",
+   "channel": "Thông Tin Cơ Sở Phường Phú Lợi TP Cần Thơ",
+   "start_s": 679,
+   "seconds": 20,
+   "wav_sha256": "13658c82f5ed02905283d1063cb57f07c8137b9ac8210571bae24f25169de588"
+  },
+  {
+   "id": "TPbV0igTnZU_3",
+   "video": "TPbV0igTnZU",
+   "genre": "tin_tuc",
+   "channel": "Thông Tin Cơ Sở Phường Phú Lợi TP Cần Thơ",
+   "start_s": 905,
+   "seconds": 20,
+   "wav_sha256": "8b99ff6865f408fcd2a8128742707177f9ffd74cda284caddeb9a798d48fc7ea"
+  },
+  {
+   "id": "auXLnDCsth4_0",
+   "video": "auXLnDCsth4",
+   "genre": "tin_tuc",
+   "channel": "BÁO ĐIỆN TỬ ĐẢNG CỘNG SẢN VIỆT NAM",
+   "start_s": 154,
+   "seconds": 20,
+   "wav_sha256": "96cd6a445fe3af8cd1cfc8517c026f7d9508e3e557dccb41bc61caa05da09c70"
+  },
+  {
+   "id": "auXLnDCsth4_1",
+   "video": "auXLnDCsth4",
+   "genre": "tin_tuc",
+   "channel": "BÁO ĐIỆN TỬ ĐẢNG CỘNG SẢN VIỆT NAM",
+   "start_s": 308,
+   "seconds": 20,
+   "wav_sha256": "4bff4f555b2698e663545bf36e9739e5d4ebd3c259d34f4f22f23692c934ad3a"
+  },
+  {
+   "id": "auXLnDCsth4_2",
+   "video": "auXLnDCsth4",
+   "genre": "tin_tuc",
+   "channel": "BÁO ĐIỆN TỬ ĐẢNG CỘNG SẢN VIỆT NAM",
+   "start_s": 463,
+   "seconds": 20,
+   "wav_sha256": "015802df4a2b4e1ffb49156e95ac68784a7515b292443816197bba23e47a11fe"
+  },
+  {
+   "id": "auXLnDCsth4_3",
+   "video": "auXLnDCsth4",
+   "genre": "tin_tuc",
+   "channel": "BÁO ĐIỆN TỬ ĐẢNG CỘNG SẢN VIỆT NAM",
+   "start_s": 617,
+   "seconds": 20,
+   "wav_sha256": "450bc17561b6bb444afdcf7b7138be60cde5be69ee6376f36a59356458605d7a"
+  },
+  {
+   "id": "Rf7Ll04vI24_0",
+   "video": "Rf7Ll04vI24",
+   "genre": "tin_tuc",
+   "channel": "Bất Động Sản Làm Tử Tế - LTTland",
+   "start_s": 84,
+   "seconds": 20,
+   "wav_sha256": "14ea3732609a49e2d20993e631b029b9162e2f59ab280046a1ca7e5aea0f6293"
+  },
+  {
+   "id": "Rf7Ll04vI24_1",
+   "video": "Rf7Ll04vI24",
+   "genre": "tin_tuc",
+   "channel": "Bất Động Sản Làm Tử Tế - LTTland",
+   "start_s": 168,
+   "seconds": 20,
+   "wav_sha256": "d4051665b5f0d0c1577e4aafb3bdbb04ad642b4351b28a28e6f58dbd79be5a27"
+  },
+  {
+   "id": "Rf7Ll04vI24_2",
+   "video": "Rf7Ll04vI24",
+   "genre": "tin_tuc",
+   "channel": "Bất Động Sản Làm Tử Tế - LTTland",
+   "start_s": 252,
+   "seconds": 20,
+   "wav_sha256": "fcd8375e269385f23155930ee1ec69b5931c2e9b6d45d15e3b728fb8959fe291"
+  },
+  {
+   "id": "Rf7Ll04vI24_3",
+   "video": "Rf7Ll04vI24",
+   "genre": "tin_tuc",
+   "channel": "Bất Động Sản Làm Tử Tế - LTTland",
+   "start_s": 336,
+   "seconds": 20,
+   "wav_sha256": "5163685e401d34a973ee6d97c160fbf7b96be4c19339eeaf8d89e5a27ca6cd78"
+  },
+  {
+   "id": "-7UH5KqE6yU_0",
+   "video": "-7UH5KqE6yU",
+   "genre": "noi_chuyen",
+   "channel": "Dương Trần Văn",
+   "start_s": 138,
+   "seconds": 20,
+   "wav_sha256": "c31588d688f7debb1ce8599149aceb987a1de0cc54440a550eee4aa4e85f0e43"
+  },
+  {
+   "id": "-7UH5KqE6yU_1",
+   "video": "-7UH5KqE6yU",
+   "genre": "noi_chuyen",
+   "channel": "Dương Trần Văn",
+   "start_s": 277,
+   "seconds": 20,
+   "wav_sha256": "cdb036e362ff7be8b597afd5c7374753342e639e43e162057d49c0d70468e0c1"
+  },
+  {
+   "id": "-7UH5KqE6yU_2",
+   "video": "-7UH5KqE6yU",
+   "genre": "noi_chuyen",
+   "channel": "Dương Trần Văn",
+   "start_s": 416,
+   "seconds": 20,
+   "wav_sha256": "985cba403dafa33362394453631d4b899b5d88e6196bda69dd1fc1e6a7a85e67"
+  },
+  {
+   "id": "-7UH5KqE6yU_3",
+   "video": "-7UH5KqE6yU",
+   "genre": "noi_chuyen",
+   "channel": "Dương Trần Văn",
+   "start_s": 555,
+   "seconds": 20,
+   "wav_sha256": "5e330a7fa80db4a1ac7a1bfb9adfe8d0934e77a2ef11b3682378fc4c128644e5"
+  },
+  {
+   "id": "gor0gcWARp8_0",
+   "video": "gor0gcWARp8",
+   "genre": "noi_chuyen",
+   "channel": "Diviners Vietnam",
+   "start_s": 385,
+   "seconds": 20,
+   "wav_sha256": "628de64b4c433304207731378595c0495e454b58453a98587c7a7f50368cae1b"
+  },
+  {
+   "id": "gor0gcWARp8_1",
+   "video": "gor0gcWARp8",
+   "genre": "noi_chuyen",
+   "channel": "Diviners Vietnam",
+   "start_s": 771,
+   "seconds": 20,
+   "wav_sha256": "71735c54633be8c5ffe11174673ce8e61a69cb14a93c14bf94fe8fb3e621fc21"
+  },
+  {
+   "id": "gor0gcWARp8_2",
+   "video": "gor0gcWARp8",
+   "genre": "noi_chuyen",
+   "channel": "Diviners Vietnam",
+   "start_s": 1157,
+   "seconds": 20,
+   "wav_sha256": "ae95f9080c40bbcf497b4331f3a153428a03ecd95081d680f9e525a4f64cb0ea"
+  },
+  {
+   "id": "gor0gcWARp8_3",
+   "video": "gor0gcWARp8",
+   "genre": "noi_chuyen",
+   "channel": "Diviners Vietnam",
+   "start_s": 1543,
+   "seconds": 20,
+   "wav_sha256": "854cbe7fb52c7c660593f62db8a3b9f26f05b440418eb419f9be988527133970"
+  },
+  {
+   "id": "er8-jIuSjJc_0",
+   "video": "er8-jIuSjJc",
+   "genre": "vlog",
+   "channel": "TONY DOAN TV",
+   "start_s": 133,
+   "seconds": 20,
+   "wav_sha256": "cdd761e374f319ad0359a93cfe162ae70d37919c55c83fe17f17f8805ce7fece"
+  },
+  {
+   "id": "er8-jIuSjJc_1",
+   "video": "er8-jIuSjJc",
+   "genre": "vlog",
+   "channel": "TONY DOAN TV",
+   "start_s": 266,
+   "seconds": 20,
+   "wav_sha256": "57b19dd9a046139d399138ba76db830a2d0547db1a4ea424e4ddc267f6f16cfe"
+  },
+  {
+   "id": "er8-jIuSjJc_2",
+   "video": "er8-jIuSjJc",
+   "genre": "vlog",
+   "channel": "TONY DOAN TV",
+   "start_s": 399,
+   "seconds": 20,
+   "wav_sha256": "7f2444f40adab537f1f67607eef1cf4c0f79244d92be8e1c4019ef42b7ea52aa"
+  },
+  {
+   "id": "er8-jIuSjJc_3",
+   "video": "er8-jIuSjJc",
+   "genre": "vlog",
+   "channel": "TONY DOAN TV",
+   "start_s": 532,
+   "seconds": 20,
+   "wav_sha256": "168db16983ba7fe3dc415080980998f87350ce7b2e4e44d3677e690d9f496743"
+  },
+  {
+   "id": "JcP8Q5GMydM_0",
+   "video": "JcP8Q5GMydM",
+   "genre": "vlog",
+   "channel": "Nấu Ăn Tại Nhà",
+   "start_s": 104,
+   "seconds": 20,
+   "wav_sha256": "09dd5852a0c74085eaa345fd4f62740e7cdd45c7067e7d69408e726504ddba65"
+  },
+  {
+   "id": "JcP8Q5GMydM_1",
+   "video": "JcP8Q5GMydM",
+   "genre": "vlog",
+   "channel": "Nấu Ăn Tại Nhà",
+   "start_s": 208,
+   "seconds": 20,
+   "wav_sha256": "13b457c17e47e6821dc1447e5ba6fa9e7668c9d75708029215f96c9594797679"
+  },
+  {
+   "id": "JcP8Q5GMydM_2",
+   "video": "JcP8Q5GMydM",
+   "genre": "vlog",
+   "channel": "Nấu Ăn Tại Nhà",
+   "start_s": 312,
+   "seconds": 20,
+   "wav_sha256": "a57abc7ad82cf0d30cf68e9c32f1db94fe321068c4975abca2f267623e562482"
+  },
+  {
+   "id": "JcP8Q5GMydM_3",
+   "video": "JcP8Q5GMydM",
+   "genre": "vlog",
+   "channel": "Nấu Ăn Tại Nhà",
+   "start_s": 416,
+   "seconds": 20,
+   "wav_sha256": "1c7d01b32f827eee9840eda586e984a202479d7331a3352e32738d493dd9cfc5"
+  },
+  {
+   "id": "u6HlH9UQMeA_0",
+   "video": "u6HlH9UQMeA",
+   "genre": "review_man_hinh",
+   "channel": "TECH LAB",
+   "start_s": 152,
+   "seconds": 20,
+   "wav_sha256": "314154a5626aef82bb032b5001a3a2abc5bd31fb8a5dac966e36cfe36afa49de"
+  },
+  {
+   "id": "u6HlH9UQMeA_1",
+   "video": "u6HlH9UQMeA",
+   "genre": "review_man_hinh",
+   "channel": "TECH LAB",
+   "start_s": 305,
+   "seconds": 20,
+   "wav_sha256": "d60b1669fa83aca5d14ce88d9f94ff6deea522609866732338ec5c289d25ab6e"
+  },
+  {
+   "id": "u6HlH9UQMeA_2",
+   "video": "u6HlH9UQMeA",
+   "genre": "review_man_hinh",
+   "channel": "TECH LAB",
+   "start_s": 457,
+   "seconds": 20,
+   "wav_sha256": "71ec3ba33f2bba154d1dde9832f791445a3a159f74e7752fff992c34fa56ef75"
+  },
+  {
+   "id": "u6HlH9UQMeA_3",
+   "video": "u6HlH9UQMeA",
+   "genre": "review_man_hinh",
+   "channel": "TECH LAB",
+   "start_s": 610,
+   "seconds": 20,
+   "wav_sha256": "b251f839593e73c4df95ef4afe0d5de88f4a42e5ffe622faf67e17ca65d0b566"
+  },
+  {
+   "id": "0cCoiupC68I_0",
+   "video": "0cCoiupC68I",
+   "genre": "review_man_hinh",
+   "channel": "Nguyễn Ngọc Trường Official",
+   "start_s": 216,
+   "seconds": 20,
+   "wav_sha256": "fbfa33d59d354742ff8ddefe553354f6ed10a5711862d485bee54f8f8b4bac88"
+  },
+  {
+   "id": "0cCoiupC68I_1",
+   "video": "0cCoiupC68I",
+   "genre": "review_man_hinh",
+   "channel": "Nguyễn Ngọc Trường Official",
+   "start_s": 433,
+   "seconds": 20,
+   "wav_sha256": "c902c5a41254104cf3169e1fc6253314e5680a3bd4467a6746d7db99b2159161"
+  },
+  {
+   "id": "0cCoiupC68I_2",
+   "video": "0cCoiupC68I",
+   "genre": "review_man_hinh",
+   "channel": "Nguyễn Ngọc Trường Official",
+   "start_s": 649,
+   "seconds": 20,
+   "wav_sha256": "fa31d7bc448b30b38ada1e8e5db76a54b3b0f0fbec0c0defb937a48e217751f9"
+  },
+  {
+   "id": "0cCoiupC68I_3",
+   "video": "0cCoiupC68I",
+   "genre": "review_man_hinh",
+   "channel": "Nguyễn Ngọc Trường Official",
+   "start_s": 866,
+   "seconds": 20,
+   "wav_sha256": "20bd5f6815ab7af4a00af86a3c316c71871202efb076d1140d5f82719bd5a56b"
+  },
+  {
+   "id": "a-E6vERqUtY_0",
+   "video": "a-E6vERqUtY",
+   "genre": "bai_giang",
+   "channel": "Giáo Xứ Ngô Khê",
+   "start_s": 311,
+   "seconds": 20,
+   "wav_sha256": "9d1074ce5565761d85c5315d00d598f7bebcd5843c30ad4326d379bb7bcaa6d6"
+  },
+  {
+   "id": "a-E6vERqUtY_1",
+   "video": "a-E6vERqUtY",
+   "genre": "bai_giang",
+   "channel": "Giáo Xứ Ngô Khê",
+   "start_s": 622,
+   "seconds": 20,
+   "wav_sha256": "077f62e13fbeb9452c1db691a329a2195878022d88a4e0b8908388ef82524499"
+  },
+  {
+   "id": "a-E6vERqUtY_2",
+   "video": "a-E6vERqUtY",
+   "genre": "bai_giang",
+   "channel": "Giáo Xứ Ngô Khê",
+   "start_s": 933,
+   "seconds": 20,
+   "wav_sha256": "d78ed1c996eff860ecc71d322d619ecf92154fb80c3705f6153a95d229817786"
+  },
+  {
+   "id": "a-E6vERqUtY_3",
+   "video": "a-E6vERqUtY",
+   "genre": "bai_giang",
+   "channel": "Giáo Xứ Ngô Khê",
+   "start_s": 1244,
+   "seconds": 20,
+   "wav_sha256": "ea33d84a97ddfaf7d08691ac396046c4cd21208e9dc30a59f39584cfada341ce"
+  },
+  {
+   "id": "9MKAdiebRrs_0",
+   "video": "9MKAdiebRrs",
+   "genre": "bai_giang",
+   "channel": "Dart In Progress",
+   "start_s": 102,
+   "seconds": 20,
+   "wav_sha256": "cf4bd9ae0e2db927b6859e6656b3a6cee7afe562eb1360ceb9a56ce1c1ddc7f6"
+  },
+  {
+   "id": "9MKAdiebRrs_1",
+   "video": "9MKAdiebRrs",
+   "genre": "bai_giang",
+   "channel": "Dart In Progress",
+   "start_s": 204,
+   "seconds": 20,
+   "wav_sha256": "180c908367bf64ca13178155c3488e5c0ef01b1e6a9e249de6f739a2d02bbef3"
+  },
+  {
+   "id": "9MKAdiebRrs_2",
+   "video": "9MKAdiebRrs",
+   "genre": "bai_giang",
+   "channel": "Dart In Progress",
+   "start_s": 306,
+   "seconds": 20,
+   "wav_sha256": "e82d193dfd6a6ffb9991b204c67e58960c42f227314b2dff9097b7c5c2504e8d"
+  },
+  {
+   "id": "9MKAdiebRrs_3",
+   "video": "9MKAdiebRrs",
+   "genre": "bai_giang",
+   "channel": "Dart In Progress",
+   "start_s": 408,
+   "seconds": 20,
+   "wav_sha256": "392b5c44d94cc6b628de70af688bb1a36f4c45871c3eb6af0d3d6fd4bf51d480"
+  },
+  {
+   "id": "_vFAj3rTtCc_0",
+   "video": "_vFAj3rTtCc",
+   "genre": "binh_luan",
+   "channel": "Caster Tùng Lâm",
+   "start_s": 451,
+   "seconds": 20,
+   "wav_sha256": "ba08232dc167273b7005dc3af094ed1733bafbc4661ee06cf61b5a1b9f5ed38c"
+  },
+  {
+   "id": "_vFAj3rTtCc_1",
+   "video": "_vFAj3rTtCc",
+   "genre": "binh_luan",
+   "channel": "Caster Tùng Lâm",
+   "start_s": 903,
+   "seconds": 20,
+   "wav_sha256": "66f4f2d46bdcaf71742e987dcabaaacaa70332e7c78291b6c4a849766a3af226"
+  },
+  {
+   "id": "_vFAj3rTtCc_2",
+   "video": "_vFAj3rTtCc",
+   "genre": "binh_luan",
+   "channel": "Caster Tùng Lâm",
+   "start_s": 1355,
+   "seconds": 20,
+   "wav_sha256": "2e808c1deab3ababf83a7ef4587bc561c52f5d83343b9f3fbf864448957d9698"
+  },
+  {
+   "id": "_vFAj3rTtCc_3",
+   "video": "_vFAj3rTtCc",
+   "genre": "binh_luan",
+   "channel": "Caster Tùng Lâm",
+   "start_s": 1807,
+   "seconds": 20,
+   "wav_sha256": "6c869d5a7e8af970927fac3195648874bb33d56742c9a8260bfddd7f73247c4d"
+  },
+  {
+   "id": "3zbVoNkTwFc_0",
+   "video": "3zbVoNkTwFc",
+   "genre": "binh_luan",
+   "channel": "NÔNG NGHIỆP HAI LÚA VÀNG",
+   "start_s": 301,
+   "seconds": 20,
+   "wav_sha256": "df5d1776c1f88faf286a8fa6e797a63fb7e1a655e19b3879b440bc801f4fc1ab"
+  },
+  {
+   "id": "3zbVoNkTwFc_1",
+   "video": "3zbVoNkTwFc",
+   "genre": "binh_luan",
+   "channel": "NÔNG NGHIỆP HAI LÚA VÀNG",
+   "start_s": 603,
+   "seconds": 20,
+   "wav_sha256": "d7534c716f3cca2b9862ac749842c7ef328b0cef8086f9caae39c88f49c3b171"
+  },
+  {
+   "id": "3zbVoNkTwFc_2",
+   "video": "3zbVoNkTwFc",
+   "genre": "binh_luan",
+   "channel": "NÔNG NGHIỆP HAI LÚA VÀNG",
+   "start_s": 904,
+   "seconds": 20,
+   "wav_sha256": "008cbbbfbdcb07b389e0a5375c307c735d457a871a8d28b3e267221a94920741"
+  },
+  {
+   "id": "3zbVoNkTwFc_3",
+   "video": "3zbVoNkTwFc",
+   "genre": "binh_luan",
+   "channel": "NÔNG NGHIỆP HAI LÚA VÀNG",
+   "start_s": 1206,
+   "seconds": 20,
+   "wav_sha256": "75b0e80763de94ce63b1762e6b8e97b6da3e16ae24e27884c04f40f14ce9995d"
+  }
+ ]
+}

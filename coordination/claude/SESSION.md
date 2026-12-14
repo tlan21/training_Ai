@@ -3,6 +3,8 @@
 Cập nhật + commit sau mỗi bước (`chore(claude-progress): ...`). Phiên mới đọc file này trước TASKS.md.
 
 ## Phiên đang chạy
+- **2026-12-14 (AI-35 IN_PROGRESS):** user "hãy làm theo bạn đề xuất": A = test `realworld_v1` người chép (thu đoạn CC BY → trang chép → chờ user),
+  B = chỉnh lại decoder LM AI-26 cho `a0e54b66` trên dev. Cổng đăng ký trước trong TASKS §AI-35. D: chỉ còn ~0,3 GB → file tạm để ở E:/C:.
 - **2026-12-14 (build lại runtime):** Docker Desktop restart (stack tự lên đủ 13 container). Inference `ai-v3.4-07c4e19` (overlay `07c4e19`), healthy,
   6 SHA = contract, parity 57/57, pipeline video thử giống hệt (bản thử thứ 3 `vid_dnk4viqv0tuh` đã xoá qua CMS). CMS giữ `int68-b405c01`
   (thay đổi sau đó chỉ là chú thích api-types, bundle không đổi). Gateway/client `int72-0aed273`.
