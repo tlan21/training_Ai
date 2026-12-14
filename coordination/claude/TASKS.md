@@ -38,6 +38,7 @@ Backlog ứng dụng 32 ID INT: `coordination/claude/OPEN_TASKS.md` (tick + evid
 | AI-32 | T1.5 | Highlight vòng 9: thêm 30 video tin tức CC BY (7 kênh train) + test 10 video kênh GIỮ RIÊNG, nhãn người, τ theo thể loại | BLOCKED (2026-11-17) — chờ nhãn người; nhãn test 10 + val 5 dùng chung cho AI-33 | user 2026-11-16 "train nhiều video tin tức" (CC BY, 30+10, giữ riêng kênh) |
 | AI-33 | T1.5 | Highlight vòng 10: pretrain Fusion trên Mr.HiSum (1.000 video công khai CC BY 4.0, nhãn Most Replayed) rồi tinh chỉnh bóng đá + tin tức người | BLOCKED (2026-12-07) — pha 1 xong (âm), pha 2 chờ nhãn người test 10 + val 5 | user 2026-11-17 "tìm dataset có sẵn thay vì thủ công" → chọn Mr.HiSum, 1.000 video |
 | AI-34 | T1.4 | ASR chưng cất: model thầy Whisper large-v3 + PhoWhisper-large chép → lọc → nhãn giả `TEACHER_PSEUDO_LABEL` → train lại ASR của dự án; pha 1 = đo thầy nguyên bản trên test người chép | DONE (2026-12-14) — ASR active `a0e54b66` (AI-API v3.4) | user 2026-12-10 "đồng ý dùng mô hình khác train cho model của tôi" (ngoại lệ pseudo-label chỉ cho ASR, `.claude/CLAUDE.md`) |
+| AI-35 | T1.4 | ASR đo đúng thực tế + giải mã LM: (A) test "video thật" ~50 đoạn người chép (tin tức/nói chuyện/vlog/quay màn hình, kênh chưa từng dùng); (B) chỉnh lại beam + từ điển + bigram AI-26 cho active `a0e54b66` chỉ trên dev; chấm 1 lần theo cổng đăng ký trước | IN_PROGRESS (2026-12-14) | user 2026-12-14 "hãy làm theo bạn đề xuất" (đề xuất #2 rồi #1); AI-26, AI-34 |
 | AI-12 | T1.7 | D18-B: Two-Tower v2 cho sản phẩm (dữ liệu thật → train → quality gate → API) | BLOCKED ⇐ bundle INT-13 (phần độc lập xong 2026-10-26) | dữ liệu tương tác thật từ Codex (đề xuất INT-13) |
 | AI-09 | T1.7 | Two-Tower phía AI: embedding, schema, export, version, kiểm thử dữ liệu; chỉ sandbox (D14) | DONE (2026-10-26; sandbox + artifact; product → AI-12 theo D18) | HC-04 (sandbox READY) |
 | AI-02 | T1.4 | ASR domain: 02a đề xuất 53 clip · 02b người duyệt · 02c intake/train | DONE (02a 2026-10-27 · 02b user duyệt 51/60 2026-10-28 · 02c guard loại, không promote) · D23 dừng cho MVP | — |
@@ -218,6 +219,26 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
   Contract touched: yes (v1.2-rc1, chỉ thêm VisionRequest.video_id)
   Next safe task: release #2 (user duyệt push)
   ```
+
+### AI-35 — ASR: test "video thật" người chép + giải mã LM cho model chưng cất
+- T gốc: T1.4 | Owner: claude | Status: IN_PROGRESS (2026-12-14) | Bằng chứng: `coordination/claude/evidence/AI-35_2026-12-14/`
+- Lý do (user 2026-12-14): video upload thật vẫn ra chữ rác dù AI-34 qua cổng. Test hiện có không đại diện: VIVOS (đọc sạch) CER 12,9 %,
+  bóng đá 63,4 %, video upload quality 0,63–0,66. User duyệt đề xuất "#2 rồi #1".
+- **A — test `realworld_v1` (nhãn người, HUMAN_VERIFIED chỉ từ file export của user):** ~50 đoạn 20 s từ video YouTube CC BY tiếng Việt
+  (tin tức, nói chuyện/podcast, vlog, review/quay màn hình, bài giảng, bình luận trực tiếp); ≥ 10 kênh, ≤ 5 đoạn/kênh; kênh KHÔNG thuộc bất kỳ
+  tập train/val/test ASR nào trước đây (bóng đá người, nhãn giả AI-34, news AI-02). Trang chép không hiện chữ máy. Đóng băng (sha256) trước khi chấm.
+  Không bao giờ dùng để train/tinh chỉnh; chỉ test.
+- **B — giải mã:** decoder AI-26 (`ai_core/models/ctc_lm.py`, LM `D:/data_training_ai/asr_lm_v1/lm.json` sha256 `f521a3cd…` giữ nguyên),
+  acoustic = active `a0e54b66`. Chỉnh α/β/partial/oov CHỈ trên dev = 28 đoạn val bóng đá (bản người hoàn thiện AI-34) + 10 đoạn news val đóng băng (AI-02).
+  Lưới: α ∈ {0.1, 0.2, 0.3, 0.5} × β ∈ {0, 0.5, 1, 2, 3} × partial ∈ {0, −1} × oov ∈ {−5, −10}, beam 16.
+  Chọn: CER_lex dev nhỏ nhất trong các cấu hình có WER_lex dev ≤ greedy (AI-26: CER giảm nhưng WER tăng). Không cấu hình nào → dừng, không chấm test.
+- **Cổng đăng ký trước (2026-12-14, trước khi có test A và trước mọi decode beam):** beam+LM (cấu hình dev) so với greedy, cùng checkpoint, chấm 1 lần:
+  1. `realworld_v1`: CER_lex beam < greedy và CI95 bootstrap ghép cặp (2000, seed 1337) cận trên ΔCER < 0; WER_lex beam ≤ greedy.
+  2. Bóng đá v3 (57) : CER_lex và WER_lex beam − greedy ≤ +1,0 điểm.
+  3. VIVOS test 760 / FLEURS test 857: CER_lex beam − greedy ≤ +1,0 điểm.
+  4. Giải mã ≤ 2 s cho mỗi đoạn 20 s trên CPU máy local.
+  Đạt cả 4 → đề xuất user triển khai (image inference + file LM; mốc thời gian phụ đề; `transcript_quality` phải đổi sang độ tin cậy vì từ điển làm
+  tỉ lệ âm tiết hợp lệ ~1). Greedy trên `realworld_v1` = số "chất lượng thật" báo cáo cho mọi ứng viên ASR sau này.
 
 ### AI-34 — ASR chưng cất từ model thầy (Whisper large-v3, PhoWhisper-large)
 - T gốc: T1.4 | Owner: claude | Status: DONE (2026-12-14) — ASR active `a0e54b66` (AI-API v3.4), bóng đá test v3 CER 71,78 → 63,35 %
