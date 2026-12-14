@@ -1,0 +1,74 @@
+{
+ "models": {
+  "active": "E:\\traning_ai\\ai-core\\checkpoints\\asr_ctc\\best.pt",
+  "candidate": "D:\\data_training_ai\\asr_pseudo_distill_v2_20261211\\output\\asr_domain_replay_run\\asr_ctc\\best.pt"
+ },
+ "sizes": {
+  "football_v3": 57,
+  "vivos": 760,
+  "fleurs": 857
+ },
+ "football_v3": {
+  "active": {
+   "cer": 0.7191,
+   "wer": 0.9897,
+   "cer_lex": 0.7178,
+   "wer_lex": 0.988
+  },
+  "candidate": {
+   "cer": 0.6362,
+   "wer": 1.016,
+   "cer_lex": 0.6335,
+   "wer_lex": 1.0092
+  },
+  "delta_cer_lex": -0.0843,
+  "delta_cer_lex_ci95": [
+   -0.1268,
+   -0.0394
+  ]
+ },
+ "vivos": {
+  "active": {
+   "cer": 0.1299,
+   "wer": 0.3491,
+   "cer_lex": 0.1299,
+   "wer_lex": 0.3491
+  },
+  "candidate": {
+   "cer": 0.1287,
+   "wer": 0.3461,
+   "cer_lex": 0.1287,
+   "wer_lex": 0.3461
+  },
+  "delta_cer_lex": -0.0012,
+  "delta_cer_lex_ci95": [
+   -0.005,
+   0.0026
+  ]
+ },
+ "fleurs": {
+  "active": {
+   "cer": 0.3401,
+   "wer": 0.7006,
+   "cer_lex": 0.3391,
+   "wer_lex": 0.6973
+  },
+  "candidate": {
+   "cer": 0.2753,
+   "wer": 0.6043,
+   "cer_lex": 0.2745,
+   "wer_lex": 0.6017
+  },
+  "delta_cer_lex": -0.0646,
+  "delta_cer_lex_ci95": [
+   -0.0691,
+   -0.0605
+  ]
+ },
+ "gate": {
+  "a_football": true,
+  "b_vivos": true,
+  "b_fleurs": true,
+  "PASS": true
+ }
+}
