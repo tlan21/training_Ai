@@ -266,6 +266,18 @@ Acceptance: xác định advisory cụ thể + bản vá nhỏ nhất (npm advis
 
 Acceptance: manifest + state (video id từng mục) commit; mọi video `processed`, đúng danh mục, mô tả ghi nguồn/giấy phép, hiện trên Client; preservation: dữ liệu gốc không đổi, chỉ thêm đúng các video đã nạp.
 
+### INT-72 — Phụ đề máy nháy quá nhanh + mốc tóm tắt trích chữ ASR rác + ẩn phụ đề kém ở Client (user 2026-12-14)
+
+| Trường | Giá trị |
+|---|---|
+| Owner | CLAUDE |
+| Status | [ ] **IN_PROGRESS** (Claude 2026-12-14) |
+| Yêu cầu user | Sau thử video mới (AI-34): "lồng tiếng phụ đề bị nhanh quá so với video và phụ đề AI bị "ÍN RƯN ĐỘN CỨI…" như thế này tóm tắt không rõ chữ" → chọn "Làm cả 2" + "Ẩn đến khi biên tập". |
+| Chẩn đoán | Video `vid_dnk3n732jq6c`: 98 dòng, trung vị 0,96 s, 34 dòng < 0,6 s, phụ đề chỉ hiện 136/300 s (ASR cắt ở mọi khoảng lặng 200 ms, kết thúc dòng ở ký tự cuối). Mốc nổi bật bóng đá trích "CÀ SỬ THỦA HÀN RẦN": từng từ là âm tiết thật nên qua lọc `trusted()` dù cả bài quality 0,665. |
+| Phạm vi | (1) gateway: ghép mẩu ASR cách < 1 s thành dòng ≤ 80 ký tự / ≤ 7 s, mỗi dòng hiện ≥ max(1,5 s, ký tự/15) không đè dòng sau — chỉ phụ đề máy mới lưu; (2) digest bóng đá: cả bài không đạt `Summarizable` → mốc chỉ theo clip, không trích chữ ASR; (3) Client: phụ đề có transcript_quality < 0,7 ẩn (overlay + bản ghi), hiện khi biên tập viên sửa trong CMS và quality ≥ 0,7. CMS giữ nguyên (biên tập vẫn thấy). Video cũ không xử lý lại. |
+
+Acceptance: Go vet/test + Client tsc/lint/build + fixture e2e liên quan PASS; deploy gateway + client; kiểm live bằng 1 lần tải lại video thử (CLAUDE-QA): dòng ngắn nhất ≥ 1,5 s hoặc bị chặn bởi dòng sau, mốc không trích chữ khi quality < 0,7, Client không hiện phụ đề, CMS vẫn hiện.
+
 ## Các gate riêng / việc phụ thuộc
 
 | Check | Task | Status | Dependency / giới hạn |
