@@ -3,6 +3,9 @@
 Cập nhật + commit sau mỗi bước (`chore(claude-progress): ...`). Phiên mới đọc file này trước TASKS.md.
 
 ## Phiên đang chạy
+- **2026-12-14 (build lại runtime):** Docker Desktop restart (stack tự lên đủ 13 container). Inference `ai-v3.4-07c4e19` (overlay `07c4e19`), healthy,
+  6 SHA = contract, parity 57/57, pipeline video thử giống hệt (bản thử thứ 3 `vid_dnk4viqv0tuh` đã xoá qua CMS). CMS giữ `int68-b405c01`
+  (thay đổi sau đó chỉ là chú thích api-types, bundle không đổi). Gateway/client `int72-0aed273`.
 - **2026-12-14 (INT-72 DONE):** gateway + client `int72-0aed273` (phụ đề máy gom dòng dễ đọc; mốc bóng đá không trích chữ ASR khi quality < 0,7;
   Client ẩn phụ đề quality < 0,7 tới khi biên tập). 2 video thử CLAUDE-QA: `vid_dnk3n732jq6c` (trước sửa), `vid_dnk4ijzwbrqo` (sau sửa), chưa publish.
 - **2026-12-14 (AI-34 DONE):** ASR chưng cất thay active: `asr_ctc` `7c497d43` → `a0e54b66` (AI-API v3.4; bóng đá test v3 CER 71,78 → 63,35 %,

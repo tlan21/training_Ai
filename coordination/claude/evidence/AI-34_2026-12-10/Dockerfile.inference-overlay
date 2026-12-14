@@ -1,0 +1,8 @@
+# AI-API v3.4 runtime image (user 2026-12-14 "build lại docker để cập nhật phần chạy mới nhất"): ai_core + inference-service +
+# ingest-worker sources of git archive 07c4e19 over ai-v3.3-f6bc07f. Since f6bc07f: ai_core ablation config fields (block_style,
+# pos_encoding), dead-code removal, AI-34 training scripts; no file deleted; torch + requirements unchanged → no python/torch pull.
+FROM video-ai-inference:ai-v3.3-f6bc07f
+COPY ai-core/ai_core /srv/ai-core/ai_core
+COPY inference-service /srv/inference-service
+COPY backend/ingest-worker /srv/ingest-worker
+LABEL org.opencontainers.image.revision="07c4e19" overlay.base="video-ai-inference:ai-v3.3-f6bc07f" overlay.changed="ai-core/ai_core inference-service backend/ingest-worker"
