@@ -1,0 +1,813 @@
+{
+ "video_id": "vid_dnk3n732jq6c",
+ "source": "https://www.youtube.com/watch?v=XAIf3GDFPKA",
+ "seconds": 46,
+ "job": {
+  "current_stage": "completed",
+  "duration_seconds": 300,
+  "editorial_priority": "normal",
+  "error_log": null,
+  "id": "job_67e2c4a319f44f789d139a4a9c6503b7",
+  "processing_options": {
+   "auto_highlight_enabled": true,
+   "auto_subtitle_enabled": true
+  },
+  "progress": 100,
+  "skipped_stages": [],
+  "status": "completed",
+  "thumbnail_url": "http://localhost:9000/thumbnails/vid_dnk3n732jq6c/00000000.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=minioadmin%2F20261214%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261214T022847Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=5859ff4058b9d0ad10ba879bc07fa7f08c80b005058f7b941c93f20e4d26e974",
+  "updated_at": "2026-12-14T02:28:34Z",
+  "uploaded_by_name": "admin",
+  "video_id": "vid_dnk3n732jq6c",
+  "video_title": "CLAUDE-QA ASR a0e54b66 — U22 Việt Nam vs U22 Campuchia (5 phút)"
+ },
+ "subtitles": {
+  "segments": [
+   {
+    "confidence": 0.852,
+    "end_time": 10.11,
+    "segment_index": 0,
+    "start_time": 7.832,
+    "text": "ÍN RƯN ĐỘN CỨI BỊ CHẮN RÀ ĐẾÊN VỚI S MỘT ĐỒNG",
+    "warning": null
+   },
+   {
+    "confidence": 0.852,
+    "end_time": 19.341,
+    "segment_index": 1,
+    "start_time": 17.103,
+    "text": "ON Ả TÚ Ạ HÀN MÀ ĐỘI HA BĂNG TÀ",
+    "warning": null
+   },
+   {
+    "confidence": 0.751,
+    "end_time": 21.558,
+    "segment_index": 2,
+    "start_time": 20.719,
+    "text": "TÁC THÚNG VỜ C",
+    "warning": null
+   },
+   {
+    "confidence": 0.751,
+    "end_time": 26.913,
+    "segment_index": 3,
+    "start_time": 22.038,
+    "text": "T NAO MỞI TRẬN À ỨN SỨC PHÁT CỦA ĐỘI THUYỂN MA CĂ MỘT TRIN VÙN Ó THỦ HÁNH Á SỐ HNH HAI KEO",
+    "warning": null
+   },
+   {
+    "confidence": 0.751,
+    "end_time": 28.831,
+    "segment_index": 4,
+    "start_time": 27.273,
+    "text": "SÚ CHÂLA C ĐỦ SỐNGẤ",
+    "warning": null
+   },
+   {
+    "confidence": 0.751,
+    "end_time": 31.588,
+    "segment_index": 5,
+    "start_time": 29.75,
+    "text": "Ì H N HN CÔNG CRAM BN THIN",
+    "warning": null
+   },
+   {
+    "confidence": 0.751,
+    "end_time": 38.342,
+    "segment_index": 6,
+    "start_time": 38.302,
+    "text": "N",
+    "warning": null
+   },
+   {
+    "confidence": 0.712,
+    "end_time": 41.598,
+    "segment_index": 7,
+    "start_time": 40.28,
+    "text": "ÓHẢN TẾN LẾN LẠ",
+    "warning": null
+   },
+   {
+    "confidence": 0.712,
+    "end_time": 42.038,
+    "segment_index": 8,
+    "start_time": 41.798,
+    "text": "RẤT",
+    "warning": null
+   },
+   {
+    "confidence": 0.712,
+    "end_time": 43.716,
+    "segment_index": 9,
+    "start_time": 43.157,
+    "text": "SÁ H",
+    "warning": null
+   },
+   {
+    "confidence": 0.712,
+    "end_time": 44.595,
+    "segment_index": 10,
+    "start_time": 44.076,
+    "text": "NỐI TUYN",
+    "warning": null
+   },
+   {
+    "confidence": 0.712,
+    "end_time": 49.231,
+    "segment_index": 11,
+    "start_time": 45.754,
+    "text": "ĐÓ  TÌNH HỐN Ộ TRỢ ẤN H R TỐN BN RẤT CHỨ ĐNC TUN ĐỐI TỜI",
+    "warning": null
+   },
+   {
+    "confidence": 0.712,
+    "end_time": 55.504,
+    "segment_index": 12,
+    "start_time": 53.666,
+    "text": "ÁN V CỦA TRẬNG HOAN CÔNG VÓ  ĐT",
+    "warning": null
+   },
+   {
+    "confidence": 0.712,
+    "end_time": 57.982,
+    "segment_index": 13,
+    "start_time": 57.103,
+    "text": "CÁ TR BÓN",
+    "warning": null
+   },
+   {
+    "confidence": 0.712,
+    "end_time": 59.381,
+    "segment_index": 14,
+    "start_time": 59.221,
+    "text": "TẬ",
+    "warning": null
+   },
+   {
+    "confidence": 0.727,
+    "end_time": 60.839,
+    "segment_index": 15,
+    "start_time": 60.799,
+    "text": "Á",
+    "warning": null
+   },
+   {
+    "confidence": 0.727,
+    "end_time": 62.398,
+    "segment_index": 16,
+    "start_time": 62.198,
+    "text": "BÓ",
+    "warning": null
+   },
+   {
+    "confidence": 0.727,
+    "end_time": 63.556,
+    "segment_index": 17,
+    "start_time": 62.637,
+    "text": "Đ THÁNH ĐỊH",
+    "warning": null
+   },
+   {
+    "confidence": 0.727,
+    "end_time": 66.513,
+    "segment_index": 18,
+    "start_time": 65.155,
+    "text": "N THỰC LỰC VỚI GẢ NĂNG Ủ",
+    "warning": null
+   },
+   {
+    "confidence": 0.727,
+    "end_time": 66.913,
+    "segment_index": 19,
+    "start_time": 66.713,
+    "text": "NẠY",
+    "warning": null
+   },
+   {
+    "confidence": 0.727,
+    "end_time": 70.509,
+    "segment_index": 20,
+    "start_time": 69.67,
+    "text": "PÀ CỦA CÁ CÁ",
+    "warning": null
+   },
+   {
+    "confidence": 0.727,
+    "end_time": 75.105,
+    "segment_index": 21,
+    "start_time": 71.708,
+    "text": "PẢ L ÔNG TỨ ĐỊNH  THĨ LÀ RƯỜNG ĐN BẰNG NHỮN ĐƯỢC HƯƠNG HI ĐI",
+    "warning": null
+   },
+   {
+    "confidence": 0.727,
+    "end_time": 77.862,
+    "segment_index": 22,
+    "start_time": 75.744,
+    "text": "HÌ Ộ CÓ DIM THÌ SA ĐỮA CỦA HA",
+    "warning": null
+   },
+   {
+    "confidence": 0.727,
+    "end_time": 78.342,
+    "segment_index": 23,
+    "start_time": 78.302,
+    "text": "I",
+    "warning": null
+   },
+   {
+    "confidence": 0.831,
+    "end_time": 82.078,
+    "segment_index": 24,
+    "start_time": 80,
+    "text": "Đ Ộ HỦ TIỂ LƯYI VIÊN ĐAN CH N THI H A",
+    "warning": null
+   },
+   {
+    "confidence": 0.831,
+    "end_time": 83.676,
+    "segment_index": 25,
+    "start_time": 82.478,
+    "text": "CHÂU  HAN ĐỐI TỜI",
+    "warning": null
+   },
+   {
+    "confidence": 0.831,
+    "end_time": 88.192,
+    "segment_index": 26,
+    "start_time": 87.872,
+    "text": "TN",
+    "warning": null
+   },
+   {
+    "confidence": 0.831,
+    "end_time": 89.231,
+    "segment_index": 27,
+    "start_time": 88.951,
+    "text": "Á ĐẤT",
+    "warning": null
+   },
+   {
+    "confidence": 0.831,
+    "end_time": 93.706,
+    "segment_index": 28,
+    "start_time": 91.908,
+    "text": "GỮ C BÓN CƯN CŨNG CỦ LA THAN THUN",
+    "warning": null
+   },
+   {
+    "confidence": 0.831,
+    "end_time": 98.861,
+    "segment_index": 29,
+    "start_time": 98.541,
+    "text": "ẬUHN",
+    "warning": null
+   },
+   {
+    "confidence": 0.781,
+    "end_time": 100.679,
+    "segment_index": 30,
+    "start_time": 100.32,
+    "text": "ỨT T",
+    "warning": null
+   },
+   {
+    "confidence": 0.781,
+    "end_time": 104.076,
+    "segment_index": 31,
+    "start_time": 102.118,
+    "text": "TRONG TAIY THẮN THÂN THN DỨN HẤ HỆ HẠ",
+    "warning": null
+   },
+   {
+    "confidence": 0.781,
+    "end_time": 110.23,
+    "segment_index": 32,
+    "start_time": 106.553,
+    "text": "HN HỘ CH Đ TH HẬN  THI TẦN HỌ CÓ THỂ CÓ NHỮNG TÌNH NUỐN SỰ",
+    "warning": null
+   },
+   {
+    "confidence": 0.781,
+    "end_time": 111.469,
+    "segment_index": 33,
+    "start_time": 111.109,
+    "text": "ỚC TRỚN",
+    "warning": null
+   },
+   {
+    "confidence": 0.781,
+    "end_time": 115.984,
+    "segment_index": 34,
+    "start_time": 115.305,
+    "text": "BÓNG CHÔNG ỚI",
+    "warning": null
+   },
+   {
+    "confidence": 0.781,
+    "end_time": 117.143,
+    "segment_index": 35,
+    "start_time": 116.583,
+    "text": "RẤT I",
+    "warning": null
+   },
+   {
+    "confidence": 0.781,
+    "end_time": 118.821,
+    "segment_index": 36,
+    "start_time": 117.742,
+    "text": "KẾ TRONG VÀ TẾ N",
+    "warning": null
+   },
+   {
+    "confidence": 0.649,
+    "end_time": 121.998,
+    "segment_index": 37,
+    "start_time": 120,
+    "text": "THN V N ĐẦU ĐỘI TI T ĐẤ HẤN",
+    "warning": null
+   },
+   {
+    "confidence": 0.649,
+    "end_time": 126.673,
+    "segment_index": 38,
+    "start_time": 125.275,
+    "text": "T ĐỂN L ĐỊP CỦ",
+    "warning": null
+   },
+   {
+    "confidence": 0.649,
+    "end_time": 131.708,
+    "segment_index": 39,
+    "start_time": 126.873,
+    "text": "ĐI BÓNG BẰN ĐẦU CỦ ĐẤC TRÊN BÊNH TÍNH TÌN TO CH TỪN BỨC TRẬNG CỦA TIẾT LVÀ T",
+    "warning": null
+   },
+   {
+    "confidence": 0.649,
+    "end_time": 132.707,
+    "segment_index": 40,
+    "start_time": 132.667,
+    "text": "Đ",
+    "warning": null
+   },
+   {
+    "confidence": 0.649,
+    "end_time": 137.982,
+    "segment_index": 41,
+    "start_time": 133.427,
+    "text": "ĐÚNG ĐỘI TN BUN TỚI QUN TRÌN CN ĐỨN THAN TRẮN LÀ BÌNH KHÔNG  ĂNG ĐÓI BẮN VỚI VỘT TỀN Đ",
+    "warning": null
+   },
+   {
+    "confidence": 0.866,
+    "end_time": 143.516,
+    "segment_index": 42,
+    "start_time": 142.877,
+    "text": "VỚN LÀ TẤN",
+    "warning": null
+   },
+   {
+    "confidence": 0.866,
+    "end_time": 144.196,
+    "segment_index": 43,
+    "start_time": 144.156,
+    "text": "R",
+    "warning": null
+   },
+   {
+    "confidence": 0.866,
+    "end_time": 147.233,
+    "segment_index": 44,
+    "start_time": 146.474,
+    "text": "ĐỢ MÀT T HÀN",
+    "warning": null
+   },
+   {
+    "confidence": 0.866,
+    "end_time": 158.342,
+    "segment_index": 45,
+    "start_time": 157.023,
+    "text": "ỘÀ N ƯỮNG TRƯN TRNG THÁI",
+    "warning": null
+   },
+   {
+    "confidence": 0.866,
+    "end_time": 159.82,
+    "segment_index": 46,
+    "start_time": 158.861,
+    "text": "VÀN HÁT CÓ SỰN",
+    "warning": null
+   },
+   {
+    "confidence": 0.681,
+    "end_time": 160.839,
+    "segment_index": 47,
+    "start_time": 160,
+    "text": "CÓN THN V À",
+    "warning": null
+   },
+   {
+    "confidence": 0.681,
+    "end_time": 161.878,
+    "segment_index": 48,
+    "start_time": 161.199,
+    "text": "Đ THỨC TIN",
+    "warning": null
+   },
+   {
+    "confidence": 0.681,
+    "end_time": 165.794,
+    "segment_index": 49,
+    "start_time": 164.595,
+    "text": "CÀ SỬ THỦA HÀN RẦN",
+    "warning": null
+   },
+   {
+    "confidence": 0.681,
+    "end_time": 169.59,
+    "segment_index": 50,
+    "start_time": 166.474,
+    "text": "THÁN RÔNG ĐẬC QUA SÁ T I BA B Ộ Đ BÓNG R N T Ấ TH",
+    "warning": null
+   },
+   {
+    "confidence": 0.681,
+    "end_time": 170.909,
+    "segment_index": 51,
+    "start_time": 170.669,
+    "text": "TY",
+    "warning": null
+   },
+   {
+    "confidence": 0.681,
+    "end_time": 176.424,
+    "segment_index": 52,
+    "start_time": 173.866,
+    "text": "ĐĂN HỘI HIẾP MÀN HÌNH ĐỂ THEO RÕI ĐỘI TUYỀN MÓNG GÀI",
+    "warning": null
+   },
+   {
+    "confidence": 0.681,
+    "end_time": 178.102,
+    "segment_index": 53,
+    "start_time": 177.023,
+    "text": "BỨC TỐC RẤT NHÌNH",
+    "warning": null
+   },
+   {
+    "confidence": 0.681,
+    "end_time": 179.98,
+    "segment_index": 54,
+    "start_time": 178.302,
+    "text": "LÀ I HN VỀ ĐỐ HƯƠNG RIẤT ĐIỂM",
+    "warning": null
+   },
+   {
+    "confidence": 0.805,
+    "end_time": 181.638,
+    "segment_index": 55,
+    "start_time": 180.16,
+    "text": "TRONG BÀN HÁN THƯ CỦ T T",
+    "warning": null
+   },
+   {
+    "confidence": 0.805,
+    "end_time": 186.434,
+    "segment_index": 56,
+    "start_time": 183.197,
+    "text": "CÚ RẤT À NG ĐƯỢC XEM LẠI ĐƯỜNG TRƯYN TRƯỚC ĐÓ CỦA THÀNH",
+    "warning": null
+   },
+   {
+    "confidence": 0.805,
+    "end_time": 187.273,
+    "segment_index": 57,
+    "start_time": 186.913,
+    "text": "HẬU HA",
+    "warning": null
+   },
+   {
+    "confidence": 0.805,
+    "end_time": 189.79,
+    "segment_index": 58,
+    "start_time": 188.671,
+    "text": "MỘT CỐ BY BỀN BÌ",
+    "warning": null
+   },
+   {
+    "confidence": 0.805,
+    "end_time": 192.827,
+    "segment_index": 59,
+    "start_time": 192.747,
+    "text": "TR",
+    "warning": null
+   },
+   {
+    "confidence": 0.805,
+    "end_time": 195.664,
+    "segment_index": 60,
+    "start_time": 194.466,
+    "text": "TY CHÍ CỦA ĐỘI BẮT ÔN",
+    "warning": null
+   },
+   {
+    "confidence": 0.805,
+    "end_time": 199.82,
+    "segment_index": 61,
+    "start_time": 198.901,
+    "text": "CÚN TRỌNG BÓNG CỒN",
+    "warning": null
+   },
+   {
+    "confidence": 0.739,
+    "end_time": 203.636,
+    "segment_index": 62,
+    "start_time": 201.998,
+    "text": "TN H À GƯỜI IỆN HÀN",
+    "warning": null
+   },
+   {
+    "confidence": 0.739,
+    "end_time": 204.955,
+    "segment_index": 63,
+    "start_time": 204.076,
+    "text": "CỨA ĐỊ ĐÁ ĐÀN",
+    "warning": null
+   },
+   {
+    "confidence": 0.739,
+    "end_time": 212.148,
+    "segment_index": 64,
+    "start_time": 207.233,
+    "text": "NẾU NN V ĐƯA BAN KHÔNG CÁC ĐẦ ĐỦ HUYN ĐƯI Đ  ỨC THÍNH ĐỂ CÓ ĐỘI NHƯNG CÔI VẤT ĐẾN TN TA",
+    "warning": null
+   },
+   {
+    "confidence": 0.739,
+    "end_time": 212.827,
+    "segment_index": 65,
+    "start_time": 212.507,
+    "text": "ĐẤ TR",
+    "warning": null
+   },
+   {
+    "confidence": 0.739,
+    "end_time": 215.105,
+    "segment_index": 66,
+    "start_time": 214.545,
+    "text": "TẾN INH",
+    "warning": null
+   },
+   {
+    "confidence": 0.739,
+    "end_time": 218.981,
+    "segment_index": 67,
+    "start_time": 216.104,
+    "text": "ĐÃ CÓ MỘT PHA BÀ TRN VÀ CÓ DỐNG HIU BỊ ĐẦU",
+    "warning": null
+   },
+   {
+    "confidence": 0.739,
+    "end_time": 219.78,
+    "segment_index": 68,
+    "start_time": 219.66,
+    "text": "ẤY",
+    "warning": null
+   },
+   {
+    "confidence": 0.735,
+    "end_time": 220.759,
+    "segment_index": 69,
+    "start_time": 220,
+    "text": "V TI ĐẤU HỌC",
+    "warning": null
+   },
+   {
+    "confidence": 0.735,
+    "end_time": 224.196,
+    "segment_index": 70,
+    "start_time": 221.319,
+    "text": "HAIHAI THỂY LÀN THÌ TIẾN INH CŨNG ĐÃ PHẢI TỐN GỐ",
+    "warning": null
+   },
+   {
+    "confidence": 0.735,
+    "end_time": 226.434,
+    "segment_index": 71,
+    "start_time": 225.834,
+    "text": "ĐẤT THUÂN",
+    "warning": null
+   },
+   {
+    "confidence": 0.735,
+    "end_time": 228.312,
+    "segment_index": 72,
+    "start_time": 227.672,
+    "text": "PHẢI QUY",
+    "warning": null
+   },
+   {
+    "confidence": 0.735,
+    "end_time": 230.31,
+    "segment_index": 73,
+    "start_time": 229.151,
+    "text": "ĐẾN RON À TẤT TH",
+    "warning": null
+   },
+   {
+    "confidence": 0.735,
+    "end_time": 230.589,
+    "segment_index": 74,
+    "start_time": 230.549,
+    "text": "Đ",
+    "warning": null
+   },
+   {
+    "confidence": 0.735,
+    "end_time": 239.98,
+    "segment_index": 75,
+    "start_time": 234.386,
+    "text": "VỘN MẰNH DIỄN CỦ THỂ NÓI LÀ MOÒN HÀO CỦA ĐỘI TƯN GUYI HA VỆN NAM VÀ CỦ CÁ N C CHIN TRN H ỘT CỦA RƯN B",
+    "warning": null
+   },
+   {
+    "confidence": 0.836,
+    "end_time": 243.636,
+    "segment_index": 76,
+    "start_time": 240.16,
+    "text": "ẾT NÀY HỘT TRẬN BẮN KÁẾ MÓ VIN HAN SO DỰNG BÁO LÀ CÓ NHIỀU H H",
+    "warning": null
+   },
+   {
+    "confidence": 0.836,
+    "end_time": 246.434,
+    "segment_index": 77,
+    "start_time": 244.755,
+    "text": "N HƯỜN C THÁNG TUYỂN CHON DỚN",
+    "warning": null
+   },
+   {
+    "confidence": 0.836,
+    "end_time": 254.905,
+    "segment_index": 78,
+    "start_time": 254.625,
+    "text": "IH UY",
+    "warning": null
+   },
+   {
+    "confidence": 0.836,
+    "end_time": 257.223,
+    "segment_index": 79,
+    "start_time": 256.863,
+    "text": "ÚNG RÚN",
+    "warning": null
+   },
+   {
+    "confidence": 0.836,
+    "end_time": 259.461,
+    "segment_index": 80,
+    "start_time": 258.941,
+    "text": "RẤT IN",
+    "warning": null
+   },
+   {
+    "confidence": 0.743,
+    "end_time": 261.798,
+    "segment_index": 81,
+    "start_time": 260.519,
+    "text": "Ó ĐƯỘNG HƠN ỮỨ RỨC CHÍN",
+    "warning": null
+   },
+   {
+    "confidence": 0.743,
+    "end_time": 265.315,
+    "segment_index": 82,
+    "start_time": 262.038,
+    "text": "VẢ ĐHỨNG ĐÓ RẤT TẦN LƯN PHÁT NUY TRONG HN AN CÒ LẠI H H ĐẤU",
+    "warning": null
+   },
+   {
+    "confidence": 0.743,
+    "end_time": 269.75,
+    "segment_index": 83,
+    "start_time": 269.151,
+    "text": "CÁOS XAN",
+    "warning": null
+   },
+   {
+    "confidence": 0.743,
+    "end_time": 270.949,
+    "segment_index": 84,
+    "start_time": 269.99,
+    "text": "Ừ CÓ BỘ AN ĐỘNG",
+    "warning": null
+   },
+   {
+    "confidence": 0.743,
+    "end_time": 271.868,
+    "segment_index": 85,
+    "start_time": 271.309,
+    "text": "GÀ TÀY",
+    "warning": null
+   },
+   {
+    "confidence": 0.743,
+    "end_time": 274.386,
+    "segment_index": 86,
+    "start_time": 272.188,
+    "text": "GRẤT MẠNH SAU ĐÓ NHN CHỌN HÀI SXÁ ĐỊNH TẦN",
+    "warning": null
+   },
+   {
+    "confidence": 0.743,
+    "end_time": 276.583,
+    "segment_index": 87,
+    "start_time": 275.025,
+    "text": "THÀNH THUNG TRƯỚC ĐÓ CŨNG Đ",
+    "warning": null
+   },
+   {
+    "confidence": 0.743,
+    "end_time": 277.902,
+    "segment_index": 88,
+    "start_time": 277.463,
+    "text": "CÓ Ộ",
+    "warning": null
+   },
+   {
+    "confidence": 0.743,
+    "end_time": 279.94,
+    "segment_index": 89,
+    "start_time": 278.342,
+    "text": "ĐỘNG T KHIẾN CHƯO CAO SỨC PHĂNG",
+    "warning": null
+   },
+   {
+    "confidence": 0.706,
+    "end_time": 283.117,
+    "segment_index": 90,
+    "start_time": 280,
+    "text": "A CÓ SN THAN GỬ NGỜI THẾP THEO VÀ BỐ TIẾN DỤNG SẼN ƯỜ RA SÂN",
+    "warning": null
+   },
+   {
+    "confidence": 0.706,
+    "end_time": 285.994,
+    "segment_index": 91,
+    "start_time": 283.437,
+    "text": "CHÚP BA ĐỘI TRỞ VÙNG DÚNG SÁẼ ĐƯỢC NƯNG NÀN CHO",
+    "warning": null
+   },
+   {
+    "confidence": 0.706,
+    "end_time": 287.073,
+    "segment_index": 92,
+    "start_time": 286.513,
+    "text": "PHANH DHỊNH",
+    "warning": null
+   },
+   {
+    "confidence": 0.706,
+    "end_time": 291.229,
+    "segment_index": 93,
+    "start_time": 288.152,
+    "text": "Ả NÀ PHẢ THN RIẤT DỐNG VI TSI NO Đ ĐÔ CUỘA CEO SỐC VÀN",
+    "warning": null
+   },
+   {
+    "confidence": 0.706,
+    "end_time": 294.945,
+    "segment_index": 94,
+    "start_time": 294.905,
+    "text": "Ă",
+    "warning": null
+   },
+   {
+    "confidence": 0.706,
+    "end_time": 296.823,
+    "segment_index": 95,
+    "start_time": 296.783,
+    "text": "Á",
+    "warning": null
+   },
+   {
+    "confidence": 0.706,
+    "end_time": 297.822,
+    "segment_index": 96,
+    "start_time": 297.183,
+    "text": "A CÓ ĐƯỢ ĐÁ",
+    "warning": null
+   },
+   {
+    "confidence": 0.706,
+    "end_time": 299.82,
+    "segment_index": 97,
+    "start_time": 298.501,
+    "text": "VÀ NĂ NGOẢN SA 1I NĂ",
+    "warning": null
+   }
+  ],
+  "transcript_quality": 0.665
+ }
+}

@@ -291,6 +291,11 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
   57/57 (chỉ khác khoảng trắng đầu/cuối do API strip), CER container 63,35 % = điểm test. Cũ ở `ai-core/checkpoints/_archive/asr_ctc_7c497d43/`.
   Contract v3.4 + REL HANDOFF_OUT + `examples/v2_asr.response.json` (cùng `clip.wav`, checkpoint cũ tái tạo đúng ví dụ cũ) + SHA trong
   `e2e/cms_ai_models_live.spec.ts`. Việc sau (không chặn): build image mới từ ai_core hiện tại để checkpoint train sau nạp không cần bản phục vụ.
+- **Kiểm thử video mới (user 2026-12-14 "hãy tải 1 video 5 phút hoàn toàn mới") — VERIFIED-NOW:** YouTube CC BY `XAIf3GDFPKA` (Bóng Đá 24h,
+  U22 VN–Campuchia; kênh/video ngoài toàn bộ 142 kênh/406 video đã dùng), 5 phút đầu → upload CMS API (`newvideo_e2e.py`, video
+  `vid_dnk3n732jq6c`, tiêu đề CLAUDE-QA → origin test): job completed 45 s, 98 đoạn phụ đề, transcript_quality 0,665 (< 0,7 → vẫn bị đánh
+  dấu kém, không sinh tóm tắt). Cũ vs mới cùng 15 cửa sổ 20 s (`newvideo_old_vs_new.py`, luật transcript_quality của gateway): 0,54 → 0,63,
+  số từ 274 → 583 (model cũ bỏ sót nhiều lời). Đọc được vài cụm ("ĐỂ THEO RÕI ĐỘI TUYỀN…"), phần lớn vẫn khó đọc.
 
 ### AI-33 — Highlight vòng 10: pretrain Mr.HiSum (dataset công khai)
 - T gốc: T1.5 | Owner: claude | Status: BLOCKED (2026-12-07) — pha 1 xong `1eb2520` (kết quả âm); pha 2 chờ nhãn người test 10 + val 5 (như AI-32)
