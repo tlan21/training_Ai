@@ -1,0 +1,5 @@
+realworld_v1 {"greedy": {"cer_lex": 0.5608, "wer_lex": 0.9675}, "beam_lm": {"cer_lex": 0.5441, "wer_lex": 0.8402}, "delta_cer_lex": -0.0167, "delta_cer_lex_ci95": [-0.0276, -0.0052], "decode_s_mean": 1.546, "decode_s_max": 3.811, "per_genre_greedy_cer": {"bai_giang": 0.8552, "binh_luan": 0.8373, "noi_chuyen": 0.4183, "review_man_hinh": 0.4772, "tin_tuc": 0.3733, "vlog": 0.5067}}
+football_v3 {"greedy": {"cer_lex": 0.6335, "wer_lex": 1.0092}, "beam_lm": {"cer_lex": 0.6115, "wer_lex": 0.8927}, "delta_cer_lex": -0.0221, "delta_cer_lex_ci95": [-0.0336, -0.011], "decode_s_mean": 1.264, "decode_s_max": 3.803}
+vivos {"greedy": {"cer_lex": 0.1287, "wer_lex": 0.3461}, "beam_lm": {"cer_lex": 0.1004, "wer_lex": 0.2212}, "delta_cer_lex": -0.0283, "delta_cer_lex_ci95": [-0.0315, -0.0248], "decode_s_mean": 0.058, "decode_s_max": 0.253}
+fleurs {"greedy": {"cer_lex": 0.2745, "wer_lex": 0.6017}, "beam_lm": {"cer_lex": 0.2459, "wer_lex": 0.456}, "delta_cer_lex": -0.0286, "delta_cer_lex_ci95": [-0.0312, -0.0261], "decode_s_mean": 0.401, "decode_s_max": 2.081}
+{"1_realworld": true, "2_football": true, "3_vivos_fleurs": true, "4_speed_20s_clip": false, "PASS": false}
