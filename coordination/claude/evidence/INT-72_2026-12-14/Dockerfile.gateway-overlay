@@ -1,0 +1,4 @@
+# INT-72 gateway overlay: host-built linux binary (SubtitleCues + low-quality match digest gate) on the INT-71 image.
+FROM video-ai-gateway:int71-ae6c1c8
+COPY gateway /usr/local/bin/gateway
+LABEL org.opencontainers.image.revision="0aed273" overlay.base="video-ai-gateway:int71-ae6c1c8" overlay.binaries="gateway"

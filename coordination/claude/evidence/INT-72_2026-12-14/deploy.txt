@@ -1,0 +1,4 @@
+before gateway image=video-ai-gateway:int71-ae6c1c8 env=2053b9e823a1de7a
+before client image=video-ai-client:int70-64c67dc env=b69b9cb1a53651da
+after gateway image=video-ai-gateway:int72-0aed273 env=2053b9e823a1de7a
+after client image=video-ai-client:int72-0aed273 env=b69b9cb1a53651da

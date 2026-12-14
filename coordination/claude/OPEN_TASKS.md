@@ -271,7 +271,7 @@ Acceptance: manifest + state (video id từng mục) commit; mọi video `proces
 | Trường | Giá trị |
 |---|---|
 | Owner | CLAUDE |
-| Status | [ ] **IN_PROGRESS** (Claude 2026-12-14) |
+| Status | [x] **DONE** (Claude 2026-12-14, VERIFIED-NOW) — code `0aed273`, gateway + client `int72-0aed273`; live: 98 → 64 cues, median 0,96 → 2,22 s, mốc không trích chữ ASR, Client ẩn phụ đề quality < 0,7. Bằng chứng `coordination/claude/evidence/INT-72_2026-12-14/README.md` |
 | Yêu cầu user | Sau thử video mới (AI-34): "lồng tiếng phụ đề bị nhanh quá so với video và phụ đề AI bị "ÍN RƯN ĐỘN CỨI…" như thế này tóm tắt không rõ chữ" → chọn "Làm cả 2" + "Ẩn đến khi biên tập". |
 | Chẩn đoán | Video `vid_dnk3n732jq6c`: 98 dòng, trung vị 0,96 s, 34 dòng < 0,6 s, phụ đề chỉ hiện 136/300 s (ASR cắt ở mọi khoảng lặng 200 ms, kết thúc dòng ở ký tự cuối). Mốc nổi bật bóng đá trích "CÀ SỬ THỦA HÀN RẦN": từng từ là âm tiết thật nên qua lọc `trusted()` dù cả bài quality 0,665. |
 | Phạm vi | (1) gateway: ghép mẩu ASR cách < 1 s thành dòng ≤ 80 ký tự / ≤ 7 s, mỗi dòng hiện ≥ max(1,5 s, ký tự/15) không đè dòng sau — chỉ phụ đề máy mới lưu; (2) digest bóng đá: cả bài không đạt `Summarizable` → mốc chỉ theo clip, không trích chữ ASR; (3) Client: phụ đề có transcript_quality < 0,7 ẩn (overlay + bản ghi), hiện khi biên tập viên sửa trong CMS và quality ≥ 0,7. CMS giữ nguyên (biên tập vẫn thấy). Video cũ không xử lý lại. |
