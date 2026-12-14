@@ -1,0 +1,2605 @@
+{
+ "roots": [
+  "D:/data_training_ai",
+  "D:/tmp"
+ ],
+ "scanned_at": "2026-12-14T16:38:46",
+ "rows": [
+  {
+   "root": "D:/data_training_ai",
+   "name": "data",
+   "bytes": 118846066131,
+   "files": 1593099,
+   "newest": "2026-10-12",
+   "git_refs": 1005,
+   "ref_examples": [
+    ".agents/skills/reverse-engineer-anything/SKILL.md",
+    ".agents/skills/reverse-engineer-anything/references/evidence-workflows.md",
+    ".agents/skills/reverse-engineer-anything/references/javascript-applications.md",
+    ".agents/skills/reverse-engineer-anything/references/native-and-artifacts.md"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "cmsv2",
+   "bytes": 9365046585,
+   "files": 1694733,
+   "newest": "2026-12-11",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "ai34",
+   "bytes": 3560602644,
+   "files": 235,
+   "newest": "2026-12-11",
+   "git_refs": 18,
+   "ref_examples": [
+    "coordination/claude/evidence/AI-34_2026-12-10/build_eval_dataset.py",
+    "coordination/claude/evidence/AI-34_2026-12-10/build_ref_check_page.py",
+    "coordination/claude/evidence/AI-34_2026-12-10/build_ref_completion_page.py",
+    "coordination/claude/evidence/AI-34_2026-12-10/build_val_completion_page.py"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "asr_robust",
+   "bytes": 2082227392,
+   "files": 4231,
+   "newest": "2026-10-19",
+   "git_refs": 81,
+   "ref_examples": [
+    ".claude/TodoWrite.md",
+    "ai-core/ai_core/scripts/finetune_asr_robust.py",
+    "ai-core/ai_core/scripts/prepare_asr_english.py",
+    "ai-core/ai_core/scripts/prepare_asr_robust.py"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "kaggle_vivos_ds",
+   "bytes": 1810433972,
+   "files": 4,
+   "newest": "2026-09-25",
+   "git_refs": 10,
+   "ref_examples": [
+    "ai-core/ai_core/scripts/prepare_asr_robust.py",
+    "coordination/claude/cleanup/CLEANUP_2026-10-26.md",
+    "coordination/claude/cleanup/CLEANUP_2026-10-30.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-09_E.md"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "minigpt_news",
+   "bytes": 1753119956,
+   "files": 169,
+   "newest": "2026-10-27",
+   "git_refs": 48,
+   "ref_examples": [
+    ".claude/TodoWrite.md",
+    ".claude/plan/01_ai_core_plan.md",
+    "ai-core/ai_core/scripts/build_syllable_lm.py",
+    "coordination/claude/TASKS.md"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "highlight_news_v2",
+   "bytes": 1606660523,
+   "files": 93,
+   "newest": "2026-11-17",
+   "git_refs": 10,
+   "ref_examples": [
+    "coordination/claude/SESSION.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-25.md",
+    "coordination/claude/cleanup/scan_2026-11-25.json",
+    "coordination/claude/evidence/AI-32_2026-11-16/prepare_test.log"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "npm-cache",
+   "bytes": 1037530188,
+   "files": 4913,
+   "newest": "2026-12-02",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "football_asr_sources",
+   "bytes": 978620432,
+   "files": 890,
+   "newest": "2026-11-11",
+   "git_refs": 22,
+   "ref_examples": [
+    "coordination/claude/SESSION.md",
+    "coordination/claude/TASKS.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-09_E.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-25.md"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "kaggle_fusion_140_ds",
+   "bytes": 967771167,
+   "files": 2,
+   "newest": "2026-09-26",
+   "git_refs": 16,
+   "ref_examples": [
+    "coordination/claude/cleanup/CLEANUP_2026-10-26.md",
+    "coordination/claude/cleanup/CLEANUP_2026-10-30.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.json",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "asr_english_v1_20261020",
+   "bytes": 941041277,
+   "files": 2616,
+   "newest": "2026-10-20",
+   "git_refs": 7,
+   "ref_examples": [
+    ".claude/TodoWrite.md",
+    ".claude/plan/01_ai_core_plan.md",
+    "ai-core/ai_core/scripts/prepare_asr_english.py",
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "minigpt_real_video_20261015",
+   "bytes": 832198159,
+   "files": 127,
+   "newest": "2026-10-19",
+   "git_refs": 44,
+   "ref_examples": [
+    ".claude/TodoWrite.md",
+    ".claude/dataset_spec.md",
+    ".claude/evaluation_plan.md",
+    ".claude/plan/00_master_plan.md"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "football_test",
+   "bytes": 805351640,
+   "files": 21,
+   "newest": "2026-11-03",
+   "git_refs": 15,
+   "ref_examples": [
+    "ai-core/ai_core/scripts/prepare_football_summary.py",
+    "coordination/claude/TASKS.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md",
+    "coordination/claude/evidence/AI-05_2026-11-12/asr_rtf.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "a3_vit_halves",
+   "bytes": 769632220,
+   "files": 274,
+   "newest": "2026-11-16",
+   "git_refs": 5,
+   "ref_examples": [
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.json",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-25.md",
+    "coordination/claude/cleanup/build_manifest_2026-11-16.py"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "minigpt_domain_v1_20261019",
+   "bytes": 623526947,
+   "files": 420,
+   "newest": "2026-10-27",
+   "git_refs": 54,
+   "ref_examples": [
+    ".claude/TodoWrite.md",
+    ".claude/plan/01_ai_core_plan.md",
+    "ai-core/ai_core/scripts/prepare_asr_english.py",
+    "coordination/claude/TASKS.md"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "asr_three_source_v1_20261020",
+   "bytes": 595938864,
+   "files": 29,
+   "newest": "2026-10-21",
+   "git_refs": 27,
+   "ref_examples": [
+    ".claude/TodoWrite.md",
+    ".claude/plan/01_ai_core_plan.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-09_E.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "mrhisum",
+   "bytes": 534222851,
+   "files": 1013,
+   "newest": "2026-12-04",
+   "git_refs": 11,
+   "ref_examples": [
+    ".claude/evaluation_plan.md",
+    "coordination/claude/SESSION.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-25.md",
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "highlight_news_test_v1",
+   "bytes": 392243705,
+   "files": 24,
+   "newest": "2026-10-30",
+   "git_refs": 6,
+   "ref_examples": [
+    "coordination/claude/OPEN_TASKS.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-25.md",
+    "coordination/claude/cleanup/scan_2026-11-25.json",
+    "coordination/claude/evidence/AI-21_2026-10-30/eval_confirm_x10.py"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int68",
+   "bytes": 314798030,
+   "files": 3188,
+   "newest": "2026-12-08",
+   "git_refs": 13,
+   "ref_examples": [
+    "backend/internal/adapters/pg/training_origin_test.go",
+    "coordination/claude/OPEN_TASKS.md",
+    "coordination/claude/SESSION.md",
+    "coordination/claude/evidence/INT-67_2026-12-04/README.md"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "ai05_a3_fusion",
+   "bytes": 260891853,
+   "files": 20,
+   "newest": "2026-11-16",
+   "git_refs": 5,
+   "ref_examples": [
+    "coordination/claude/SESSION.md",
+    "coordination/claude/TASKS.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md",
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "asr_pseudo_distill_v2_20261211",
+   "bytes": 207958095,
+   "files": 17,
+   "newest": "2026-12-14",
+   "git_refs": 5,
+   "ref_examples": [
+    "coordination/claude/TASKS.md",
+    "coordination/claude/evidence/AI-34_2026-12-10/newvideo_old_vs_new.py",
+    "coordination/claude/evidence/AI-34_2026-12-10/phase3_promote.py",
+    "coordination/claude/evidence/AI-34_2026-12-10/phase3_test_report.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "ai21",
+   "bytes": 163626490,
+   "files": 68,
+   "newest": "2026-11-16",
+   "git_refs": 1,
+   "ref_examples": [
+    "dist/kaggle/kernel-fusion-r8/build_label_page.py"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "asr_football_replay_v1_20261105",
+   "bytes": 161921848,
+   "files": 19,
+   "newest": "2026-11-05",
+   "git_refs": 14,
+   "ref_examples": [
+    "coordination/claude/SESSION.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.json",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md",
+    "coordination/claude/cleanup/build_manifest_2026-11-16.py"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int50",
+   "bytes": 158710888,
+   "files": 592,
+   "newest": "2026-11-02",
+   "git_refs": 28,
+   "ref_examples": [
+    "coordination/claude/OPEN_TASKS.md",
+    "coordination/claude/SESSION.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-09_E.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "asr_domain_replay_v2_20261028",
+   "bytes": 152952845,
+   "files": 16,
+   "newest": "2026-10-28",
+   "git_refs": 7,
+   "ref_examples": [
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.json",
+    "coordination/claude/cleanup/build_manifest_2026-11-16.py",
+    "coordination/claude/cleanup/execute_2026-11-16.log",
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "asr_pseudo_distill_v1_20261211",
+   "bytes": 140918398,
+   "files": 15,
+   "newest": "2026-12-11",
+   "git_refs": 6,
+   "ref_examples": [
+    "coordination/claude/TASKS.md",
+    "coordination/claude/evidence/AI-34_2026-12-10/build_val_completion_page.py",
+    "coordination/claude/evidence/AI-34_2026-12-10/phase3_val_diag.py",
+    "coordination/claude/evidence/AI-35_2026-12-14/lm_dev.py"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "checkpoints",
+   "bytes": 133267173,
+   "files": 7,
+   "newest": "2026-08-18",
+   "git_refs": 223,
+   "ref_examples": [
+    ".claude/TodoWrite.md",
+    ".claude/plan/01_ai_core_plan.md",
+    ".dockerignore",
+    ".env.example"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "asr_domain_replay_v1_20261021",
+   "bytes": 133144008,
+   "files": 37,
+   "newest": "2026-10-22",
+   "git_refs": 17,
+   "ref_examples": [
+    ".claude/TodoWrite.md",
+    ".claude/plan/01_ai_core_plan.md",
+    "coordination/claude/cleanup/CLEANUP_2026-10-26.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "ai05_a2_pe",
+   "bytes": 130732530,
+   "files": 8,
+   "newest": "2026-11-16",
+   "git_refs": 5,
+   "ref_examples": [
+    "coordination/claude/SESSION.md",
+    "coordination/claude/TASKS.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md",
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "asr_scratch_v2_20261109",
+   "bytes": 121515105,
+   "files": 277,
+   "newest": "2026-11-25",
+   "git_refs": 10,
+   "ref_examples": [
+    "coordination/claude/SESSION.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-25.json",
+    "coordination/claude/cleanup/build_manifest_2026-11-25.py",
+    "coordination/claude/cleanup/execute_2026-11-25.log"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "vit_ablation_postln",
+   "bytes": 119703568,
+   "files": 12,
+   "newest": "2026-11-13",
+   "git_refs": 5,
+   "ref_examples": [
+    "coordination/claude/TASKS.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-25.md",
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "asr_domain_expansion_v2_20261022",
+   "bytes": 119026205,
+   "files": 466,
+   "newest": "2026-10-28",
+   "git_refs": 20,
+   "ref_examples": [
+    ".claude/TodoWrite.md",
+    ".claude/plan/01_ai_core_plan.md",
+    "coordination/claude/TASKS.md",
+    "coordination/claude/cleanup/CLEANUP_2026-10-26.md"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "ai25",
+   "bytes": 112558681,
+   "files": 444,
+   "newest": "2026-11-16",
+   "git_refs": 5,
+   "ref_examples": [
+    "coordination/claude/SESSION.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.json",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md",
+    "coordination/claude/cleanup/build_manifest_2026-11-16.py"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "kminigpt",
+   "bytes": 110411480,
+   "files": 3,
+   "newest": "2026-09-26",
+   "git_refs": 7,
+   "ref_examples": [
+    "coordination/claude/cleanup/CLEANUP_2026-10-26.md",
+    "coordination/claude/cleanup/CLEANUP_2026-10-30.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-25.md"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int06",
+   "bytes": 109496566,
+   "files": 168,
+   "newest": "2026-11-03",
+   "git_refs": 11,
+   "ref_examples": [
+    "coordination/claude/OPEN_TASKS.md",
+    "coordination/claude/SESSION.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-09_E.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "ai20",
+   "bytes": 104815723,
+   "files": 34,
+   "newest": "2026-10-30",
+   "git_refs": 6,
+   "ref_examples": [
+    "coordination/claude/cleanup/CLEANUP_2026-10-30.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md",
+    "coordination/claude/evidence/AI-05_2026-11-02/highlight_x10_per_seed.py",
+    "coordination/claude/evidence/AI-05_2026-11-12/highlight_extra.py"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int59",
+   "bytes": 94396502,
+   "files": 26,
+   "newest": "2026-11-12",
+   "git_refs": 23,
+   "ref_examples": [
+    "backend/internal/adapters/pg/account_real_test.go",
+    "coordination/claude/OPEN_TASKS.md",
+    "coordination/claude/evidence/API-0.12.0_2026-11-13/Dockerfile.cms-overlay",
+    "coordination/claude/evidence/API-0.12.0_2026-11-13/Dockerfile.gateway-overlay"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "ai18_20261029",
+   "bytes": 89506141,
+   "files": 63,
+   "newest": "2026-10-29",
+   "git_refs": 4,
+   "ref_examples": [
+    "coordination/claude/cleanup/CLEANUP_2026-10-30.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md",
+    "coordination/claude/evidence/AI-20_2026-10-30/eval_round8.py",
+    "coordination/claude/evidence/AI-21_2026-10-30/eval_confirm_x10.py"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "kout",
+   "bytes": 65205485,
+   "files": 4,
+   "newest": "2026-08-14",
+   "git_refs": 34,
+   "ref_examples": [
+    ".claude/CLAUDE.md",
+    "AGENTS.md",
+    "backend/cmd/ttv2-export/README.md",
+    "client/README.md"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int66_gw",
+   "bytes": 62898659,
+   "files": 2,
+   "newest": "2026-12-04",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int71",
+   "bytes": 58817012,
+   "files": 44,
+   "newest": "2026-12-09",
+   "git_refs": 9,
+   "ref_examples": [
+    "coordination/claude/OPEN_TASKS.md",
+    "coordination/claude/SESSION.md",
+    "coordination/claude/evidence/INT-71_2026-12-09/README.md",
+    "coordination/claude/evidence/INT-71_2026-12-09/check_interactions.sh"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "asr_domain_replay_v1_20261021_incomplete_reference_hash",
+   "bytes": 50762959,
+   "files": 4,
+   "newest": "2026-10-21",
+   "git_refs": 5,
+   "ref_examples": [
+    "coordination/claude/cleanup/CLEANUP_2026-10-26.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.json",
+    "coordination/claude/cleanup/build_manifest_2026-11-16.py",
+    "coordination/claude/cleanup/execute_2026-11-16.log"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "tools",
+   "bytes": 34743820,
+   "files": 919,
+   "newest": "2026-10-26",
+   "git_refs": 42,
+   "ref_examples": [
+    ".agents/skills/reverse-engineer-anything/SKILL.md",
+    ".agents/skills/reverse-engineer-anything/references/android-applications.md",
+    ".agents/skills/reverse-engineer-anything/references/connection-and-recovery.md",
+    ".agents/skills/reverse-engineer-anything/references/evidence-workflows.md"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "oapi-codegen.exe",
+   "bytes": 21997568,
+   "files": 1,
+   "newest": "2026-12-04",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "kaggle",
+   "bytes": 17426211,
+   "files": 6,
+   "newest": "2026-09-30",
+   "git_refs": 211,
+   "ref_examples": [
+    ".claude/CLAUDE.md",
+    ".claude/TodoWrite.md",
+    ".dockerignore",
+    ".gitignore"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "highlight_news_v1",
+   "bytes": 10311804,
+   "files": 3,
+   "newest": "2026-11-02",
+   "git_refs": 9,
+   "ref_examples": [
+    "coordination/claude/SESSION.md",
+    "coordination/claude/cleanup/CLEANUP_2026-10-30.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-25.md",
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "asr_lm_v1",
+   "bytes": 8108483,
+   "files": 3,
+   "newest": "2026-11-05",
+   "git_refs": 6,
+   "ref_examples": [
+    "ai-core/ai_core/scripts/build_syllable_lm.py",
+    "coordination/claude/TASKS.md",
+    "coordination/claude/cleanup/scan_2026-11-25.json",
+    "coordination/claude/evidence/AI-35_2026-12-14/README.md"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "minigpt_football_v1",
+   "bytes": 6989057,
+   "files": 6,
+   "newest": "2026-11-25",
+   "git_refs": 12,
+   "ref_examples": [
+    "coordination/claude/SESSION.md",
+    "coordination/claude/TASKS.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.json",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int05",
+   "bytes": 5815334,
+   "files": 51,
+   "newest": "2026-11-02",
+   "git_refs": 7,
+   "ref_examples": [
+    "coordination/claude/SESSION.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-09_E.md",
+    "coordination/claude/evidence/INT-05_2026-11-02/README.md",
+    "coordination/claude/evidence/REVIEW_2026-11-03/README.md"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int66_ctx",
+   "bytes": 4622784,
+   "files": 79,
+   "newest": "2026-12-04",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int65_ctx",
+   "bytes": 4612788,
+   "files": 77,
+   "newest": "2026-12-04",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "kout2",
+   "bytes": 4559149,
+   "files": 4,
+   "newest": "2026-08-14",
+   "git_refs": 2,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json",
+    "docs/T1.5_ket_qua_vong2.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "minigpt_football_v2",
+   "bytes": 3674412,
+   "files": 5,
+   "newest": "2026-11-25",
+   "git_refs": 10,
+   "ref_examples": [
+    "coordination/claude/SESSION.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.json",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "fetch_batch1.log",
+   "bytes": 3033812,
+   "files": 1,
+   "newest": "2026-08-28",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "kaggle_labels_ds",
+   "bytes": 2817723,
+   "files": 2,
+   "newest": "2026-09-25",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "fetch_batch2.log",
+   "bytes": 2784345,
+   "files": 1,
+   "newest": "2026-09-25",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int66_cms",
+   "bytes": 2318149,
+   "files": 15,
+   "newest": "2026-12-04",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "yt_qSk.html",
+   "bytes": 1287982,
+   "files": 1,
+   "newest": "2026-10-29",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "zipcheck",
+   "bytes": 976736,
+   "files": 183,
+   "newest": "2026-11-03",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "ai32",
+   "bytes": 919126,
+   "files": 16,
+   "newest": "2026-11-17",
+   "git_refs": 3,
+   "ref_examples": [
+    "coordination/claude/SESSION.md",
+    "coordination/claude/evidence/AI-32_2026-11-16/search.py",
+    "coordination/claude/evidence/AI-32_2026-11-16/search_province.py"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "cdrive_cleanup_20261026",
+   "bytes": 790093,
+   "files": 10,
+   "newest": "2026-10-26",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/CLEANUP_C_DRIVE_2026-10-26.md"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "fetch_batch2b.log",
+   "bytes": 683140,
+   "files": 1,
+   "newest": "2026-09-25",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "ai06_20261026",
+   "bytes": 593373,
+   "files": 31,
+   "newest": "2026-10-26",
+   "git_refs": 4,
+   "ref_examples": [
+    "coordination/PROJECT_STATUS.md",
+    "coordination/claude/SESSION.md",
+    "coordination/claude/evidence/AI-06_2026-10-26/README.md",
+    "coordination/claude/evidence/AI-06_2026-10-26/http_ladder.py"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "upload_frames_new.log",
+   "bytes": 572463,
+   "files": 1,
+   "newest": "2026-08-21",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "ai01_20261026",
+   "bytes": 510403,
+   "files": 11,
+   "newest": "2026-10-26",
+   "git_refs": 4,
+   "ref_examples": [
+    "coordination/PROJECT_STATUS.md",
+    "coordination/claude/SESSION.md",
+    "coordination/claude/api/AI_API_CONTRACT_V2.md",
+    "dist/kaggle/kernel-vram-t4/build_dataset.py"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "postproc_val_baselines.pt",
+   "bytes": 448349,
+   "files": 1,
+   "newest": "2026-09-25",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "ai12_20261026",
+   "bytes": 389095,
+   "files": 19,
+   "newest": "2026-10-26",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "postman",
+   "bytes": 346023,
+   "files": 4,
+   "newest": "2026-08-18",
+   "git_refs": 2,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json",
+    "dist/kaggle/wiki-summary-pairs/wiki_summary_train.pairs.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "release2_20261026",
+   "bytes": 335874,
+   "files": 14,
+   "newest": "2026-10-26",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "ai03c",
+   "bytes": 331326,
+   "files": 9,
+   "newest": "2026-10-27",
+   "git_refs": 1,
+   "ref_examples": [
+    "dist/kaggle/kernel-minigpt-d22/eval_local.py"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "release3_20261026",
+   "bytes": 330199,
+   "files": 14,
+   "newest": "2026-10-26",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "release4",
+   "bytes": 324242,
+   "files": 16,
+   "newest": "2026-10-28",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/codex/TASKS.md"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "clip.wav",
+   "bytes": 320078,
+   "files": 1,
+   "newest": "2026-11-05",
+   "git_refs": 11,
+   "ref_examples": [
+    "coordination/claude/TASKS.md",
+    "coordination/claude/api/AI_API_CONTRACT.md",
+    "coordination/claude/api/AI_API_CONTRACT_V2.md",
+    "coordination/claude/api/examples/v2_asr.request.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "ai19_examples",
+   "bytes": 291851,
+   "files": 35,
+   "newest": "2026-10-29",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int65_raw.txt",
+   "bytes": 287115,
+   "files": 1,
+   "newest": "2026-12-03",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "ai_core_ablation_ds",
+   "bytes": 274422,
+   "files": 2,
+   "newest": "2026-11-13",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "ai07_runtime",
+   "bytes": 248368,
+   "files": 6,
+   "newest": "2026-11-02",
+   "git_refs": 3,
+   "ref_examples": [
+    "coordination/claude/HANDOFF_OUT.md",
+    "coordination/claude/api/AI_API_CONTRACT.md",
+    "inference-service/run_local_8001.cmd"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int65.json",
+   "bytes": 232428,
+   "files": 1,
+   "newest": "2026-12-03",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int67rev",
+   "bytes": 208438,
+   "files": 3,
+   "newest": "2026-12-04",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "ai33",
+   "bytes": 159023,
+   "files": 14,
+   "newest": "2026-12-04",
+   "git_refs": 3,
+   "ref_examples": [
+    "coordination/claude/SESSION.md",
+    "coordination/claude/evidence/AI-33_2026-11-17/parity_extract.py",
+    "dist/kaggle/wiki-summary-pairs/wiki_summary_train.pairs.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "upload_frames.log",
+   "bytes": 139665,
+   "files": 1,
+   "newest": "2026-08-14",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "govuln.txt",
+   "bytes": 108699,
+   "files": 1,
+   "newest": "2026-11-06",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int67probe3",
+   "bytes": 81270,
+   "files": 13,
+   "newest": "2026-12-04",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "gate_smoke",
+   "bytes": 74335,
+   "files": 5,
+   "newest": "2026-11-03",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "upload_b2.log",
+   "bytes": 71871,
+   "files": 1,
+   "newest": "2026-09-26",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int65_fix",
+   "bytes": 59910,
+   "files": 7,
+   "newest": "2026-12-04",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "ai22",
+   "bytes": 56348,
+   "files": 9,
+   "newest": "2026-11-02",
+   "git_refs": 6,
+   "ref_examples": [
+    "coordination/claude/evidence/AI-15_2026-11-02/parity_v1.5_news.json",
+    "coordination/claude/evidence/AI-15_2026-11-02/parity_v1.5_soccer.json",
+    "coordination/claude/evidence/AI-22_2026-11-02/parity.py",
+    "coordination/claude/evidence/AI-22_2026-11-02/parity_ai22-test_news.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "ai10_20261026",
+   "bytes": 50802,
+   "files": 6,
+   "newest": "2026-10-26",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "ai03a",
+   "bytes": 44199,
+   "files": 3,
+   "newest": "2026-10-26",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "ai11_20261026",
+   "bytes": 37988,
+   "files": 5,
+   "newest": "2026-10-26",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "upload_vivos.log",
+   "bytes": 36550,
+   "files": 1,
+   "newest": "2026-08-16",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "ai02a",
+   "bytes": 33163,
+   "files": 2,
+   "newest": "2026-10-27",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int65_verify.json",
+   "bytes": 31736,
+   "files": 1,
+   "newest": "2026-12-04",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "feedqa_metrics.txt",
+   "bytes": 25403,
+   "files": 1,
+   "newest": "2026-12-04",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "upload_f140.log",
+   "bytes": 23200,
+   "files": 1,
+   "newest": "2026-09-26",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "seed_candidates.json",
+   "bytes": 22985,
+   "files": 1,
+   "newest": "2026-12-09",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "ai19",
+   "bytes": 22716,
+   "files": 4,
+   "newest": "2026-10-29",
+   "git_refs": 3,
+   "ref_examples": [
+    "coordination/claude/cleanup/CLEANUP_2026-10-30.md",
+    "dist/kaggle/kernel-fusion-r8/build_label_page.py",
+    "dist/kaggle/kernel-fusion-r8/prepare_news.py"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "asr_label_preflight_20261020",
+   "bytes": 22582,
+   "files": 2,
+   "newest": "2026-10-20",
+   "git_refs": 3,
+   "ref_examples": [
+    ".claude/TodoWrite.md",
+    "coordination/claude/cleanup/scan_2026-11-25.json",
+    "docs/T1.4_asr_label_contract.md"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "keyframes_batch1.log",
+   "bytes": 19646,
+   "files": 1,
+   "newest": "2026-09-21",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int67",
+   "bytes": 16998,
+   "files": 8,
+   "newest": "2026-12-09",
+   "git_refs": 6,
+   "ref_examples": [
+    "coordination/claude/OPEN_TASKS.md",
+    "coordination/claude/evidence/INT-67_2026-12-04/README.md",
+    "coordination/claude/evidence/INT-67_2026-12-04/live/run1.log",
+    "coordination/claude/evidence/INT-67_2026-12-04/live/run2.log"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "ai08_3",
+   "bytes": 16562,
+   "files": 8,
+   "newest": "2026-11-16",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/execute_2026-11-16.log"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int67_reviews3.txt",
+   "bytes": 13870,
+   "files": 1,
+   "newest": "2026-12-04",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int67_reviews.txt",
+   "bytes": 13734,
+   "files": 1,
+   "newest": "2026-12-04",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "release5_docs.py",
+   "bytes": 13669,
+   "files": 1,
+   "newest": "2026-10-30",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "keyframes_batch2b.log",
+   "bytes": 12291,
+   "files": 1,
+   "newest": "2026-09-25",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "upload_viwiki.log",
+   "bytes": 11941,
+   "files": 1,
+   "newest": "2026-09-26",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "vleague_subs.json",
+   "bytes": 11743,
+   "files": 1,
+   "newest": "2026-11-03",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int67_e2e_edit.py",
+   "bytes": 10818,
+   "files": 1,
+   "newest": "2026-12-04",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int66",
+   "bytes": 10344,
+   "files": 2,
+   "newest": "2026-12-04",
+   "git_refs": 8,
+   "ref_examples": [
+    "coordination/claude/OPEN_TASKS.md",
+    "coordination/claude/evidence/INT-66_2026-12-04/README.md",
+    "coordination/claude/evidence/INT-66_2026-12-04/deploy/deploy_after.txt",
+    "coordination/claude/evidence/INT-68_2026-12-07/README.md"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int67_reviews2.txt",
+   "bytes": 10234,
+   "files": 1,
+   "newest": "2026-12-04",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "klog",
+   "bytes": 10226,
+   "files": 1,
+   "newest": "2026-08-14",
+   "git_refs": 12,
+   "ref_examples": [
+    ".claude/CLAUDE.md",
+    "coordination/PROJECT_STATUS.md",
+    "coordination/README.md",
+    "coordination/claude/OPEN_TASKS.md"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "ai12b",
+   "bytes": 7716,
+   "files": 26,
+   "newest": "2026-10-26",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int67_cms_edit.py",
+   "bytes": 6972,
+   "files": 1,
+   "newest": "2026-12-04",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "ai09",
+   "bytes": 6950,
+   "files": 8,
+   "newest": "2026-10-26",
+   "git_refs": 13,
+   "ref_examples": [
+    ".claude/database_schema.md",
+    "ai-core/ai_core/scripts/export_two_tower_milvus.py",
+    "coordination/claude/HANDOFF_OUT.md",
+    "coordination/claude/api/TWO_TOWER_ARTIFACT.md"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "kpull",
+   "bytes": 6589,
+   "files": 2,
+   "newest": "2026-09-21",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int67_digest_edit.py",
+   "bytes": 6456,
+   "files": 1,
+   "newest": "2026-12-04",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "asr_public_expand_v1_20261105",
+   "bytes": 6025,
+   "files": 3,
+   "newest": "2026-11-25",
+   "git_refs": 12,
+   "ref_examples": [
+    "coordination/claude/SESSION.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.json",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int65_start.log",
+   "bytes": 5514,
+   "files": 1,
+   "newest": "2026-12-04",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int66_client.log",
+   "bytes": 5514,
+   "files": 1,
+   "newest": "2026-12-04",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int67_client.log",
+   "bytes": 5514,
+   "files": 1,
+   "newest": "2026-12-04",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "client_build_int10.log",
+   "bytes": 5400,
+   "files": 1,
+   "newest": "2026-11-03",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "ksia",
+   "bytes": 5368,
+   "files": 1,
+   "newest": "2026-08-14",
+   "git_refs": 4,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json",
+    "dist/kaggle/wiki-summary-pairs/wiki_summary_test.pairs.json",
+    "dist/kaggle/wiki-summary-pairs/wiki_summary_train.pairs.json",
+    "dist/kaggle/wiki-summary-pairs/wiki_summary_val.pairs.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "build_client11.log",
+   "bytes": 5079,
+   "files": 1,
+   "newest": "2026-11-06",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "postproc_val.py",
+   "bytes": 4590,
+   "files": 1,
+   "newest": "2026-09-25",
+   "git_refs": 3,
+   "ref_examples": [
+    ".claude/evaluation_plan.md",
+    "coordination/claude/cleanup/scan_2026-11-25.json",
+    "docs/T1.5_bao_cao.md"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int66_client_build.log",
+   "bytes": 4470,
+   "files": 1,
+   "newest": "2026-12-04",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "__pycache__",
+   "bytes": 4308,
+   "files": 1,
+   "newest": "2026-11-03",
+   "git_refs": 10,
+   "ref_examples": [
+    ".dockerignore",
+    ".gitignore",
+    "coordination/claude/TASKS.md",
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "asr_robust_collect.log",
+   "bytes": 4307,
+   "files": 1,
+   "newest": "2026-10-15",
+   "git_refs": 3,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json",
+    "data/manifests/asr_robust_training.json",
+    "docs/T1.4_asr_robust_training.md"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int65_docker_build.log",
+   "bytes": 4148,
+   "files": 1,
+   "newest": "2026-12-04",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int67_newtests.txt",
+   "bytes": 4074,
+   "files": 1,
+   "newest": "2026-12-04",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "__pycache__",
+   "bytes": 3934,
+   "files": 1,
+   "newest": "2026-09-25",
+   "git_refs": 10,
+   "ref_examples": [
+    ".dockerignore",
+    ".gitignore",
+    "coordination/claude/TASKS.md",
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int67_test_edit.py",
+   "bytes": 3925,
+   "files": 1,
+   "newest": "2026-12-04",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "wav_80.log",
+   "bytes": 3857,
+   "files": 1,
+   "newest": "2026-08-14",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "asr_football_replay_v3_20261111",
+   "bytes": 3588,
+   "files": 3,
+   "newest": "2026-11-25",
+   "git_refs": 11,
+   "ref_examples": [
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.json",
+    "coordination/claude/cleanup/CLEANUP_2026-11-25.json",
+    "coordination/claude/cleanup/build_manifest_2026-11-16.py",
+    "coordination/claude/cleanup/build_manifest_2026-11-25.py"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "chain_b2.log",
+   "bytes": 3536,
+   "files": 1,
+   "newest": "2026-09-25",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "kout7",
+   "bytes": 3248,
+   "files": 1,
+   "newest": "2026-08-18",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "kout6",
+   "bytes": 3097,
+   "files": 1,
+   "newest": "2026-08-17",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "stitch_start.log",
+   "bytes": 3094,
+   "files": 1,
+   "newest": "2026-12-03",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "minigpt_youtube_run.log",
+   "bytes": 3033,
+   "files": 1,
+   "newest": "2026-10-15",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "asr_football_replay_v2_20261106",
+   "bytes": 2888,
+   "files": 2,
+   "newest": "2026-11-25",
+   "git_refs": 11,
+   "ref_examples": [
+    "coordination/claude/SESSION.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.json",
+    "coordination/claude/cleanup/CLEANUP_2026-11-25.json",
+    "coordination/claude/cleanup/build_manifest_2026-11-16.py"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "rename_spans.js",
+   "bytes": 2504,
+   "files": 1,
+   "newest": "2026-03-23",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "infer.log",
+   "bytes": 2494,
+   "files": 1,
+   "newest": "2026-08-15",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "upload_new_acct.log",
+   "bytes": 2306,
+   "files": 1,
+   "newest": "2026-09-25",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "wav_100.log",
+   "bytes": 2236,
+   "files": 1,
+   "newest": "2026-09-21",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "ai02c",
+   "bytes": 2232,
+   "files": 1,
+   "newest": "2026-10-28",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "asr_fleurs_probe.log",
+   "bytes": 1975,
+   "files": 1,
+   "newest": "2026-10-15",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "asr_scratch_v1_20261106",
+   "bytes": 1928,
+   "files": 2,
+   "newest": "2026-11-25",
+   "git_refs": 8,
+   "ref_examples": [
+    "coordination/claude/SESSION.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-25.json",
+    "coordination/claude/cleanup/build_manifest_2026-11-25.py",
+    "coordination/claude/cleanup/execute_2026-11-25.log"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int66_build.log",
+   "bytes": 1913,
+   "files": 1,
+   "newest": "2026-12-04",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "stitch_build.log",
+   "bytes": 1913,
+   "files": 1,
+   "newest": "2026-12-03",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int65_build.log",
+   "bytes": 1912,
+   "files": 1,
+   "newest": "2026-12-04",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int67_build.log",
+   "bytes": 1912,
+   "files": 1,
+   "newest": "2026-12-04",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "release5_codex_rows.md",
+   "bytes": 1819,
+   "files": 1,
+   "newest": "2026-10-30",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "summary_scan.py",
+   "bytes": 1725,
+   "files": 1,
+   "newest": "2026-11-03",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "wikiext.log",
+   "bytes": 1549,
+   "files": 1,
+   "newest": "2026-09-26",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "ai21_du.txt",
+   "bytes": 1542,
+   "files": 1,
+   "newest": "2026-10-30",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "ai12_verify",
+   "bytes": 1409,
+   "files": 2,
+   "newest": "2026-10-27",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "asr_robust_prepare.log",
+   "bytes": 1399,
+   "files": 1,
+   "newest": "2026-10-15",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "kf_80.log",
+   "bytes": 1366,
+   "files": 1,
+   "newest": "2026-08-14",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "keyframes_batch2.log",
+   "bytes": 1349,
+   "files": 1,
+   "newest": "2026-09-25",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "kprobe",
+   "bytes": 1294,
+   "files": 2,
+   "newest": "2026-09-25",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "kprobe_out",
+   "bytes": 1229,
+   "files": 1,
+   "newest": "2026-09-25",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "jpg_100.log",
+   "bytes": 1203,
+   "files": 1,
+   "newest": "2026-09-21",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "postproc_val.txt",
+   "bytes": 1146,
+   "files": 1,
+   "newest": "2026-09-25",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "aicore_freeze.txt",
+   "bytes": 1135,
+   "files": 1,
+   "newest": "2026-11-06",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "aicore_freeze2.txt",
+   "bytes": 1135,
+   "files": 1,
+   "newest": "2026-11-06",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "infer5.log",
+   "bytes": 1082,
+   "files": 1,
+   "newest": "2026-08-18",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "kemb",
+   "bytes": 1044,
+   "files": 1,
+   "newest": "2026-09-21",
+   "git_refs": 8,
+   "ref_examples": [
+    "coordination/claude/cleanup/CLEANUP_2026-10-26.md",
+    "coordination/claude/cleanup/CLEANUP_2026-10-30.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "variant_sel.log",
+   "bytes": 904,
+   "files": 1,
+   "newest": "2026-08-15",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "asr_robust_stream.log",
+   "bytes": 823,
+   "files": 1,
+   "newest": "2026-10-15",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int60",
+   "bytes": 817,
+   "files": 1,
+   "newest": "2026-11-13",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "ai19_smoke.log",
+   "bytes": 800,
+   "files": 1,
+   "newest": "2026-10-29",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "release5_smoke.log",
+   "bytes": 800,
+   "files": 1,
+   "newest": "2026-10-30",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "jpg_sh0.err",
+   "bytes": 796,
+   "files": 1,
+   "newest": "2026-08-14",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "inference_freeze.txt",
+   "bytes": 637,
+   "files": 1,
+   "newest": "2026-11-06",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "build_feat_v2.log",
+   "bytes": 636,
+   "files": 1,
+   "newest": "2026-08-21",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "smoke_20261027",
+   "bytes": 575,
+   "files": 1,
+   "newest": "2026-10-27",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "eval_v5.log",
+   "bytes": 563,
+   "files": 1,
+   "newest": "2026-09-26",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "text_chain.log",
+   "bytes": 547,
+   "files": 1,
+   "newest": "2026-09-26",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "boot_v5.log",
+   "bytes": 540,
+   "files": 1,
+   "newest": "2026-09-26",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int65_m1.js",
+   "bytes": 527,
+   "files": 1,
+   "newest": "2026-12-04",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "httpsrv.log",
+   "bytes": 471,
+   "files": 1,
+   "newest": "2026-08-18",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "infer4.log",
+   "bytes": 435,
+   "files": 1,
+   "newest": "2026-08-18",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "asr_candidate_comparison_run.log",
+   "bytes": 431,
+   "files": 1,
+   "newest": "2026-10-19",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "infer6.log",
+   "bytes": 414,
+   "files": 1,
+   "newest": "2026-08-18",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "completions.response.new.json",
+   "bytes": 406,
+   "files": 1,
+   "newest": "2026-11-05",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "infer2.log",
+   "bytes": 333,
+   "files": 1,
+   "newest": "2026-08-18",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "infer3.log",
+   "bytes": 333,
+   "files": 1,
+   "newest": "2026-08-18",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "infer7.log",
+   "bytes": 333,
+   "files": 1,
+   "newest": "2026-08-18",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int65_m2.js",
+   "bytes": 297,
+   "files": 1,
+   "newest": "2026-12-04",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "upload_feat100.log",
+   "bytes": 251,
+   "files": 1,
+   "newest": "2026-09-25",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "fix_sh0.log",
+   "bytes": 224,
+   "files": 1,
+   "newest": "2026-08-14",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "fix_sh1.log",
+   "bytes": 224,
+   "files": 1,
+   "newest": "2026-08-14",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "jpg_sh1.log",
+   "bytes": 224,
+   "files": 1,
+   "newest": "2026-08-14",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "fix_sh3.log",
+   "bytes": 223,
+   "files": 1,
+   "newest": "2026-08-14",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "jpg_sh3.log",
+   "bytes": 223,
+   "files": 1,
+   "newest": "2026-08-14",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "fix_sh2.log",
+   "bytes": 222,
+   "files": 1,
+   "newest": "2026-08-14",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "jpg_sh2.log",
+   "bytes": 222,
+   "files": 1,
+   "newest": "2026-08-14",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "jpgman_100.log",
+   "bytes": 222,
+   "files": 1,
+   "newest": "2026-09-21",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "asr_robust_upload.log",
+   "bytes": 207,
+   "files": 1,
+   "newest": "2026-10-15",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "asr_robust_upload_v2.log",
+   "bytes": 198,
+   "files": 1,
+   "newest": "2026-10-15",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "labels_100.log",
+   "bytes": 192,
+   "files": 1,
+   "newest": "2026-09-21",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "labels_140.log",
+   "bytes": 192,
+   "files": 1,
+   "newest": "2026-09-25",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "asr_robust_push.json",
+   "bytes": 186,
+   "files": 1,
+   "newest": "2026-10-15",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "asr_robust_push_v1.json",
+   "bytes": 186,
+   "files": 1,
+   "newest": "2026-10-15",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "kaggle_fusion_v2_ds",
+   "bytes": 182,
+   "files": 1,
+   "newest": "2026-11-25",
+   "git_refs": 7,
+   "ref_examples": [
+    "coordination/claude/cleanup/CLEANUP_2026-10-26.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-16.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-25.json",
+    "coordination/claude/cleanup/CLEANUP_2026-11-25.md"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "kaggle_fusion_ds",
+   "bytes": 176,
+   "files": 1,
+   "newest": "2026-10-26",
+   "git_refs": 2,
+   "ref_examples": [
+    "coordination/claude/cleanup/CLEANUP_2026-10-26.md",
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "kaggle_siamese_ds",
+   "bytes": 174,
+   "files": 1,
+   "newest": "2026-10-26",
+   "git_refs": 2,
+   "ref_examples": [
+    "coordination/claude/cleanup/CLEANUP_2026-10-26.md",
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "cms_preview.log",
+   "bytes": 164,
+   "files": 1,
+   "newest": "2026-11-06",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int66_cms.log",
+   "bytes": 164,
+   "files": 1,
+   "newest": "2026-12-04",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int67_cms.log",
+   "bytes": 164,
+   "files": 1,
+   "newest": "2026-12-04",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "int65_m0.js",
+   "bytes": 157,
+   "files": 1,
+   "newest": "2026-12-04",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "_probe_ds",
+   "bytes": 156,
+   "files": 2,
+   "newest": "2026-08-21",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "kaggle_viwiki_tokens_ds",
+   "bytes": 155,
+   "files": 1,
+   "newest": "2026-11-25",
+   "git_refs": 6,
+   "ref_examples": [
+    "coordination/claude/cleanup/CLEANUP_2026-10-26.md",
+    "coordination/claude/cleanup/CLEANUP_2026-11-25.json",
+    "coordination/claude/cleanup/CLEANUP_2026-11-25.md",
+    "coordination/claude/cleanup/build_manifest_2026-11-25.py"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "build_feat_140.log",
+   "bytes": 147,
+   "files": 1,
+   "newest": "2026-09-26",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "football_log.txt",
+   "bytes": 141,
+   "files": 1,
+   "newest": "2026-11-03",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "build_feat_100.log",
+   "bytes": 138,
+   "files": 1,
+   "newest": "2026-09-25",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "asr_fleurs_download.log",
+   "bytes": 101,
+   "files": 1,
+   "newest": "2026-10-15",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "build_cms.log",
+   "bytes": 72,
+   "files": 1,
+   "newest": "2026-11-06",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "build_cms11b.log",
+   "bytes": 72,
+   "files": 1,
+   "newest": "2026-11-06",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "build_gateway.log",
+   "bytes": 72,
+   "files": 1,
+   "newest": "2026-11-06",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "torch_req.txt",
+   "bytes": 14,
+   "files": 1,
+   "newest": "2026-11-06",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "dl_wiki.log",
+   "bytes": 9,
+   "files": 1,
+   "newest": "2026-09-26",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "asr_robust_collect_error.log",
+   "bytes": 0,
+   "files": 1,
+   "newest": "2026-10-15",
+   "git_refs": 3,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json",
+    "data/manifests/asr_robust_training.json",
+    "docs/T1.4_asr_robust_training.md"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "asr_robust_live.log",
+   "bytes": 0,
+   "files": 1,
+   "newest": "2026-10-15",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "asr_robust_logs_v2.json",
+   "bytes": 0,
+   "files": 1,
+   "newest": "2026-10-15",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "asr_robust_stream_v2.log",
+   "bytes": 0,
+   "files": 1,
+   "newest": "2026-10-15",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "jpg_80.log",
+   "bytes": 0,
+   "files": 1,
+   "newest": "2026-08-14",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "jpg_sh0.log",
+   "bytes": 0,
+   "files": 1,
+   "newest": "2026-08-14",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/data_training_ai",
+   "name": "jpg_sh1.err",
+   "bytes": 0,
+   "files": 1,
+   "newest": "2026-08-14",
+   "git_refs": 1,
+   "ref_examples": [
+    "coordination/claude/cleanup/scan_2026-11-25.json"
+   ]
+  },
+  {
+   "root": "D:/tmp",
+   "name": "empty.env",
+   "bytes": 0,
+   "files": 1,
+   "newest": "2026-11-09",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "gotmp",
+   "bytes": 0,
+   "files": 0,
+   "newest": "2026-11-03",
+   "git_refs": 0,
+   "ref_examples": []
+  },
+  {
+   "root": "D:/tmp",
+   "name": "mrhisum_dl",
+   "bytes": 0,
+   "files": 0,
+   "newest": "2026-12-04",
+   "git_refs": 1,
+   "ref_examples": [
+    "dist/kaggle/kernel-fusion-r10/prepare_mrhisum.py"
+   ]
+  }
+ ]
+}

@@ -34,6 +34,9 @@ def read_opus(path):  # 16 kHz mono float32 via ffmpeg (libsndfile on Kaggle may
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "f32le", "-ac", "1", "-ar", "16000", "-"], check=True, capture_output=True).stdout
     return np.frombuffer(raw, dtype=np.float32).copy(), 16000
 PHO = "/tmp/phowhisper_large_ct2"
+# vinai/PhoWhisper-large became a gated HF repo after AI-34 (kernel v1 401): token from the Kaggle secret HF_TOKEN (user's own HF account).
+from kaggle_secrets import UserSecretsClient  # noqa: E402
+os.environ["HF_TOKEN"] = UserSecretsClient().get_secret("HF_TOKEN")
 subprocess.run(["ct2-transformers-converter", "--model", "vinai/PhoWhisper-large", "--output_dir", PHO, "--quantization", "float16",
                 "--copy_files", "tokenizer.json", "preprocessor_config.json"], check=True)
 teacher = WhisperModel(PHO, device="cuda", compute_type="float16")

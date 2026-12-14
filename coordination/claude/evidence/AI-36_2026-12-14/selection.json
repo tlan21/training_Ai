@@ -1,0 +1,1529 @@
+{
+ "seed": 36,
+ "genre_cap_s": 18000,
+ "channel_cap_s": 2400,
+ "items": [
+  {
+   "id": "OKCs1GXYTVA",
+   "genre": "noi_chuyen",
+   "channel": "Hội Nghị Bàn Vuông",
+   "title": "Hội Nghị Bàn Vuông: TIN TỨC - TỌA ĐÀM NGÀY 04/01/2017",
+   "duration_s": 876,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "a3c29e620429a9fd9df9f3fe1bfff207501f1498378d0c733e0073a6a6b1b80a"
+  },
+  {
+   "id": "eFJ6U7_fMjY",
+   "genre": "review_man_hinh",
+   "channel": "Wh1t3R0s3",
+   "title": "[Thủ Thuật Máy Tính] Làm thế nào để ẩn bất kỳ ổ đĩa trong Windows bằng Command Prompt? - Wh1t3R0s3",
+   "duration_s": 353,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "d947c76bf74a0e9b9a6c3d3e605161e66fdb19468c1272deb5294e5b41c90cfe"
+  },
+  {
+   "id": "vY6IKV2XuwA",
+   "genre": "vlog",
+   "channel": "Châu Thanh Tũn",
+   "title": "Sáng Đi Vớt Lờ Bắt Cá và Tiện Thăm Bẫy Mà Bất Ngờ Quá! @ChâuThanhTũnTV",
+   "duration_s": 1877,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "2d42a29110ebea295a5ae73d727455aca0ccdf96087bbc4a2f908ed2eaa537c1"
+  },
+  {
+   "id": "rWmxiaJvoog",
+   "genre": "vlog",
+   "channel": "Du Lịch Việt Nam Vietnam Travel",
+   "title": "Hà nội ngày nay hay hà LỘI ngày nay - Du lịch việt nam vietnam travel",
+   "duration_s": 1053,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "095cb203e1db94268cbcecc65d198adbeba3f5d373024836500fd1e613fbda0b"
+  },
+  {
+   "id": "dcwO3dTQPqk",
+   "genre": "bai_giang",
+   "channel": "vụn vặt của Minh Quý",
+   "title": "CHIA SẺ KINH NGHIỆM HỌC VÀ THI LÁI XE TRONG HÌNH HẠNG B2 - SÁT HẠCH LÁI XE Ô TÔ HẠNG B2",
+   "duration_s": 1357,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "7ef6e45ec83846827ba9b92dd90a3530c524cd0a3b9cfe992ecc3689cb875211"
+  },
+  {
+   "id": "k1URl2oriCs",
+   "genre": "vlog",
+   "channel": "Hương Quê camera",
+   "title": "Vlog:cưới trên đường Quê- con gái suất giá mẹ nhơ con",
+   "duration_s": 733,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "a3b385879921b3a858e942dc2938855273b46f3717b8c24661f0c2a0bc3847de"
+  },
+  {
+   "id": "kQVzEOtfN_g",
+   "genre": "noi_chuyen",
+   "channel": "NGUYỄN THANH BÌNH",
+   "title": "Tâm Sự Cờ Bạc Online - 5 Giai Đoạn Của Một Con Bạc , Tại Sao Lại Khó Quay Đầu ?",
+   "duration_s": 1436,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "99d7f1114badbc03171864aec088921c7b77eb0665244476a48ff0e75a1269e3"
+  },
+  {
+   "id": "PaToqtjSCk8",
+   "genre": "vlog",
+   "channel": "VIỆT DURIAN Channel",
+   "title": "1977 VLOG Vui Mừng Gặp HUỲNH LẬP Và Hội Ngộ GIA ĐÌNH CAM CAM, FABO NGUYEN Tại Lễ Trao Giải WebTVAsia",
+   "duration_s": 227,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "c0287798b763737ba0380ca8dc48f18bfdfd255644eef1e4d583bccb3812626f"
+  },
+  {
+   "id": "ZmZfpyJaThc",
+   "genre": "binh_luan",
+   "channel": "Sâu Kén",
+   "title": "Toàn bộ hành trình 10 NĂM TRỞ VỀ NHÀ CỦA ODYSSEUS | Morpheus | Thế Giới",
+   "duration_s": 2227,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "5186eaab700de32a6113b4cc7c705f227217268bb3a6de380ce32e2d874c7663"
+  },
+  {
+   "id": "X46jEzyoyfY",
+   "genre": "review_man_hinh",
+   "channel": "Kỹ năng Office",
+   "title": "Cách Dùng Hàm LEFT Trong Excel | Hàm #6 | Kỹ Năng Excel",
+   "duration_s": 205,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "ad67408e252b5eb4d9dfd4af5a0f7d60bce4ab5302ef813aea890743e89df300"
+  },
+  {
+   "id": "M7N4Y8dvcz8",
+   "genre": "review_man_hinh",
+   "channel": "OMG! Ông Mười Giáo",
+   "title": "Hướng dẫn thao tác với table trong word 2013 2",
+   "duration_s": 964,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "45cd5f4a305ca54bb8390568d9f00be6c768765e53a71d58e59209a532a08557"
+  },
+  {
+   "id": "V6nN6WYhwak",
+   "genre": "review_man_hinh",
+   "channel": "Nhạc Phạm Tân",
+   "title": "Review Điện Thoại TPlus 3310 chất nhất 2018 trên KHE SANH TV",
+   "duration_s": 667,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "5a93b1a8efcbd1f4a36c15fabecac7771ac4774c5e5b3ead0f46eaae4b67efc0"
+  },
+  {
+   "id": "1ABkkuvDYJY",
+   "genre": "binh_luan",
+   "channel": "Solidsmm Panel",
+   "title": "Hướng Dẫn Cách Tăng Comment Tiktok Livestream -  Mẹo Tăng Comment  Livestream Tiktok Nhanh nhất",
+   "duration_s": 278,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "f0882496388d310aa26a4020b1c8929e6300b3db7ca50415978f140ab7763174"
+  },
+  {
+   "id": "HMEWNH8JPUM",
+   "genre": "noi_chuyen",
+   "channel": "Thái Tài",
+   "title": "Tâm Sự Của Em Karaoke Song Ca | Thái Tài",
+   "duration_s": 338,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "21ca95c4a05c3b9e1dbc0e73fc392a2ed4ae5b0713a7616b2aa5025fb421affd"
+  },
+  {
+   "id": "jF8M_F_7eDI",
+   "genre": "noi_chuyen",
+   "channel": "🎤Hát Với Nhau '' VŨ LINH '' 🎹",
+   "title": "🎤Tâm sự với anh _ Bùi Ngãi + Cô Lan",
+   "duration_s": 371,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "d58106ddcdb31cab6eec694247995fe793f4265bb92455ee5371033a00be8f2b"
+  },
+  {
+   "id": "DCzvOUKFOns",
+   "genre": "noi_chuyen",
+   "channel": "DẠY TRẺ THÔNG MINH SỚM",
+   "title": "Bé tập nói tên các phương tiện giao thông bằng Tiếng Việt | Các loại xe | dạy trẻ thông minh sớm",
+   "duration_s": 472,
+   "status": "error: ERROR: [youtube] DCzvOUKFOns: This video is not available"
+  },
+  {
+   "id": "K8tdwuPA7SE",
+   "genre": "noi_chuyen",
+   "channel": "phuthuytamly,com (trước đây là visiongroup.top)",
+   "title": "✅ Kỹ năng tán gái | TIẾP CẬN VÀ DUY TRÌ TRÒ CHUYỆN VỚI NỮ GIỚI | Ironself | Visiongroup",
+   "duration_s": 577,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "9a4e276c9501ad0e656a605c6f7929941ac2a96438badf0be936f2095c952b21"
+  },
+  {
+   "id": "ez10T4M1p3M",
+   "genre": "vlog",
+   "channel": "YeaH1 Channel",
+   "title": "QUÁN NHÀ HAHA | Bữa Trưa Nấu Ăn Nhộn Nhịp & Công Cuộc Hái Quả Thành Công",
+   "duration_s": 2158,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "0ca508c9c6bac44514ce174ff943f2294a43a92263f022830a9146aa902ed0dd"
+  },
+  {
+   "id": "b5FoLKJTGsA",
+   "genre": "vlog",
+   "channel": "Phạm Hùng Tivi",
+   "title": "Cuộc sống của Hùng Vlog. Phần 2",
+   "duration_s": 1800,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "b1d77c1533779afedaa42f4d21313018bd78f641b2173a39e9aebe49538a02a4"
+  },
+  {
+   "id": "VV07hQ85rLg",
+   "genre": "bai_giang",
+   "channel": "VVT JP",
+   "title": "Bé học tiếng việt",
+   "duration_s": 194,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "429211740f569bb8bf39f1ef197aeabab34940b81cd73a0a5742b646dabb4dd7"
+  },
+  {
+   "id": "vc6nHb1JUIs",
+   "genre": "vlog",
+   "channel": "Ẩm Thực Đường Phố",
+   "title": "Ẩm thực đường phố indonesia - món bánh kẹp phiên bản indo | indonesia street food",
+   "duration_s": 308,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "4b2904f5477162e15b9aaee1c32c06e96784961a0bfd5cfa71e77dedd108dbab"
+  },
+  {
+   "id": "Nn3W0zEZr5U",
+   "genre": "vlog",
+   "channel": "Hướng Dẫn Nấu Ăn Ngon",
+   "title": "Hướng Dẫn Cách Nấu Ăn Món Vịt Kho Chuối Xanh   Món Ngon Mỗi Ngày",
+   "duration_s": 420,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "c6f97bb640cf6edb9f0aaf1704dcdb4f39bc35b35dbbf8c90da7091f21f36bce"
+  },
+  {
+   "id": "Dgn9TRNEY5E",
+   "genre": "binh_luan",
+   "channel": "Vision Anime",
+   "title": "BLV VIỆT ANH KISS | CHUNG KẾT FIFA ONLINE 4 | SVMC ESPORTS CHAMPIONSHIP 2019 | TRẬN 9",
+   "duration_s": 793,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "dfe763640ff21e98cfea15b1499183c5ab556f8c5431546e4b2f73d40d9413fe"
+  },
+  {
+   "id": "AAcVkasdtwA",
+   "genre": "binh_luan",
+   "channel": "Tinh Hoa TV",
+   "title": "Cộng hòa thắng thêm 2 ghế Hạ viện, khép lại bầu cử giữa kỳ; CNN hứng chỉ trích vì bênh AO",
+   "duration_s": 1331,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "8e40b124034ca974736694d5cad3eb3b7326948736458439f884a8897380ed0e"
+  },
+  {
+   "id": "gZgtKgAkk2M",
+   "genre": "vlog",
+   "channel": "Phong Cận Tv",
+   "title": "PHONG CẬN SAMMY MÈO SIMMY THỬ THÁCH CHẠM ĐẤT LÀ CHẾT TRONG MINECRAFT",
+   "duration_s": 1398,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "c50dee08da5fc1e2f006ab8273fea86ca6e0c0bfd59244c0dc8253e1258955fd"
+  },
+  {
+   "id": "W7z1yBU9dhM",
+   "genre": "review_man_hinh",
+   "channel": "PeijiaProject",
+   "title": "Hướng dẫn lập trình trò chơi Mario trong Unity -  #10  Cái chết của Mario khi va vào kẻ thù",
+   "duration_s": 2138,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "4c819446942a59c56c0641cee29110a8d6c42ae930ebfec62f7df8500cfbb953"
+  },
+  {
+   "id": "yeR7lt1UGUQ",
+   "genre": "bai_giang",
+   "channel": "TTGD Phật Đà Phổ Tế",
+   "title": "Cố Pháp sư Tịnh Không giảng chủ đề: Dĩ hòa vi quý sinh phúc báo!",
+   "duration_s": 514,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "c89993bbb642ce32cb56a3294816d5f56f27323d1542648c68bfed3eb0974514"
+  },
+  {
+   "id": "E4ZX2Y1hfFU",
+   "genre": "review_man_hinh",
+   "channel": "AZHSK - Học Tiếng Trung & Luyện Thi HSK Từ A Đến Z",
+   "title": "Cách Làm Bài Thi HSK4 Trên Máy Tính Cho Người Mới Ôn Thi | AZHSK",
+   "duration_s": 583,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "da06bc8dd45deb47eda6a85454d3623f405d2a9307a1b5f65b58ce85bc9bc66d"
+  },
+  {
+   "id": "p3DJadyUKl4",
+   "genre": "bai_giang",
+   "channel": "Tri Thức Mở by The Compiler",
+   "title": "Bài giảng 20: Các Quy luật Mở rộng Scaling Laws | MIT 6.7960 Deep Learning | Song Ngữ by The Comp...",
+   "duration_s": 2317,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "28e05cdaaf3b812b90cf6de4d4dc5e3434cbd08d0bfd420fa15f3c80913dcca3"
+  },
+  {
+   "id": "tIoN9z-tn7k",
+   "genre": "review_man_hinh",
+   "channel": "Tiến BEHR Sơn Giả Gỗ Giả Đá",
+   "title": "Review Sản Phẩm Đánh Giá Sơn VINANO, Anh Chị Hãy Tham Khảo Khi Sơn Nhà",
+   "duration_s": 345,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "2db6559fd5cc0a3a9ce111fa5eef5d1391db456ddc91f1cb4b662eeab6020d5f"
+  },
+  {
+   "id": "XKEXE50aPC4",
+   "genre": "review_man_hinh",
+   "channel": "OMG! Ông Mười Giáo",
+   "title": "MicroSoft Word Chèn Ký Tự Đặc Biệt - Thiết Lập Auto Correct",
+   "duration_s": 397,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "804b036c528156546a4a26f3684cf1f64e1e8aa838d5645345b93b75e78f7408"
+  },
+  {
+   "id": "AJU0g8n2SKQ",
+   "genre": "tin_tuc",
+   "channel": "MEDIA UTE",
+   "title": "BẢN TIN KINH TẾ KẾT NỐI - ĐÀI VTV8: “PANASONIC ĐỒNG HÀNH ĐÀO TẠO NGUỒN NHÂN LỰC VIỆT NAM”",
+   "duration_s": 195,
+   "status": "error: ERROR: [youtube] AJU0g8n2SKQ: This video is not available"
+  },
+  {
+   "id": "KyBT6WxMKTk",
+   "genre": "tin_tuc",
+   "channel": "Báo và Phát thanh, Truyền hình Lâm Đồng",
+   "title": "Thời sự tối 06/11/2018 |  Tin tức Lâm Đồng TV",
+   "duration_s": 1853,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "5de24f4f94ae638e3bb40be1bb049d2cddbaf0b8e2f0a1621058ba3c4bf5c007"
+  },
+  {
+   "id": "D2jvrExmLtY",
+   "genre": "vlog",
+   "channel": "Tâm Mốc Vlog",
+   "title": "Một ngày làm việc của /Tâm Mốc Vlog",
+   "duration_s": 819,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "66b0632ff792ae70d5dc4d2dfe4a3e564c356657740f33096353b68e7066412e"
+  },
+  {
+   "id": "Nf45pT0fVNw",
+   "genre": "vlog",
+   "channel": "SONAT Go",
+   "title": "[Học nấu ăn mùa covid19-phần 1] Thịt kho tiêu và rau luộc",
+   "duration_s": 353,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "05ba583adf86b8a3cfb7be71750175c87683268936cbee2a1b687e6d59181aa6"
+  },
+  {
+   "id": "fJvbRpnIw5s",
+   "genre": "review_man_hinh",
+   "channel": "dao hung",
+   "title": "Review - Điện thoại OPPO F1s",
+   "duration_s": 424,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "d08fdc05a338e76fb8e502763fb3d370691bf21bb8d1d887b5d1f27c7b40fae4"
+  },
+  {
+   "id": "3t-3CKK-CNI",
+   "genre": "binh_luan",
+   "channel": "Ô-Thọ channel",
+   "title": "Bình Luận Liên Quân Ngáo #5 : Khi Best N.Không rơi vào tay Best Ngáo :))",
+   "duration_s": 988,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "4b4935031b21a99133c3d81c5a78428758e2efb8b80983c07ce5c3f1dc6d4044"
+  },
+  {
+   "id": "VCn6uRs3Xws",
+   "genre": "review_man_hinh",
+   "channel": "Cơ Điện Tử Vina",
+   "title": "05 Hướng dẫn lập trình robot hàn ABB tại khoa cơ khí trường cao đẳng công thương tp.hcm",
+   "duration_s": 1090,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "8c2640943c12907d7869e4cc2b61c45f7dc59c7d2503d26de1159d5a42046e72"
+  },
+  {
+   "id": "o6YxVgKP8es",
+   "genre": "vlog",
+   "channel": "Ẩm Thực Đường Phố",
+   "title": "ẩm thực đường phố Nhật Bản cách làm món sủi cảo | 天下一餃子:テクテク",
+   "duration_s": 661,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "a032b229e562c1e6cceeff590af609943e350924a775e52ed26ed0bc4ddd6a76"
+  },
+  {
+   "id": "zua4is2GCQU",
+   "genre": "review_man_hinh",
+   "channel": "HACOM",
+   "title": "Laptop Gaming Mà Mỏng Như Ultrabook? | Review Chi Tiết Acer Nitro Lite",
+   "duration_s": 456,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "c4df0268d829a0f3c48644bde6246d1df09120c1d9aef08dfd11485de11da62d"
+  },
+  {
+   "id": "xqnXy1gyeDw",
+   "genre": "binh_luan",
+   "channel": "TỐNG NGỌC ĐIỆP ",
+   "title": "✅ Hướng Dẫn Tăng Mắt Livestream TikTok Ổn Định",
+   "duration_s": 495,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "2a61a7e2b17b5d807c3bb64b278ad6170296410a67e3d60206281985459d21f5"
+  },
+  {
+   "id": "_v4JB42F_zw",
+   "genre": "vlog",
+   "channel": "Bò Giải Mã",
+   "title": "[NÊN XEM] NHỮNG LẦN DU KHÁCH XÚC ĐỘNG KHI ĐƯỢC HIỂU VỀ VIỆT NAM | BÒ GIẢI MÃ",
+   "duration_s": 594,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "1093c81c45bd3d864634ebf60b4ca5e7d66a36a9b18be4f646f4ab34730e8de9"
+  },
+  {
+   "id": "6ZQhRYgs3mQ",
+   "genre": "binh_luan",
+   "channel": "NVB Kênh Giải Trí",
+   "title": "Liên Quân Mobile! toro phiên bản 2.0 cực gắt nha",
+   "duration_s": 1022,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "8b063c6da2983f7691a36b9debd02ada6daaa3e315704a80520d959307174a56"
+  },
+  {
+   "id": "6wJJ7X07wmY",
+   "genre": "tin_tuc",
+   "channel": "KÊNH VTC14",
+   "title": "VTC14_Thời tiết nông vụ_281112",
+   "duration_s": 320,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "e8ab473fd765f5e25b64500b0b5a3fa710ce0b04cdf5e830c7c06ff0fc6fc12f"
+  },
+  {
+   "id": "d7gsOlcbyvA",
+   "genre": "review_man_hinh",
+   "channel": "KIẾM TIỀN ONLINE",
+   "title": "APP KIẾM tiền đánh giá sản phẩm kèo ngon kiếm tiên",
+   "duration_s": 241,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "ea3677156b75a44121daeb36d00b1f01fa9a255e2e5ad06562ef7524e40d8070"
+  },
+  {
+   "id": "fwJe7KS7EYQ",
+   "genre": "review_man_hinh",
+   "channel": "Viettech88 Digital",
+   "title": "Cách sử dụng pin laptop : 10 thủ thuật tốt nhất tăng thời lượng sử dụng pin cho laptop Window",
+   "duration_s": 483,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "b7c625247aaad7614cd439f09723f58227084323322fae5eb7cd76f55a45effa"
+  },
+  {
+   "id": "90Yt723wR7U",
+   "genre": "vlog",
+   "channel": "Vlog Quê Tôi",
+   "title": "Luộc gà bằng túi ni lông - Vlog Quê Tôi",
+   "duration_s": 1323,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "8db483073c6e3aa2fa543f756d724a8b6624511fd507bd18e3146368560198ca"
+  },
+  {
+   "id": "34RATK2r5f8",
+   "genre": "vlog",
+   "channel": "Ẩm Thực Đường Phố",
+   "title": "Ẩm thực Hồng Kông - 6 món ăn đường phố nổi tiếng khắp Hồng Kông | Hong Kong street food",
+   "duration_s": 890,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "97c08f39771b642b9cd9382ab8196e4dabbd156d665df36a1c3338802fdb22b3"
+  },
+  {
+   "id": "BOIHJYJCLB8",
+   "genre": "noi_chuyen",
+   "channel": "SHINE Academy",
+   "title": "Thực hành phỏng vấn Anket - Bạo lực học đường (Thanh Lâm, Hà Chi, Minh Đức, Bảo Khánh, Minh Anh)",
+   "duration_s": 376,
+   "status": "error: ERROR: [youtube] BOIHJYJCLB8: This video is not available"
+  },
+  {
+   "id": "cJClFOgRW0Y",
+   "genre": "review_man_hinh",
+   "channel": "RÔ FAMILY",
+   "title": "[REVIEW]: Review dây đai ôm điện thoại góc nhìn POV #REVIEW #tiktok #shopee",
+   "duration_s": 259,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "45bfa0d91146ade057de4a722a95113f90f40aed57b69cf875fddc00e73319d6"
+  },
+  {
+   "id": "RcX1_1G7jqo",
+   "genre": "vlog",
+   "channel": " Lê Quang Thịnh, tình khúc!",
+   "title": "ẨM THỰC ĐƯỜNG PHỐ THÀNH PHỐ SAĐÉC PHẦN 1 II LÊ QUANG THỊNH",
+   "duration_s": 361,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "695cf171fb86c2628dfa6680f9b91be788f5f1ee612d210c6daf4957f621f6ef"
+  },
+  {
+   "id": "D8oP4xX7ecQ",
+   "genre": "bai_giang",
+   "channel": "ĐKMedical",
+   "title": "Thuốc điều trị Parkinson [Dược lý 13/14]",
+   "duration_s": 819,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "6e8ba9ccf6059496e185112f4afce2ab8b85f26b82f85eccf8accd367117f471"
+  },
+  {
+   "id": "9yWbEoyrrGg",
+   "genre": "review_man_hinh",
+   "channel": "OMG! Ông Mười Giáo",
+   "title": "#COM108 Nhập Môn Lập Trình - Hướng Dẫn Lệnh Switch Case Tạo Menu Có Lặp Lại",
+   "duration_s": 852,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "d07b1369f90edc75afc2129bc9fac384085d70cd48448cb4ceed5802c84dab84"
+  },
+  {
+   "id": "fVy4P-rYomI",
+   "genre": "noi_chuyen",
+   "channel": "T2D ENTERTAINMENT",
+   "title": "Dòng Tâm Sự Gửi Em Remix (Bản Hot TikTok) - Lê Gia Bảo | Đừng Làm Anh Phải Đau Thêm Một Lần",
+   "duration_s": 247,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "5de427714a554b908e5b2924ef037824ece28a7931bb2a3e5c84338cfadc4d9f"
+  },
+  {
+   "id": "g7jFOZ8Umtc",
+   "genre": "vlog",
+   "channel": "Bùi Duy Ngọc Official",
+   "title": "[VLOG TẬP SỰ #5] KHẦY ĐI QUAY MÁI ẤM GIA ĐÌNH VIỆT TẠI NHA TRANG",
+   "duration_s": 1333,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "e016e01230af9ed0656c475d7dc8f1dfae9b48f8fc3346d84fa7e7b4aaa15254"
+  },
+  {
+   "id": "_rV3RdJdTQE",
+   "genre": "vlog",
+   "channel": "Thảo Vy vlog",
+   "title": "DAILY VLOG✨|| Một ngày siêu bình thường của một học sinh cuối cấp sẽ diễn ra như thế nào???",
+   "duration_s": 303,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "3d51740c69a90e4346bba9264cf37a6843d54c4dbfe9ca6751c9be8c3715c1e7"
+  },
+  {
+   "id": "7rrhb98dIfw",
+   "genre": "bai_giang",
+   "channel": "POKI ơi, làm sao đây nhỉ?",
+   "title": "POKI| Kỹ năng tự nhận thức - Kỹ năng sống POKI|",
+   "duration_s": 190,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "2917e14700bae393d0ca7b4b938f1d23f62d4750dcb57230c615df42ce27742d"
+  },
+  {
+   "id": "Fd6HfBPcXkM",
+   "genre": "review_man_hinh",
+   "channel": "Anh Huy Bùi",
+   "title": "HTML Tu Hoc Can Ban CSS Hướng Dẫn Lập Trình Code",
+   "duration_s": 996,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "f9c7018e4ed402dde17f88e1ba91c497ea4853b2e7331ffbeed7a921455b06f1"
+  },
+  {
+   "id": "RMtahlDGS7A",
+   "genre": "noi_chuyen",
+   "channel": "Roy's Wings1",
+   "title": "[Roy's Wings][Vietsub] TFBOYS Phỏng vấn QQ Video",
+   "duration_s": 921,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "046d06db8ebfe0923aff9f29cd0c6726dfffe979329f68d04758549abb0826e0"
+  },
+  {
+   "id": "1gn-urpXZ9U",
+   "genre": "tin_tuc",
+   "channel": "THCS Chu Văn An, phường Bình Thới",
+   "title": "GIÁO DỤC ĐỊA PHƯƠNG 7 - ÔN TẬP KIỂM TRA GIỮA HK1 (2025-2026)",
+   "duration_s": 224,
+   "status": "error: ERROR: [youtube] 1gn-urpXZ9U: This video is not available"
+  },
+  {
+   "id": "x6-SksazkLE",
+   "genre": "binh_luan",
+   "channel": "HT CHANEL",
+   "title": "HT CHANEL-LIÊN QUÂN MOBILE-LAURIEL MOBA 1 CÂN 5",
+   "duration_s": 719,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "e53e504d08277bedabda952bf0602d910d580a24eff2db0ab5d86471aa359c4a"
+  },
+  {
+   "id": "7drS0ink4Uc",
+   "genre": "review_man_hinh",
+   "channel": "HACOM",
+   "title": "MSI Modern 14 F1MG: Laptop Văn Phòng, Sinh Viên Đáng Mua Nhất Tầm Giá 20 Triệu!",
+   "duration_s": 300,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "26fd72ef4b5541e480f5f6e88065d3d5066960509d0024f5d1c31dbf03f1fb31"
+  },
+  {
+   "id": "AtUPu9NuwA0",
+   "genre": "tin_tuc",
+   "channel": "Tin tức 24h BĐS",
+   "title": "Nóng! Bộ Nông nghiệp và Môi trường nêu lý do cần sửa Luật Đất đai 2024, Người dân cần nắm rõ!",
+   "duration_s": 515,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "3242d7bae4941ba0c2d743f394589083c0ef84374ae6dd9225db1de5e8ac5513"
+  },
+  {
+   "id": "W_mOGLTsllI",
+   "genre": "noi_chuyen",
+   "channel": "NGUYỄN THANH BÌNH",
+   "title": "Tâm Sự Cờ Bạc Online - Bóc Trần Sự Thật Các Nhóm Kéo Baccarat",
+   "duration_s": 637,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "005841c07d4c2a2a026a60ceb8f11c92565d69280a257b7c4461beb3cbbb863f"
+  },
+  {
+   "id": "O0lXCxVYc8U",
+   "genre": "vlog",
+   "channel": "Ngạn Di",
+   "title": "một ngày học ĐẠI HỌC như thế nào? 🫣| năm nhất, morning & night routine ✮⋆˙",
+   "duration_s": 1246,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "caeee1bcf1c0c00ae7aae1c49927838adedb277e039357c2600f603f8c68a9da"
+  },
+  {
+   "id": "aeyUKt6ljyc",
+   "genre": "noi_chuyen",
+   "channel": "Luật sư Đông",
+   "title": "#4 Lưu ý cho SV Luật khi phỏng vấn xin việc",
+   "duration_s": 762,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "0c6c43c522033a80cd76b2551539b4397521df9aa34f75f34c10e734d979657f"
+  },
+  {
+   "id": "WmII-Wg8i8M",
+   "genre": "review_man_hinh",
+   "channel": "RCGM tutorials",
+   "title": "Hướng dẫn chi tiết cách kết nối tay cầm PS4 với Laptop/PC - Cách tải và cài đặt phần mềm DS4Windows",
+   "duration_s": 482,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "2d51fbc391f9e60ac1c0c0af62617786daa8d33d4d2d420312e0734a0252e3ff"
+  },
+  {
+   "id": "E-tXw4n46j4",
+   "genre": "bai_giang",
+   "channel": "TTGD Phật Đà Phổ Tế",
+   "title": "Cố Pháp sư Tịnh Không giảng chủ đề: Vì sao tôi chọn ở lại thế gian khổ đau này?",
+   "duration_s": 806,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "939a3404776415bde97aee48d1fbac8c00828c42fb8205002907070166c70f74"
+  },
+  {
+   "id": "jhH58gFifgE",
+   "genre": "review_man_hinh",
+   "channel": "Tokyo Camera",
+   "title": "Hướng dẫn sử dụng cơ bản Gimbal điện thoại DJI Osmo Mobile 8 | Tokyo Camera",
+   "duration_s": 239,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "6d10394524212e60efc1324f77104612336941d605edb4ea6f151025e76964c1"
+  },
+  {
+   "id": "MH834_xKF7M",
+   "genre": "bai_giang",
+   "channel": "iKids - Nuôi dạy con thông minh",
+   "title": "Khóa Học Tiếng Việt TV - K14 KIM NGÂN - B14 -ôn bài 2",
+   "duration_s": 181,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "a31c9acd8039591a8bd9ca6711bbe9253f72b24a5e2747dbb4abf5644a125ba1"
+  },
+  {
+   "id": "XQXDA08lBXM",
+   "genre": "binh_luan",
+   "channel": "3 Giờ Sáng Review Phim",
+   "title": "Review Phim Kinh Dị Nhật Bản | 4 Câu Chuyện Kinh Dị Đầy Ám Ảnh - Đừng Xem Một Mình",
+   "duration_s": 741,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "b71c548bd9f79266510559852b11711f6e1c3a7b8683d8262e053f13748ccab5"
+  },
+  {
+   "id": "z00NOSVClos",
+   "genre": "bai_giang",
+   "channel": "chữ cái vui nhộn",
+   "title": "Bé Học 29 Chữ Cái Tiếng Việt 🎵 A Ă Â Đến Y | Bài Hát ABC Vui Nhộn Cho Bé",
+   "duration_s": 226,
+   "status": "error: ERROR: [youtube] z00NOSVClos: This video is not available"
+  },
+  {
+   "id": "DEjYfWCR8zM",
+   "genre": "bai_giang",
+   "channel": "Stuna",
+   "title": "Sự thật phía sau những thí nghiệm tâm lý kinh điển",
+   "duration_s": 1303,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "cf6b046134e3efc6fe0e203b2e098aa4d5ee7fc28a8f6693639fd558eeceb05d"
+  },
+  {
+   "id": "6NDBwmzl0jI",
+   "genre": "review_man_hinh",
+   "channel": "TỰ ĐỘNG HÓA TOÀN CẦU",
+   "title": "05. Hướng dẫn lập trình PLC Xinje với các lệnh cơ bản",
+   "duration_s": 697,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "a598d6ec2de737131ded945a816926df31b2396194db35e968b6ae3616478bd5"
+  },
+  {
+   "id": "PK6MaqP21mM",
+   "genre": "noi_chuyen",
+   "channel": "Careerfinder Việt Nam",
+   "title": "Quy trình phỏng vấn với Host Company Visa J1 diễn ra như thế nào?",
+   "duration_s": 289,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "910d9e8387cc73efeb8136821239c2c5b9674462dfc817fd8c5f938335e4f77c"
+  },
+  {
+   "id": "GW1w7y0R0aQ",
+   "genre": "tin_tuc",
+   "channel": "Ethel d150",
+   "title": "Tin tức pháp luật 24h: Đưa người ra đảo hoang cách ly, tin mới vụ cô gái trong thang máy",
+   "duration_s": 292,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "e811cefefab5ce0874772b9c8e0eef1af6f0f9550e3379d0cd8246823b99bcc2"
+  },
+  {
+   "id": "VjQopP9LfSY",
+   "genre": "binh_luan",
+   "channel": "3 Giờ Sáng Review Phim",
+   "title": "Review Phim Kinh Dị Nhật Bản | 10 Năm Không Làm Phim, Đạo Diễn Trở Thành Kẻ Sát Nhân Vì Một Cô Gái",
+   "duration_s": 1029,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "7b0c2b7e3efb854f4fe7b71a521f517384a6b883d8631625e3c3e7d96df422e9"
+  },
+  {
+   "id": "h1-Ty8GVpK0",
+   "genre": "review_man_hinh",
+   "channel": "HỌC EXCEL ỨNG DỤNG CHO NGƯỜI ĐI LÀM",
+   "title": "HƯỚNG DẪN SỬ DỤNG HÀM VLOOKUP TRONG EXCEL",
+   "duration_s": 538,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "5fe7225dbecd89f0a0a116dd499e6583087f3f461c232148bb50eeeccfc6f900"
+  },
+  {
+   "id": "0oMhYn82y_0",
+   "genre": "tin_tuc",
+   "channel": "Ánh Mai Huỳnh",
+   "title": "PHÓNG SỰ NGẮN: NGƯỜI ĐÀN ÔNG NẶNG LÒNG VỚI RÁC ( Thực hiện: Ánh Mai - Oanh Nông)",
+   "duration_s": 198,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "f6f3215a3403a4d3f406e48dfe38291b48d9184ea285be2abc0704935c1c64b7"
+  },
+  {
+   "id": "Rp2fkF8q4gg",
+   "genre": "noi_chuyen",
+   "channel": "EddyFrog - Pơ Olga",
+   "title": "[VIETSUB] 190827 Marie Claire Phỏng Vấn Phỏng Đoán cùng SEVENTEEN",
+   "duration_s": 219,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "4ecee30fc7e39458cca2f76f9776f1b00d68f4e2cc804c89bba85f2e425e648f"
+  },
+  {
+   "id": "LntB0eV1ZEk",
+   "genre": "bai_giang",
+   "channel": "POKI ơi, làm sao đây nhỉ?",
+   "title": "POKI| Đánh bay căng thẳng mệt mỏi| Kỹ năng sống POKI - Kỹ năng sống tiểu học",
+   "duration_s": 210,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "532171dff242b8cecedf5b068ca0c73c62442673ab7689518b1094c4f5b7dab2"
+  },
+  {
+   "id": "BvdtpKGNq0w",
+   "genre": "noi_chuyen",
+   "channel": "ChaKy",
+   "title": "9 câu hỏi quan trọng Đài truyền hình Wion phỏng vấn thầy Minh Tuệ",
+   "duration_s": 780,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "3491a670d88953eef730c99084e10ba20fb87387d64789da9cca1f50fa8b004d"
+  },
+  {
+   "id": "GE0kqjTYoMY",
+   "genre": "tin_tuc",
+   "channel": "CIAT Asia Climate Action",
+   "title": "(Video 6) Bản tin thời tiết nông vụ: Phản hồi của nông dân",
+   "duration_s": 265,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "0e8d9349187853fab845a1cf02bab62a7d3202df2041cf6d851019492d08a8a1"
+  },
+  {
+   "id": "aZT2U6axwSA",
+   "genre": "binh_luan",
+   "channel": "Vision Anime",
+   "title": "BLV VIỆT ANH KISS | CHUNG KẾT FIFA ONLINE 4 | SVMC ESPORTS CHAMPIONSHIP 2019 | TRẬN 2",
+   "duration_s": 1100,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "f83d12a2e62a35091772efa9de28ddeec3e1004ad36ce2b72ef0e12428bfa8f3"
+  },
+  {
+   "id": "DyJXWRpC-DQ",
+   "genre": "review_man_hinh",
+   "channel": "HACOM",
+   "title": "Đánh giá chi tiết LG Gram 14Z90S-G.AH55A5: Laptop siêu nhẹ, hiệu năng mạnh mẽ cho năm 2024",
+   "duration_s": 198,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "d452f8369b8b19255335caababe641dadcb873cd857ed756395c2a00ec2a8ce7"
+  },
+  {
+   "id": "58NiaM_emDc",
+   "genre": "review_man_hinh",
+   "channel": "Tin Học Cơ Bản",
+   "title": "Tự Học Microshop Excel 2010 Trong 4 Giờ - Phần 12. Hướng Dẫn Sử Dụng Địa Chỉ Ô Trong Excel",
+   "duration_s": 743,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "4dc36ca20bd6757e80a4c8ec553fa53eea19bbe9bfd2adc2799d2322eea2e9cb"
+  },
+  {
+   "id": "E5_KQdO3YAM",
+   "genre": "bai_giang",
+   "channel": "BÀI GIẢNG MỖI NGÀY - JOSH QUAN MEDIA",
+   "title": "Bài giảng thứ ba tuần V Phục Sinh | lễ Hôn Phối | Lm Giuse Trần Văn Thụ 12.05.2020",
+   "duration_s": 1307,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "583ded73b0a5346470b948a5eb290ff30152383520200fd2d08dee0895e9b7d5"
+  },
+  {
+   "id": "CRVQFkGDtHk",
+   "genre": "noi_chuyen",
+   "channel": "Người Trong Muôn Nghề",
+   "title": "4 NGUYÊN TẮC VÀNG KHI ĐI PHỎNG VẤN TẠI CÁC CÔNG TY ĐA QUỐC GIA | Kỹ Năng Muôn Nghề | PhuongClark",
+   "duration_s": 303,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "efd40f2a69842cfe5cbeef7351e3240d8a23e4aec65490076f7fde2d7abba801"
+  },
+  {
+   "id": "SjHRz6Y_4os",
+   "genre": "tin_tuc",
+   "channel": "Chuyên trang Sài Gòn Đầu tư Tài chính online",
+   "title": "🔔18 GIỜ NGÀY 4-7: Kinh tế Việt Nam đạt cột mốc lịch sử: Thu nhập người dân đã thay đổi ra sao?",
+   "duration_s": 706,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "c5f330eecda8dc957eaf71abe91a254ddcb1c2f2c249eead6d4bdcd897ea072e"
+  },
+  {
+   "id": "AfgVa7WJ-Dg",
+   "genre": "vlog",
+   "channel": "Hoàng Tuấn Thanh",
+   "title": "An Giang Quê Tôi - Chương Wiolref Mv video -Subscribe đăng kí kênh nếu bạn thích bài ráp này",
+   "duration_s": 251,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "6205205686a70e7c563f11265e7bba6741352e84bf6e070dad5abe735fea8cd8"
+  },
+  {
+   "id": "cfSyX82md6g",
+   "genre": "bai_giang",
+   "channel": "TTGD Phật Đà Phổ Tế",
+   "title": "Cố Pháp sư Tịnh Không giảng chủ đề: Nếu hôm nay là ngày cuối đời, điều gì quan trọng nhất?",
+   "duration_s": 772,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "fdc6c0afe01d9881e92aaf0c7fdf47b9de8bfe126b31e32017dbcbca64744a87"
+  },
+  {
+   "id": "VnA_EnoFyw8",
+   "genre": "noi_chuyen",
+   "channel": "PHIM TTV12",
+   "title": "Tân cổ trước 1975 Đêm Tâm Sự (Minh Phụng - Phụng Liên) |#tanco | #tancoxua",
+   "duration_s": 440,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "0ba2783f42676dcb97049fd9e7d99d870016fcae6a9273a87cbe300656b3ac54"
+  },
+  {
+   "id": "GFBD8usfjxE",
+   "genre": "review_man_hinh",
+   "channel": "Ăn Ngon Miệng Mọi Nơi",
+   "title": "Diễn viên Kim Oanh đánh giá sản phẩm mọc tóc Motona",
+   "duration_s": 404,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "606d7068f26989fc853c865cf4f2b0d9230ca1d19d5718dbde2e3e4176f6f942"
+  },
+  {
+   "id": "rFMecAy-TMI",
+   "genre": "binh_luan",
+   "channel": "Vĩ NT49 Original",
+   "title": "Liên Quân Mobile►Trình gà chơi Allain liệu có thật hay ko",
+   "duration_s": 765,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "a90eff9c3500c81c00f64d49bc6580fb900a9f3c3cd7e489946216c4afa84ace"
+  },
+  {
+   "id": "cZvhBa9ZqcI",
+   "genre": "tin_tuc",
+   "channel": "Chuyên trang Sài Gòn Đầu tư Tài chính online",
+   "title": "🔔 Thể chế phải mở đường cho nền kinh tế tự chủ",
+   "duration_s": 777,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "6b7d716fe12ce95771f8f2d4f6601cb80681696c06599d01728d32097d88fb3b"
+  },
+  {
+   "id": "I7k-MtCO0YE",
+   "genre": "review_man_hinh",
+   "channel": "Vũ Tuấn Anh",
+   "title": "Thủ Thuật Nâng Ram Máy Tính - Tăng Tốc  làm việc - chơi games",
+   "duration_s": 219,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "822cb704c6a7a0cdd75bce9d466a96f590f5a5c0afa97a91dffcd0efe2a72820"
+  },
+  {
+   "id": "7nGkVvt0L9M",
+   "genre": "review_man_hinh",
+   "channel": "TỰ ĐỘNG HÓA TOÀN CẦU",
+   "title": "03. Hướng dẫn cài đặt phần mềm lập trình PLC Xinje XDP Pro",
+   "duration_s": 430,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "059edf7689e2d2289011639db9c3e325aa0ebbd3be8c2e8c8a52aae735463b3f"
+  },
+  {
+   "id": "FzO2N-Y4TNY",
+   "genre": "bai_giang",
+   "channel": "DẠY TRẺ THÔNG MINH SỚM",
+   "title": "Dạy bé học nói con vật tiếng việt | em tập nói sớm qua tiếng kêu động vật | dạy trẻ thông minh sớm",
+   "duration_s": 602,
+   "status": "error: ERROR: [youtube] FzO2N-Y4TNY: This video is not available"
+  },
+  {
+   "id": "KuYx3M3C1LY",
+   "genre": "review_man_hinh",
+   "channel": "Thủ thuật Pc",
+   "title": "Hướng dẫn sửa lỗi PAGE \\* MERGEFORMAT trong Word",
+   "duration_s": 328,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "4ccfe34f9de0039298d06a3a4da1af7a02c20011c2f0828db6fa6c07f70582fb"
+  },
+  {
+   "id": "eMfXKrzrBrE",
+   "genre": "tin_tuc",
+   "channel": "Hoàng Gia Solar",
+   "title": "Phóng sự: Thị trường năng lượng sạch và những điều cần quan tâm ghi hình tại Hoàng Gia Solar",
+   "duration_s": 1245,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "5a0fdb08eddccc536504fbff5483e137a55987a13e7ba635d9e212e34a297e05"
+  },
+  {
+   "id": "GigflpVknL4",
+   "genre": "noi_chuyen",
+   "channel": "Học Văn Cô Minh Hiên",
+   "title": "MỖI NGÀY MỘT BÀI VĂN HAY SỐ 09 VIỆT BẮC - TỐ HỮU  || HỌC VĂN CHỊ HIÊN",
+   "duration_s": 1639,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "66135bb31db0dbe82c76f728d769bd7de76d21aa3e2e1b524adec3a2ccbf2a00"
+  },
+  {
+   "id": "sO520SC7URw",
+   "genre": "binh_luan",
+   "channel": "Vĩ NT49 Original",
+   "title": "Liên Quân Mobile►Cầm tướng Yorn gặp team bạn quá ghê gớm",
+   "duration_s": 1008,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "55cb9b36aa2554fc7a6607e7c417045d110726322d32a218b08864ce40773024"
+  },
+  {
+   "id": "jvUgEgDIF2c",
+   "genre": "bai_giang",
+   "channel": "Bác sĩ Trần Minh Tiến ",
+   "title": "Y HỌC TAM TỰ KINH Bài 7 phần 1",
+   "duration_s": 994,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "3ffec9d083d730f91c4a3393e36e73f9a3dff7202c683e864c0b40cf444e3a52"
+  },
+  {
+   "id": "h3T4Xb--81o",
+   "genre": "bai_giang",
+   "channel": "Hoạt động trường Tiểu học Đinh Bộ Lĩnh",
+   "title": "Bài giảng số 12 - Tiếng Việt - Bài 99 uơ, uya - Lớp 1",
+   "duration_s": 734,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "859d562511ede556208e6c167391bb3fc7657cfa8fac14dec7e79c4c758736fa"
+  },
+  {
+   "id": "30Yc8k0H3sI",
+   "genre": "bai_giang",
+   "channel": "iKids - Nuôi dạy con thông minh",
+   "title": "Khóa Học Tiếng Việt   Chị Hà khoá Tiếng Việt",
+   "duration_s": 285,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "264aadbd2258c7a5c712586107b864d0b5521a14cb682a04b83f0e47afe526ad"
+  },
+  {
+   "id": "tan5LouMIHs",
+   "genre": "bai_giang",
+   "channel": "Lưu bài giảng",
+   "title": "Hướng dẫn dạy bài giảng Tiếng Việt : T t Tr tr theo hướng phát triển phẩm chất năng lực học sinh",
+   "duration_s": 718,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "545a1591ccc7240deed764fb38b8e68ce203839b835c58ceda79c88d4d460b75"
+  },
+  {
+   "id": "UrhVMZ8cmb4",
+   "genre": "noi_chuyen",
+   "channel": "Careerfinder Việt Nam",
+   "title": "Các câu hỏi thường gặp khi phỏng vấn Visa J1 với host company giúp bạn chuẩn bị đúng trọng tâm",
+   "duration_s": 443,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "3b5a6a529cfb0eab3f605f2d204aef9a11fc919b5941a7380a3d48e2d9af0b94"
+  },
+  {
+   "id": "HbLQhORPWn4",
+   "genre": "review_man_hinh",
+   "channel": "Quocmedia",
+   "title": "Vibe Coding Là Gì? Quy Trình Build App Mobile Bằng AI Không Cần Biết Code",
+   "duration_s": 913,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "93b5f21c0c840f9bf737972b2afb8af9656f0d35b04409f5ab409713e057fb59"
+  },
+  {
+   "id": "ZxfbZ40lQQg",
+   "genre": "review_man_hinh",
+   "channel": "Tin Le Trung",
+   "title": "Hướng dẫn cơ bản cách sử dụng các phần mềm AutoVPro",
+   "duration_s": 388,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "6d508abc954ae4ce41718cbfc5a360afabfbbd91c69f377fe1f9e08fc83bbb20"
+  },
+  {
+   "id": "VW1H10QEz_s",
+   "genre": "bai_giang",
+   "channel": "POKI ơi, làm sao đây nhỉ?",
+   "title": "POKI| Làm gì khi bị trấn lột| Kỹ năng sống tiểu học - Kỹ năng sống",
+   "duration_s": 211,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "b437d3f5c1c39095646934a1b8c9df8e516be1425c51654b8aeac3ec6729e973"
+  },
+  {
+   "id": "xfKl_LIz7zM",
+   "genre": "bai_giang",
+   "channel": "BS Lực - Sỏi thận",
+   "title": "Bệnh trĩ (Phần 1): Phân loại; phân độ; triệu chứng, chẩn đoán",
+   "duration_s": 1800,
+   "status": "error: ERROR: [youtube] xfKl_LIz7zM: Sign in to confirm your age. This video may be inappropriate for some users. Use --cookies-from-browser or --cookies for the authe"
+  },
+  {
+   "id": "MgT1doUEiJk",
+   "genre": "bai_giang",
+   "channel": "ĐKMedical",
+   "title": "Phòng ngừa nhiễm trùng do phẫu thuật | TIM MẠCH CAN THIỆP (buổi 8)",
+   "duration_s": 761,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "42121f25f0c7c89fae4b83b8656f880dbcc239d5f2de134d221116e4b8419ae6"
+  },
+  {
+   "id": "3KNC8R-BeGQ",
+   "genre": "binh_luan",
+   "channel": "Vy Kiên",
+   "title": "Slimz Liên Quân Mobile: Cách lên đồ, bảng ngọc và phép bổ trợ mạnh nhất 2024",
+   "duration_s": 660,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "bc256891e1a69c62c8479c01afcfbf8ae0e2325671742463d7aa78d62c0301af"
+  },
+  {
+   "id": "WKtN-BltIVw",
+   "genre": "bai_giang",
+   "channel": "Hoạt động trường Tiểu học Đinh Bộ Lĩnh",
+   "title": "Bài giảng số 1 - Lịch sử- Bài 17,18 - Lớp 4",
+   "duration_s": 749,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "c961627214d756c46ec9aa785219f5c7a4e7d7252f597c3d7c1b892d811a60aa"
+  },
+  {
+   "id": "WCmBmx1JLH8",
+   "genre": "tin_tuc",
+   "channel": "Dat Thanh Nguyen",
+   "title": "Hình hiệu - Endcap các bản tin THỜI SỰ VTV4 (Từ 2018)",
+   "duration_s": 181,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "e86cc5355568635122a557711b4d2f0fded720fc0f4115d27507c2b9906e75bd"
+  },
+  {
+   "id": "NNTzPbHtlRY",
+   "genre": "noi_chuyen",
+   "channel": "G 87",
+   "title": "Ông Nguyễn Cao Kỳ chia sẻ về ngày đi và ngày về Việt Nam",
+   "duration_s": 211,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "45209223073a2f53aefbbeb550a5e0e2ac0c1c092a942b06d12ca6791b78ed36"
+  },
+  {
+   "id": "WnnW6Dmh4xg",
+   "genre": "binh_luan",
+   "channel": "TỐNG NGỌC ĐIỆP ",
+   "title": "✅ Cách Tăng Share Livestream TikTok Ổn Định",
+   "duration_s": 285,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "c5c307908bafcd57aea959722085f8c9c81cb0b4a385b7ac8beb22bbb1b8b426"
+  },
+  {
+   "id": "dIiOPF5JBQU",
+   "genre": "tin_tuc",
+   "channel": "Quoc Duong",
+   "title": "phóng sự: những người bảo vệ mùa xuân",
+   "duration_s": 229,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "b7569b163bc3805acabe44142cde33578d8f5573de202490c741ed5b2385f220"
+  },
+  {
+   "id": "t3JAsx69MPY",
+   "genre": "tin_tuc",
+   "channel": "Ethel d150",
+   "title": "Tin tức pháp luật 24h: Phúc XO bị 'sờ gáy', phát hiện mới vụ Tuấn 'khỉ'",
+   "duration_s": 375,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "9ab5f95d703559f6ea98f62b40b4ec177afcfac9863e47377cec1327b8e8f4d9"
+  },
+  {
+   "id": "JGiRXmE9IfE",
+   "genre": "review_man_hinh",
+   "channel": "MINGCyberDH",
+   "title": "Đánh giá iPhone 6 trong năm 2026 | Còn sử dụng tốt?",
+   "duration_s": 819,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "969fd1d4b74fc1e8b0183a3478543fcb04f09782103fa3460e21eda740dcd460"
+  },
+  {
+   "id": "UFeXotpHy1I",
+   "genre": "review_man_hinh",
+   "channel": "Trung Vo quang",
+   "title": "Hướng dẫn bài tập excel 2.",
+   "duration_s": 1629,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "94ba4fa37e1f153dd2e841dc17e50a7d3c6e67352d052931593b632fe62fb923"
+  },
+  {
+   "id": "gPLPxCJnYYY",
+   "genre": "bai_giang",
+   "channel": "Bebefinn Tiếng Việt - Nhạc thiếu nhi",
+   "title": "Âm Thanh Động Vật và Bảng Chữ Cái! | Animal Sounds + ABC Song | Bebefinn Tiếng Việt - Nhạc thiếu nhi",
+   "duration_s": 397,
+   "status": "error: ERROR: [youtube] gPLPxCJnYYY: This video is not available"
+  },
+  {
+   "id": "nYYEGbzKTC8",
+   "genre": "tin_tuc",
+   "channel": "Tập Đoàn Tân Á Đại Thành",
+   "title": "Phóng sự Bồn nhựa Tân Á Đại Thành trong chương trình \"Sống khỏe\" trên HTV7",
+   "duration_s": 211,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "911a9b1e7621009b36d3c7075cdd1f41a18ac254e0f85396ae2957b930f4c99e"
+  },
+  {
+   "id": "YB2BR2-RRs4",
+   "genre": "tin_tuc",
+   "channel": "VITV",
+   "title": "VITV - Luật sư doanh nghiệp - Pháp luật kinh doanh 6 tháng đầu năm 2018: Đã thực sự cải cách?",
+   "duration_s": 1140,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "e56beb0c5fbc1eae3e638cf52e72937f01404f7923250e64cb6371d6a3013f46"
+  },
+  {
+   "id": "9cILkXUzYqk",
+   "genre": "noi_chuyen",
+   "channel": "Điều dưỡng Bệnh viện Đa khoa Hà Đông",
+   "title": "KT 33. [ Mẹo nhỏ] Phỏng vấn xin việc thành công",
+   "duration_s": 512,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "6a2636d1d0c5e64a5a364a295060f678eb22e90426554bda24abed0d3d1d0f81"
+  },
+  {
+   "id": "M6eF2uxKlCU",
+   "genre": "binh_luan",
+   "channel": "Du lịch bụi NT",
+   "title": "Dream league bình luận tiếng việt 2020",
+   "duration_s": 470,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "41dcec9472f51a79c5db898637745ae2d6e21c2452a1836a6629c1136270290f"
+  },
+  {
+   "id": "0HPIZrq-nTY",
+   "genre": "binh_luan",
+   "channel": "Vy Kiên",
+   "title": "Violet Liên Quân Đi Rừng, Càng Cuối Game Càng Mạnh - Violet Giữ Vị Trí Trong Giao Tranh Tổng",
+   "duration_s": 642,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "2f83b5086b560e519477fb2bc7caeb261062fba30aa502e0f8c7391380e05cc8"
+  },
+  {
+   "id": "gGqx6AYQYUc",
+   "genre": "binh_luan",
+   "channel": "Game N4 Channel",
+   "title": "Tổng hợp game đang miễn phí vài ngày và giảm sâu nhất Steam tuần này.",
+   "duration_s": 635,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "5cb61659b0f7d8f13b37ea95e5e897e08ab32e70e42e02fde640f88e7e6dd28a"
+  },
+  {
+   "id": "VIlO3zqhxVc",
+   "genre": "binh_luan",
+   "channel": "Review Film Netflix",
+   "title": "Hoạt Hình Hài Hước (2026): Cả Thế Giới Cùng Béo",
+   "duration_s": 751,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "2c49019510f0b3a33c852ce6d250908b062eb20ac05c5dc7a4f11a46ecae71eb"
+  },
+  {
+   "id": "DlUS7gSOzjg",
+   "genre": "bai_giang",
+   "channel": "Học Tiếng Đức cùng PRIMA",
+   "title": "Vlog 5 💎 Kinh nghiệm học tiếng Đức cho người định cư 💠",
+   "duration_s": 1111,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "720725bf71ac1c150fa80488175608e2439942ef390c7d5496b38a1dc0713442"
+  },
+  {
+   "id": "NOF9vh-tw2E",
+   "genre": "noi_chuyen",
+   "channel": "Nhật Ngữ 365",
+   "title": "Shadowing Tiếng Nhật N4 - Luyện nghe nói Tiếng Nhật N4 (Sub Nhật-Việt- Rất hay)",
+   "duration_s": 1879,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "4a9ff9894dd476c430335425361141db528e208dd03816adc3c585c94c801794"
+  },
+  {
+   "id": "Ea86g-zZF4c",
+   "genre": "noi_chuyen",
+   "channel": "2   0   0   5",
+   "title": "[Vietsub ]BTS (방탄소년단)7 - Second Interviews (Phỏng vấn thứ hai)",
+   "duration_s": 653,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "332398c5c32b448599214d56f74bc280bd08c328451abdb0761820987de2d606"
+  },
+  {
+   "id": "RXoMayGiQYk",
+   "genre": "noi_chuyen",
+   "channel": "Mr Peak",
+   "title": "Wibu có thật sự như bạn nghĩ...(PODCAST #1: \"TRÒ CHUYỆN CÙNG WIBU))",
+   "duration_s": 463,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "f64b62d7c344dd727f9935d40b3ff6bbbd284b95b71c5be93bbac6f23edd79cc"
+  },
+  {
+   "id": "z8sedQGQze4",
+   "genre": "binh_luan",
+   "channel": "LucFake",
+   "title": "Bình luận tiếng Việt PES2020 mobile",
+   "duration_s": 661,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "315364e4c8a50c69779df76f52b474f4374872d9a9c56b35990f195f561e2627"
+  },
+  {
+   "id": "Oh6ZwuT5muE",
+   "genre": "tin_tuc",
+   "channel": "Van Lang University",
+   "title": "[THVL1] PHÓNG SỰ KHÁM PHÁ TRƯỜNG ĐẠI HỌC VĂN LANG",
+   "duration_s": 191,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "cab12946f27b519ddf870f7474ef8a066287fd12923781137410456951440b9f"
+  },
+  {
+   "id": "LqxHB_xuYxs",
+   "genre": "tin_tuc",
+   "channel": "VITV",
+   "title": "VITV - Luật sư doanh nghiệp - Cắt giảm ĐKKD: Cán mốc 31/10 có còn là thách thức?",
+   "duration_s": 1073,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "cab4056901918721da0db3e110e822b04f6b6eab43ce5edc2dc6b10f88e61c84"
+  },
+  {
+   "id": "RruGw5k552U",
+   "genre": "tin_tuc",
+   "channel": "Ethel d150",
+   "title": "Tin tức pháp luật 24h: Khai báo bố mẹ nghi nhiễm virus Corona để trốn nuôi dưỡng",
+   "duration_s": 532,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "888ab7a9925e2cb3095429cba162ed2b4d50cb88b704e43084a5751bb815e044"
+  },
+  {
+   "id": "y9St9jNaZuc",
+   "genre": "binh_luan",
+   "channel": "Phim Gì Hay - PGH",
+   "title": "Spirited Away là Một KIỆT TÁC, nhưng...",
+   "duration_s": 882,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "253758c849dba7becf20b75c7dd63b5278608d78577c40c197da434326fe3a1c"
+  },
+  {
+   "id": "Hcj1eYWWS3k",
+   "genre": "tin_tuc",
+   "channel": "Thăm ruộng - Đi Vườn - cùng 8 Khoẻ",
+   "title": "HOT - BẢN TIN ĐAO ÔN - VTV 1",
+   "duration_s": 190,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "100263f6d82db20ee124373a2d3b183d3a1a25db569ceb4034f279eae78560b2"
+  },
+  {
+   "id": "r0phZ1tO04Y",
+   "genre": "binh_luan",
+   "channel": "Hào ca Gaming",
+   "title": "Liên quân mobile| phỏng vẫn tuyển thủ team flast vs evos| bình luận sau trận đấu mới nhất 27/3/2020",
+   "duration_s": 301,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "bb6e60bd6e455a222e9af538943f692e94100f718f92f879b003af3990576b39"
+  },
+  {
+   "id": "8SrhSVUfT9M",
+   "genre": "binh_luan",
+   "channel": "Phim Gì Hay - PGH",
+   "title": "TẤT TẦN TẬT Những Facts Bạn CẦN BIẾT Trước Khi Ra Rạp Xem THE ODYSSEY của Christopher Nolan",
+   "duration_s": 1286,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "67d41fbc69c0780559048e4180645aa816bd4be1af58885adbce7e164b2407e3"
+  },
+  {
+   "id": "SVtwakD6kEI",
+   "genre": "tin_tuc",
+   "channel": "Ethel d150",
+   "title": "Tin tức pháp luật 24h: Trộm xong hối hận trả lại tiền, ra tòa ngồi xe lăn khóc",
+   "duration_s": 512,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "961e5a1a4ba2a08cafa6badc110ae64f8598683efa208a7e71716fda58d06ce7"
+  },
+  {
+   "id": "M9jjVh7S5iU",
+   "genre": "noi_chuyen",
+   "channel": "Bùi Duy Ngọc Official and Khoi Vu Official",
+   "title": "Tâm sự trên xe cùng với Bùi Duy Ngọc và du học sinh Đức - Khôi Vũ",
+   "duration_s": 2338,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "29801980de87dce9720985938f75f926f482f52cd732f052fb6eca74820a571c"
+  },
+  {
+   "id": "KVUuEG9dlBA",
+   "genre": "tin_tuc",
+   "channel": "Canh Tác Thông Minh",
+   "title": "Bản lĩnh vùng đất đồi gò: Chiến lược dinh dưỡng đưa năng suất mía chạm ngưỡng 100 tấn/ha",
+   "duration_s": 1118,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "64ed596ef61ca52264c3945cb170815a3a05b4e7907f7a21d53f15266081465f"
+  },
+  {
+   "id": "sjx-Zd6Muy4",
+   "genre": "noi_chuyen",
+   "channel": "Unclegaming Official",
+   "title": "Độ Mixi tâm sự hoàn cảnh gia đình.",
+   "duration_s": 2160,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "e56732628ebc5e98e857c46bf4991a4383bbf24c89de0945950fb90063ad578a"
+  },
+  {
+   "id": "1z6qMqQNPb4",
+   "genre": "tin_tuc",
+   "channel": "Luật sư Thu Đoàn - Luật Sư Tài Sản Số",
+   "title": "Bản tin Đoàn Gia Phúc , số 5 - Tách thửa theo quy định mới",
+   "duration_s": 916,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "b2cb2ffd16a6161881f9bd81948f5e68b2b62a10c69aca6bd64619778e9a5d34"
+  },
+  {
+   "id": "lG7_DuEoZbs",
+   "genre": "tin_tuc",
+   "channel": "Chuyên trang Sài Gòn Đầu tư Tài chính online",
+   "title": "🔔World Bank và ADB đồng loạt nâng dự báo tăng trưởng GDP Việt Nam",
+   "duration_s": 199,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "a8c877c0854e39b6d699bcc151b6e4f150a54f8c52df465be5fc77f76f2902a3"
+  },
+  {
+   "id": "oQqu3GmmHd0",
+   "genre": "tin_tuc",
+   "channel": "Tin tức Corona",
+   "title": "Tin tức corona mới nhất hôm nay",
+   "duration_s": 1536,
+   "status": "error: ERROR: [youtube] oQqu3GmmHd0: Sign in to confirm your age. This video may be inappropriate for some users. Use --cookies-from-browser or --cookies for the authe"
+  },
+  {
+   "id": "gYuUu8z0piM",
+   "genre": "tin_tuc",
+   "channel": "Báo-Truyền hình Quân khu 1",
+   "title": "CHIẾN SĨ MỚI VỮNG TIN LUYỆN RÈN | PHÓNG SỰ",
+   "duration_s": 515,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "92a36ed0e01ae5592f67e915add79156e2726a63222d796fd372a04152005944"
+  },
+  {
+   "id": "bULyWZ01QUI",
+   "genre": "tin_tuc",
+   "channel": "Truyền hình C500",
+   "title": "Giữ liêm chính của Đảng | Phóng sự | C500TV",
+   "duration_s": 515,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "4e1ffcb855d096565f80c96e0d3bbe7ac78ea10f638e616011ae7bc7e47d1628"
+  },
+  {
+   "id": "oUXKTbH6n8E",
+   "genre": "tin_tuc",
+   "channel": "Doanh nghiệp & Hội nhập",
+   "title": "Kinh tế hồi phục – Ngân hàng dẫn sóng và triển vọng của thị trường",
+   "duration_s": 197,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "30ffb0ee701d4ec0bf2719799c134b257d593101bea9a27a90b58b8c0d662167"
+  },
+  {
+   "id": "uvCLAsCepec",
+   "genre": "tin_tuc",
+   "channel": "Dịch vụ livestream quay phim chụp ảnh sự kiện",
+   "title": "PHÓNG SỰ HỘI KHÓA 1987-1996 TRƯƠNG THCS HẢI THANH",
+   "duration_s": 645,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "a8e26cc2866797e7129987e8859d594d82275e9c84d37efc782820d82bb45d30"
+  },
+  {
+   "id": "K47Tp71M2u4",
+   "genre": "tin_tuc",
+   "channel": "Canh Tác Thông Minh",
+   "title": "BÓN PHÂN HIỆU QUẢ CHO CÂY CÀ PHÊ ĐẦU MÙA MƯA",
+   "duration_s": 1097,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "f57fc271d608fe417c709b867c78bc34e59eefcfd668c7a3b0bbdb9c41271db3"
+  },
+  {
+   "id": "oPPx_HNk7SU",
+   "genre": "tin_tuc",
+   "channel": "Tiny Films",
+   "title": "[TinyFilms] Phim phóng sự về tình thầy trò lớp 12A2: \"Thương nhớ Mười Hai\"",
+   "duration_s": 444,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "e8ecaf557dbdf29191d879f7a7a63448ca937e2df9844c416f6825fe858ec380"
+  }
+ ]
+}
