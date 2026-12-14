@@ -117,6 +117,7 @@ def ctc_segments(
     frame_sec: float,
     blank: int = 0,
     min_gap_frames: int = 5,
+    max_chars: int = 80,
 ) -> list[dict]:
     """→ [{start, end, text}] có timestamp thật, cắt đoạn tại khoảng lặng (T1.4e).
 
@@ -129,6 +130,9 @@ def ctc_segments(
     Cắt đoạn ở chuỗi blank dài ≥ `min_gap_frames` (mặc định 5 frame = 200 ms) — khoảng lặng giữa các
     cụm từ. `frame_sec` truyền vào chứ không hardcode: subsample của encoder đổi thì mọi timestamp
     lệch theo, và lệch âm thầm.
+
+    INT-72: người dẫn đọc liền không có khoảng lặng 200 ms → một đoạn 15 s / 220 ký tự. Đoạn đạt 3/4 `max_chars` được cắt ở
+    dấu cách kế tiếp, mốc thời gian vẫn là frame thật của ký tự hai bên chỗ cắt (không chia đều theo tỉ lệ).
     """
     best = log_probs[:length].argmax(dim=-1).tolist()
     segs: list[dict] = []
@@ -153,6 +157,12 @@ def ctc_segments(
                 cur, start_f = [], None
         else:
             if c != prev:
+                if cur and len(cur) >= max_chars * 3 // 4 and vocab[c] == " ":
+                    flush(last_nonblank + 1)
+                    cur, start_f = [], None
+                    prev = c
+                    gap = 0
+                    continue
                 cur.append(c)
                 if start_f is None:
                     start_f = t

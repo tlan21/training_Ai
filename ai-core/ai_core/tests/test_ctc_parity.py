@@ -131,3 +131,17 @@ def test_ctc_beam_handles_repeats():
     lp = torch.log_softmax(lp, dim=-1)
     beam = ctc_beam_decode(lp, torch.tensor([3]), beam_width=8, blank=0)[0]
     assert beam == [1, 1]
+
+
+def test_ctc_segments_splits_long_unbroken_speech_at_word_boundaries():
+    """INT-72: a presenter reading without a 200 ms pause produced one 15 s / 220-character subtitle; long pieces are cut at a
+    space once they reach 3/4 of max_chars, with the real frame times of the characters around the cut."""
+    from ai_core.models.ctc import ctc_segments
+
+    vocab = ["<blank>", "A", "B", " "]
+    frames = [1, 2, 3] * 40                                # "AB AB AB …" 120 characters, no blank at all
+    segs = ctc_segments(_peaky(frames), len(frames), vocab, frame_sec=0.04, min_gap_frames=5, max_chars=80)
+    assert len(segs) >= 2 and all(len(s["text"]) <= 80 for s in segs)
+    assert " ".join(s["text"] for s in segs) == ("AB " * 40).strip()
+    assert all(a["end"] <= b["start"] for a, b in zip(segs, segs[1:]))
+    assert segs[1]["start"] == pytest.approx(len(segs[0]["text"] + " ") * 0.04)   # next piece starts at its first letter's frame
