@@ -2,6 +2,11 @@ import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import type { components, paths } from "@/api-types";
 import { apiClient } from "@/lib/apiClient";
 import { useAuthStore } from "@/stores/authStore";
+// INT-72: machine subtitles below the transcript_quality bar (0.7, same as the CMS flag) stay hidden until editors fix them in the CMS.
+export const MIN_TRANSCRIPT_QUALITY = 0.7;
+export function readableSegments(subs?: components["schemas"]["Subtitles"]) {
+    return (subs?.transcript_quality ?? 1) < MIN_TRANSCRIPT_QUALITY ? [] : subs?.segments ?? [];
+}
 export type RecommendationMode = components["schemas"]["FeedPage"]["recommendation_mode"];
 export function recommendationLabel(mode?: RecommendationMode) {
     return mode === "personalized" ? "Dành cho bạn" : mode === "popularity" ? "Phổ biến" : mode === "fallback" ? "Phổ biến (dự phòng)" : "Đề xuất";

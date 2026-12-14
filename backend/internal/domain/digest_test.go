@@ -593,3 +593,18 @@ func TestNewsRemovalRebuildsDigest(t *testing.T) {
 		t.Fatalf("all lines removed: %+v", got)
 	}
 }
+
+func TestMatchDigestQuotesNothingFromLowQualityTranscript(t *testing.T) {
+	// INT-72: every word of the quote is a real syllable, but the whole draft is mostly not Vietnamese (quality < 0.7)
+	segments := []Segment{
+		seg(166, 169, "CÀ SỬ THỦA HÀN RẦN", 0.9),
+		seg(170, 172, "qwz xk vbn", 0.9),
+	}
+	d := matchDigest(segments, []AIClip{{StartTime: 165, EndTime: 170, AverageScore: 60}})
+	if q, _ := TranscriptQuality("CÀ SỬ THỦA HÀN RẦN qwz xk vbn"); q >= MinTranscriptQuality {
+		t.Fatalf("fixture must be low quality, got %v", q)
+	}
+	if len(d.Moments) != 1 || d.Moments[0].Text != "Tình huống nổi bật" || d.Moments[0].Quote != "" {
+		t.Fatalf("low-quality transcript quoted: %+v", d.Moments)
+	}
+}

@@ -7,7 +7,7 @@ import { useAuthStore } from "@/stores/authStore";
 import { apiClient, errorMessage } from "@/lib/apiClient";
 import { usePlayerStore, buildHighlightRanges, nextHighlightStart } from "@/stores/playerStore";
 import { useWatchTime } from "@/lib/useWatchTime";
-import { formatTime, formatDate, track, shareVideo } from "@/lib/content";
+import { formatTime, formatDate, track, shareVideo, readableSegments } from "@/lib/content";
 import { AppNav, MobileHeader } from "@/components/AppNav";
 import { BottomNav } from "@/components/BottomNav";
 import { Icon } from "@/components/Icon";
@@ -114,7 +114,7 @@ function VideoDetail() {
     } };
     // INT-61: like / watch-later / lists are clip-based; the original-video view (no clip selected) cannot be saved.
     const marks = useClipActions(selectedClip?.id, setMessage);
-    const segments = compilationSubtitles(subs.data?.segments || [], sources || []);
+    const segments = compilationSubtitles(readableSegments(subs.data), sources || []);
     const moments = (analysis.data?.key_moments || []).flatMap(moment => { const timestamp = sources?.length ? sourceClipTime(sources, moment.timestamp || 0) : moment.timestamp; return timestamp === null ? [] : [{ ...moment, timestamp }]; });
     const currentSegment = segments.find(s => store.currentTime >= (s.start_time || 0) && store.currentTime < (s.end_time || 0));
     const transcriptProps = { segments, quality: subs.data?.transcript_quality, loading: subs.isPending, error: subs.error, currentTime: store.currentTime, seek, retry: () => { void subs.refetch(); }, videoId: id };

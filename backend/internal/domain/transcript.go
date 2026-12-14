@@ -2,8 +2,10 @@ package domain
 
 import (
 	_ "embed"
+	"math"
 	"strings"
 	"unicode"
+	"unicode/utf8"
 )
 
 // MinSummaryWords: MiniGPT invents news-style text from near-empty input (e.g. crowd noise, non-Vietnamese speech),
@@ -63,6 +65,53 @@ func SpokenSegments(segments []Segment) []Segment {
 		}
 		s.SegmentIndex = len(out)
 		out = append(out, s)
+	}
+	return out
+}
+
+// Subtitle cue rules (INT-72): CTC splits at every 200 ms pause and ends a piece on its last letter, so half the pieces flashed
+// for < 1 s. ponytail: fixed reading rules; make them settings if editors ask.
+const (
+	cueMergeGap   = 1.0  // s: pieces closer than this share one line
+	cueMaxRunes   = 80   // two short subtitle lines
+	cueMaxSeconds = 7.0  // longest single cue
+	cueMinSeconds = 1.5  // shortest time on screen
+	cueReadCPS    = 15.0 // comfortable reading speed, characters per second
+	cueNextGap    = 0.05 // s kept before the next cue
+)
+
+// SubtitleCues merges close ASR pieces into readable lines and keeps each on screen long enough to read, never past the next
+// line and never shorter than the speech it covers. Machine drafts only; editor-saved subtitles are stored as typed.
+func SubtitleCues(segments []Segment) []Segment {
+	out := make([]Segment, 0, len(segments))
+	weight := 0.0 // runes behind the current cue's confidence
+	for _, s := range segments {
+		n := float64(utf8.RuneCountInString(s.Text))
+		if k := len(out) - 1; k >= 0 && s.StartTime-out[k].EndTime < cueMergeGap &&
+			utf8.RuneCountInString(out[k].Text)+1+int(n) <= cueMaxRunes && s.EndTime-out[k].StartTime <= cueMaxSeconds {
+			c := &out[k]
+			c.Text += " " + s.Text
+			c.EndTime = math.Max(c.EndTime, s.EndTime)
+			if weight+n > 0 {
+				c.Confidence = (c.Confidence*weight + s.Confidence*n) / (weight + n)
+			}
+			weight += n
+			if s.Warning != nil && (c.Warning == nil || *s.Warning == "blacklist") {
+				c.Warning = s.Warning
+			}
+			continue
+		}
+		s.SegmentIndex = len(out)
+		out = append(out, s)
+		weight = n
+	}
+	for i := range out {
+		c := &out[i]
+		end := c.StartTime + math.Max(cueMinSeconds, float64(utf8.RuneCountInString(c.Text))/cueReadCPS)
+		if i+1 < len(out) {
+			end = math.Min(end, out[i+1].StartTime-cueNextGap)
+		}
+		c.EndTime = math.Max(c.EndTime, end)
 	}
 	return out
 }

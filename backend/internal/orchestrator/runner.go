@@ -320,7 +320,7 @@ func (r *Runner) doASR(ctx context.Context, videoID, audioPath string) error {
 	if err != nil {
 		return err
 	}
-	return r.subs.Put(ctx, videoID, "vi", res.FullTranscript, domain.SpokenSegments(res.Segments))
+	return r.subs.Put(ctx, videoID, "vi", res.FullTranscript, domain.SubtitleCues(domain.SpokenSegments(res.Segments)))
 }
 
 func (r *Runner) doHighlight(ctx context.Context, videoID string, vision, audio [][]float32, duration float64) error {

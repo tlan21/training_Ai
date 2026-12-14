@@ -128,6 +128,15 @@ type moment struct {
 // matchDigest: AI suggestions only. Labels stay "" and unconfirmed, so the summary is "" until an editor confirms.
 // ponytail: the keyword heuristics below are only a hint for the editor now, not a published claim.
 func matchDigest(segments []Segment, clips []AIClip) Digest {
+	// INT-72: per-segment checks pass strings of real syllables that mean nothing ("CÀ SỬ THỦA HÀN RẦN") when the whole draft is
+	// mostly invented words, so a low-quality transcript (the transcript_quality editors see) quotes and labels nothing.
+	texts := make([]string, 0, len(segments))
+	for _, s := range segments {
+		texts = append(texts, s.Text)
+	}
+	if q, ok := TranscriptQuality(strings.Join(texts, " ")); !ok || q < MinTranscriptQuality {
+		segments = nil
+	}
 	return Digest{Moments: renderMoments(highlightMoments(segments, clips, true), true)}
 }
 

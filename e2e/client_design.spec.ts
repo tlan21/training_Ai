@@ -546,3 +546,15 @@ for (const width of [390,1440]) for (const [screen,route,auth] of stitchScreens)
   await ctx.close();
  });
 }
+test('INT-72 machine subtitles below transcript_quality 0.7 stay hidden until editors fix them',async({page})=>{
+ await page.setViewportSize({width:1440,height:900});await setup(page);
+ const segments=[{segment_index:0,start_time:20,end_time:28,text:'ÍN RƯN ĐỘN CỨI BỊ CHẮN',confidence:.85}];
+ await page.route('**/api/videos/vid_ui1/subtitles',route=>route.fulfill({json:{segments,transcript_quality:.5} satisfies components['schemas']['Subtitles']}));
+ await page.goto(client+'/videos/vid_ui1?t=22');
+ const panel=page.locator('.transcript-desktop');
+ await expect(panel.getByTestId('transcript-low-quality')).toContainText('tạm ẩn');
+ await expect(panel.getByText('Phụ đề đang chờ biên tập.')).toBeVisible();
+ await expect(panel.locator('.transcript-row')).toHaveCount(0);
+ await expect(page.locator('.subtitle-overlay')).toHaveCount(0);
+ await expect(page.getByText('ÍN RƯN ĐỘN')).toHaveCount(0);
+});
