@@ -39,6 +39,7 @@ Backlog ứng dụng 32 ID INT: `coordination/claude/OPEN_TASKS.md` (tick + evid
 | AI-33 | T1.5 | Highlight vòng 10: pretrain Fusion trên Mr.HiSum (1.000 video công khai CC BY 4.0, nhãn Most Replayed) rồi tinh chỉnh bóng đá + tin tức người | BLOCKED (2026-12-07) — pha 1 xong (âm), pha 2 chờ nhãn người test 10 + val 5 | user 2026-11-17 "tìm dataset có sẵn thay vì thủ công" → chọn Mr.HiSum, 1.000 video |
 | AI-34 | T1.4 | ASR chưng cất: model thầy Whisper large-v3 + PhoWhisper-large chép → lọc → nhãn giả `TEACHER_PSEUDO_LABEL` → train lại ASR của dự án; pha 1 = đo thầy nguyên bản trên test người chép | DONE (2026-12-14) — ASR active `a0e54b66` (AI-API v3.4) | user 2026-12-10 "đồng ý dùng mô hình khác train cho model của tôi" (ngoại lệ pseudo-label chỉ cho ASR, `.claude/CLAUDE.md`) |
 | AI-35 | T1.4 | ASR đo đúng thực tế + giải mã LM: (A) test "video thật" ~50 đoạn người chép (tin tức/nói chuyện/vlog/quay màn hình, kênh chưa từng dùng); (B) chỉnh lại beam + từ điển + bigram AI-26 cho active `a0e54b66` chỉ trên dev; chấm 1 lần theo cổng đăng ký trước | IN_PROGRESS (2026-12-14) | user 2026-12-14 "hãy làm theo bạn đề xuất" (đề xuất #2 rồi #1); AI-26, AI-34 |
+| AI-36 | T1.4 | ASR chưng cất vòng 2 trên audio đời thường (~30 h CC BY, 6 thể loại, loại kênh test `realworld_v1`): PhoWhisper + Whisper VAD chép, lọc AI-34 giữ nguyên → train từ `a0e54b66`, cổng trên `realworld_v1` | TODO (đăng ký 2026-12-14) | user 2026-12-14 "tự nghe hãy bắt đầu train"; AI-34, AI-35 |
 | AI-12 | T1.7 | D18-B: Two-Tower v2 cho sản phẩm (dữ liệu thật → train → quality gate → API) | BLOCKED ⇐ bundle INT-13 (phần độc lập xong 2026-10-26) | dữ liệu tương tác thật từ Codex (đề xuất INT-13) |
 | AI-09 | T1.7 | Two-Tower phía AI: embedding, schema, export, version, kiểm thử dữ liệu; chỉ sandbox (D14) | DONE (2026-10-26; sandbox + artifact; product → AI-12 theo D18) | HC-04 (sandbox READY) |
 | AI-02 | T1.4 | ASR domain: 02a đề xuất 53 clip · 02b người duyệt · 02c intake/train | DONE (02a 2026-10-27 · 02b user duyệt 51/60 2026-10-28 · 02c guard loại, không promote) · D23 dừng cho MVP | — |
@@ -219,6 +220,23 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
   Contract touched: yes (v1.2-rc1, chỉ thêm VisionRequest.video_id)
   Next safe task: release #2 (user duyệt push)
   ```
+
+### AI-36 — ASR chưng cất vòng 2: audio đời thường (tin tức, nói chuyện, vlog, quay màn hình, bài giảng, bình luận)
+- T gốc: T1.4 | Owner: claude | Status: TODO (đăng ký 2026-12-14; bắt đầu khi AI-35 đóng) | user 2026-12-14 "tự nghe hãy bắt đầu train"
+  (sau đề xuất "chưng cất vòng 2 trên audio đời thường"). Ngoại lệ nhãn giả ASR AI-34 (`.claude/CLAUDE.md`) áp dụng nguyên điều kiện.
+- **Dữ liệu (đăng ký trước khi tải):** ~30 h YouTube CC BY tiếng Việt, 6 thể loại như `realworld_v1`; video 3–60 phút, ≤ 40 phút/kênh;
+  LOẠI: 13 kênh `realworld_v1` (test), kênh pool bóng đá AI-25/28/34, kênh news AI-02. Giấy phép kiểm lại khi tải. Lưu Opus 32 kbps mono
+  16 kHz ở `E:/tmp/ai36/audio` (D: đầy) → dataset Kaggle riêng `asr-pseudo-audio-v2`.
+- **Nhãn giả:** kernel MỚI `asr-pseudo-label-v2` (không push lại v1 — v3/v2 còn cần output v1) = `pseudo_label.py` AI-34 giữ nguyên thầy
+  (PhoWhisper-large chép, Whisper large-v3 + VAD kiểm chéo), cửa sổ 20 s và MỌI ngưỡng lọc (không chỉnh theo kết quả); chỉ thêm đọc Opus.
+  Nghe kiểm 30 đoạn giữ (seed 3636, chốt trước): sang train khi sai nhiều + không phải lời nói ≤ 6/30.
+- **Train (recipe `asr-pseudo-distill-v3`):** khởi tạo active `a0e54b66` (= `84c2d54a`); như v2 (vocab 135, seed 1337, 4000 bước, eval mỗi 500,
+  lr 1e-4, batch 4 × accum 4), train = dữ liệu v2 + nhãn giả đời thường; lấy mẫu vivos .2 / fleurs .15 / mls .1 / news .1 / nhãn giả bóng đá .2 /
+  nhãn giả đời thường .25. Val (100 % người, như v2): VIVOS 1093, FLEURS 361, MLS 580, news 10, bóng đá 28. Chọn bước: CER gộp (news 10 +
+  bóng đá 28) thấp nhất trong các bước có CER gộp đó < active và CER VIVOS, FLEURS ≤ active + 1,0 điểm; không bước nào → giữ active, âm.
+- **Cổng (đăng ký 2026-12-14, chấm 1 lần, greedy cả hai):** (1) `realworld_v1` CER_lex ứng viên < active, CI95 bootstrap ghép cặp (2000,
+  seed 1337) cận trên ΔCER < 0; (2) bóng đá v3 57 CER_lex ≤ active + 1,0 điểm; (3) VIVOS/FLEURS CER_lex ≤ active + 1,0 điểm.
+  Đạt → đề xuất user thay ASR (contract, image, parity như AI-34).
 
 ### AI-35 — ASR: test "video thật" người chép + giải mã LM cho model chưng cất
 - T gốc: T1.4 | Owner: claude | Status: IN_PROGRESS (2026-12-14) | Bằng chứng: `coordination/claude/evidence/AI-35_2026-12-14/`
