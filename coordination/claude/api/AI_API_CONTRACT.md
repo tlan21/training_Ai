@@ -251,6 +251,8 @@ Resp: `{"status":"ok","gpu_vram_used": MB,"gpu_util": %,"models_loaded":[...],"d
   inference-service + ingest-worker của `07c4e19` lên `ai-v3.3-f6bc07f`; `Dockerfile.inference-overlay` trong evidence AI-34) thay
   `ai-v3.3-f6bc07f`; path/schema/checkpoint không đổi; 6 SHA = §1, env hash trước = sau, parity ASR 57/57 (CER 63,35 %), pipeline
   video thử cho kết quả giống hệt image cũ. Rollback image: pin lại `ai-v3.3-f6bc07f` trong `docker-compose.inference.yml`.
+  Sau đó (INT-72): image `ai-v3.4-5c544f9` — `/v2/asr` + `/v1/asr` `segments` dài nhất ~80 ký tự (đoạn nói liền được cắt ở dấu cách khi
+  đạt 60 ký tự, mốc frame thật); schema/full_transcript/checkpoint không đổi, parity 57/57.
 - **v3.3 (2026-11-13, user "Làm đầy đủ" — CMS hiện phiên bản model đang chạy)** — tương thích ngược, chỉ thêm: `GET /health.models[]`
   (`name`, `file`, `sha256`; schema `ModelCheckpoint`), worker từ xa trả kèm qua `/info.checkpoints`. Checkpoint/path/status code không đổi.
   Test: `tests/test_health_status.py::test_health_reports_loaded_checkpoints`, `tests/test_api.py::test_health_stub` (stub → `[]`); nạp thật 6 SHA = mục 1.

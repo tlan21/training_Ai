@@ -1,0 +1,2 @@
+before inference image=video-ai-inference:ai-v3.4-07c4e19 env=d6bd130ad5872bbd
+after inference image=video-ai-inference:ai-v3.4-5c544f9 env=d6bd130ad5872bbd

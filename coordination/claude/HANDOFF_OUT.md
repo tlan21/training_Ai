@@ -486,6 +486,7 @@ job queue) sở hữu toàn bộ dữ liệu. AI phía Claude đã xong (REL tr�
 - Bằng chứng: `coordination/claude/evidence/AI-34_2026-12-10/` (cổng pha 3 PASS: bóng đá CER 71,78 → 63,35 %, parity 57/57). Rollback: `ai-core/checkpoints/_archive/asr_ctc_7c497d43/`.
 - Phía ứng dụng không phải đổi gì; CMS tự hiện SHA mới qua `/health.models[]`; video cũ giữ phụ đề cũ.
 - Image inference sau đó build lại từ `07c4e19`: `video-ai-inference:ai-v3.4-07c4e19` (ai_core mới nhất), API/checkpoint không đổi, parity 57/57.
+- Rồi `ai-v3.4-5c544f9` (INT-72): ASR `segments` ≤ ~80 ký tự (cắt đoạn nói liền ở dấu cách), schema không đổi.
 
 ## 2026-11-13 REL AI-API v3.3 — `/health.models[]` (checkpoint + SHA256 từng model; user "Làm đầy đủ"; trên `claude/ai-core`)
 - Chỉ thêm field (tương thích ngược): `GET /health.models = [{name, file, sha256}]`, worker từ xa trả qua `/info.checkpoints`. Checkpoint, path, status code không đổi.

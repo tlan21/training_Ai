@@ -1,0 +1,4 @@
+# INT-72 follow-up: ai_core of 5c544f9 (ctc_segments max_chars split) over ai-v3.4-07c4e19; nothing else changed.
+FROM video-ai-inference:ai-v3.4-07c4e19
+COPY ai-core/ai_core /srv/ai-core/ai_core
+LABEL org.opencontainers.image.revision="5c544f9" overlay.base="video-ai-inference:ai-v3.4-07c4e19" overlay.changed="ai-core/ai_core"

@@ -29,5 +29,15 @@ tắt không rõ chữ" → chose "Làm cả 2" + "Ẩn đến khi biên tập".
   biên tập.".
 - Rollback: pin `video-ai-gateway:int71-ae6c1c8` + `video-ai-client:int70-64c67dc` in `docker-compose.cms-completion.yml`, recreate.
 
+## Follow-up (user upload `vid_dnk50lse7b6v`, news-style football talk, 2026-12-14)
+- Subtitles still read as off: the presenter read without a 200 ms pause → one CTC piece 0.8–15.5 s / 220 chars (cue merging never
+  splits). Fix `5c544f9`: `ctc_segments(max_chars=80)` cuts at the next space once a piece has 60 chars, with real frame times.
+  Inference `ai-v3.4-5c544f9` (`Dockerfile.inference-overlay`, `inference_deploy.txt`: env hash unchanged), healthy, 6 SHA = contract,
+  ASR parity 57/57. Same audio through `/v2/asr`: 108 pieces, longest 65 chars / 4.0 s, median 3.02 s (first line 0.8–3.8 s).
+  ai-core 342 + inference 65 tests PASS. The stored subtitles of the uploaded video are unchanged (re-upload to see the new cut).
+- No highlight: timeline max 15.3 vs clip threshold 51 — a studio news programme has no match action for the highlight model
+  (category from vision: Thể thao). No summary: MiniGPT invents facts from this garbled transcript (3 samples: 3 different stories,
+  dates not in the video); the number guard dropped it — empty is the intended outcome.
+
 ## Not fixed (by design)
 The words themselves are still mostly wrong (football CER ≈ 63 %, AI-34); only more training data can improve them.
