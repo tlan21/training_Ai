@@ -12,9 +12,10 @@ GENRE = {"tin_tuc": "tin tức", "noi_chuyen": "nói chuyện", "vlog": "vlog", 
 clips = json.loads((HERE / "realworld_v1_selection.json").read_text(encoding="utf-8"))["clips"]
 cards = []
 for n, c in enumerate(clips, 1):
-    audio = base64.b64encode((CLIPS / f"{c['id']}.wav").read_bytes()).decode()
+    # page copy only: 32 kbps MP3 (E:/tmp/ai35/mp3, ffmpeg -ac 1 -ar 16000 -b:a 32k) → ~5 MB page; scoring uses the WAV clips
+    audio = base64.b64encode((CLIPS.parent / "mp3" / f"{c['id']}.mp3").read_bytes()).decode()
     cards.append(f"""<section class="card" data-id="{c['id']}"><h2>Đoạn {n} / {len(clips)} <small>{GENRE[c['genre']]}</small></h2>
-<audio controls preload="none" src="data:audio/wav;base64,{audio}"></audio>
+<audio controls preload="none" src="data:audio/mpeg;base64,{audio}"></audio>
 <textarea rows="4" placeholder="Chép lời nói nghe được trong 20 giây"></textarea>
 <label><input type="radio" name="{c['id']}" value="done"> Đã chép xong (nghe hết 20 giây)</label>
 <label><input type="radio" name="{c['id']}" value="drop"> Bỏ đoạn này: không có lời nói / chỉ có nhạc / không phải tiếng Việt / không nghe rõ</label></section>""")
