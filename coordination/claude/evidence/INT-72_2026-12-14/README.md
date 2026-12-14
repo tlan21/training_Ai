@@ -39,5 +39,10 @@ tắt không rõ chữ" → chose "Làm cả 2" + "Ẩn đến khi biên tập".
   (category from vision: Thể thao). No summary: MiniGPT invents facts from this garbled transcript (3 samples: 3 different stories,
   dates not in the video); the number guard dropped it — empty is the intended outcome.
 
+- User upload 2 `vid_dnk65dn4lv0h` (match footage, nhathongtv CC BY `RN7g-ZdZPMU`, 5 min; inference `ai-v3.4-5c544f9`, gateway
+  `int72-0aed273`): category Bóng đá (vision), 5 AI clips 21–36 / 81–97 / 188–197 / 227–237 / 257–268 s (scores 63–72, max timeline 81.5,
+  threshold 51; frames `user_upload2_clip_frames.jpg`: box attacks + a close-up of players); 59 cues, median 2.67 s, longest 6.1 s / 77
+  chars; quality 0.64 → 3 moments "Tình huống nổi bật" without quotes, Client hides subtitles; summary empty until editors confirm labels.
+
 ## Not fixed (by design)
 The words themselves are still mostly wrong (football CER ≈ 63 %, AI-34); only more training data can improve them.
