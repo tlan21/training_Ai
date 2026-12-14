@@ -275,6 +275,14 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
   rõ" bị loại khỏi val; còn < 20 đoạn → dừng, không train. Đoạn chưa chọn mà không sửa → giữ ref cũ. Train lại từ active, chọn bằng val
   mới, rồi chấm test v3 đúng 1 lần (`phase3_score.py`). Ghi nhận: kiểm chẩn đoán trên val v1 đã xem chữ máy của 28 đoạn val (không phải
   test); test v3 chưa bị dùng.
+- **Pha 3 v2 kết quả (2026-12-14): CỔNG PASS — ứng viên, CHƯA triển khai (chờ user duyệt).** Bản chép bổ sung khoatm 28/28 (11 sửa,
+  17 giữ; sha `e02e1b8f…`), ref TB 191 → 235 ký tự. Kernel `asr-pseudo-distill-guarded-v2` (T4, 1,96 h) chọn **bước 1500** theo val:
+  bóng đá 0,7219 → 0,6555, VIVOS 0,1199 → 0,1178, FLEURS 0,3355 → 0,2759, news 0,5809 → 0,3650. Checkpoint `84c2d54a…`
+  (D:/data_training_ai/asr_pseudo_distill_v2_20261211/output). Test chấm 1 lần (`phase3_test_report.json`, CER bỏ dấu câu):
+  bóng đá v3 57 đoạn **71,78 % → 63,35 %** (ΔCER −8,43 điểm, CI95 [−12,68; −3,94]); VIVOS 12,99 → 12,87 %; FLEURS 33,91 → 27,45 %
+  → (a) ✓ (b) ✓ (c) ✓. Lưu ý: WER bóng đá 98,8 → 100,9 % (nhiều chữ chèn/sai một phần chữ; cổng đăng ký theo CER). Model tự train từ
+  đầu, một phần nhãn train do model thầy chép (chưng cất: PhoWhisper-large + kiểm bằng Whisper large-v3). Thay active cần: user duyệt →
+  AI API contract (model SHA), parity image inference-service, changelog/REL.
 
 ### AI-33 — Highlight vòng 10: pretrain Mr.HiSum (dataset công khai)
 - T gốc: T1.5 | Owner: claude | Status: BLOCKED (2026-12-07) — pha 1 xong `1eb2520` (kết quả âm); pha 2 chờ nhãn người test 10 + val 5 (như AI-32)
