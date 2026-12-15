@@ -1,0 +1,156 @@
+{
+ "seed": 3636,
+ "rule": "go to training iff major + not_speech <= 6/30",
+ "windows": [
+  {
+   "window_id": "GigflpVknL4_0073",
+   "channel": "Học Văn Cô Minh Hiên",
+   "genre": "noi_chuyen"
+  },
+  {
+   "window_id": "RXoMayGiQYk_0023",
+   "channel": "Mr Peak",
+   "genre": "noi_chuyen"
+  },
+  {
+   "window_id": "_rV3RdJdTQE_0003",
+   "channel": "Thảo Vy vlog",
+   "genre": "vlog"
+  },
+  {
+   "window_id": "E-tXw4n46j4_0001",
+   "channel": "TTGD Phật Đà Phổ Tế",
+   "genre": "bai_giang"
+  },
+  {
+   "window_id": "SjHRz6Y_4os_0028",
+   "channel": "Chuyên trang Sài Gòn Đầu tư Tài chính online",
+   "genre": "tin_tuc"
+  },
+  {
+   "window_id": "h3T4Xb--81o_0036",
+   "channel": "Hoạt động trường Tiểu học Đinh Bộ Lĩnh",
+   "genre": "bai_giang"
+  },
+  {
+   "window_id": "kQVzEOtfN_g_0070",
+   "channel": "NGUYỄN THANH BÌNH",
+   "genre": "noi_chuyen"
+  },
+  {
+   "window_id": "RruGw5k552U_0024",
+   "channel": "Ethel d150",
+   "genre": "tin_tuc"
+  },
+  {
+   "window_id": "W_mOGLTsllI_0027",
+   "channel": "NGUYỄN THANH BÌNH",
+   "genre": "noi_chuyen"
+  },
+  {
+   "window_id": "AAcVkasdtwA_0026",
+   "channel": "Tinh Hoa TV",
+   "genre": "binh_luan"
+  },
+  {
+   "window_id": "LqxHB_xuYxs_0027",
+   "channel": "VITV",
+   "genre": "tin_tuc"
+  },
+  {
+   "window_id": "SjHRz6Y_4os_0033",
+   "channel": "Chuyên trang Sài Gòn Đầu tư Tài chính online",
+   "genre": "tin_tuc"
+  },
+  {
+   "window_id": "K47Tp71M2u4_0034",
+   "channel": "Canh Tác Thông Minh",
+   "genre": "tin_tuc"
+  },
+  {
+   "window_id": "cfSyX82md6g_0014",
+   "channel": "TTGD Phật Đà Phổ Tế",
+   "genre": "bai_giang"
+  },
+  {
+   "window_id": "DEjYfWCR8zM_0061",
+   "channel": "Stuna",
+   "genre": "bai_giang"
+  },
+  {
+   "window_id": "KVUuEG9dlBA_0006",
+   "channel": "Canh Tác Thông Minh",
+   "genre": "tin_tuc"
+  },
+  {
+   "window_id": "58NiaM_emDc_0006",
+   "channel": "Tin Học Cơ Bản",
+   "genre": "review_man_hinh"
+  },
+  {
+   "window_id": "VjQopP9LfSY_0047",
+   "channel": "3 Giờ Sáng Review Phim",
+   "genre": "binh_luan"
+  },
+  {
+   "window_id": "E-tXw4n46j4_0016",
+   "channel": "TTGD Phật Đà Phổ Tế",
+   "genre": "bai_giang"
+  },
+  {
+   "window_id": "xqnXy1gyeDw_0004",
+   "channel": "TỐNG NGỌC ĐIỆP ",
+   "genre": "binh_luan"
+  },
+  {
+   "window_id": "30Yc8k0H3sI_0012",
+   "channel": "iKids - Nuôi dạy con thông minh",
+   "genre": "bai_giang"
+  },
+  {
+   "window_id": "_rV3RdJdTQE_0000",
+   "channel": "Thảo Vy vlog",
+   "genre": "vlog"
+  },
+  {
+   "window_id": "RruGw5k552U_0000",
+   "channel": "Ethel d150",
+   "genre": "tin_tuc"
+  },
+  {
+   "window_id": "ZmZfpyJaThc_0035",
+   "channel": "Sâu Kén",
+   "genre": "binh_luan"
+  },
+  {
+   "window_id": "fwJe7KS7EYQ_0004",
+   "channel": "Viettech88 Digital",
+   "genre": "review_man_hinh"
+  },
+  {
+   "window_id": "gYuUu8z0piM_0015",
+   "channel": "Báo-Truyền hình Quân khu 1",
+   "genre": "tin_tuc"
+  },
+  {
+   "window_id": "tIoN9z-tn7k_0003",
+   "channel": "Tiến BEHR Sơn Giả Gỗ Giả Đá",
+   "genre": "review_man_hinh"
+  },
+  {
+   "window_id": "fwJe7KS7EYQ_0021",
+   "channel": "Viettech88 Digital",
+   "genre": "review_man_hinh"
+  },
+  {
+   "window_id": "KyBT6WxMKTk_0022",
+   "channel": "Báo và Phát thanh, Truyền hình Lâm Đồng",
+   "genre": "tin_tuc"
+  },
+  {
+   "window_id": "ez10T4M1p3M_0053",
+   "channel": "YeaH1 Channel",
+   "genre": "vlog"
+  }
+ ]
+}

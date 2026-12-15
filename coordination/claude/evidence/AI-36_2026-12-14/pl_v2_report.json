@@ -1,0 +1,119 @@
+{
+ "summary": {
+  "videos": 145,
+  "windows": 5369,
+  "kept": 2372,
+  "kept_seconds": 47214.88687499999,
+  "reasons": {
+   "disagree": 2934,
+   "outro": 874,
+   "rate": 500,
+   "logprob": 24,
+   "compression": 9
+  },
+  "elapsed_s": 25043
+ },
+ "kept_hours": 13.12,
+ "keep_rate": 0.442,
+ "kept_hours_by_genre": {
+  "bai_giang": 3.0,
+  "tin_tuc": 2.72,
+  "noi_chuyen": 2.62,
+  "binh_luan": 2.14,
+  "review_man_hinh": 1.79,
+  "vlog": 0.84
+ },
+ "reject_combos_top": [
+  [
+   [
+    "disagree"
+   ],
+   1848
+  ],
+  [
+   [
+    "outro",
+    "disagree"
+   ],
+   581
+  ],
+  [
+   [
+    "rate",
+    "outro",
+    "disagree"
+   ],
+   237
+  ],
+  [
+   [
+    "rate",
+    "disagree"
+   ],
+   235
+  ],
+  [
+   [
+    "outro"
+   ],
+   44
+  ],
+  [
+   [
+    "rate"
+   ],
+   19
+  ],
+  [
+   [
+    "logprob",
+    "disagree"
+   ],
+   8
+  ],
+  [
+   [
+    "compression",
+    "disagree"
+   ],
+   7
+  ]
+ ],
+ "kept_teacher_cer_median": 0.0588,
+ "kept_chars_per_s_median": 11.9,
+ "videos_zero_kept": 27,
+ "videos": 145,
+ "channels_kept": 94,
+ "top_channels": [
+  [
+   "Sâu Kén",
+   96,
+   0.04
+  ],
+  [
+   "Tri Thức Mở by The Compiler",
+   96,
+   0.04
+  ],
+  [
+   "NGUYỄN THANH BÌNH",
+   89,
+   0.038
+  ],
+  [
+   "3 Giờ Sáng Review Phim",
+   82,
+   0.035
+  ],
+  [
+   "Phim Gì Hay - PGH",
+   78,
+   0.033
+  ]
+ ],
+ "sha256": {
+  "summary.json": "8b5b4a368a3be8c9cb8635875b734e1e6ffba82317491e81a4269f0eff53dd38",
+  "all_windows.jsonl": "5252b34b316116d6729f901d48edfa9e67f7542ef8b86aebdbbddfa7454621d9",
+  "pseudo_labels.jsonl": "e7d05c8f69c628bbbc1f1608c01040418985ecf79f3241b35da76681055625da"
+ }
+}
