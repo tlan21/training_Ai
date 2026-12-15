@@ -1,0 +1,157 @@
+{
+ "schema": "ai36-pseudo-spot-v1",
+ "rater": "thanhlan",
+ "exported_at": "2026-12-15T09:57:44.917Z",
+ "answers": [
+  {
+   "id": "GigflpVknL4_0073",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "RXoMayGiQYk_0023",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "_rV3RdJdTQE_0003",
+   "answer": "minor",
+   "note": "mukbang bị ghi thành \"mút bàn\""
+  },
+  {
+   "id": "E-tXw4n46j4_0001",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "SjHRz6Y_4os_0028",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "h3T4Xb--81o_0036",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "kQVzEOtfN_g_0070",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "RruGw5k552U_0024",
+   "answer": "major",
+   "note": "sai tương đối \"khoảng giờ tháng\" đúng phải là \"khoảng 17h ngày 23/02\""
+  },
+  {
+   "id": "W_mOGLTsllI_0027",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "AAcVkasdtwA_0026",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "LqxHB_xuYxs_0027",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "SjHRz6Y_4os_0033",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "K47Tp71M2u4_0034",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "cfSyX82md6g_0014",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "DEjYfWCR8zM_0061",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "KVUuEG9dlBA_0006",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "58NiaM_emDc_0006",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "VjQopP9LfSY_0047",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "E-tXw4n46j4_0016",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "xqnXy1gyeDw_0004",
+   "answer": "minor",
+   "note": "tiktok bị nhầm thành \"tích tốc\""
+  },
+  {
+   "id": "30Yc8k0H3sI_0012",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "_rV3RdJdTQE_0000",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "RruGw5k552U_0000",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "ZmZfpyJaThc_0035",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "fwJe7KS7EYQ_0004",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "gYuUu8z0piM_0015",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "tIoN9z-tn7k_0003",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "fwJe7KS7EYQ_0021",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "KyBT6WxMKTk_0022",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "ez10T4M1p3M_0053",
+   "answer": "correct",
+   "note": ""
+  }
+ ]
+}

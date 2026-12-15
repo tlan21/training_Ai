@@ -9,7 +9,11 @@ Cập nhật + commit sau mỗi bước (`chore(claude-progress): ...`). Phiên 
   AI-35 DONE (âm, user "đợi AI-36"). AI-08 đợt #5 DONE (B+D, D: trống 15,8 GB).
   Kernel COMPLETE (6,96 h): 5369 cửa sổ → giữ 2372 = **13,12 h** (44 %; loại chủ yếu thầy bất đồng), 94 kênh, 27/145 video 0 đoạn.
   `pl_v2_review.py` → `pl_v2_report.json`, `pl_v2_spot_selection.json` (seed 3636, SHA 30/30 khớp, không lọt kênh test);
-  trang `C:/Users/PC/Downloads/AI-36_kiem_nhan_gia.html` (6,2 MB) → **chờ user nghe, xuất `pl_v2_spot30_<tên>.json`**.
+  trang `C:/Users/PC/Downloads/AI-36_kiem_nhan_gia.html` (6,2 MB). **Nghe kiểm ĐẠT** (thanhlan: đúng 27, nhẹ 2, nhiều 1, không lời 0 → 1/30 ≤ 6).
+  Recipe `asr-pseudo-distill-v3` (finetune_asr_robust: source `teacher_pseudo_everyday`, CER gộp = TB CER từng đoạn trên 38 đoạn
+  news+bóng đá, chốt trước train; test 30 pass). `pack_distill_v3.py` → D:/data_training_ai/asr_pseudo_distill_v3_20261215, dataset
+  `asr-pseudo-distill-v3` (ready); 2371 dòng đời thường (13,11 h) + 1740 bóng đá. Kernel `asr-pseudo-distill-guarded-v3` v1 push CLI
+  (không cần secret) → **đang train**; xong: tải output, chấm cổng 1 lần (realworld_v1 + bóng đá v3 + VIVOS/FLEURS, greedy).
   Output tải ở E:/tmp/ai36/kout_v3 (chỉ jsonl + 1 phần windows; train đọc thẳng output kernel trên Kaggle).
 - **2026-12-14 (AI-35 IN_PROGRESS):** user "hãy làm theo bạn đề xuất": A = test `realworld_v1` người chép (thu đoạn CC BY → trang chép → chờ user),
   B = chỉnh lại decoder LM AI-26 cho `a0e54b66` trên dev. Cổng đăng ký trước trong TASKS §AI-35. D: chỉ còn ~0,3 GB → file tạm để ở E:/C:.

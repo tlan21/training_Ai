@@ -49,8 +49,10 @@ def stage_audio(root, data, payload, staging):
         archives.append((data, 'public_audio', 'public_archive_sha256'))
     if any(i['extra']['source'] == 'nonspeech' for i in payload['items']):  # AI-29 session 3 empty-target clips
         archives.append((data, 'nonspeech_audio', 'nonspeech_archive_sha256'))
-    if any(i['extra']['source'] == 'teacher_pseudo' for i in payload['items']):  # AI-34: windows/ of kernel asr-pseudo-label-v1
-        archives.append((root, 'windows', None))  # no archive: copied, then every file checked against its audio_sha256
+    if any(i['extra']['source'].startswith('teacher_pseudo') for i in payload['items']):
+        # AI-34/36: windows/ of kernels asr-pseudo-label-v1 (+ v2) merged, no archive; every file is checked against its audio_sha256 below
+        for source in sorted(p for p in root.rglob('windows') if p.is_dir()):
+            shutil.copytree(source, staging / 'windows', dirs_exist_ok=True)
     for parent, folder, fingerprint in archives:
         archive = parent / (folder + '.zip')
         if not archive.exists() and (parent / (folder + '.pack')).exists():

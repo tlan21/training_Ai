@@ -285,13 +285,29 @@ def distill_bundle():
 
 
 @pytest.mark.parametrize('change', ['none', 'pseudo_in_val', 'pseudo_excluded_channel', 'pseudo_shares_val_video',
-                                    'football_val_not_human', 'pseudo_without_teacher', 'lr', 'v2', 'v2_without_completion'])
+                                    'football_val_not_human', 'pseudo_without_teacher', 'lr', 'v2', 'v2_without_completion',
+                                    'v3', 'v3_everyday_excluded_channel', 'v3_v2_probabilities'])
 def test_distill_recipe_keeps_pseudo_labels_train_only_and_away_from_human_val_test(change):
+    from ai_core.scripts.finetune_asr_robust import DISTILL3_PROBABILITIES, DISTILL3_SELECTION, EVERYDAY_PSEUDO_SOURCE
     payload, recipe = distill_bundle()
     if change.startswith('v2'):
         recipe['id'] = 'asr-pseudo-distill-v2'
         if change == 'v2':
             payload['meta']['football_val_completion_sha256'] = 'completion'
+            change = 'none'
+    if change.startswith('v3'):  # AI-36: + everyday-audio pseudo rows, own sampling/selection
+        payload['meta']['football_val_completion_sha256'] = 'completion'
+        recipe.update(id='asr-pseudo-distill-v3', selection=DISTILL3_SELECTION, sampling_probabilities=DISTILL3_PROBABILITIES)
+        first = next(r for r in payload['items'] if r['extra']['source'] == 'teacher_pseudo')
+        everyday = copy.deepcopy(first)
+        everyday.update(path='windows/e_0.flac', group='pseudo_e')
+        everyday['extra'].update(source=EVERYDAY_PSEUDO_SOURCE, audio_sha256='e_0', channel_id='everyday_channel', video_id='e')
+        payload['items'].append(everyday)
+        if change == 'v3_everyday_excluded_channel':
+            everyday['extra']['channel_id'] = 'test_channel'
+        elif change == 'v3_v2_probabilities':
+            recipe['sampling_probabilities'] = {**DISTILL3_PROBABILITIES, EVERYDAY_PSEUDO_SOURCE: .35}
+        else:
             change = 'none'
     pseudo = next(r for r in payload['items'] if r['extra']['source'] == 'teacher_pseudo')
     football = next(r for r in payload['items'] if r['extra']['source'] == 'football_human')
@@ -329,3 +345,21 @@ def test_distill_selection_needs_football_gain_and_caps_vivos_fleurs_news_cer_lo
         bad = copy.deepcopy(candidate)
         bad[source]['cer'] = .2 + .0101
         assert not distill_selection(bad, baseline)[1]
+
+
+def test_distill3_selection_uses_clip_weighted_news_football_cer_and_guards_only_vivos_fleurs():
+    from ai_core.scripts.finetune_asr_robust import FOOTBALL_VAL_SOURCE, distill_selection
+    baseline = {s: {'wer': .5, 'cer': .2, 'samples': 10} for s in (*THREE_SOURCES, DOMAIN_SOURCE, FOOTBALL_VAL_SOURCE)}
+    baseline[FOOTBALL_VAL_SOURCE]['samples'] = 28
+    candidate = copy.deepcopy(baseline)
+    candidate[DOMAIN_SOURCE]['cer'] = .3                         # news worse ...
+    candidate[FOOTBALL_VAL_SOURCE]['cer'] = .15                  # ... football better: (10*.3 + 28*.15) / 38
+    value, eligible = distill_selection(candidate, baseline, pooled=True)
+    assert value == pytest.approx(7.2 / 38) and eligible
+    candidate[FOOTBALL_VAL_SOURCE]['cer'] = .17                  # (3 + 4.76) / 38 > .2 -> not eligible
+    assert not distill_selection(candidate, baseline, pooled=True)[1]
+    candidate[FOOTBALL_VAL_SOURCE]['cer'] = .15
+    for source in ('vivos', 'fleurs'):
+        bad = copy.deepcopy(candidate)
+        bad[source]['cer'] = .2 + .0101
+        assert not distill_selection(bad, baseline, pooled=True)[1]

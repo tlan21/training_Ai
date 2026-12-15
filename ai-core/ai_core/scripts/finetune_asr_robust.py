@@ -41,18 +41,31 @@ FOOTBALL3_RECIPE = 'asr-football-replay-v3'
 # AI-34: distillation. TEACHER_PSEUDO_LABEL rows are train-only; the 28 human football clips become a val source; own selection rule.
 DISTILL_RECIPE, PSEUDO_SOURCE, FOOTBALL_VAL_SOURCE = 'asr-pseudo-distill-v1', 'teacher_pseudo', 'football_human'
 DISTILL2_RECIPE = 'asr-pseudo-distill-v2'  # = v1, only the 28 football val refs completed by the annotator (v1 refs omitted commentary)
-DISTILL_RECIPES = (DISTILL_RECIPE, DISTILL2_RECIPE)
+# AI-36: v2 packet + everyday-audio pseudo labels (kernel asr-pseudo-label-v2), init = active; pooled news+football val CER selection.
+DISTILL3_RECIPE, EVERYDAY_PSEUDO_SOURCE = 'asr-pseudo-distill-v3', 'teacher_pseudo_everyday'
+DISTILL_RECIPES = (DISTILL_RECIPE, DISTILL2_RECIPE, DISTILL3_RECIPE)
 DISTILL_PROBABILITIES = {'vivos': .25, 'fleurs': .2, 'minilibrispeech': .1, DOMAIN_SOURCE: .1, PSEUDO_SOURCE: .35}
+DISTILL3_PROBABILITIES = {'vivos': .2, 'fleurs': .15, 'minilibrispeech': .1, DOMAIN_SOURCE: .1, PSEUDO_SOURCE: .2,
+                          EVERYDAY_PSEUDO_SOURCE: .25}
 DISTILL_SPLITS = {'train': THREE_SOURCES + (DOMAIN_SOURCE, PSEUDO_SOURCE),
                   'val': THREE_SOURCES + (DOMAIN_SOURCE, FOOTBALL_VAL_SOURCE), 'test': THREE_SOURCES}
 DISTILL_SELECTION = 'football-val-cer-improvement-and-vivos-fleurs-news-val-cer-within-1pt'
+DISTILL3_SELECTION = 'pooled-news-football-val-cer-improvement-and-vivos-fleurs-val-cer-within-1pt'
 DOMAIN_TRAIN_CLIPS.update(dict.fromkeys(DISTILL_RECIPES, 81))
-PARENT_VOCAB = {FOOTBALL_RECIPE: ACTIVE_VOCAB, PUBLIC_RECIPE: 136, FOOTBALL2_RECIPE: 136, FOOTBALL3_RECIPE: 136, DISTILL_RECIPE: 136, DISTILL2_RECIPE: 136}
+PARENT_VOCAB = {FOOTBALL_RECIPE: ACTIVE_VOCAB, PUBLIC_RECIPE: 136, FOOTBALL2_RECIPE: 136, FOOTBALL3_RECIPE: 136,
+                **dict.fromkeys(DISTILL_RECIPES, 136)}
+
+
+def distill_splits(recipe_id):
+    if recipe_id == DISTILL3_RECIPE:
+        return {**DISTILL_SPLITS, 'train': DISTILL_SPLITS['train'] + (EVERYDAY_PSEUDO_SOURCE,)}
+    return DISTILL_SPLITS
 
 
 def recipe_sources(recipe_id):
     if recipe_id in DISTILL_RECIPES:
-        return tuple(dict.fromkeys(DISTILL_SPLITS['train'] + DISTILL_SPLITS['val']))
+        splits = distill_splits(recipe_id)
+        return tuple(dict.fromkeys(splits['train'] + splits['val']))
     if recipe_id in DOMAIN_TRAIN_CLIPS:
         return THREE_SOURCES + (DOMAIN_SOURCE,) + (PUBLIC_SOURCES if recipe_id == PUBLIC_RECIPE else ())
     return THREE_SOURCES
@@ -85,14 +98,16 @@ def validate_distill(recipe, payload, vocab_sha, initial_sha, steps):
     assert recipe['initial_checkpoint_sha256'] == initial_sha == payload['meta']['source_checkpoint_sha256']
     assert recipe['vocab_sha256'] == vocab_sha
     assert recipe['data_identity_sha256'] == data_identity(payload), 'labels/splits/source identity changed'
-    assert recipe['selection'] == DISTILL_SELECTION and recipe['sampling_probabilities'] == DISTILL_PROBABILITIES
-    assert recipe['id'] == DISTILL_RECIPE or payload['meta'].get('football_val_completion_sha256'), 'v2 needs the completed val refs'
+    v3 = recipe['id'] == DISTILL3_RECIPE
+    assert recipe['selection'] == (DISTILL3_SELECTION if v3 else DISTILL_SELECTION)
+    assert recipe['sampling_probabilities'] == (DISTILL3_PROBABILITIES if v3 else DISTILL_PROBABILITIES)
+    assert recipe['id'] == DISTILL_RECIPE or payload['meta'].get('football_val_completion_sha256'), 'v2/v3 need the completed val refs'
     rows = payload['items']
     assert len({r['path'] for r in rows}) == len(rows), 'duplicate audio path'
-    for split, sources in DISTILL_SPLITS.items():
+    for split, sources in distill_splits(recipe['id']).items():
         assert {r['extra']['source'] for r in rows if r['split'] == split} == set(sources), f'{split} sources'
     of = lambda source: [r for r in rows if r['extra']['source'] == source]  # noqa: E731
-    news, football, pseudo = of(DOMAIN_SOURCE), of(FOOTBALL_VAL_SOURCE), of(PSEUDO_SOURCE)
+    news, football, pseudo = of(DOMAIN_SOURCE), of(FOOTBALL_VAL_SOURCE), of(PSEUDO_SOURCE) + of(EVERYDAY_PSEUDO_SOURCE)
     assert collections.Counter(r['split'] for r in news) == {'train': 81, 'val': 10}
     assert all((r['extra']['label_origin'], r['extra']['draft_origin']) == ('human_reviewed_external_asr', 'EXTERNAL_ASR_DRAFT_UNVERIFIED')
                and r['extra']['annotator'].strip() for r in news), 'missing news attestation'
@@ -113,9 +128,19 @@ def validate_distill(recipe, payload, vocab_sha, initial_sha, steps):
     assert_no_split_leakage(rows)
 
 
-def distill_selection(domains, baseline, tolerance=.01):
+def pooled_val_cer(domains):
+    """AI-36: clip-weighted mean of the per-clip CER over news val (10) + football val (28) — same per-clip CER as v1/v2 selection."""
+    parts = [domains[s] for s in (DOMAIN_SOURCE, FOOTBALL_VAL_SOURCE)]
+    return sum(p['cer'] * p['samples'] for p in parts) / sum(p['samples'] for p in parts)
+
+
+def distill_selection(domains, baseline, tolerance=.01, pooled=False):
     assert set(domains) == set(baseline) == set(DISTILL_SPLITS['val'])
     assert all(math.isfinite(v['cer']) and v['cer'] >= 0 for s in (domains, baseline) for v in s.values()), 'invalid validation metrics'
+    if pooled:  # v3: news is part of the target, so only VIVOS/FLEURS are guarded
+        value = pooled_val_cer(domains)
+        return value, (value < pooled_val_cer(baseline)
+                       and all(domains[s]['cer'] <= baseline[s]['cer'] + tolerance for s in ('vivos', 'fleurs')))
     value = domains[FOOTBALL_VAL_SOURCE]['cer']
     eligible = (value < baseline[FOOTBALL_VAL_SOURCE]['cer']
                 and all(domains[s]['cer'] <= baseline[s]['cer'] + tolerance for s in ('vivos', 'fleurs', DOMAIN_SOURCE)))
@@ -324,10 +349,11 @@ def main():
     sources = recipe_sources(recipe['id']) if recipe else ('vivos', 'fleurs')
     wer_exempt = ('minilibrispeech',) if recipe and recipe['id'] in (FOOTBALL2_RECIPE, FOOTBALL3_RECIPE) else ()
     distill = recipe is not None and recipe['id'] in DISTILL_RECIPES
+    pooled = recipe is not None and recipe['id'] == DISTILL3_RECIPE
 
     def select(domains):  # (value, eligible) against the original-model validation baseline
         if distill:
-            return distill_selection(domains, baseline)
+            return distill_selection(domains, baseline, pooled=pooled)
         return guarded_selection(domains, baseline, DOMAIN_SOURCE if domain else 'minilibrispeech', sources, wer_exempt)
     assert {i['extra']['source'] for i in payload['items']} == set(sources)
     expected = payload['meta']['source_checkpoint_sha256']
@@ -385,7 +411,7 @@ def main():
     source_model.cpu()
     model.to(device)
     expanded = brief(score_domains(model, val_loaders, vocab))
-    initial_metric = (baseline[FOOTBALL_VAL_SOURCE]['cer'] if distill
+    initial_metric = (pooled_val_cer(baseline) if pooled else baseline[FOOTBALL_VAL_SOURCE]['cer'] if distill
                       else sum(v['wer'] for v in (baseline if domain else expanded).values()) / len(sources))
     if recipe and not domain:
         assert expanded == baseline, 'unchanged133 head must preserve same-GPU baseline'
