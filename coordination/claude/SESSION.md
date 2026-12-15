@@ -3,6 +3,10 @@
 Cập nhật + commit sau mỗi bước (`chore(claude-progress): ...`). Phiên mới đọc file này trước TASKS.md.
 
 ## Phiên đang chạy
+- **2026-12-15 (AI-36 IN_PROGRESS):** dataset `asr-pseudo-audio-v2` (145 video, 29,6 h). PhoWhisper-large thành gated HF → user đồng ý điều khoản,
+  token Read `kaggle-asr-pseudo-label` thành Kaggle secret `HF_TOKEN` (giá trị không ghi ở đâu). Secret KHÔNG cấp cho bản `kernels push` CLI
+  (400) → chạy bằng UI "Save Version → Save & Run All" (Version 3, 2026-12-15 01:51 UTC, RUNNING > 12 phút). Chạy lại kernel này: luôn qua UI.
+  AI-35 DONE (âm, user "đợi AI-36"). AI-08 đợt #5 DONE (B+D, D: trống 15,8 GB).
 - **2026-12-14 (AI-35 IN_PROGRESS):** user "hãy làm theo bạn đề xuất": A = test `realworld_v1` người chép (thu đoạn CC BY → trang chép → chờ user),
   B = chỉnh lại decoder LM AI-26 cho `a0e54b66` trên dev. Cổng đăng ký trước trong TASKS §AI-35. D: chỉ còn ~0,3 GB → file tạm để ở E:/C:.
 - **2026-12-14 (build lại runtime):** Docker Desktop restart (stack tự lên đủ 13 container). Inference `ai-v3.4-07c4e19` (overlay `07c4e19`), healthy,
