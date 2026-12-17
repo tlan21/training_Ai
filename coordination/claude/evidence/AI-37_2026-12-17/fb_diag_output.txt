@@ -1,0 +1,9 @@
+# post-gate diagnostic (does not change the FAIL): per-clip football v3 CER, active vs v4 candidate 9fe01baa
+mean delta 0.0939  median 0.0  better 28  worse 24
+fb_FT4cHDbbTwo_00239 act 0.70 v4 3.30 reflen 10 hyplen act 7 v4 38
+fb_FT4cHDbbTwo_00392 act 1.08 v4 1.75 reflen 59 hyplen act 86 v4 134
+fb_vLB4Dj_V4ss_01881 act 0.86 v4 1.35 reflen 43 hyplen act 53 v4 79
+fb_o56u9lB-v_s_01170 act 0.80 v4 1.24 reflen 25 hyplen act 7 v4 41
+fb_vLB4Dj_V4ss_01541 act 0.72 v4 1.10 reflen 115 hyplen act 112 v4 183
+fb_vLB4Dj_V4ss_00634 act 0.68 v4 0.89 reflen 82 hyplen act 47 v4 101
+mean without top3 worst 0.0297

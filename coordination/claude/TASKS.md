@@ -40,7 +40,7 @@ Backlog ứng dụng 32 ID INT: `coordination/claude/OPEN_TASKS.md` (tick + evid
 | AI-34 | T1.4 | ASR chưng cất: model thầy Whisper large-v3 + PhoWhisper-large chép → lọc → nhãn giả `TEACHER_PSEUDO_LABEL` → train lại ASR của dự án; pha 1 = đo thầy nguyên bản trên test người chép | DONE (2026-12-14) — ASR active `a0e54b66` (AI-API v3.4) | user 2026-12-10 "đồng ý dùng mô hình khác train cho model của tôi" (ngoại lệ pseudo-label chỉ cho ASR, `.claude/CLAUDE.md`) |
 | AI-35 | T1.4 | ASR đo đúng thực tế + giải mã LM: (A) test "video thật" ~50 đoạn người chép (tin tức/nói chuyện/vlog/quay màn hình, kênh chưa từng dùng); (B) chỉnh lại beam + từ điển + bigram AI-26 cho active `a0e54b66` chỉ trên dev; chấm 1 lần theo cổng đăng ký trước | DONE (2026-12-14, âm) — cổng FAIL chỉ ở tốc độ (giải mã max 3,8 s/đoạn 20 s > 2 s); video thật CER 56,1 → 54,4 %, WER 96,8 → 84,0 %; không triển khai; user 2026-12-14 "đợi AI-36" → giữ FAIL, đóng |  user 2026-12-14 "hãy làm theo bạn đề xuất" (đề xuất #2 rồi #1); AI-26, AI-34 |
 | AI-36 | T1.4 | ASR chưng cất vòng 2 trên audio đời thường (~30 h CC BY, 6 thể loại, loại kênh test `realworld_v1`): PhoWhisper + Whisper VAD chép, lọc AI-34 giữ nguyên → train từ `a0e54b66`, cổng trên `realworld_v1` | DONE (2026-12-17, âm) — cổng FAIL ở (2) bóng đá: CER 63,35 → 67,44 % (+4,1 điểm > +1,0); (1) video thật PASS 56,1 → 51,7 % (CI95 [−6,0; −2,3]), (3) VIVOS/FLEURS PASS; không triển khai, active giữ `a0e54b66` | user 2026-12-14 "tự nghe hãy bắt đầu train"; AI-34, AI-35 |
-| AI-37 | T1.4 | ASR chưng cất v4: dữ liệu v3 giữ nguyên, nhãn giả bóng đá lấy mẫu .35, chọn bước thêm điều kiện val bóng đá < active; cổng = AI-36 | IN_PROGRESS (2026-12-17) — đăng ký trước train | user 2026-12-17 "1 làm hướng 1"; AI-36 |
+| AI-37 | T1.4 | ASR chưng cất v4: dữ liệu v3 giữ nguyên, nhãn giả bóng đá lấy mẫu .35, chọn bước thêm điều kiện val bóng đá < active; cổng = AI-36 | DONE (2026-12-17, âm — bóng đá v3 63,4 → 72,7 %, FAIL; active giữ) | user 2026-12-17 "1 làm hướng 1"; AI-36 |
 | AI-12 | T1.7 | D18-B: Two-Tower v2 cho sản phẩm (dữ liệu thật → train → quality gate → API) | BLOCKED ⇐ bundle INT-13 (phần độc lập xong 2026-10-26) | dữ liệu tương tác thật từ Codex (đề xuất INT-13) |
 | AI-09 | T1.7 | Two-Tower phía AI: embedding, schema, export, version, kiểm thử dữ liệu; chỉ sandbox (D14) | DONE (2026-10-26; sandbox + artifact; product → AI-12 theo D18) | HC-04 (sandbox READY) |
 | AI-02 | T1.4 | ASR domain: 02a đề xuất 53 clip · 02b người duyệt · 02c intake/train | DONE (02a 2026-10-27 · 02b user duyệt 51/60 2026-10-28 · 02c guard loại, không promote) · D23 dừng cho MVP | — |
@@ -223,7 +223,7 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
   ```
 
 ### AI-37 — ASR chưng cất v4: giữ dữ liệu v3, kéo lại bóng đá
-- T gốc: T1.4 | Owner: claude | Status: IN_PROGRESS (2026-12-17) | user 2026-12-17 "1 làm hướng 1" (đề xuất sau AI-36: tăng lấy mẫu bóng đá +
+- T gốc: T1.4 | Owner: claude | Status: DONE (2026-12-17, âm — cổng (2) bóng đá FAIL; xem Kết quả) | user 2026-12-17 "1 làm hướng 1" (đề xuất sau AI-36: tăng lấy mẫu bóng đá +
   điều kiện val bóng đá). Ngoại lệ nhãn giả ASR AI-34 áp dụng nguyên điều kiện.
 - **Đăng ký trước train (2026-12-17):** recipe `asr-pseudo-distill-v4` = packet v3 nguyên vẹn (cùng dòng/nhãn/val, `data_identity` không
   đổi), khởi tạo active `a0e54b66`, vocab 135, seed 1337, 4000 bước, eval mỗi 500, lr 1e-4, batch 4 × accum 4. Lấy mẫu: vivos .15 / fleurs .1 /
@@ -235,6 +235,15 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
 - **Giới hạn ghi trước:** (a) bóng đá v3 đã mở 1 lần ở AI-36 và recipe này đổi VÌ kết quả đó → lần dùng thứ 2, bằng chứng yếu hơn; đạt cổng →
   vẫn đề xuất user nhưng ghi rõ, nên có test bóng đá mới người chép trước khi coi là chắc. (b) Val bóng đá 28 đoạn không bắt được lỗi AI-36
   (val 65,6 → 64,8 % trong khi test +4,1 điểm) → điều kiện val chỉ là chặn phụ; đòn bẩy chính là tỉ lệ lấy mẫu.
+- **Kết quả (VERIFIED-NOW 2026-12-17, `coordination/claude/evidence/AI-37_2026-12-17/`):** kernel `asr-pseudo-distill-guarded-v4` T4 7420 s,
+  VRAM 1,33 GB; chọn bước 3500 (CER gộp .5791 → .5570, val bóng đá .6555 → .6488, VIVOS .1071, FLEURS .2361), candidate
+  `9fe01baa6bd9c7556c36dd8c9d15d536cf56e260bbed55f6a31fe058d8933d7d` lưu `D:/data_training_ai/asr_pseudo_distill_v4_20261217/candidate/`.
+  Cổng chấm 1 lần (`gate_report.json`): (1) realworld_v1 CER 56,08 → 50,94 %, WER 96,75 → 86,90 %, ΔCER CI95 [−7,19; −2,81] PASS;
+  (2) bóng đá v3 63,35 → **72,74 %** (+9,4 điểm, CI95 [+2,0; +21,4]) **FAIL**; (3) VIVOS 12,87 → 12,10, FLEURS 27,45 → 23,66 PASS.
+  → FAIL, không triển khai, active giữ `a0e54b66`. Chẩn đoán sau cổng (`fb_diag.*`, không đổi kết luận): trung vị Δ = 0, 28 đoạn tốt hơn /
+  24 tệ hơn; tăng do candidate phát nhiều ký tự rác trên đoạn ồn/khó mà active để trống (1 đoạn ref 10 ký tự: CER 0,70 → 3,30, 38 ký tự);
+  bỏ 3 đoạn tệ nhất vẫn +3,0 điểm. Tăng lấy mẫu nhãn giả bóng đá làm test bóng đá TỆ hơn v3 (+4,1) → giả thuyết "thiếu tỉ trọng bóng đá" sai;
+  vấn đề là chèn chữ trên audio ồn (nhãn giả chỉ giữ đoạn lời nói rõ → model không học "im khi không chắc").
 
 ### AI-36 — ASR chưng cất vòng 2: audio đời thường (tin tức, nói chuyện, vlog, quay màn hình, bài giảng, bình luận)
 - T gốc: T1.4 | Owner: claude | Status: DONE (2026-12-17, âm — cổng (2) bóng đá FAIL; xem Kết quả) | user 2026-12-14 "tự nghe hãy bắt đầu train"
