@@ -222,7 +222,7 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
   ```
 
 ### AI-36 — ASR chưng cất vòng 2: audio đời thường (tin tức, nói chuyện, vlog, quay màn hình, bài giảng, bình luận)
-- T gốc: T1.4 | Owner: claude | Status: IN_PROGRESS (2026-12-14; tải 154 video / 31,2 h / 124 kênh) | user 2026-12-14 "tự nghe hãy bắt đầu train"
+- T gốc: T1.4 | Owner: claude | Status: DONE (2026-12-17, âm — cổng (2) bóng đá FAIL; xem Kết quả) | user 2026-12-14 "tự nghe hãy bắt đầu train"
   (sau đề xuất "chưng cất vòng 2 trên audio đời thường"). Ngoại lệ nhãn giả ASR AI-34 (`.claude/CLAUDE.md`) áp dụng nguyên điều kiện.
 - **Dữ liệu (đăng ký trước khi tải):** ~30 h YouTube CC BY tiếng Việt, 6 thể loại như `realworld_v1`; video 3–60 phút, ≤ 40 phút/kênh;
   LOẠI: 13 kênh `realworld_v1` (test), kênh pool bóng đá AI-25/28/34, kênh news AI-02. Giấy phép kiểm lại khi tải. Lưu Opus 32 kbps mono
@@ -237,6 +237,12 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
 - **Cổng (đăng ký 2026-12-14, chấm 1 lần, greedy cả hai):** (1) `realworld_v1` CER_lex ứng viên < active, CI95 bootstrap ghép cặp (2000,
   seed 1337) cận trên ΔCER < 0; (2) bóng đá v3 57 CER_lex ≤ active + 1,0 điểm; (3) VIVOS/FLEURS CER_lex ≤ active + 1,0 điểm.
   Đạt → đề xuất user thay ASR (contract, image, parity như AI-34).
+- **Kết quả (2026-12-17) — DONE, âm.** Kernel nhãn giả v2 (UI): 5369 cửa sổ → giữ 2372 = 13,12 h; nghe kiểm (thanhlan) sai nhiều + không
+  lời 1/30 → train. Kernel `asr-pseudo-distill-guarded-v3`: chọn bước 3000 (CER gộp val 57,9 → 55,7 %), ứng viên `1cf37c61` (lưu
+  `D:/data_training_ai/asr_pseudo_distill_v3_20261215/candidate/`). Chấm 1 lần (`gate_score.py` → `gate_report.json`, greedy cả hai):
+  realworld_v1 CER 56,08 → **51,65** (ΔCI95 [−6,02; −2,33]) PASS; bóng đá v3 63,35 → **67,44** (ΔCI95 [−0,19; +10,95]) **FAIL**;
+  VIVOS 12,87 → 11,99, FLEURS 27,45 → 23,29 PASS. Cổng FAIL → không triển khai; không nới ngưỡng sau khi thấy kết quả.
+  Bằng chứng: `coordination/claude/evidence/AI-36_2026-12-14/`.
 
 ### AI-35 — ASR: test "video thật" người chép + giải mã LM cho model chưng cất
 - T gốc: T1.4 | Owner: claude | Status: DONE (2026-12-14, âm) — cổng 1–3 PASS, 4 (tốc độ) FAIL → không triển khai; user "đợi AI-36" (không nới ngưỡng); chi tiết `evidence/AI-35_2026-12-14/README.md` | Bằng chứng: `coordination/claude/evidence/AI-35_2026-12-14/`

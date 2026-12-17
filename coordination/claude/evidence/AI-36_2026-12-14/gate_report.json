@@ -1,0 +1,221 @@
+{
+ "active_sha256": "a0e54b667333f9056a3d691641e1ff90f2adb22c9e141db7ee06aeb543b1cd96",
+ "candidate_sha256": "1cf37c61e7b0d3165962981e7348c191345ecc5bc0889c3adc7de82b40191121",
+ "decoder": "greedy (both)",
+ "sizes": {
+  "realworld_v1": 47,
+  "football_v3": 57,
+  "vivos": 760,
+  "fleurs": 857
+ },
+ "realworld_v1": {
+  "active": {
+   "cer_lex": 0.5608,
+   "wer_lex": 0.9675,
+   "per_genre_cer": {
+    "bai_giang": 0.8552,
+    "binh_luan": 0.8373,
+    "noi_chuyen": 0.4183,
+    "review_man_hinh": 0.4772,
+    "tin_tuc": 0.3733,
+    "vlog": 0.5067
+   }
+  },
+  "examples": [
+   {
+    "ref": "TRÁI PHÉP CHẤT MÀ TÚY TRONG THÁNG 8 THÀNH PHỐ THỰC HIỆN CÔNG TÁC CÁN BỘ 4 TRƯỜNG HỢP KẾT NẠP 8 ĐẢNG VIÊN TẠI CUỘC HỌP CÁC ĐỀ BIỂU ĐÃ THẢO LUẬN ĐÁNH GIÁ PHÂN TÍC",
+    "active": "TRẾ KHIẾP TRỨẾC MHỆ TÍ TRONG THÁNH TẮM THÀNH PỐ THỰC THIỆN CÔNG TÁC CẮN BỘ BÚNG TRỪG HỢM KẾT NẠP ẮBẢNH I TÀI THUỘC HỢP CÁ TỲÌ ĐIỂU ĐÁT THÁO LƯỢN ĐÁNH GIÁ PÂN TÍ",
+    "candidate": "CRÁ KIẾP CHỨC MẠC TÝ TRONG THÁM 8M THÀNH PỐ THỢC HIỆNCÔNG TÁC CÁN BỘ BÚNG TRƯỜNG HỢP KẾT NẠP 8M BẢNH GI TẠI CUỘC HỢP CÁI TÌ ĐIỂU ĐÃ THÁO LUỢN ĐÁNH GIÁ PHÂN TÍCH"
+   },
+   {
+    "ref": "TRANG BỊ KIẾN THỨC KỸ NĂNG THỰC HIỆN TỐT DÂY TRÒ VỊ TRÍ CHỨC TRÁCH CỦA CÁN BỘ LÀM CÔNG TÁC MẶT TRẬN TRONG GIAI ĐOẠN MỚI HIỆN NAY BAN CHỈ ĐẠO DIỄN TẬP KHU VỰC PH",
+    "active": "BỊ KÍN THỨC KỸ NĂN THỰC KHIN TUỐT DÂY TRÒ DỊ TRÍ CIỨC TRÁCH CỦA CÁCH BỘ LÀ CŨÓNG TẮC MẶT CẬN TRONG CHÊN RỘN MỚI HIỆN NÀY BAN CHỈ ĐẢO DIỄNG TẠ KU DỰ PHẦNG THỦ TH",
+    "candidate": "BỊ KHÍNH THỨC KỶ NĂNG THỰC KIỆM TUỐC DÂY TRÒ GỊ TRÍ CHIỨC TRÁCH CỦA CÁNH BỘ LÀM CÓN TẮC MẶT CẬN TRONG CHO RỘN MỚI HIỆN NÀY BAN CHỈ ĐẠO DIỄN TẠP KHU DỰC PHẦN THỦ"
+   },
+   {
+    "ref": "ĐỒNG CHÍ DIỆP HOÀNG NIÊN ĐƯỢC TÍNH NHIỆM BẦU GIỮ CHỨC VỤ CHI HỘI TRƯỞNG ĐỒNG CHÍ NGUYỄN VĂN MỚI GIỮ CHỨC VỤ CHI HỘI PHÓ CHI HỘI CỦA CÔNG AN NHÂN DÂN PHƯỜNG 8 HO",
+    "active": "ĐÔNG CRÍ HIỆT QUAN NIÊN ĐƯỢC TÍH NHIM BẦU CHỮ CHẤC DỤ CHI HỘI TRƯỞNG ĐỒNG TÍ GUYỄN VĂN MỚI GỮ CHỨC DỤ CHI HỌ PHÓ CHI HỘI CẦ CÔN YN NHIN DÂN PHƯỜN TÁ HUẠC ĐỘNG G",
+    "candidate": "ĐANG TRÍ NHIỆC QUAN NIÊN ĐƯỢC TÍNH NHIỆM BẦU CHỮ CHỨC DỤ CHI HỘI TRƯỞNG ĐỒNG THÍ NGUYỄN VĂN MỚI GIỮ CHẤC DỤ CHI HỢ PHÁ CHI HỘI CÔ CÔNG MAN NHN DÂN PHƯỜN T8M HOẠ"
+   },
+   {
+    "ref": "CŨNG NHỮNG CÁI BỘ SÁCH MÀ NHÀ TRƯỜNG GIẢNG DẠY CŨNG NHƯ LÀ NHỮNG CÁI BỘ SÁCH MÀ DO ỦY BAN NHÂN DÂN TỈNH MÀ PHÊ DUYỆT ĐỂ THẦY CÔ NẮM ĐƯỢC CHƯƠNG TRÌNH CŨNG NHƯ L",
+    "active": "CỦN HIN THẤ Ộ SÁTH MÀNH À TRƯỜNG GẮN GIẢI CŨNG NHƯ À Ớ CỘ SÁC MẠI DON BHỸ BAN NHN HAN TĨN MÀTHAY V ĐỂ THẦY CO NẮM TƯỢC CHÍNH KINH CŨNG NHƯ LÀ NÓNG TỪ NHỮNG TÂI ",
+    "candidate": "C LƯ TÁT BỘ SÁCH MÀNH MÀ TRƯỜNG GIÁNG GDIẢI CŨNG NHƯ LÀ NIN I Ộ SÁC MOÀI DO GH BAN HAN DAN TỈI MỚ MÀ THÊ DIỆT ĐỂ THẦY CÔ NẮM ĐƯỢC CHUYN KINH CŨNG NHƯ LÀ NẮNG TỪ"
+   },
+   {
+    "ref": "BỘ TRONG VÒNG 18 THÁNG ĐƯA VÀO KHAI THÁC PHỤC VỤ TẾT NGUYÊN ĐÁN LIÊN DANH NHÀ THẦU XÂY LẮP GỒM TỔNG CÔNG TY XÂY DỰNG HÀNG KHÔNG CÔNG TY CỔ PHẦN PHÁT TRIỂN ĐẦU T",
+    "active": "Ộ TRONG VÒNG ỜI TĂM THÁNG ĐỢC VÀO KHẢI THÁC PHỤ VỤ KẾT NUÀI ĐẢN HUIỆN TỆ LUYÊN DÀNH NHÀ TẦ XÂ LP ỒN TỒN CÔNG TY SẼ DỰNG HÀNG KHÔNG TÔ TÙY CỦA PHẦNPHÁT TRUYỂN ĐỒ",
+    "candidate": "ỘTRONG VÒNG GƯỜI TĂM THÁNG ƯỢC VÀO KHẢI THÁC PHỤ VỤ KẾT NGUYN ĐẢN HIỆN TỆ LUYÊN DOÀNH NHÀ THO XÂY LẮP GUỒN TỒNG CÔNG TY XEY DỰNG HÀNG KHÔNG CÔU TY CỦ PHẦN PHÁT "
+   },
+   {
+    "ref": "2 ĐIỂM LÀ SYDNEY VÀ MELBOURNE ĐỂ TẠO THUẬN LỢI CHO CÔNG DÂN DI CHUYỂN TỚI SÂN BAY HỖ TRỢ TRỰC TIẾP QUÁ TRÌNH XUẤT CẢNH LÊN MÁY BAY CỦA CÔNG DÂN ĐƯỢC NHANH CHÓNG",
+    "active": "I ĐỂM LASIT VÀ MAN MƠN ĐỂ THAO THẬN LỢI CHỚ CÔNG DIN DINH CHUYỂN ỚI SÂN BAY H TRỢ TRYỆC NIẾU QUA TRYỂN XUẤT CẢNH LÊ MỆ BAY CỦA CÔNG DÂN ĐƯỢC NHĂNH TRÓNG VÀN TOÀ",
+    "candidate": "ĐỂM LÀSII VÀ MANMBƠN ĐỂ TẠO TUẬN LỢI CHO CÔNG GIAN D CHUYỂN TỚI SÂN BA HỖ TRỢ TRƯỰC BIẾT QUÁ TRYỂN XUT CNH LÊ MẸ BAY CỦA CÔNG DÂN ĐƯỢC NHANH TRÓNG VÀN TOÀN NGÀY"
+   }
+  ],
+  "candidate": {
+   "cer_lex": 0.5165,
+   "wer_lex": 0.8818,
+   "per_genre_cer": {
+    "bai_giang": 0.8139,
+    "binh_luan": 0.8203,
+    "noi_chuyen": 0.3786,
+    "review_man_hinh": 0.395,
+    "tin_tuc": 0.3361,
+    "vlog": 0.4481
+   }
+  },
+  "delta_cer": -0.0443,
+  "delta_cer_ci95": [
+   -0.0602,
+   -0.0233
+  ]
+ },
+ "football_v3": {
+  "active": {
+   "cer_lex": 0.6335,
+   "wer_lex": 1.0092
+  },
+  "examples": [
+   {
+    "ref": "ĐIỂM MẠNH GIÚP CÁC CÂU LẠC BỘ CLB DUY TRÌ ĐỀU ĐẶN NHIỀU NĂM NAY VỚI TIÊU CHÍ VUI KHỎE CÁC CLB TRỞ THÀNH ĐIỂM HẸN QUEN THUỘC CHO NHỮNG NGƯỜI CÙNG ĐAM MÊ BÓNG ĐÁ ",
+    "active": "ĐIỂM MÀ KH ÚC LỘC Ộ VI CHÌ ĐỀU ĐẠN NHỀU NĂMNAY VỚI TIỀU CHÍ VU HE CÁC CÓ LỘT ĐỘ TRỞ THÀNH ĐIỂM HẸN GAN THUỘỢC CHÒ NHỮNG NGƯỜI CÙNG ĐAM MÊ BÔNG ĐÁ TRÌNH VIỆA ÀN ",
+    "candidate": "ĐIỂM MẠN IÚC CÁCÁÓ ĐỘC BỘ VI CRH ĐỀU ĐẠN NHIỀU NĂM NAY VỚI TIÊU CHÍ VU HOE CÁC CÓ LỘT BỘ TRỞ THÀNH ĐIỂM HẸN CAN THUỘC CHÒO NHỮNG NGƯỜI CÙNG ĐAM MÊ BÔNG ĐÁ TRÌN "
+   },
+   {
+    "ref": "GIẢI U11 TOÀN QUỐC NĂM 2025 THÌ CHÚNG TÔI ĐÃ CÓ NHỮNG CÁI THỜI GIAN CHUẨN BỊ CHO GIẢI ĐẤU THỰC SỰ LÀ KỸ CÀNG CHÚNG TÔI ĐÃ CHO CÁC CON TẬP NHỮNG BÀI TẤN CÔNG PHÒ",
+    "active": "Ở GIẢI ÚN ỘT Ờ VHÀN QUỐC ĂAHÔGILMI THONG LƠI CŨNG ĐÃ CÓ NHN CẢI IN HỜ LAN NA CẬN BIỊN CHO GIẢI ĐẤU CHẬC SỰ LÀ LÀKI CANG CHỦ VO ĐÃ ONG CA QOÒN TẬP NHỮNG BẠI TẤN ",
+    "candidate": "GIẢI CŨ Ờ MỘTVÀN QUỐC NĂ AI KHÔNG LAILĂM THÌCHÚNG LÔI CŨNG ĐÃ CÓ NHỮNG CẢI INH HI GIAN NA CHUẨN BIỊN CHO GIẢI ĐẤU THỰC SỰ LÀ LÀKI CÀNG CHÚ VO ĐÃ TSOG CO COÒN TẬ"
+   },
+   {
+    "ref": "LỨA TUỔI THANH THIẾU NIÊN TRƯỚC MẮT ƯU TIÊN CHO BÓNG ĐÁ NAM CHÚ TRỌNG ĐÀO TẠO BÓNG ĐÁ CẤP TỈNH CÁC TUYẾN TỪ U10 ĐẾN U13 THEO ĐÓ HẰNG NĂM THÔNG QUA CÁC LỚP NĂNG ",
+    "active": "TUỘI THN THIỂU ĐIÊN TRƯỨNG MẮP YÊU TIÊN CHO BÓNG ĐÃ NAM CHÚ TRỌNG XÂY DỰN HỆ THUẬNG ĐẠO TẠO BÓNG ĐÃ THIẾNG DIÊN DỊ ĐỒNG CẤC TÌNH CÁC TUYẾN TỪ CU MỜ ĐỊN CỦA 1IA ",
+    "candidate": "ĐỨTUỔI THANH THIỂU NIÊN CRƯỨC MẮT YÊU TIÊN CHO VÓNG ĐÁ NAM CHÚ TRỌNG XÂY DỰNG HỆ THUỐNG ĐÀO TẠO BÓNG ĐÃ THIẾU NIÊN DỊ ĐỒNG CÁP TÌNH CÁC TUYẾN TỪ CU MƯỜI ĐẾ CỦA1"
+   },
+   {
+    "ref": "ĐÓ LÀ PHA DÂNG CAO CỦA HẬU VỆ BÊN PHẢI VĂN THÀNH NHƯNG CÚ ĐÁ LÀ HƠI LỆCH VÀ KHẢ NĂNG THÀNH CÔNG LÀ CHƯA THỰC SỰ CAO NHƯNG RẤT ĐÁNG KHEN CHO TÌNH HUỐNG VỪA RỒI V",
+    "active": "Đ ĐỘI TI BẢN TÊ CHƯƠ LÀ BÀI ĐIẾN VY BẮT TỀN HN LÓ L LẬC LÔI LẬP VÀ TH ĐANGTHẢI CHÂN LÀ CHN TỰN TƠN C Ó HN SUẤT LĐ HUỀN HÀI BÓNG NHỜI KHI Ã THỂ ĐƯT CÓ VÀ ẤN CAN ",
+    "candidate": "BỘI THÀY DẦN TÂY TÊ LÀ BT BIT VẠY BẤT TAN ĐÓ LÀ LẬT GÊI LẬP VÀ KHÁ ĐANG THÀY CHÂN LÀ CHƯN TỰN TCƯ C DẪN ĐÓ THA H BỐNG RỒI KHI BÀ ĐÓ THỂ ĐÓC CÓ VÀ GẬN CAN ĐÌ TẦI"
+   },
+   {
+    "ref": "KHÔNG ĐƯỢC",
+    "active": "THẾ ĐNỐ",
+    "candidate": "THÊN ĐÌÓ CÁI TH N Á HA Ế Y"
+   },
+   {
+    "ref": "VĂN TOÀN HAY PHA CAN THIỆP RẤT KỊP THỜI TỶ SỐ ĐANG LÀ 1 ĐỀU",
+    "active": "T BNẪN ẬN À CẢ THỂN ST TỀ THỜ CƠ TẤ ĐNẢNTỚI SỚ ĐƠN LA ĐÁ ĐỪ ĐON B ĐAY Ã PHÂN BÉLTẮN ĐN",
+    "candidate": "T MÀN VT TẬN TÀ CẢO THỂ SXEM K THỜI CƠ THÁI ĐƯỢC N T SỚ ĐAN LO ĐÃ ĐỜNG MỘT ĐỂON BÉ ĐAI RÁ CHẦN BÉ LÀ TẮN ĐN"
+   }
+  ],
+  "candidate": {
+   "cer_lex": 0.6744,
+   "wer_lex": 1.1018
+  },
+  "delta_cer": 0.0409,
+  "delta_cer_ci95": [
+   -0.0019,
+   0.1095
+  ]
+ },
+ "vivos": {
+  "active": {
+   "cer_lex": 0.1287,
+   "wer_lex": 0.3461
+  },
+  "examples": [
+   {
+    "ref": "TRỞ NÊN THỤ ĐỘNG",
+    "active": "TRỞ NÊN THỦ ĐỘNG",
+    "candidate": "TRỞ NEN THỤ ĐỘNG"
+   },
+   {
+    "ref": "CŨNG KHIẾN CHO HỌ DÈ DẶT",
+    "active": "CŨNG KHÍA CHO HỌ DGỀ DẶC",
+    "candidate": "CŨNG KHÍ CHO HỌ GỀ GẶC"
+   },
+   {
+    "ref": "CHỊ GẶN HỎI ANH THỀ SỐNG THỀ CHẾT LÀ KHÔNG CÓ",
+    "active": "CHỊ GẠNG HỎI ANH THỀ SÓNG THỂ CHẾT LÀ KHÔNG CÓ",
+    "candidate": "CHỊ GẶNG HỎI ANH THỀ SÓNG THỂ CHẾT LÀ KHÔNG CÓ"
+   },
+   {
+    "ref": "ĐIỆN THOẠI RENG NHƯNG TA CŨNG PHẢI NHẤC MÁY ĐÚNG KHÔNG",
+    "active": "TIỆM THẢI LAN NHÊN TA CŨN PHẢI NHẤT MÁY ĐÚNG KHÔNG",
+    "candidate": "TIỆM THẢI LAN NHÂN TA CUŨN PHẢI NHẤT MÁY TỐNG KHÔNG"
+   },
+   {
+    "ref": "CŨNG THUỘC LOẠI DÀY ĐẶC NHẤT TRONG HỆ MẶT TRỜI",
+    "active": "CỐN THUỘN LẠI DÀY ĐẮT NHẤT CHON HỆ MẶT TRỜ",
+    "candidate": "CŨN THUỘ LẠI DÀY ĐẮT NHẤT CHÂO HỆ MẶT CHỜI"
+   },
+   {
+    "ref": "CÁC VỤ THAM NHŨNG VÀ BÊ BỐI KINH TẾ",
+    "active": "CÁC CUỘC THAM DHỘNG VÀ BE BỐI KINH TẾ",
+    "candidate": "CÁC VUỘC THAM NHỘNG VÀ BE BỐI KINH TẾ"
+   }
+  ],
+  "candidate": {
+   "cer_lex": 0.1199,
+   "wer_lex": 0.3211
+  },
+  "delta_cer": -0.0088,
+  "delta_cer_ci95": [
+   -0.012,
+   -0.0055
+  ]
+ },
+ "fleurs": {
+  "active": {
+   "cer_lex": 0.2745,
+   "wer_lex": 0.6017
+  },
+  "examples": [
+   {
+    "ref": "VĂN HÓA VÀ BỘ LẠC CỔ XƯA ĐÃ BẮT ĐẦU GIỮ NHỮNG CON VẬT NÀY ĐỂ DỄ LẤY SỮA TÓC THỊT VÀ DA",
+    "active": "VĂN HÓA VÀ BỘ LẠC CỔ SƯA ĐÃ BẮT ĐẦN DỮ NHỮNG CÂU VẬT NÀY ĐỂ DỄ LẤY SỬA TỐC THỰT VÀ DE",
+    "candidate": "VĂN HOA VÀ BỘ LẠC CỔ SƯA ĐÃ BẮT ĐỒU DỮ NHỮNG CÂU VẬT NÀY ĐỂ DỄ LẤY XỮA TỐC THỰC VÀ GA"
+   },
+   {
+    "ref": "ĐỐI VỚI SPRINGBOKS TRẬN NÀY ĐÃ GIÚP ĐỘI TUYỂN KẾT THÚC CHUỖI THUA 5 TRẬN LIỀN",
+    "active": "ĐƠISRIÊN BÚC TRỌNG NÀ ĐÃ GIÚP ĐỘI TUYỂN KÁẾT THẤC TỖI THU NĂM TRẢNG LÌN",
+    "candidate": "DOIISRINÚC TRỌNG NÀY ĐÃ GIÚP ĐỘI TUYỂN KHẾ THÚC CHỖI THU NĂM TRỌNG LYỀN"
+   },
+   {
+    "ref": "NÓ CŨNG TẤN CÔNG MỌI THỨ TRONG NƯỚC NGAY CẢ KHỦNG LONG KHỔNG LỒ NHƯ T REX CŨNG KHÔNG PHẢI LÀ ĐỐI THỦ VỚI NÓ",
+    "active": "NÓ CŨNG TRẤNG CÔNG NGỌI THỨ TRONG NƯỚC NGAY TRẢ KHŨNG LÒNG KHÔNG LÀ NHƯ THI RIẾT CŨNG KHÔNG PHẢI LÀ ĐỨA THỌN ỚI NÓ",
+    "candidate": "NÓ CŨNG TRẤNG CÔNG NGỌI THỨ TRONG NƯỚC NGAY CẢ KHỦNG LONG KHỔNG LỘ NHƯ TU LIẾT CŨNG KHÔNG PHẢI LÀ ĐƠA HỘ VỚI NÓ"
+   },
+   {
+    "ref": "SỐ NGƯỜI CÓ MẶT QUÁ LỚN NÊN VIỆC MỌI NGƯỜI TỚI ĐƯỢC NƠI TỔ CHỨC LỄ TANG TẠI QUẢNG TRƯỜNG THÁNH PETER LÀ KHÔNG THỂ",
+    "active": "SỐ NGƯỜI CÓ MẶT QUÁ LỚN NÊN VIỆC MỌI NGƯỜI TỚI ĐƯỢC NƠA TỔ CHỨC LỄI TOAN TẠI QUẢN TRỪNG THÁNH BITE LÀ KHÔNG THỂ",
+    "candidate": "SỐ NGƯỜI CÓ MẶT QUÁ LỚN NÊN VIỆC MỌI NGƯỜI TỚI ĐƯỢC NƠI TRỔ CHỨC LỄI TANG TẠI QUẢN TRƯỪNG THÁNH BITE LÀ KHÔNG THỂ"
+   },
+   {
+    "ref": "CHÂU ÂU LÀ LỤC ĐỊA TƯƠNG ĐỐI NHỎ NHƯNG CÓ NHIỀU QUỐC GIA ĐỘC LẬP THÔNG THƯỜNG VIỆC ĐI QUA NHIỀU QUỐC GIA ĐỒNG NGHĨA VỚI VIỆC PHẢI XIN THỊ THỰC VÀ XÉT HỘ CHIẾU N",
+    "active": "CHO LÀ LUẬC BỊA TƠNG ĐÓI NHỎ NHƯNG CÓ NHIỀU QUỐT GIA ĐỘC LẬP TRONG THƯỜNG BIỆT ĐI QUA NHIỀU QUỐC GA ĐỒNG NGHĨA VỚI IỆC PHẢI SIN THỊ TỰC MÀ XT HỔN CHIẾU NHIỀU LẦ",
+    "candidate": "CHO LÀ LỤC ĐỊA TƯƠNG ĐÓI NHỎ NHƯNG CÓ NHIỀU QUỐC GIA ĐỘ LẬP TRÔNG THƯỜNG BIỆC ĐI QUA NHIỀU QUỐC GIA ĐỒNG NGHĨA VỚI VIỆC PHẢI SINH THỊ THỰC MÀ XÉT HỔN CHIẾU NHIỀ"
+   },
+   {
+    "ref": "MỌI DANH TỪ KẾ BÊN TỪ SIE DÀNH CHO BẠN LUÔN BẮT ĐẦU BẰNG MỘT CHỮ VIẾT HOA NGAY CẢ KHI Ở GIỮA CÂU",
+    "active": "MỌI DANH TỪ CẾBÊN TỪ NHÀN CHO BẠN LON MỨC ĐÀO BẰN MỘT CHIỊU VIẾT HOA NGAY Á TI Ở DIỚ CÔNG",
+    "candidate": "MỌI GANH TỪ CÁI BAN TỪSI NHÀN CHƠ BẠN NON MẤT ĐẦO BẰN MỘT CHIỊU BIẾT HOA NGHAY CÁI THI Ở DIỚ CÔN"
+   }
+  ],
+  "candidate": {
+   "cer_lex": 0.2329,
+   "wer_lex": 0.526
+  },
+  "delta_cer": -0.0415,
+  "delta_cer_ci95": [
+   -0.0444,
+   -0.0389
+  ]
+ },
+ "gate": {
+  "1_realworld": true,
+  "2_football": false,
+  "3_vivos_fleurs": true,
+  "PASS": false
+ }
+}
