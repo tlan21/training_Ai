@@ -3,6 +3,9 @@
 Cập nhật + commit sau mỗi bước (`chore(claude-progress): ...`). Phiên mới đọc file này trước TASKS.md.
 
 ## Phiên đang chạy
+- **2026-12-17 (AI-38 IN_PROGRESS — chờ nhãn người):** đăng ký trước `49e308e`; 31 video CC BY / 31 kênh mới (1 video không còn), 124 đoạn
+  (`football_v4_selection.json`, WAV `E:/tmp/ai38/clips`). Trang chép `C:/Users/PC/Downloads/AI-38_chep_bong_da.html` (13,4 MB). Chờ user xuất
+  `football_v4_<tên>.json` → intake, đóng băng sha256 → tái thẩm định `9fe01baa`/`1cf37c61` 1 lần. yt-dlp cần `js_runtimes: node` (không thì 403).
 - **2026-12-17 (AI-37 DONE, âm):** train v4 xong (bước 3500, `9fe01baa`); cổng chấm 1 lần: video thật PASS (56,1 → 50,9 %), VIVOS/FLEURS PASS,
   bóng đá v3 FAIL (63,4 → 72,7 %, tệ hơn v3). Nguyên nhân: chèn ký tự rác trên đoạn ồn. Active giữ `a0e54b66`. Không task IN_PROGRESS.
 - **2026-12-17 (AI-36 DONE, âm):** train v3 xong (bước 3000, `1cf37c61`); cổng chấm 1 lần: video thật PASS (56,1 → 51,7 %), VIVOS/FLEURS
