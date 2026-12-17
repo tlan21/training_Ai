@@ -3,6 +3,8 @@
 Cập nhật + commit sau mỗi bước (`chore(claude-progress): ...`). Phiên mới đọc file này trước TASKS.md.
 
 ## Phiên đang chạy
+- **2026-12-17 (AI-36 DONE, âm):** train v3 xong (bước 3000, `1cf37c61`); cổng chấm 1 lần: video thật PASS (56,1 → 51,7 %), VIVOS/FLEURS
+  PASS, bóng đá v3 FAIL (63,4 → 67,4 %, +4,1 > +1,0). Active giữ `a0e54b66`. Không task IN_PROGRESS; chờ user chọn hướng tiếp.
 - **2026-12-15 (AI-36 IN_PROGRESS):** dataset `asr-pseudo-audio-v2` (145 video, 29,6 h). PhoWhisper-large thành gated HF → user đồng ý điều khoản,
   token Read `kaggle-asr-pseudo-label` thành Kaggle secret `HF_TOKEN` (giá trị không ghi ở đâu). Secret KHÔNG cấp cho bản `kernels push` CLI
   (400) → chạy bằng UI "Save Version → Save & Run All" (Version 3, 2026-12-15 01:51 UTC, RUNNING > 12 phút). Chạy lại kernel này: luôn qua UI.
