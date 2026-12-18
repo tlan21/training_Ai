@@ -44,7 +44,7 @@ Backlog ứng dụng 32 ID INT: `coordination/claude/OPEN_TASKS.md` (tick + evid
 | AI-38 | T1.4 | Test ASR bóng đá v4 người chép (~120 đoạn, ~30 kênh mới, 1 video/kênh, 4 đoạn/video) thay v3 (mở 2 lần, 57 đoạn/11 video); tái thẩm định ứng viên AI-36/AI-37 trên test mới theo cổng đăng ký trước | DONE (2026-12-18, test không thành — export AI điền + người sửa, `machine_text_shown: true`; không chấm; 99 đoạn chuyển làm dữ liệu train AI-39 theo user) | user 2026-12-17 "hãy theo hướng bạn đề xuất"; AI-37 |
 | AI-39 | T1.4 | ASR chưng cất v5 = v3 + 99 đoạn bóng đá AI-38 (AI chép nháp + người sửa, train only); cổng = AI-36 | DONE (2026-12-18, cổng PASS) — ASR active `c74f7ede` (AI-API v3.5) | user 2026-12-18 "vẫn cứ đẩy lên và training"; AI-38 |
 | AI-40 | T1.4 | ASR v6: đọc số thành chữ trong nhãn train (sửa chữ số lẫn trong từ "T8M", "B7Y"), khởi tạo active `c74f7ede`; cổng trên đoạn test có số | IN_PROGRESS (2026-12-18) — đăng ký trước train | user 2026-12-18 "Hãy làm A và thực hiện B song song"; AI-39 |
-| AI-41 | T1.4 | Giải mã beam + LM (AI-26/AI-35) cho active `c74f7ede`, ngưỡng tốc độ nới cho xử lý nền | IN_PROGRESS (2026-12-18, song song AI-40 theo lệnh user) — đăng ký trước chấm | user 2026-12-18 "Hãy làm A và thực hiện B song song"; AI-35 |
+| AI-41 | T1.4 | Giải mã beam + LM (AI-26/AI-35) cho active `c74f7ede`, ngưỡng tốc độ nới cho xử lý nền | DONE (2026-12-18, cổng PASS — chưa triển khai, chờ user chọn cách đổi phụ đề/transcript_quality) | user 2026-12-18 "Hãy làm A và thực hiện B song song"; AI-35 |
 | AI-12 | T1.7 | D18-B: Two-Tower v2 cho sản phẩm (dữ liệu thật → train → quality gate → API) | BLOCKED ⇐ bundle INT-13 (phần độc lập xong 2026-10-26) | dữ liệu tương tác thật từ Codex (đề xuất INT-13) |
 | AI-09 | T1.7 | Two-Tower phía AI: embedding, schema, export, version, kiểm thử dữ liệu; chỉ sandbox (D14) | DONE (2026-10-26; sandbox + artifact; product → AI-12 theo D18) | HC-04 (sandbox READY) |
 | AI-02 | T1.4 | ASR domain: 02a đề xuất 53 clip · 02b người duyệt · 02c intake/train | DONE (02a 2026-10-27 · 02b user duyệt 51/60 2026-10-28 · 02c guard loại, không promote) · D23 dừng cho MVP | — |
@@ -258,6 +258,17 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
   AI-35 của `a0e54b66` (TB 1,55/1,26 s, max 3,81/3,80 s) đã biết khi đặt ngưỡng.
 - **Đạt → chưa tự triển khai:** cần mốc phụ đề từ đường beam (hiện `ctc_segments` theo greedy) và `transcript_quality` theo độ tin cậy (từ điển
   làm tỉ lệ âm tiết hợp lệ ≈ 1; gateway bỏ tóm tắt khi < 0,7) → báo user cách đổi rồi mới triển khai. Nếu AI-40 thay active, LM chỉnh lại trên dev.
+- **Kết quả (2026-12-18, VERIFIED-NOW, chấm 1 lần) — CỔNG PASS, chưa triển khai.** Dev (`lm_dev_report.json`): chọn α 0,5 · β 2 · partial −1 ·
+  oov −5 (mép lưới α, lưới giữ nguyên), dev CER 55,03 → 52,23 %, WER 95,18 → 75,73 %; 80 điểm. Test (`lm_test_report.json`, greedy vs beam+LM):
+  | test | greedy CER / WER | beam+LM CER / WER | ΔCER CI95 |
+  |---|---|---|---|
+  | realworld_v1 (47) | 50,81 / 88,07 | **48,23 / 70,96** | [−4,53; −1,08] |
+  | bóng đá v3 (57) | 63,68 / 100,89 | 61,30 / 84,86 | [−4,20; −0,45] |
+  | VIVOS test (760) | 12,27 / 33,15 | 9,67 / 21,19 | [−2,92; −2,27] |
+  | FLEURS test (857) | 23,95 / 53,82 | 21,22 / 39,97 | [−2,97; −2,50] |
+  Tốc độ realworld + bóng đá (104 đoạn 20 s): TB 0,82 s, max 1,51 s (cũng dưới ngưỡng cũ 2 s của AI-35). (1)(2)(3)(4) PASS. Lưu ý: VIVOS bị
+  thổi phồng (194/760 câu test có trong text LM, như AI-35). Triển khai cần: phụ đề lấy mốc từ đường beam, `transcript_quality` không còn
+  đo được bằng tỉ lệ âm tiết hợp lệ → chờ user chọn cách.
 
 ### AI-39 — ASR chưng cất v5: v3 + 99 đoạn bóng đá người sửa (AI-38)
 - T gốc: T1.4 | Owner: claude | Status: DONE (2026-12-18, cổng PASS, chưa deploy) | user 2026-12-18 "vẫn cứ đẩy lên và training" (sau khi biết export AI-38 là
