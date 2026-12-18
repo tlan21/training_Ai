@@ -3,6 +3,8 @@
 Cập nhật + commit sau mỗi bước (`chore(claude-progress): ...`). Phiên mới đọc file này trước TASKS.md.
 
 ## Phiên đang chạy
+- **2026-12-18 (AI-39 DONE, cổng PASS):** v5 bước 3000, sha `c74f7ede…`; realworld_v1 56,08 → 50,81 (CI95 −7,43; −3,10), bóng đá v3 +0,33,
+  VIVOS −0,60, FLEURS −3,50; chữ rác trên 24 đoạn "Bỏ" 292 → 120 ký tự. Chưa deploy — chờ user duyệt (quy trình AI-34: contract/image/parity).
 - **2026-12-18 (AI-39 IN_PROGRESS):** user "vẫn cứ đẩy lên và training" → 99 đoạn AI-38 thành nguồn train `football_corrected`
   (AI nháp + người sửa). Đăng ký `36a18f7`, code + test 74 pass, packet `D:/data_training_ai/asr_pseudo_distill_v5_20261218`, dataset
   `asr-pseudo-distill-v5`, kernel `asr-pseudo-distill-guarded-v5` v1 RUNNING (~2 h) — commit `718f3b8`. Xong → tải `E:/tmp/ai39/train_v5`,

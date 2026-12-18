@@ -42,7 +42,7 @@ Backlog ứng dụng 32 ID INT: `coordination/claude/OPEN_TASKS.md` (tick + evid
 | AI-36 | T1.4 | ASR chưng cất vòng 2 trên audio đời thường (~30 h CC BY, 6 thể loại, loại kênh test `realworld_v1`): PhoWhisper + Whisper VAD chép, lọc AI-34 giữ nguyên → train từ `a0e54b66`, cổng trên `realworld_v1` | DONE (2026-12-17, âm) — cổng FAIL ở (2) bóng đá: CER 63,35 → 67,44 % (+4,1 điểm > +1,0); (1) video thật PASS 56,1 → 51,7 % (CI95 [−6,0; −2,3]), (3) VIVOS/FLEURS PASS; không triển khai, active giữ `a0e54b66` | user 2026-12-14 "tự nghe hãy bắt đầu train"; AI-34, AI-35 |
 | AI-37 | T1.4 | ASR chưng cất v4: dữ liệu v3 giữ nguyên, nhãn giả bóng đá lấy mẫu .35, chọn bước thêm điều kiện val bóng đá < active; cổng = AI-36 | DONE (2026-12-17, âm — bóng đá v3 63,4 → 72,7 %, FAIL; active giữ) | user 2026-12-17 "1 làm hướng 1"; AI-36 |
 | AI-38 | T1.4 | Test ASR bóng đá v4 người chép (~120 đoạn, ~30 kênh mới, 1 video/kênh, 4 đoạn/video) thay v3 (mở 2 lần, 57 đoạn/11 video); tái thẩm định ứng viên AI-36/AI-37 trên test mới theo cổng đăng ký trước | DONE (2026-12-18, test không thành — export AI điền + người sửa, `machine_text_shown: true`; không chấm; 99 đoạn chuyển làm dữ liệu train AI-39 theo user) | user 2026-12-17 "hãy theo hướng bạn đề xuất"; AI-37 |
-| AI-39 | T1.4 | ASR chưng cất v5 = v3 + 99 đoạn bóng đá AI-38 (AI chép nháp + người sửa, train only); cổng = AI-36 | IN_PROGRESS (2026-12-18) — đăng ký trước train | user 2026-12-18 "vẫn cứ đẩy lên và training"; AI-38 |
+| AI-39 | T1.4 | ASR chưng cất v5 = v3 + 99 đoạn bóng đá AI-38 (AI chép nháp + người sửa, train only); cổng = AI-36 | DONE (2026-12-18, cổng PASS — candidate `c74f7ede…` chưa deploy, chờ user duyệt) | user 2026-12-18 "vẫn cứ đẩy lên và training"; AI-38 |
 | AI-12 | T1.7 | D18-B: Two-Tower v2 cho sản phẩm (dữ liệu thật → train → quality gate → API) | BLOCKED ⇐ bundle INT-13 (phần độc lập xong 2026-10-26) | dữ liệu tương tác thật từ Codex (đề xuất INT-13) |
 | AI-09 | T1.7 | Two-Tower phía AI: embedding, schema, export, version, kiểm thử dữ liệu; chỉ sandbox (D14) | DONE (2026-10-26; sandbox + artifact; product → AI-12 theo D18) | HC-04 (sandbox READY) |
 | AI-02 | T1.4 | ASR domain: 02a đề xuất 53 clip · 02b người duyệt · 02c intake/train | DONE (02a 2026-10-27 · 02b user duyệt 51/60 2026-10-28 · 02c guard loại, không promote) · D23 dừng cho MVP | — |
@@ -225,7 +225,7 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
   ```
 
 ### AI-39 — ASR chưng cất v5: v3 + 99 đoạn bóng đá người sửa (AI-38)
-- T gốc: T1.4 | Owner: claude | Status: IN_PROGRESS (2026-12-18) | user 2026-12-18 "vẫn cứ đẩy lên và training" (sau khi biết export AI-38 là
+- T gốc: T1.4 | Owner: claude | Status: DONE (2026-12-18, cổng PASS, chưa deploy) | user 2026-12-18 "vẫn cứ đẩy lên và training" (sau khi biết export AI-38 là
   AI điền + người sửa, không dùng làm test được). Nhãn loại `human_reviewed_external_asr` / `EXTERNAL_ASR_DRAFT_UNVERIFIED` (như news AI-02;
   công cụ nháp không rõ) — chỉ train; ngoại lệ ASR AI-34 áp dụng (val/test 100 % người, kênh không trùng val/test).
 - **Đăng ký trước train (2026-12-18):** recipe `asr-pseudo-distill-v5` = packet v3 nguyên vẹn + nguồn train mới `football_corrected` = 99 đoạn
@@ -238,6 +238,18 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
 - **Giới hạn ghi trước:** bóng đá v3 dùng lần 3 (bằng chứng yếu); 99 đoạn ≈ 33 phút, phần lớn ồn — user nhận xét cải thiện có thể nhỏ;
   nhãn neo chữ máy (công cụ không rõ). `realworld_v1`: user xác nhận 2026-12-18 "kết quả được người kiểm chứng và nghe lại nên không cần thay đổi"
   → giữ nguyên làm test; cờ `machine_text_shown: true` của export AI-35 vẫn ghi là chưa giải thích (cách tạo nháp không xác nhận).
+- **Kết quả (2026-12-18, VERIFIED-NOW, chấm 1 lần):** kernel v1 COMPLETE (T4, 7169 s), chọn bước 3000 theo luật v3, `baseline_retained:false`;
+  candidate `D:/data_training_ai/asr_pseudo_distill_v5_20261218/candidate/best.pt` sha256 `c74f7edef4636f20d9d41725cdb84c5a618211eb12318a0c8d294f5f8864c98b`
+  (khớp report). Cổng (`evidence/AI-39_2026-12-18/gate_report.json`, greedy cả hai) — **PASS**:
+  | test | active | v5 | ΔCER (CI95) |
+  |---|---|---|---|
+  | realworld_v1 (47) | 56,08 | **50,81** | −5,27 (−7,43; −3,10) ✔ |
+  | bóng đá v3 (57) | 63,35 | 63,68 | +0,33 (−1,33; +2,28) ✔ ≤ +1,0 |
+  | VIVOS test (760) | 12,87 | 12,27 | −0,60 ✔ |
+  | FLEURS test (857) | 27,45 | 23,95 | −3,50 ✔ |
+  realworld_v1 giảm CER ở cả 6 thể loại. Chẩn đoán phụ (không thuộc cổng, `drop_diag.json`): 24 đoạn AI-38 "Bỏ" — ký tự sinh ra active 292 →
+  v5 120 (v5 ít hơn ở 18 đoạn, nhiều hơn ở 3) → không thấy chữ rác như AI-37. **Chưa deploy**: cần user duyệt; deploy theo quy trình AI-34
+  (contract + image + parity). Giới hạn: bóng đá v3 lần 3, CI bóng đá vẫn chứa +1 điểm (cổng chỉ xét điểm ước lượng), 99 đoạn nhãn neo chữ máy.
 
 ### AI-38 — Test ASR bóng đá v4 (người chép) + tái thẩm định ứng viên AI-36/AI-37
 - T gốc: T1.4 | Owner: claude | Status: DONE (2026-12-18, test không thành; dữ liệu chuyển AI-39) | user 2026-12-17 "hãy theo hướng bạn đề xuất" (đề xuất sau AI-37: làm test

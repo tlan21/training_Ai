@@ -1,0 +1,9 @@
+active realworld_v1 {"cer_lex": 0.5608, "wer_lex": 0.9675, "per_genre_cer": {"bai_giang": 0.8552, "binh_luan": 0.8373, "noi_chuyen": 0.4183, "review_man_hinh": 0.4772, "tin_tuc": 0.3733, "vlog": 0.5067}}
+active football_v3 {"cer_lex": 0.6335, "wer_lex": 1.0092}
+active vivos {"cer_lex": 0.1287, "wer_lex": 0.3461}
+active fleurs {"cer_lex": 0.2745, "wer_lex": 0.6017}
+candidate realworld_v1 {"cer_lex": 0.5081, "wer_lex": 0.8807, "per_genre_cer": {"bai_giang": 0.7788, "binh_luan": 0.7921, "noi_chuyen": 0.3621, "review_man_hinh": 0.4063, "tin_tuc": 0.3398, "vlog": 0.4669}}
+candidate football_v3 {"cer_lex": 0.6368, "wer_lex": 1.0089}
+candidate vivos {"cer_lex": 0.1227, "wer_lex": 0.3315}
+candidate fleurs {"cer_lex": 0.2395, "wer_lex": 0.5382}
+{"1_realworld": true, "2_football": true, "3_vivos_fleurs": true, "PASS": true}
