@@ -43,6 +43,8 @@ Backlog ứng dụng 32 ID INT: `coordination/claude/OPEN_TASKS.md` (tick + evid
 | AI-37 | T1.4 | ASR chưng cất v4: dữ liệu v3 giữ nguyên, nhãn giả bóng đá lấy mẫu .35, chọn bước thêm điều kiện val bóng đá < active; cổng = AI-36 | DONE (2026-12-17, âm — bóng đá v3 63,4 → 72,7 %, FAIL; active giữ) | user 2026-12-17 "1 làm hướng 1"; AI-36 |
 | AI-38 | T1.4 | Test ASR bóng đá v4 người chép (~120 đoạn, ~30 kênh mới, 1 video/kênh, 4 đoạn/video) thay v3 (mở 2 lần, 57 đoạn/11 video); tái thẩm định ứng viên AI-36/AI-37 trên test mới theo cổng đăng ký trước | DONE (2026-12-18, test không thành — export AI điền + người sửa, `machine_text_shown: true`; không chấm; 99 đoạn chuyển làm dữ liệu train AI-39 theo user) | user 2026-12-17 "hãy theo hướng bạn đề xuất"; AI-37 |
 | AI-39 | T1.4 | ASR chưng cất v5 = v3 + 99 đoạn bóng đá AI-38 (AI chép nháp + người sửa, train only); cổng = AI-36 | DONE (2026-12-18, cổng PASS) — ASR active `c74f7ede` (AI-API v3.5) | user 2026-12-18 "vẫn cứ đẩy lên và training"; AI-38 |
+| AI-40 | T1.4 | ASR v6: đọc số thành chữ trong nhãn train (sửa chữ số lẫn trong từ "T8M", "B7Y"), khởi tạo active `c74f7ede`; cổng trên đoạn test có số | IN_PROGRESS (2026-12-18) — đăng ký trước train | user 2026-12-18 "Hãy làm A và thực hiện B song song"; AI-39 |
+| AI-41 | T1.4 | Giải mã beam + LM (AI-26/AI-35) cho active `c74f7ede`, ngưỡng tốc độ nới cho xử lý nền | IN_PROGRESS (2026-12-18, song song AI-40 theo lệnh user) — đăng ký trước chấm | user 2026-12-18 "Hãy làm A và thực hiện B song song"; AI-35 |
 | AI-12 | T1.7 | D18-B: Two-Tower v2 cho sản phẩm (dữ liệu thật → train → quality gate → API) | BLOCKED ⇐ bundle INT-13 (phần độc lập xong 2026-10-26) | dữ liệu tương tác thật từ Codex (đề xuất INT-13) |
 | AI-09 | T1.7 | Two-Tower phía AI: embedding, schema, export, version, kiểm thử dữ liệu; chỉ sandbox (D14) | DONE (2026-10-26; sandbox + artifact; product → AI-12 theo D18) | HC-04 (sandbox READY) |
 | AI-02 | T1.4 | ASR domain: 02a đề xuất 53 clip · 02b người duyệt · 02c intake/train | DONE (02a 2026-10-27 · 02b user duyệt 51/60 2026-10-28 · 02c guard loại, không promote) · D23 dừng cho MVP | — |
@@ -223,6 +225,39 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
   Contract touched: yes (v1.2-rc1, chỉ thêm VisionRequest.video_id)
   Next safe task: release #2 (user duyệt push)
   ```
+
+### AI-40 — ASR v6: đọc số thành chữ trong nhãn train
+- T gốc: T1.4 | Owner: claude | Status: IN_PROGRESS (2026-12-18) | user 2026-12-18 "Hãy làm A và thực hiện B song song" (A = đề xuất sau khi
+  user thử video `Nl7dazc3Blk` trên v5: phụ đề có chữ số lẫn trong từ "T8M", "M1T", "B7Y", "S6U"). Tối đa 1 IN_PROGRESS: ngoại lệ theo lệnh user (AI-41 song song).
+- **Nguyên nhân (kiểm 2026-12-18):** nhãn train v5 viết số bằng chữ số trong khi audio đọc thành lời — dòng train có chữ số: FLEURS 699/2994
+  (23 %), news 46/81, football_corrected 32/99, nhãn giả bóng đá 108/1743, đời thường 62/2372. Model CTC ký tự không gióng được "53" với
+  "năm mươi ba" → chèn chữ số giữa từ.
+- **Đăng ký trước train (2026-12-18):** hàm `ai_core/data/vi_numbers.py::verbalize` (quy tắc cố định, có test): `$N` → N ĐÔ LA; `N%` → N PHẦN
+  TRĂM; `°` → ĐỘ; nhóm nghìn `1.000.000` → số liền; thập phân `N,N`/`N.N` → A PHẨY B; `-`, `–`, `/`, `:` giữa hai số → dấu cách; chữ dính số
+  (`U23`) → tách; `THỨ 1/4` → THỨ NHẤT/TƯ; số còn lại đọc kiểu số đếm (mười/mươi, mốt, tư, lăm, linh, không trăm, nghìn/triệu/tỷ; số có 0
+  đầu hoặc > 12 chữ số đọc từng chữ số). Recipe `asr-pseudo-distill-v6` = packet v5 nguyên vẹn (nguồn, tách, lấy mẫu, luật chọn bước v3), chỉ
+  khác: (a) mọi nhãn **train** qua `verbalize` (bản gốc giữ ở `transcript_digits`); (b) khởi tạo = active **`c74f7ede`**; (c) chấm val khi
+  chọn bước: `verbalize` áp cho CẢ tham chiếu lẫn output (baseline và ứng viên như nhau) — nhãn val/test gốc không đổi, vẫn đóng băng.
+  Seed 1337, 4000 bước, eval 500, lr 1e-4.
+- **Cổng (chấm 1 lần, greedy cả hai, `gate_score.py` bản AI-40; chuẩn hóa = `lex(verbalize(·))` cho ref và output của cả hai model):**
+  (1) **đoạn có số** = mọi đoạn test có chữ số trong ref thuộc realworld_v1 + bóng đá v3 + VIVOS test + FLEURS test: CER v6 < active và cận trên
+  CI95 bootstrap ghép cặp (2000, seed 1337) ΔCER < 0; (2) realworld_v1 toàn bộ: CER v6 ≤ active + 0,5 điểm; (3) bóng đá v3 ≤ active + 1,0;
+  VIVOS/FLEURS ≤ active + 1,0. Báo thêm (không thuộc cổng): số token lẫn chữ + chữ số trong output trên 4 tập; CER theo `lex` cũ.
+- **Giới hạn ghi trước:** realworld_v1 và bóng đá v3 đã dùng nhiều lần (AI-35→AI-39); thêm phép chuẩn hóa vào chấm (khác AI-36..39) — áp
+  đều cho cả hai model; số đọc kiểu số đếm có thể khác cách người nói (ngày tháng, tỉ số "2-1" đọc "hai một").
+
+### AI-41 — Giải mã beam + LM cho ASR active `c74f7ede`
+- T gốc: T1.4 | Owner: claude | Status: IN_PROGRESS (2026-12-18) | user 2026-12-18 "Hãy làm A và thực hiện B song song" (B = gắn LM vào v5,
+  nới giới hạn tốc độ vì phụ đề xử lý nền: video 5 phút xong ~45 s).
+- **Đăng ký trước chấm (2026-12-18):** như AI-35 B, chỉ đổi acoustic = `c74f7ede` và tiêu chí 4. Decoder `ai_core/models/ctc_lm.py`, LM
+  `D:/data_training_ai/asr_lm_v1/lm.json` (`f521a3cd…`) giữ nguyên. Chỉnh α/β/partial/oov CHỈ trên dev (28 val bóng đá + 10 news val), lưới
+  AI-35 (80 điểm, beam 16), luật: CER_lex dev nhỏ nhất trong các cấu hình có WER_lex dev ≤ greedy; không có → dừng.
+- **Cổng (beam+LM vs greedy, cùng `c74f7ede`, chấm 1 lần):** (1) realworld_v1 CER_lex beam < greedy, cận trên CI95 ΔCER < 0, WER_lex beam ≤
+  greedy; (2) bóng đá v3 CER_lex và WER_lex beam − greedy ≤ +1,0; (3) VIVOS/FLEURS CER_lex beam − greedy ≤ +1,0; (4) **tốc độ (nới, user
+  2026-12-18):** giải mã trung bình ≤ 2,0 s và tối đa ≤ 5,0 s mỗi đoạn 20 s trên realworld_v1 + bóng đá v3, CPU máy local. Ghi nhận: số đo
+  AI-35 của `a0e54b66` (TB 1,55/1,26 s, max 3,81/3,80 s) đã biết khi đặt ngưỡng.
+- **Đạt → chưa tự triển khai:** cần mốc phụ đề từ đường beam (hiện `ctc_segments` theo greedy) và `transcript_quality` theo độ tin cậy (từ điển
+  làm tỉ lệ âm tiết hợp lệ ≈ 1; gateway bỏ tóm tắt khi < 0,7) → báo user cách đổi rồi mới triển khai. Nếu AI-40 thay active, LM chỉnh lại trên dev.
 
 ### AI-39 — ASR chưng cất v5: v3 + 99 đoạn bóng đá người sửa (AI-38)
 - T gốc: T1.4 | Owner: claude | Status: DONE (2026-12-18, cổng PASS, chưa deploy) | user 2026-12-18 "vẫn cứ đẩy lên và training" (sau khi biết export AI-38 là
