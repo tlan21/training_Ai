@@ -1,0 +1,97 @@
+{
+ "container": "video-ai-inference-service-1",
+ "image": "video-ai-inference:ai-v3.6-80c71eb",
+ "realworld_v1": {
+  "served_cer_lex": 0.4785,
+  "served_wer_lex": 0.7043,
+  "gate_greedy": {
+   "cer_lex": 0.5081,
+   "wer_lex": 0.8807
+  },
+  "gate_beam_whole_clip": {
+   "cer_lex": 0.4823,
+   "wer_lex": 0.7096
+  },
+  "seconds_per_clip_end_to_end": 0.96,
+  "examples": [
+   {
+    "ref": "trái phép chất mà túy. Trong tháng 8, thành phố thực hiện công tác cán bộ 4 trường hợp, kết nạp 8 đảng viên. Tại cuộc họp, các đề biểu đã th",
+    "served": "TRÁI KHẾP THỨC MẶC TRONG THÁNG TÁM THÀNH PHỐ THỰC HIỆN CÔNG TÁC CÁN BỘ ỐNG TRƯỜNG HỢP KẾT NẠP 8 BẢN DI TẠI CUỘC HỢP CÁC THỂ BIỂU ĐÃ THẢO LƯỢ"
+   },
+   {
+    "ref": "trang bị kiến thức, kỹ năng, thực hiện tốt, dây trò, vị trí, chức trách của cán bộ làm công tác mặt trận trong giai đoạn mới hiện nay. Ban c",
+    "served": "BỊ KIẾN THỨC KỸ NĂNG THỰC HIỆN TỐT GÂY TRÒ VỊ TRÍ CHỨC TRÁCH CỦA CÁN BỘ LÀ CÓ TÁC MẶT TRẬN TRONG CHO LỘ MỚI HIỆN NÀY BAN CHỈ ĐẠO DIỄN TẬP KH"
+   },
+   {
+    "ref": "Đồng chí Diệp Hoàng Niên được tính nhiệm bầu giữ chức vụ chi hội trưởng. Đồng chí Nguyễn Văn Mới giữ chức vụ chi hội phó. Chi hội của Công a",
+    "served": "ĐỒNG TRÍ HỊC QUAN NIÊN ĐƯỢC TÍNH NHIỆM BẦU CHỮ CHỨC DỤ CHI HỘI TRƯỞNG ĐỒNG CHÍ NGUYỄN VĂN MỚI GIỮ CHỨC DỤ CHI HỢ PHÓ CHI HỘI CÔ CÔNG AN NHÂN"
+   },
+   {
+    "ref": "cũng những cái bộ sách mà nhà trường giảng dạy cũng như là những cái bộ sách mà do Ủy ban nhân dân tỉnh mà phê duyệt để thầy cô nắm được chư",
+    "served": "LƯN TẤT BỘ SÁCH MÀ LÀ TRƯỜNG GING GIẢI CŨNG NHƯ AN NÊN SỐ BỘ SÁCH MOÀI DO NGHỊ BAN AN DÂN TỰ MỚI MÀ CƠ ĐỂ THẦY CÔ NẮM ĐƯỢC CHUYÊN KINH CŨNG "
+   }
+  ]
+ },
+ "football_v3": {
+  "served_cer_lex": 0.6153,
+  "served_wer_lex": 0.855,
+  "gate_greedy": {
+   "cer_lex": 0.6368,
+   "wer_lex": 1.0089
+  },
+  "gate_beam_whole_clip": {
+   "cer_lex": 0.613,
+   "wer_lex": 0.8486
+  },
+  "seconds_per_clip_end_to_end": 0.8,
+  "examples": [
+   {
+    "ref": "ĐIỂM MẠNH GIÚP CÁC CÂU LẠC BỘ(CLB) DUY TRÌ ĐỀU ĐẶN NHIỀU NĂM NAY, VỚI TIÊU CHÍ VUI KHỎE CÁC CLB TRỞ THÀNH ĐIỂM HẸN QUEN THUỘC, CHO NHỮNG NGƯ",
+    "served": "ĐIỂM MẠNH DÚ CÁC CÁC ĐỘC BỘ VICH ĐỀU ĐẠN NHIỀU NĂM NAY VỚI TIÊU CHÍ VUI KHỎE CÁC CẦU LUỘ BỘ TRỞ THÀNH ĐIỂM HẸN CON THUỘC CHO NHỮNG NGƯỜI CÙN"
+   },
+   {
+    "ref": "GIẢI U11 TOÀN QUỐC NĂM 2025, THÌ CHÚNG TÔI ĐÃ CÓ NHỮNG CÁI THỜI GIAN CHUẨN BỊ CHO GIẢI ĐẤU THỰC SỰ LÀ KỸ CÀNG, CHÚNG TÔI ĐÃ CHO CÁC CON TẬP ",
+    "served": "GIẢI CŨNG MỘT HÀN QUỐC NĂM AI KHÔNG LILĂM THÌ CHÚNG NƠI CŨNG ĐÃ CÓ NHỮNG CẢI INHPHI GIAN NAN CHẬN BINH CHO GIẢI ĐẤU THỰC SỰ LÀ LÀ KHI CÀNG C"
+   },
+   {
+    "ref": "LỨA TUỔI THANH THIẾU NIÊN, TRƯỚC MẮT ƯU TIÊN CHO BÓNG ĐÁ NAM, CHÚ TRỌNG ĐÀO TẠO BÓNG ĐÁ CẤP TỈNH CÁC TUYẾN TỪ U10 ĐẾN U13 THEO ĐÓ, HẰNG NĂM ",
+    "served": "ĐỨC TUỔI THANH TIỂU NIÊN TRƯỚC MẮT ƯU TIÊN CHO BÓNG ĐÁ NAM CHÚ TRỌNG XÂY DỰNG HỆ THỐNG ĐÀO TẠO BÓNG ĐÁ THIẾU NIÊN GDỊ ĐỒNG CẤP TÌNH CÁC TUYẾ"
+   },
+   {
+    "ref": "ĐÓ LÀ PHA DÂNG CAO CỦA HẬU VỆ BÊN PHẢI VĂN THÀNH, NHƯNG CÚ ĐÁ LÀ HƠI LỆCH VÀ KHẢ NĂNG THÀNH CÔNG LÀ CHƯA THỰC SỰ CAO, NHƯNG RẤT ĐÁNG KHEN CH",
+    "served": "ĐÂY HY BNGT CHI LÀ BI BIV BẤT TA ĐÓ LÀ LÚC LUÂI LẬP VÀ CHI ĐANG THAY CON LÀ CHƯA TẬN THỨ CUG T ĐÃ THỐNG RỒI KHI NÓ THỂ ĐƯA CÓ VÀ CON VÌ ÔN C"
+   }
+  ]
+ },
+ "raw_segments_example": [
+  {
+   "id": 0,
+   "start_time": 0.0,
+   "end_time": 1.159,
+   "text": "TRÁI KHẾP THỨC MẶC",
+   "confidence": 0.809,
+   "warning": null,
+   "draft_text": "CRÁI KHẾP THỨC MẶN TUÝ"
+  },
+  {
+   "id": 1,
+   "start_time": 1.359,
+   "end_time": 4.396,
+   "text": "TRONG THÁNG TÁM THÀNH PHỐ THỰC HIỆN CÔNG TÁC CÁN BỘ ỐNG TRƯỜNG",
+   "confidence": 0.809,
+   "warning": null,
+   "draft_text": "TRONG THÁM T8M THÀH HỐ THỰC THIỆN CÔNG TÁC CẮN B BÚNG TRƯỜNG"
+  },
+  {
+   "id": 2,
+   "start_time": 4.436,
+   "end_time": 6.234,
+   "text": "HỢP KẾT NẠP 8 BẢN DI",
+   "confidence": 0.809,
+   "warning": null,
+   "draft_text": "HỢP, KẾT NẠP Ấ ĐẢNH GI"
+  }
+ ],
+ "draft_text_present": true,
+ "PASS": true
+}

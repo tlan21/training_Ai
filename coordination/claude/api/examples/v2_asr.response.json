@@ -1,35 +1,38 @@
 {
  "http_status": 200,
  "body": {
-  "id": "asr-primitive-a3b86eed4ca5",
+  "id": "asr-primitive-206f063eafe9",
   "object": "asr_completion",
-  "created": 1797577597,
+  "created": 1797587783,
   "model": "primitive-asr-transformer",
-  "full_transcript": "SUẤT TƯ ĐỮI ỘI ĐÍNH TẠO ĐA CHO SẢN SUỐT SUẤT KHẨU CÓ ĐIỀU TƯ PHÁT TRIỂN DÙN PHÀẢI CHỐNG CHỌẠN VỚI ÌNH THÁI TIÊN TAY ĐỊH SỬỰ Ở BIỀN TRUNG SỨC MÙ SUYYẾU VÀ TẮT ĐỘC CUA CÁC CŨNG SUỐT ĐỦU NĂM",
+  "full_transcript": "SUẤT TỪ ĐỐI ỘIG ĐỊNH TẠO RA CHO SẢN XUẤT XUẤT KHẨU CÓ ĐIỀU TỪ PHÁT TRIỂN DÙ PHẢI CHỐNG HẠN VỚI ÌH THÁI TIN TAI ĐỊCH SỰ Ở MIỀN TRUNG SỨC MÙA SUYYẾU VÀ TẮT ĐỘC CỦA CÁC CŨNG SỐT ĐẦU NĂM",
   "segments": [
    {
     "id": 0,
     "start_time": 0.0,
     "end_time": 3.273,
-    "text": "SUẤT TƯ ĐỮI ỘI ĐÍNH TẠO ĐA CHO SẢN SUỐT SUẤT KHẨU CÓ ĐIỀU TƯ",
+    "text": "SUẤT TỪ ĐỐI ỘIG ĐỊNH TẠO RA CHO SẢN XUẤT XUẤT KHẨU CÓ ĐIỀU TỪ",
     "confidence": 0.725,
-    "warning": null
+    "warning": null,
+    "draft_text": "SUẤT TƯ ĐỮI ỘI ĐÍNH TẠO ĐA CHO SẢN SUỐT SUẤT KHẨU CÓ ĐIỀU TƯ"
    },
    {
     "id": 1,
     "start_time": 3.353,
     "end_time": 6.267,
-    "text": "PHÁT TRIỂN DÙN PHÀẢI CHỐNG CHỌẠN VỚI ÌNH THÁI TIÊN TAY ĐỊH SỬỰ",
+    "text": "PHÁT TRIỂN DÙ PHẢI CHỐNG HẠN VỚI ÌH THÁI TIN TAI ĐỊCH SỰ",
     "confidence": 0.725,
-    "warning": null
+    "warning": null,
+    "draft_text": "PHÁT TRIỂN DÙN PHÀẢI CHỐNG CHỌẠN VỚI ÌNH THÁI TIÊN TAY ĐỊH SỬỰ"
    },
    {
     "id": 2,
     "start_time": 6.347,
     "end_time": 9.9,
-    "text": "Ở BIỀN TRUNG SỨC MÙ SUYYẾU VÀ TẮT ĐỘC CUA CÁC CŨNG SUỐT ĐỦU NĂM",
+    "text": "Ở MIỀN TRUNG SỨC MÙA SUYYẾU VÀ TẮT ĐỘC CỦA CÁC CŨNG SỐT ĐẦU NĂM",
     "confidence": 0.725,
-    "warning": null
+    "warning": null,
+    "draft_text": "Ở BIỀN TRUNG SỨC MÙ SUYYẾU VÀ TẮT ĐỘC CUA CÁC CŨNG SUỐT ĐỦU NĂM"
    }
   ]
  }

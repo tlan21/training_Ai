@@ -1,0 +1,5 @@
+before gateway image=video-ai-gateway:int72-0aed273 env=05b93feb94f53594
+before inference-service image=video-ai-inference:ai-v3.4-5c544f9 env=6f20071f95104745
+after gateway image=video-ai-gateway:ai41-80c71eb env_raw=57e95a86a1641dff env_sorted=2053b9e823a1de7a = INT-72 recorded env (sorted hash 2053b9e823a1de7a) → env unchanged; the "before" lines above hash the unsorted list (order-dependent)
+before inference env_sorted=d6bd130ad5872bbd
+after inference image=video-ai-inference:ai-v3.6-80c71eb env_sorted=d6bd130ad5872bbd status=healthy

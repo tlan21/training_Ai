@@ -400,6 +400,17 @@
               }
             ],
             "title": "Warning"
+          },
+          "draft_text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Draft Text"
           }
         },
         "type": "object",

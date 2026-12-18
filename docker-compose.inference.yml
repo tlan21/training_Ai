@@ -4,7 +4,8 @@
 services:
   inference-service:
     # AI-API v3.3 (f6bc07f): overlay of ai-v3.0-48735ff with inference-service/app only (/health.models[]); rollback = ai-v3.0-48735ff.
-    image: video-ai-inference:ai-v3.4-5c544f9
+    # AI-API v3.6 (AI-41, 80c71eb): beam + LM ASR (draft_text) overlay of ai-v3.4-5c544f9; rollback = ai-v3.4-5c544f9.
+    image: video-ai-inference:ai-v3.6-80c71eb
     restart: unless-stopped
     command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8001"]
     environment:

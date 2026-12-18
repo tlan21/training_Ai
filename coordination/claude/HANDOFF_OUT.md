@@ -496,3 +496,8 @@ job queue) sở hữu toàn bộ dữ liệu. AI phía Claude đã xong (REL tr�
 - Chỉ đổi checkpoint `asr_ctc` `a0e54b66…` → `c74f7ede…` (bộ ký tự 136 không đổi); path/schema/status code không đổi; image `ai-v3.4-5c544f9` giữ nguyên, container đã restart (env hash không đổi).
 - Bằng chứng: `coordination/claude/evidence/AI-39_2026-12-18/` (cổng PASS: video thật CER 56,08 → 50,81 %, bóng đá 63,35 → 63,68 %, parity 57/57). Rollback: `ai-core/checkpoints/_archive/asr_ctc_a0e54b66/`.
 - Phía ứng dụng không phải đổi gì; CMS tự hiện SHA mới qua `/health.models[]`; e2e `cms_ai_models_live.spec.ts` đã đổi SHA; video cũ giữ phụ đề cũ.
+
+## 2026-12-18 REL AI-API v3.6 — ASR giải mã beam + LM, `segments[].draft_text` (AI-41; trên `claude/ai-core`)
+- Chỉ thêm field `/v2/asr` `segments[].draft_text` (chữ greedy cùng khung); `text`/`full_transcript` = chữ beam + LM. Checkpoint/path/status không đổi.
+- Gateway `video-ai-gateway:ai41-80c71eb` (API 0.18.2, chỉ đổi mô tả): lưu `draft_text` (Mongo, không ra API), `transcript_quality` + cổng tóm tắt tính trên bản nháp; biên tập viên lưu dòng không đổi vẫn giữ nháp, dòng sửa tính trên chữ mới.
+- Bằng chứng: `coordination/claude/evidence/AI-41_2026-12-18/` (cổng PASS, serving_check PASS, e2e `vid_dnnrndi7w12e`). Rollback: bỏ `asr_ctc/lm_decoder.json` + restart, hoặc pin `ai-v3.4-5c544f9` / `int72-0aed273`.

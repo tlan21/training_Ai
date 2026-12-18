@@ -67,6 +67,10 @@ Resp 200: `{"id","object":"search_embedding","created","model","vector":[...128]
 Req `multipart/form-data`: `file` (WAV/FLAC/OGG, khuyến nghị 16 kHz mono PCM16; ≤ 64 MiB), `language`=`vi` (khác → 422),
 `model`? , `offset_seconds` (float ≥ 0, mặc định 0 — cộng vào mọi timestamp).
 Resp 200: y hệt `ASRResponse` v1.3 (`full_transcript`, `segments[{id,start_time,end_time,text,confidence,warning}]`).
+- **AI-API v3.6 (AI-41, 2026-12-18) — chỉ thêm field:** mỗi segment có `draft_text` (string | null). Khi bật giải mã beam + LM
+  (`checkpoints/asr_ctc/lm_decoder.json` + `lm.json`): mốc thời gian/cắt đoạn vẫn theo greedy, `text` = chữ beam + LM của đúng khung đó,
+  `draft_text` = chữ greedy (chỉ âm học) của khung đó; `full_transcript` = nối `text`. `null` = không có LM (greedy như cũ). Kiểm tra chất
+  lượng theo tỉ lệ âm tiết hợp lệ **phải** dùng `draft_text` (từ điển LM làm `text` gần như luôn hợp lệ) — gateway API 0.18.2 làm vậy.
 - **File dài:** backend cắt thành phần ≤ 64 MiB **tại bội số 20 s** (vd mỗi phần 600 s = 19.2 MB PCM16 mono 16 kHz), gửi tuần tự với
   `offset_seconds` = điểm bắt đầu phần; nối `segments` (đánh lại `id`), nối `full_transcript` bằng dấu cách.
   Cắt đúng bội số 20 s → kết quả **trùng** gửi một lần (model giải mã cửa sổ 20 s cố định; test `test_real_asr_split_at_20s_matches_one_shot`).

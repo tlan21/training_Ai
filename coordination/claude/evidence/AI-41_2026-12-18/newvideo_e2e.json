@@ -1,0 +1,671 @@
+{
+ "video_id": "vid_dnnrndi7w12e",
+ "source": "https://www.youtube.com/watch?v=Nl7dazc3Blk",
+ "seconds": 76,
+ "job": {
+  "current_stage": "completed",
+  "duration_seconds": 357.1,
+  "editorial_priority": "normal",
+  "error_log": null,
+  "id": "job_3d39274362ab4b70b71ec5ce494bc2da",
+  "processing_options": {
+   "auto_highlight_enabled": true,
+   "auto_subtitle_enabled": true
+  },
+  "progress": 100,
+  "skipped_stages": [],
+  "status": "completed",
+  "thumbnail_url": "http://localhost:9000/thumbnails/vid_dnnrndi7w12e/00000000.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=minioadmin%2F20261218%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261218T095552Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=fd2ab03b214ed78ba0b104a8a75f878d08fc5ef9b14ba014176b4f085670377d",
+  "updated_at": "2026-12-18T09:55:47Z",
+  "uploaded_by_name": "admin",
+  "video_id": "vid_dnnrndi7w12e",
+  "video_title": "CLAUDE-QA ASR c74f7ede + LM — Bình luận trước trận Việt Nam vs Jordan"
+ },
+ "subtitles": {
+  "segments": [
+   {
+    "confidence": 0.857,
+    "end_time": 4.905,
+    "segment_index": 0,
+    "start_time": 1.359,
+    "text": "ĐÁNH GIÁ VỀ TỪ QUAN LỰC LƯỢNG TRƯỚC TRẬN ĐẤU GIỮA VIỆT NAM VÀ",
+    "warning": null
+   },
+   {
+    "confidence": 0.857,
+    "end_time": 8.551,
+    "segment_index": 1,
+    "start_time": 4.955,
+    "text": "DO ĐANG THEO ĐÚNG SỐ LIỆU CỦA HAI THÌ TƯƠNG QUAN LỰC LƯỢNG",
+    "warning": null
+   },
+   {
+    "confidence": 0.857,
+    "end_time": 10.991,
+    "segment_index": 2,
+    "start_time": 8.591,
+    "text": "GIỮA HAI ĐỘI HIỆN TẠI LÀ KHÁ TỪ ĐỒNG",
+    "warning": null
+   },
+   {
+    "confidence": 0.857,
+    "end_time": 15.948999999999998,
+    "segment_index": 3,
+    "start_time": 11.149,
+    "text": "TUY NHIÊN THAY ĐỔI LẠI CÓ CON ĐƯỜNG ĐI KHÁC NHAU ĐỂ ĐẾN VỚI VÒNG MỘT T8M",
+    "warning": null
+   },
+   {
+    "confidence": 0.8537692307692308,
+    "end_time": 20.639,
+    "segment_index": 4,
+    "start_time": 16.264,
+    "text": "TRẬN ĐẤU GIỮA RAC ĐAN VIỆT NAM SẼ DIỄN RA LÚC TÁM GIỜ",
+    "warning": null
+   },
+   {
+    "confidence": 0.8330000000000001,
+    "end_time": 25.115,
+    "segment_index": 5,
+    "start_time": 21.279,
+    "text": "NGÀY CHỦ NHẬT HAI KHÁO1 NĂM 2 ÔNG TRONG MCH9",
+    "warning": null
+   },
+   {
+    "confidence": 0.833,
+    "end_time": 29.71,
+    "segment_index": 6,
+    "start_time": 25.554,
+    "text": "TRÊN XEM VÀ ĐỒNG ANH MẮTTÔN THÀNH PHỐ ĐUBAY CỦA VƯƠNG VUC",
+    "warning": null
+   },
+   {
+    "confidence": 0.833,
+    "end_time": 35.055,
+    "segment_index": 7,
+    "start_time": 31.548,
+    "text": "CHÚNG TA CÙNG ĐIỂM LẠI ĐƯỜNG VÀ VÒNG MỘT T8M CUA ĐƯỢC HAI ĐỘI",
+    "warning": null
+   },
+   {
+    "confidence": 0.8329999999999999,
+    "end_time": 39.98,
+    "segment_index": 8,
+    "start_time": 35.105,
+    "text": "TUYỂN NƯỚC NEN BÀ VIỆT NAM ĐỘI TUYỂN GÓC AN ĐÃ CÓ HAI CHIẾN THẮNG VÀO",
+    "warning": null
+   },
+   {
+    "confidence": 0.813,
+    "end_time": 43.2,
+    "segment_index": 9,
+    "start_time": 40.2,
+    "text": "TRẬN HÒA CHIẾN THẮNG ĐẦU TIÊN LÀ TRƯỚC OSERIA",
+    "warning": null
+   },
+   {
+    "confidence": 0.813,
+    "end_time": 48.312,
+    "segment_index": 10,
+    "start_time": 43.397,
+    "text": "VỚI TỶ SỐ MỘT KHÔNG CHIẾN THÁNG TƯ HAI TRƯƠCD VỚI TỶ SỐ HAI KHÔNG",
+    "warning": null
+   },
+   {
+    "confidence": 0.813,
+    "end_time": 52.817,
+    "segment_index": 11,
+    "start_time": 48.671,
+    "text": "VÀ TRẬN ĐẤU CUỐI CÙNG VÀ BẠN KHI ĐÃ CHẮC CHẮN ĐỨNG ĐẦU BẢNG ĐẤU",
+    "warning": null
+   },
+   {
+    "confidence": 0.8130000000000001,
+    "end_time": 56.344,
+    "segment_index": 12,
+    "start_time": 52.867,
+    "text": "GẤT ĐAN ĐÃ CÔNG HOA TIN VỚI TỶ SỐ KHÔNG ĐỀU",
+    "warning": null
+   },
+   {
+    "confidence": 0.8294,
+    "end_time": 62.997,
+    "segment_index": 13,
+    "start_time": 57.942,
+    "text": "ĐƯỢC LẠI VỚI VIỆC TIẾN TỚI VÀ TÁM RẤT THẢN LỢI CỦA GOC ĐÀN THÌ VIỆT NAM",
+    "warning": null
+   },
+   {
+    "confidence": 0.841,
+    "end_time": 66.903,
+    "segment_index": 14,
+    "start_time": 63.357,
+    "text": "LẠI CÓ HÀNH TRÌNH HAY SỨC THẬN VẬT VÀ CHỈ BIẾT CHẮC CHẮN MÌNH",
+    "warning": null
+   },
+   {
+    "confidence": 0.841,
+    "end_time": 71.41966666666667,
+    "segment_index": 15,
+    "start_time": 66.953,
+    "text": "CÓ MẶT TẠI BÁO MỘT TÁM Ở NHỮNG DỜ PHỤ QUỐI CÙNG KHI KẾT THỤC CA BẢN",
+    "warning": null
+   },
+   {
+    "confidence": 0.841,
+    "end_time": 77.343,
+    "segment_index": 16,
+    "start_time": 72.827,
+    "text": "TẠI VÒNG BẢNG VIỆT NAM ĐÃ ĐỂ THUA AHAI ĐÂY NỐI TIẾP",
+    "warning": null
+   },
+   {
+    "confidence": 0.8415915492957746,
+    "end_time": 83.317,
+    "segment_index": 17,
+    "start_time": 77.982,
+    "text": "SAU ĐÓ VỚI SỰ NỖ LỰC HẾT MÌNH NHƯNG VIỆT NAM VẪN ĐỂ THUA TIRAN HAI KHÔNG",
+    "warning": null
+   },
+   {
+    "confidence": 0.842,
+    "end_time": 86.863,
+    "segment_index": 18,
+    "start_time": 83.636,
+    "text": "TẠI TRẬN ĐẤU CUỐI CÙNG QUY ĐỊNH TỔNG VÉ VÀO MỘT T8M",
+    "warning": null
+   },
+   {
+    "confidence": 0.8420000000000001,
+    "end_time": 92.547,
+    "segment_index": 19,
+    "start_time": 86.913,
+    "text": "VIỆT NAM ĐÃ CHIẾN THẮNG MỘT SẼ THẾ SỨC TUYẾT PHỦ I TYSỐ HAI KHÔNG TRƯỚC TIAMỀM",
+    "warning": null
+   },
+   {
+    "confidence": 0.842,
+    "end_time": 96.214,
+    "segment_index": 20,
+    "start_time": 93.067,
+    "text": "TUY NHIÊN CHIẾN THẮNG NÀY CŨNG CHỈ GIÚP ĐỘI TUYỂN VIỆT NAM ĐỨNG",
+    "warning": null
+   },
+   {
+    "confidence": 0.842,
+    "end_time": 99.93066666666667,
+    "segment_index": 21,
+    "start_time": 96.264,
+    "text": "THỨ TƯ TRONG SÁU ĐỘI THỨ BA CÓ THÀNH TÍCH TUẬT NHẤT ĐÂY",
+    "warning": null
+   },
+   {
+    "confidence": 0.812,
+    "end_time": 103.317,
+    "segment_index": 22,
+    "start_time": 100.16,
+    "text": "U TUẦN VỪA ĐỀ VIỆT NAM LỘT VÀO VÒNG MỘT TÁ",
+    "warning": null
+   },
+   {
+    "confidence": 0.812,
+    "end_time": 106.62166666666667,
+    "segment_index": 23,
+    "start_time": 104.555,
+    "text": "THÀNH TÍCH ĐỐI ĐẦU GIỮA HAI NỘI",
+    "warning": null
+   },
+   {
+    "confidence": 0.812,
+    "end_time": 110.06,
+    "segment_index": 24,
+    "start_time": 106.673,
+    "text": "THỰC TẾ VIỆT NAM MÀ RẤT ĐAN MỚI CHỈ GỌP NHO CHÍN THỰC CÓ HAI",
+    "warning": null
+   },
+   {
+    "confidence": 0.812,
+    "end_time": 113.24333333333334,
+    "segment_index": 25,
+    "start_time": 110.11,
+    "text": "LẦN TẠI VÒNG LOẠI THỨ BA CỦA AI SINH PÚT NĂM HA",
+    "warning": null
+   },
+   {
+    "confidence": 0.8110285714285714,
+    "end_time": 121.399,
+    "segment_index": 26,
+    "start_time": 115.265,
+    "text": "TRẬN ĐẤU ĐẦU TIÊN CỦA GỐT ĐAN GỢP VIỆT NAM BÀ VÀO NGÀY ƯỜ3 DÂN S6U L. 01",
+    "warning": null
+   },
+   {
+    "confidence": 0.778,
+    "end_time": 125.554,
+    "segment_index": 27,
+    "start_time": 121.758,
+    "text": "KHI ĐÓ HAI ĐỘI ĐÃ CÔNG DU NHAU KHÔNG KHÔNG TẠI VIỆT NAM",
+    "warning": null
+   },
+   {
+    "confidence": 0.778,
+    "end_time": 129.54,
+    "segment_index": 28,
+    "start_time": 126.074,
+    "text": "CHẬN LƯỢNG VỀ NHỮNG GIA TẠI GÓC ĐANG ĐỘI TUYỂN VIỆT NAM CŨNG ĐÃ",
+    "warning": null
+   },
+   {
+    "confidence": 0.778,
+    "end_time": 133.49599999999998,
+    "segment_index": 29,
+    "start_time": 129.59,
+    "text": "CẦM HÒA MỘT MỘT MẶT DÙ ĐỘI TUYỂN VIỆT NAM ĐÃ QUYÊN LÊN DẪN TRƯỚC",
+    "warning": null
+   },
+   {
+    "confidence": 0.778,
+    "end_time": 137.29299999999998,
+    "segment_index": 30,
+    "start_time": 133.546,
+    "text": "Ở PHÚT HAI TƯ VỚI PHA LẬP CÔNG CỦA ANH ĐỨC TUY NHIÊN TẠI LÊ",
+    "warning": null
+   },
+   {
+    "confidence": 0.7861951219512195,
+    "end_time": 141.479,
+    "segment_index": 31,
+    "start_time": 137.343,
+    "text": "THUA Ở PHÚ TỰ ẢMỐ VỚI PHA LẬP CÔNG A MARAN",
+    "warning": null
+   },
+   {
+    "confidence": 0.826,
+    "end_time": 147.552,
+    "segment_index": 32,
+    "start_time": 141.678,
+    "text": "VÀ CẢ HAI ĐỘI CÙNG GÁT TAY NHAU VÀ VÒNG TRUNG KẾT TAY SINPÚP NĂM 19",
+    "warning": null
+   },
+   {
+    "confidence": 0.826,
+    "end_time": 154.21599999999998,
+    "segment_index": 33,
+    "start_time": 149.51,
+    "text": "THÀNH TÍCH TỘI NHẤT TẠI ÂYSINH CÚ CỦA ĐỘI TUYỂN GỢT ĐAN VÀ ĐỘI TIỀN VIỆT NAM",
+    "warning": null
+   },
+   {
+    "confidence": 0.826090909090909,
+    "end_time": 160.759,
+    "segment_index": 34,
+    "start_time": 154.266,
+    "text": "VỚI CHO NEN HỌ ĐÃ CAN HAI LẦN CỌCG MẶT TẠI TỨ KẾT PHỐI CINCÚT LÀ VÀO CÁC LÀO. H",
+    "warning": null
+   },
+   {
+    "confidence": 0.8329999999999999,
+    "end_time": 167.912,
+    "segment_index": 35,
+    "start_time": 161.079,
+    "text": "LINH T VÀ HANGĂ11 VIỆT NAM CŨNG CÓ THÀNH TÍCH VÀ TỚI TỨ KẾT TTRỪNG CÚC NHƯ DỘN",
+    "warning": null
+   },
+   {
+    "confidence": 0.8329999999999999,
+    "end_time": 173.666,
+    "segment_index": 36,
+    "start_time": 167.992,
+    "text": "ĐAN NHƯNG MỚI CHỈ CÓ MẶT MỘT LẦN ĐÓ LÀ VÀO NĂM ĐÀ B7Y KHI ĐÓ",
+    "warning": null
+   },
+   {
+    "confidence": 0.833,
+    "end_time": 176.144,
+    "segment_index": 37,
+    "start_time": 173.866,
+    "text": "VIỆT NAM LÀ CHỦ NHÀ CỦA SINH CỐ",
+    "warning": null
+   },
+   {
+    "confidence": 0.8324358974358973,
+    "end_time": 182.428,
+    "segment_index": 38,
+    "start_time": 177.183,
+    "text": "SO SÁNH VỀ TƯƠNG QUAN LỰC LƯỢNG GIỮA ĐỘI TUYỂN VIỆT NÀY. EM VÀ ĐẦU TIẾN RẤT ĐÀN",
+    "warning": null
+   },
+   {
+    "confidence": 0.831,
+    "end_time": 185.794,
+    "segment_index": 39,
+    "start_time": 182.478,
+    "text": "ĐÔI TUYẾN VIỆT NAM CÓ ĐỘ TUỔI CHUNG MÌNH LÀ HAM",
+    "warning": null
+   },
+   {
+    "confidence": 0.831,
+    "end_time": 189.86066666666667,
+    "segment_index": 40,
+    "start_time": 185.994,
+    "text": "A PHẢI BA ĐỘI VỚI TIỀM NĂNG ĐỂ PHÁT CHÍN CỦA NHỮNG CẦU THỦ",
+    "warning": null
+   },
+   {
+    "confidence": 0.8309999999999998,
+    "end_time": 195.624,
+    "segment_index": 41,
+    "start_time": 190.35,
+    "text": "TUY NHIÊN ĐỘI TUẤN GÕT ĐAN LẠI CÓ SỨC RA GIẢN HƠN HỌ CÓ ĐỘI TÔI TRUNG BÌNH LÀ",
+    "warning": null
+   },
+   {
+    "confidence": 0.831,
+    "end_time": 199.71733333333333,
+    "segment_index": 42,
+    "start_time": 195.984,
+    "text": "PHÁI NAM ĐỘI MỘA ĐI ĐÁNH GIÁ LÀ ĐỘI CHÍN CỦA MỘT CẦU THỦ",
+    "warning": null
+   },
+   {
+    "confidence": 0.822,
+    "end_time": 203.22699999999998,
+    "segment_index": 43,
+    "start_time": 200.04,
+    "text": "VỚI CHIỀU CAO TRUNG MÌNH ĐỐI TUYÊN GIỐT ĐANG CÓ CHỊU CAO",
+    "warning": null
+   },
+   {
+    "confidence": 0.822,
+    "end_time": 210.11,
+    "segment_index": 44,
+    "start_time": 203.277,
+    "text": "LÀ MỘT MÉT BÀYIT PHẢI AMCHÍN CẦN VIỆT NAM CÓ CHIỀU CAO LÀ MỘT MÉT AYM Ư PHẢI BÀY",
+    "warning": null
+   },
+   {
+    "confidence": 0.822,
+    "end_time": 215.76233333333334,
+    "segment_index": 45,
+    "start_time": 210.829,
+    "text": "VỀ CÂN NÀNG ĐỘI TUYỂN CROC ĐAN TÂN ĐẠNG MÌNH QUÂN LÀ BÀI B7Y PHẢI KHÔNG ỐN",
+    "warning": null
+   },
+   {
+    "confidence": 0.822,
+    "end_time": 220.839,
+    "segment_index": 46,
+    "start_time": 216.144,
+    "text": "CÒN MINH QUÂN CÂN NẶNG CỦA CÁC TIỀN THỦ VIỆT NAM LÀ TÁO ÁLĂM",
+    "warning": null
+   },
+   {
+    "confidence": 0.822,
+    "end_time": 225.155,
+    "segment_index": 47,
+    "start_time": 221.798,
+    "text": "THỨ BẠN TRÊN VÀ XẾP HẠNG CUỘC PHIPHA HIỆN TẠI",
+    "warning": null
+   },
+   {
+    "confidence": 0.822,
+    "end_time": 230.70166666666668,
+    "segment_index": 48,
+    "start_time": 225.435,
+    "text": "GOC ĐAN ĐANG ĐỨNG THỨ MỘT TRĂM LINH CHÍ TÂY GIỚI CÒN VIỆT NAM ĐỨNG THỨ MỘT TRĂM",
+    "warning": null
+   },
+   {
+    "confidence": 0.822,
+    "end_time": 235.744,
+    "segment_index": 49,
+    "start_time": 231.788,
+    "text": "SỐ ĐIỂM HAI ĐỘI DANH ĐƯỢC VÒNG BẢNG THÌ ĐỘI TUYỂN VIỆT NAM DANH",
+    "warning": null
+   },
+   {
+    "confidence": 0.822,
+    "end_time": 239.98,
+    "segment_index": 50,
+    "start_time": 235.784,
+    "text": "ĐƯỢC CÓ BA ĐIỂM CẦN RẤT AN DÀNH ĐƯỢC TỚI BÀY ĐIỂM SỐ BẢNH.",
+    "warning": null
+   },
+   {
+    "confidence": 0.813,
+    "end_time": 243.826,
+    "segment_index": 51,
+    "start_time": 240.04,
+    "text": "HÃNG KHI ĐƯỢC TẠI VÒNG BÁN ĐỘI TÊN RẤT ĐAN, LY ĐƯỢC BA BÀN THẮNG",
+    "warning": null
+   },
+   {
+    "confidence": 0.813,
+    "end_time": 246.276,
+    "segment_index": 52,
+    "start_time": 243.876,
+    "text": "CÒN VIỆT NAM QUY ĐƯỢC BỐN MẠNH THẮNG",
+    "warning": null
+   },
+   {
+    "confidence": 0.813,
+    "end_time": 250.31,
+    "segment_index": 53,
+    "start_time": 246.434,
+    "text": "SỐ BÀN THUA CỦA HAI ĐỘI TẠI VÒNG BẢNG TÂY SỰCÚP NĂM THAY GHÔNG",
+    "warning": null
+   },
+   {
+    "confidence": 0.813,
+    "end_time": 254.176,
+    "segment_index": 54,
+    "start_time": 250.35,
+    "text": "H M CHÍ ĐỘI TUYỂN ĐỘI ĐAN CHƯA ĐỂ THỦ LƯI BÀN THẮNG NÀO CÒN",
+    "warning": null
+   },
+   {
+    "confidence": 0.813,
+    "end_time": 256.5593333333333,
+    "segment_index": 55,
+    "start_time": 254.226,
+    "text": "VIỆT NAM ĐÃ ĐỀ THỦ LƯỚI TÊN NĂM BÀN",
+    "warning": null
+   },
+   {
+    "confidence": 0.8153484848484848,
+    "end_time": 262.837,
+    "segment_index": 56,
+    "start_time": 257.463,
+    "text": "T LÀ KIỂM SOÁT BÓNG GIỮA HAI ĐỘI MÀ BẰNG NHAU ĐỀU LẬP 146 PHẦN TRĂM",
+    "warning": null
+   },
+   {
+    "confidence": 0.818,
+    "end_time": 267.622,
+    "segment_index": 57,
+    "start_time": 263.357,
+    "text": "ĐIỀU NÀY TÔI THẤY HAI NỘI CHỈ GIỎI KHI ĐÃ Ở VICHỈ CHƯA DƯỚIY VỚI",
+    "warning": null
+   },
+   {
+    "confidence": 0.818,
+    "end_time": 270.60533333333336,
+    "segment_index": 58,
+    "start_time": 267.672,
+    "text": "CHIẾN THUẬT PHÒNG NGỰ PHẢN CÔNG ĐÂY KHÁC BÉN",
+    "warning": null
+   },
+   {
+    "confidence": 0.818,
+    "end_time": 275.255,
+    "segment_index": 59,
+    "start_time": 271.788,
+    "text": "VỚI ĐỘI HÌNH CHẤT PHÁT CỦA HAI NỘI DỰ KIẾN ĐỘI TUYỂN ĐƯỢC AN",
+    "warning": null
+   },
+   {
+    "confidence": 0.8129315068493149,
+    "end_time": 281.359,
+    "segment_index": 60,
+    "start_time": 275.305,
+    "text": "SẼ RA SÂN VỚI ĐỘI HÌNH ỐN BAB3 CÒN ĐỘI TUYỂN VIỆT NAM SẼ GIA SÂN. ĐỘI HÌNH 4N",
+    "warning": null
+   },
+   {
+    "confidence": 0.781,
+    "end_time": 285.355,
+    "segment_index": 61,
+    "start_time": 281.998,
+    "text": "ĐỘI TUYỂN ĐÓ AN THỨU SẼ TẬP TRUNG MỘT HÀNG PHÒNG NGỰ VỚI BỐN",
+    "warning": null
+   },
+   {
+    "confidence": 0.781,
+    "end_time": 288.42199999999997,
+    "segment_index": 62,
+    "start_time": 285.395,
+    "text": "HỌ VỀ KHI ĐỘI TUYỂN VIỆT NAM SẼ BÁO VỰC BA THỎNG V",
+    "warning": null
+   },
+   {
+    "confidence": 0.781,
+    "end_time": 292.13866666666667,
+    "segment_index": 63,
+    "start_time": 288.472,
+    "text": "ĐI HÌNH DỰ KIẾN CỦA ĐỘI TYN VIỆT NAM LÀ CÔ HAI TRUNG VỆ",
+    "warning": null
+   },
+   {
+    "confidence": 0.7810000000000001,
+    "end_time": 295.465,
+    "segment_index": 64,
+    "start_time": 292.268,
+    "text": "ÔM TIẾN DŨNG NGỌC KHẢI DUY MẠNH HÀNH THIỀN VỀ",
+    "warning": null
+   },
+   {
+    "confidence": 0.781,
+    "end_time": 299.7,
+    "segment_index": 65,
+    "start_time": 295.744,
+    "text": "GỒM VĂN HẬU KHÔNG DŨNG ĐỨC HUY CHO HÀNG HAI TIỀN ĐẠO",
+    "warning": null
+   },
+   {
+    "confidence": 0.82,
+    "end_time": 302.797,
+    "segment_index": 66,
+    "start_time": 300.2,
+    "text": "ÔM CÓ QUAN HẢI TIẾN LINH CÔNG PHƯỢNG",
+    "warning": null
+   },
+   {
+    "confidence": 0.82,
+    "end_time": 306.503,
+    "segment_index": 67,
+    "start_time": 303.277,
+    "text": "PHÁT NHIỆU TRƯỚC TRẬN ĐẤU CỦA HAI WRI HỐN LUYỆN VIÊN",
+    "warning": null
+   },
+   {
+    "confidence": 0.82,
+    "end_time": 308.81966666666665,
+    "segment_index": 68,
+    "start_time": 306.553,
+    "text": "HUẤN LUYỆN VIÊN PHACHÔNS ĐÃ PHÁT B",
+    "warning": null
+   },
+   {
+    "confidence": 0.82,
+    "end_time": 312.787,
+    "segment_index": 69,
+    "start_time": 309.311,
+    "text": "GẤT BÀ RẤT MẠNH NHƯNG KHÔNG PHẢI BẤT KHẢ CHIẾN BẠI NẾU CHUẨN",
+    "warning": null
+   },
+   {
+    "confidence": 0.82,
+    "end_time": 316.89366666666666,
+    "segment_index": 70,
+    "start_time": 312.827,
+    "text": "BỊ HỢP LÝ VIỆT NAM VẪN CÓ THỂ DOANH KẾT QUẢ TỐT TRƯỚC DỤU ĐÀN",
+    "warning": null
+   },
+   {
+    "confidence": 0.8124342105263158,
+    "end_time": 321.948,
+    "segment_index": 71,
+    "start_time": 317.023,
+    "text": "CÒN VỀ PHÍA MÌNH KHI CHIẾN TUYẾN HỐN LUYỆ VIÊN TỐI. TUYẾN CONC ĐAN ĐÃ TIÊN BỐ",
+    "warning": null
+   },
+   {
+    "confidence": 0.797,
+    "end_time": 325.195,
+    "segment_index": 72,
+    "start_time": 321.998,
+    "text": "ĐÁ VỚI VIỆT NAM CÒN KHÓ HƠN KHI ĐẤU VỚI TOSERI",
+    "warning": null
+   },
+   {
+    "confidence": 0.797,
+    "end_time": 330.12833333333333,
+    "segment_index": 73,
+    "start_time": 325.395,
+    "text": "Ở VÒNG BẢNG CHÚNG TÔI SẼ PHẢI THAY ĐỔI LỐI CHƠI ĐỂ CÓ THỂ THẮNG ĐƯỢC HỌ",
+    "warning": null
+   },
+   {
+    "confidence": 0.797,
+    "end_time": 333.986,
+    "segment_index": 74,
+    "start_time": 330.27,
+    "text": "ĐỂ LIÊN MAOL NÀO SẼ CẮN NIỀU NÀO CHÚNG TA SẼ PHẢI CHỜ ĐỢI SAU",
+    "warning": null
+   },
+   {
+    "confidence": 0.797,
+    "end_time": 337.33299999999997,
+    "segment_index": 75,
+    "start_time": 334.026,
+    "text": "KHI TRẬN ĐẤU KẾT THÚC NHIÊN VỚI TỪ CÁCH CỦA MỘT NGƯỜI HÂM MỘ",
+    "warning": null
+   },
+   {
+    "confidence": 0.8444545454545455,
+    "end_time": 342.55,
+    "segment_index": 76,
+    "start_time": 337.383,
+    "text": "VIỆT NAM TÔI TIN RÁC RẰNG TIN NAM SẼ TIẾN THNGN. RẤT ĐA VỚI MỘT TỶ SỐ TỐI TIỂU",
+    "warning": null
+   },
+   {
+    "confidence": 0.9229999999999999,
+    "end_time": 347.73333333333335,
+    "segment_index": 77,
+    "start_time": 342.6,
+    "text": "MỘT KHÔNG ĐÂY CŨNG LÀ KẾT QUẢ MÀ HÀNG TRIỆU NGƯỜI HÂM MỘ VIỆT NAĐỀU MÓNG MUỐN",
+    "warning": null
+   }
+  ],
+  "transcript_quality": 0.807
+ },
+ "mongo_draft_check": {
+  "segments": 78,
+  "with_draft": 78,
+  "first": [
+   {
+    "text": "ĐÁNH GIÁ VỀ TỪ QUAN LỰC LƯỢNG TRƯỚC TRẬN ĐẤU GIỮA VIỆT NAM VÀ",
+    "draft_text": "MÁNH GIÁ VỀ TỪ QUAN LỰC LƯỢNG THƯAC CHRẬN ĐẤU GIỮA VIỆT NAM VÀ"
+   },
+   {
+    "text": "DO ĐANG THEO ĐÚNG SỐ LIỆU CỦA HAI THÌ TƯƠNG QUAN LỰC LƯỢNG",
+    "draft_text": "GO ĐAN TCHEO TỨNG SỐ LIỆU CỦA HAI N THÌ TƯƠNG QUAN LỰC LƯỢNG"
+   },
+   {
+    "text": "GIỮA HAI ĐỘI HIỆN TẠI LÀ KHÁ TỪ ĐỒNG",
+    "draft_text": "DIỮA HAI NỔI HIỆN TẠI LÀ KHÁ TƯ ĐỒNG"
+   }
+  ]
+ }
+}

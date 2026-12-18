@@ -44,7 +44,7 @@ Backlog ứng dụng 32 ID INT: `coordination/claude/OPEN_TASKS.md` (tick + evid
 | AI-38 | T1.4 | Test ASR bóng đá v4 người chép (~120 đoạn, ~30 kênh mới, 1 video/kênh, 4 đoạn/video) thay v3 (mở 2 lần, 57 đoạn/11 video); tái thẩm định ứng viên AI-36/AI-37 trên test mới theo cổng đăng ký trước | DONE (2026-12-18, test không thành — export AI điền + người sửa, `machine_text_shown: true`; không chấm; 99 đoạn chuyển làm dữ liệu train AI-39 theo user) | user 2026-12-17 "hãy theo hướng bạn đề xuất"; AI-37 |
 | AI-39 | T1.4 | ASR chưng cất v5 = v3 + 99 đoạn bóng đá AI-38 (AI chép nháp + người sửa, train only); cổng = AI-36 | DONE (2026-12-18, cổng PASS) — ASR active `c74f7ede` (AI-API v3.5) | user 2026-12-18 "vẫn cứ đẩy lên và training"; AI-38 |
 | AI-40 | T1.4 | ASR v6: đọc số thành chữ trong nhãn train (sửa chữ số lẫn trong từ "T8M", "B7Y"), khởi tạo active `c74f7ede`; cổng trên đoạn test có số | IN_PROGRESS (2026-12-18) — đăng ký trước train | user 2026-12-18 "Hãy làm A và thực hiện B song song"; AI-39 |
-| AI-41 | T1.4 | Giải mã beam + LM (AI-26/AI-35) cho active `c74f7ede`, ngưỡng tốc độ nới cho xử lý nền | DONE (2026-12-18, cổng PASS — chưa triển khai, chờ user chọn cách đổi phụ đề/transcript_quality) | user 2026-12-18 "Hãy làm A và thực hiện B song song"; AI-35 |
+| AI-41 | T1.4 | Giải mã beam + LM (AI-26/AI-35) cho active `c74f7ede`, ngưỡng tốc độ nới cho xử lý nền | DONE (2026-12-18, cổng PASS) — ĐÃ TRIỂN KHAI AI-API v3.6 (beam + LM, quality trên nháp greedy) | user 2026-12-18 "Hãy làm A và thực hiện B song song"; AI-35 |
 | AI-12 | T1.7 | D18-B: Two-Tower v2 cho sản phẩm (dữ liệu thật → train → quality gate → API) | BLOCKED ⇐ bundle INT-13 (phần độc lập xong 2026-10-26) | dữ liệu tương tác thật từ Codex (đề xuất INT-13) |
 | AI-09 | T1.7 | Two-Tower phía AI: embedding, schema, export, version, kiểm thử dữ liệu; chỉ sandbox (D14) | DONE (2026-10-26; sandbox + artifact; product → AI-12 theo D18) | HC-04 (sandbox READY) |
 | AI-02 | T1.4 | ASR domain: 02a đề xuất 53 clip · 02b người duyệt · 02c intake/train | DONE (02a 2026-10-27 · 02b user duyệt 51/60 2026-10-28 · 02c guard loại, không promote) · D23 dừng cho MVP | — |
@@ -269,6 +269,16 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
   Tốc độ realworld + bóng đá (104 đoạn 20 s): TB 0,82 s, max 1,51 s (cũng dưới ngưỡng cũ 2 s của AI-35). (1)(2)(3)(4) PASS. Lưu ý: VIVOS bị
   thổi phồng (194/760 câu test có trong text LM, như AI-35). Triển khai cần: phụ đề lấy mốc từ đường beam, `transcript_quality` không còn
   đo được bằng tỉ lệ âm tiết hợp lệ → chờ user chọn cách.
+- **Triển khai (user 2026-12-18 chọn "Đo trên bản greedy") — VERIFIED-NOW:** code `80c71eb` — inference: cắt đoạn/mốc theo greedy, chữ
+  từng đoạn giải mã lại beam + LM, `segments[].draft_text` = greedy (AI-API v3.6); gateway: `Segment.DraftText` (Mongo, không ra API),
+  `transcript_quality`/`Summarizable`/digest tin cậy tính trên nháp, CMS lưu dòng không đổi giữ nháp (API 0.18.2, chỉ mô tả). Test: inference
+  66 pass, Go toàn bộ pass + vet, CMS/client `tsc` pass. C: còn 189 MB, Docker engine treo → user chọn nén VHDX: Optimize-VHD không giảm
+  (38,89 GB) nhưng tắt Docker/WSL trả C: 7,0 GB; stack khởi động lại healthy. Image overlay `video-ai-gateway:ai41-80c71eb`,
+  `video-ai-inference:ai-v3.6-80c71eb`; LM `checkpoints/asr_ctc/lm.json` (`f521a3cd…`) + `lm_decoder.json`. Env (hash sắp xếp) gateway =
+  bản INT-72 `2053b9e8…`, inference `d6bd130a…` không đổi (`deploy.txt`). Đường phục vụ (`serving_check.json`): realworld_v1 CER 47,85 %,
+  bóng đá 61,53 % (< greedy 50,81 / 63,68) PASS, ~0,9 s/đoạn. E2E `vid_dnnrndi7w12e` (video thử `Nl7dazc3Blk`, CLAUDE-QA): job 76 s, 78/78
+  đoạn có `draft_text`, quality 0,807. Contract v3.6 + V2 §2.3 + REL HANDOFF_OUT + `examples/v2_asr.response.json` + `inference_openapi.json`.
+  Còn: chữ số lẫn trong từ ("T8M") vẫn có → AI-40. Rollback: bỏ `asr_ctc/lm_decoder.json` + restart, hoặc pin `ai-v3.4-5c544f9`/`int72-0aed273`.
 
 ### AI-39 — ASR chưng cất v5: v3 + 99 đoạn bóng đá người sửa (AI-38)
 - T gốc: T1.4 | Owner: claude | Status: DONE (2026-12-18, cổng PASS, chưa deploy) | user 2026-12-18 "vẫn cứ đẩy lên và training" (sau khi biết export AI-38 là

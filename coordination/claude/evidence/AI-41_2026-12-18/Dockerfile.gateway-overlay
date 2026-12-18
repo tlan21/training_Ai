@@ -1,0 +1,4 @@
+# AI-41 gateway overlay: host-built linux gateway binary of 80c71eb (transcript_quality judged on ASR draft_text, API 0.18.2) on INT-72.
+FROM video-ai-gateway:int72-0aed273
+COPY gateway /usr/local/bin/gateway
+LABEL org.opencontainers.image.revision="80c71eb" overlay.base="video-ai-gateway:int72-0aed273" overlay.binaries="gateway"

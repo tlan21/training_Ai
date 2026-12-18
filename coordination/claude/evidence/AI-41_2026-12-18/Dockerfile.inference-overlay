@@ -1,0 +1,5 @@
+# AI-41 (AI-API v3.6): inference-service + ai_core of 80c71eb (beam + LM serving path, draft_text) over ai-v3.4-5c544f9; torch/requirements unchanged.
+FROM video-ai-inference:ai-v3.4-5c544f9
+COPY ai-core/ai_core /srv/ai-core/ai_core
+COPY inference-service /srv/inference-service
+LABEL org.opencontainers.image.revision="80c71eb" overlay.base="video-ai-inference:ai-v3.4-5c544f9" overlay.changed="ai-core/ai_core inference-service"
