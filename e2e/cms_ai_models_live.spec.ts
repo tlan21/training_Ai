@@ -7,7 +7,7 @@ import path from 'node:path';
 const cms = process.env.E2E_CMS_URL ?? 'http://localhost:5173';
 const out = path.resolve('coordination/claude/evidence/API-0.12.0_2026-11-13/live');
 const ACTIVE: Record<string, string> = { // AI_API_CONTRACT §1
-  asr_ctc: 'a0e54b667333f9056a3d691641e1ff90f2adb22c9e141db7ee06aeb543b1cd96',
+  asr_ctc: 'c74f7edef4636f20d9d41725cdb84c5a618211eb12318a0c8d294f5f8864c98b',
   highlight_fusion: '5aecd5c4eecd37a25c8c5c2fd515f268700041987ce38df4ffbf01724fbd052e',
   minigpt: '8a62e953140e601f386322e5a84172ca2e38663bb8316b1b329c2ee4ff4b3282',
   siamese: 'b4ded465b8eea134a01652811008656b9e0c59716431136bb161216310bbcebb',
@@ -38,7 +38,7 @@ for (const width of [1440, 390]) {
     const list = page.getByRole('list', { name: 'Phiên bản model AI' }).first();
     await expect(list.getByRole('listitem')).toHaveCount(6);
     await expect(list).toContainText('Nhận dạng giọng nói (ASR)');
-    await expect(list.locator('code[title*="a0e54b667333f905"]')).toHaveText('a0e54b66');
+    await expect(list.locator('code[title*="c74f7edef4636f20"]')).toHaveText('c74f7ede');
     await expect(page.getByText('6/6 model đang chạy')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await list.scrollIntoViewIfNeeded();

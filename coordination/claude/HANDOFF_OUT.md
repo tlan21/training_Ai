@@ -491,3 +491,8 @@ job queue) sở hữu toàn bộ dữ liệu. AI phía Claude đã xong (REL tr�
 ## 2026-11-13 REL AI-API v3.3 — `/health.models[]` (checkpoint + SHA256 từng model; user "Làm đầy đủ"; trên `claude/ai-core`)
 - Chỉ thêm field (tương thích ngược): `GET /health.models = [{name, file, sha256}]`, worker từ xa trả qua `/info.checkpoints`. Checkpoint, path, status code không đổi.
 - Phía ứng dụng: API 0.12.0 `SystemHealth.ai_models` (gateway chuyển tiếp), CMS Dashboard + popover "Trạng thái hệ thống" hiện 6 model + SHA rút gọn. Client chỉ sinh lại types.
+
+## 2026-12-18 REL AI-API v3.5 — checkpoint ASR chưng cất v5 (AI-39, user "đồng ý thay model đang chạy"; trên `claude/ai-core`)
+- Chỉ đổi checkpoint `asr_ctc` `a0e54b66…` → `c74f7ede…` (bộ ký tự 136 không đổi); path/schema/status code không đổi; image `ai-v3.4-5c544f9` giữ nguyên, container đã restart (env hash không đổi).
+- Bằng chứng: `coordination/claude/evidence/AI-39_2026-12-18/` (cổng PASS: video thật CER 56,08 → 50,81 %, bóng đá 63,35 → 63,68 %, parity 57/57). Rollback: `ai-core/checkpoints/_archive/asr_ctc_a0e54b66/`.
+- Phía ứng dụng không phải đổi gì; CMS tự hiện SHA mới qua `/health.models[]`; e2e `cms_ai_models_live.spec.ts` đã đổi SHA; video cũ giữ phụ đề cũ.

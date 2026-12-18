@@ -1,6 +1,6 @@
 # AI API Contract — inference-service :8001
 
-**Version: AI-API v3.4 (2026-12-14, AI-34 — chỉ đổi checkpoint `asr_ctc`, path/schema/status code không đổi; xem §3).** Trước đó: **AI-API v3.3 (2026-11-13 — chỉ THÊM `GET /health.models[]` = checkpoint + SHA256 từng model đã nạp; checkpoint, path, status code không đổi; §2.7).** Trước đó: **AI-API v3.2 (2026-11-05, AI-25 — chỉ đổi checkpoint `asr_ctc`, path/schema/status code không đổi; xem §3).** Trước đó: v3.1 (2026-11-05, AI-24 — checkpoint `minigpt`). Trước đó: **AI-API v3.0 (2026-11-02, AI-23 — D24 bước 3).** v3.0 = major: **xóa** 4 path `/v1/vision|asr|search|recommendation` (trả 404) và mọi MinIO/Milvus khỏi inference-service; còn `/v1/highlight/completions`, `/v1/completions`, `GET /health` (file này) + `/v2/*` (`AI_API_CONTRACT_V2.md`). `/health.dependencies` = `{}` (chỉ có `model_worker` khi dùng worker từ xa). Compat test: `inference-service/tests/test_contract_compat.py` (snapshot v1.2, v1.3, v1.5; chỉ cho phép xóa đúng 4 path + schema riêng).
+**Version: AI-API v3.5 (2026-12-18, AI-39 — chỉ đổi checkpoint `asr_ctc`, path/schema/status code không đổi; xem §3).** Trước đó: **AI-API v3.4 (2026-12-14, AI-34 — chỉ đổi checkpoint `asr_ctc`).** Trước đó: **AI-API v3.3 (2026-11-13 — chỉ THÊM `GET /health.models[]` = checkpoint + SHA256 từng model đã nạp; checkpoint, path, status code không đổi; §2.7).** Trước đó: **AI-API v3.2 (2026-11-05, AI-25 — chỉ đổi checkpoint `asr_ctc`, path/schema/status code không đổi; xem §3).** Trước đó: v3.1 (2026-11-05, AI-24 — checkpoint `minigpt`). Trước đó: **AI-API v3.0 (2026-11-02, AI-23 — D24 bước 3).** v3.0 = major: **xóa** 4 path `/v1/vision|asr|search|recommendation` (trả 404) và mọi MinIO/Milvus khỏi inference-service; còn `/v1/highlight/completions`, `/v1/completions`, `GET /health` (file này) + `/v2/*` (`AI_API_CONTRACT_V2.md`). `/health.dependencies` = `{}` (chỉ có `model_worker` khi dùng worker từ xa). Compat test: `inference-service/tests/test_contract_compat.py` (snapshot v1.2, v1.3, v1.5; chỉ cho phép xóa đúng 4 path + schema riêng).
 **Trước đó — AI-API v1.5 (2026-11-02, release #6):** v1.5 không đổi schema/path: 4 path `/v1/vision|asr|search|recommendation` → `DEPRECATED` (OpenAPI `deprecated: true`), thay bằng `/v2` (`AI_API_CONTRACT_V2.md`, `API_READY`); vẫn phục vụ tới khi Codex xác nhận ngừng gọi (HC-17), sau đó mới gỡ.
 **Trước đó: AI-API v1.4 (2026-10-30) — release #5.** v1.4 chỉ THÊM field (highlight: `asr_segments` tùy chọn, `clip_threshold`) + sửa lỗi `embeddings_256` (backbone Siamese) + model highlight vòng 8 ×10; 6 endpoint `API_READY` không đổi path/field bắt buộc. Tương thích ngược khóa bằng `inference-service/tests/test_contract_compat.py` (snapshot v1.2 + v1.3). v2.0 `DRAFT` song song: `AI_API_CONTRACT_V2.md`. Owner: Claude. Codex chỉ đọc
 (`git show claude/ai-core:coordination/claude/api/AI_API_CONTRACT.md`, hoặc bản trên `master` sau release).
@@ -53,7 +53,7 @@ thành công thật; Codex được dùng mock, chưa được đánh `INTEGRATE
 |---|---|---|---|
 | `vit` | `/v1/vision/completions` | `primitive-vit-classifier` | `192d90e4fad893cec1542c5630715cc3bc22197e8cd8ba22a6fb84a64a88ad7f` |
 | `siamese` | `/v1/search/completions` (+ index frame) | `primitive-siamese-vit` | `b4ded465b8eea134a01652811008656b9e0c59716431136bb161216310bbcebb` |
-| `asr_ctc` | `/v1/asr/completions` | `primitive-asr-transformer` | `a0e54b667333f9056a3d691641e1ff90f2adb22c9e141db7ee06aeb543b1cd96` |
+| `asr_ctc` | `/v1/asr/completions` | `primitive-asr-transformer` | `c74f7edef4636f20d9d41725cdb84c5a618211eb12318a0c8d294f5f8864c98b` |
 | `highlight_fusion` | `/v1/highlight/completions` | `primitive-seq2seq-highlighter` | `5aecd5c4eecd37a25c8c5c2fd515f268700041987ce38df4ffbf01724fbd052e` |
 | `minigpt` | `/v1/completions` | `primitive-gpt-summarizer` | `8a62e953140e601f386322e5a84172ca2e38663bb8316b1b329c2ee4ff4b3282` |
 | `two_tower` | `/v1/recommendation/completions` | `primitive-two-tower-recommender` | `f28c37943ec499d168f43b5281879273af326a97ee47e571100c93dee0c91695` |
@@ -95,7 +95,7 @@ media thật 6/6 + synthetic 6/6; `/health` → `stub_mode=false`, 6 model, `deg
 | Model | DECLARED | CKPT_PRESENT | LOADED | ENDPOINT_OK | API_READY | Ghi chú |
 |---|---|---|---|---|---|---|
 | vit | ✓ | ✓ `192d90e4…` | ✓ | ✓ | ✓ | |
-| asr_ctc | ✓ | ✓ `a0e54b66…` (AI-34 chưng cất, 136 ký hiệu; cũ `7c497d43` ở `_archive/asr_ctc_7c497d43/`) | ✓ | ✓ | ✓ | vẫn kém trên video thật: bóng đá CER 63,4% (57 đoạn người chép, test v3), transcript_quality thường < 0,7 |
+| asr_ctc | ✓ | ✓ `c74f7ede…` (AI-39 chưng cất v5, 136 ký hiệu; cũ `a0e54b66` ở `_archive/asr_ctc_a0e54b66/`) | ✓ | ✓ | ✓ | vẫn kém trên video thật: video thật CER 50,8% (47 đoạn người chép, realworld_v1), bóng đá CER 63,7% (test v3), transcript_quality thường < 0,7 |
 | highlight_fusion | ✓ | ✓ `5aecd5c4…` (vòng 8 ×10, 3 seed) | ✓ | ✓ | ✓ | |
 | minigpt | ✓ | ✓ `8a62e953…` (AI-24 v2, bóng đá; cũ `cf9cfa71` ở `_archive/minigpt_cf9cfa71/`) | ✓ | ✓ | ✓ | chưa có điểm người chấm cho bản mới (bản cũ 1.6/5, AI-03); vẫn bịa nội dung — chỉ là draft cho admin |
 | siamese | ✓ | ✓ `b4ded465…` | ✓ | ✓ | ✓ | Milvus `video_frame_embeddings` 280 vector, HNSW/COSINE/M16/efC200; index qua `video_id` + data URI (AI-11) |
@@ -238,6 +238,15 @@ Resp: `{"status":"ok","gpu_vram_used": MB,"gpu_util": %,"models_loaded":[...],"d
   `/health` tự thử lại dependency chưa `ok` tối đa mỗi 30 s → trạng thái tự phục hồi khi Milvus/collection được sửa. `FORCE_STUB=1` → `{}`.
 
 ## 3. Changelog
+- **v3.5 (2026-12-18, AI-39, user "đồng ý thay model đang chạy")** — chỉ đổi checkpoint `asr_ctc`: `a0e54b66…` → `c74f7ede…`. Fine-tune từ
+  `a0e54b66` (recipe `asr-pseudo-distill-v5`: replay VIVOS/FLEURS/MLS/news + nhãn giả `TEACHER_PSEUDO_LABEL` bóng đá/đời thường + 99 đoạn bóng
+  đá AI nháp người sửa; chỉ train). Val/test 100 % người chép. Cổng đăng ký trước PASS (`coordination/claude/evidence/AI-39_2026-12-18/`):
+  realworld_v1 47 đoạn CER 56,08 → 50,81 % (CI95 ΔCER [−7,43; −3,10] điểm), bóng đá v3 63,35 → 63,68 % (≤ +1,0), VIVOS 12,87 → 12,27 %,
+  FLEURS 27,45 → 23,95 %. Image `ai-v3.4-5c544f9` giữ nguyên (đã biết field `block_style`/`pos_encoding` → nạp thẳng checkpoint đã chấm,
+  thử nạp trong container trước khi lắp), container restart, env hash trước = sau; `/health.models` 6 model thật, asr_ctc = `c74f7ede…`.
+  Parity (`parity.py`, `parity.json`): `/v2/asr` container = decode host 57/57, CER container 63,68 % = điểm cổng.
+  `examples/v2_asr.response.json` sinh lại từ cùng `clip.wav` (gọi trong container; host không mở port 8001). Rollback: chép
+  `_archive/asr_ctc_a0e54b66/best.pt` về `asr_ctc/best.pt` + `docker restart video-ai-inference-service-1`.
 - **v3.4 (2026-12-14, AI-34, user "duyệt hãy cập nhật")** — chỉ đổi checkpoint `asr_ctc`: `7c497d43…` → `a0e54b66…`. Model tự train từ đầu
   của dự án, fine-tune từ `7c497d43` với 9,6 h nhãn giả `TEACHER_PSEUDO_LABEL` (PhoWhisper-large chép, Whisper large-v3 kiểm; chỉ train)
   + replay VIVOS/FLEURS/MLS/news (chưng cất; ngoại lệ CLAUDE.md 2026-12-10). Val/test 100 % người chép. Cổng đăng ký trước PASS

@@ -1,34 +1,34 @@
 {
  "http_status": 200,
  "body": {
-  "id": "asr-primitive-36e754096d3e",
+  "id": "asr-primitive-a3b86eed4ca5",
   "object": "asr_completion",
-  "created": 1797214614,
+  "created": 1797577597,
   "model": "primitive-asr-transformer",
-  "full_transcript": "STT  Đ TẠO A CHO SẢN XUẤT SẤT KHẬUG CÓ ĐƯU TỪ PUÁT TRIỂN DÙNG PHẢI CỐNG CHỌ ẠN VỚ ÌNH THÁI TINTA ĐỊH SỬỰ VỞ VIỀN TRUNG SỨC MÙ SU YẾU VÀ TÁT ĐỘCG CỦA CÁC CŨN SỐC ĐẦU NĂM",
+  "full_transcript": "SUẤT TƯ ĐỮI ỘI ĐÍNH TẠO ĐA CHO SẢN SUỐT SUẤT KHẨU CÓ ĐIỀU TƯ PHÁT TRIỂN DÙN PHÀẢI CHỐNG CHỌẠN VỚI ÌNH THÁI TIÊN TAY ĐỊH SỬỰ Ở BIỀN TRUNG SỨC MÙ SUYYẾU VÀ TẮT ĐỘC CUA CÁC CŨNG SUỐT ĐỦU NĂM",
   "segments": [
    {
     "id": 0,
-    "start_time": 0.04,
-    "end_time": 0.439,
-    "text": "STT",
-    "confidence": 0.654,
+    "start_time": 0.0,
+    "end_time": 3.273,
+    "text": "SUẤT TƯ ĐỮI ỘI ĐÍNH TẠO ĐA CHO SẢN SUỐT SUẤT KHẨU CÓ ĐIỀU TƯ",
+    "confidence": 0.725,
     "warning": null
    },
    {
     "id": 1,
-    "start_time": 0.679,
-    "end_time": 7.026,
-    "text": "Đ TẠO A CHO SẢN XUẤT SẤT KHẬUG CÓ ĐƯU TỪ PUÁT TRIỂN DÙNG PHẢI CỐNG CHỌ ẠN VỚ ÌNH THÁI TINTA ĐỊH SỬỰ VỞ VIỀN TRUNG",
-    "confidence": 0.654,
+    "start_time": 3.353,
+    "end_time": 6.267,
+    "text": "PHÁT TRIỂN DÙN PHÀẢI CHỐNG CHỌẠN VỚI ÌNH THÁI TIÊN TAY ĐỊH SỬỰ",
+    "confidence": 0.725,
     "warning": null
    },
    {
     "id": 2,
-    "start_time": 7.226,
-    "end_time": 9.94,
-    "text": "SỨC MÙ SU YẾU VÀ TÁT ĐỘCG CỦA CÁC CŨN SỐC ĐẦU NĂM",
-    "confidence": 0.654,
+    "start_time": 6.347,
+    "end_time": 9.9,
+    "text": "Ở BIỀN TRUNG SỨC MÙ SUYYẾU VÀ TẮT ĐỘC CUA CÁC CŨNG SUỐT ĐỦU NĂM",
+    "confidence": 0.725,
     "warning": null
    }
   ]

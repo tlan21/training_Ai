@@ -42,7 +42,7 @@ Backlog ứng dụng 32 ID INT: `coordination/claude/OPEN_TASKS.md` (tick + evid
 | AI-36 | T1.4 | ASR chưng cất vòng 2 trên audio đời thường (~30 h CC BY, 6 thể loại, loại kênh test `realworld_v1`): PhoWhisper + Whisper VAD chép, lọc AI-34 giữ nguyên → train từ `a0e54b66`, cổng trên `realworld_v1` | DONE (2026-12-17, âm) — cổng FAIL ở (2) bóng đá: CER 63,35 → 67,44 % (+4,1 điểm > +1,0); (1) video thật PASS 56,1 → 51,7 % (CI95 [−6,0; −2,3]), (3) VIVOS/FLEURS PASS; không triển khai, active giữ `a0e54b66` | user 2026-12-14 "tự nghe hãy bắt đầu train"; AI-34, AI-35 |
 | AI-37 | T1.4 | ASR chưng cất v4: dữ liệu v3 giữ nguyên, nhãn giả bóng đá lấy mẫu .35, chọn bước thêm điều kiện val bóng đá < active; cổng = AI-36 | DONE (2026-12-17, âm — bóng đá v3 63,4 → 72,7 %, FAIL; active giữ) | user 2026-12-17 "1 làm hướng 1"; AI-36 |
 | AI-38 | T1.4 | Test ASR bóng đá v4 người chép (~120 đoạn, ~30 kênh mới, 1 video/kênh, 4 đoạn/video) thay v3 (mở 2 lần, 57 đoạn/11 video); tái thẩm định ứng viên AI-36/AI-37 trên test mới theo cổng đăng ký trước | DONE (2026-12-18, test không thành — export AI điền + người sửa, `machine_text_shown: true`; không chấm; 99 đoạn chuyển làm dữ liệu train AI-39 theo user) | user 2026-12-17 "hãy theo hướng bạn đề xuất"; AI-37 |
-| AI-39 | T1.4 | ASR chưng cất v5 = v3 + 99 đoạn bóng đá AI-38 (AI chép nháp + người sửa, train only); cổng = AI-36 | DONE (2026-12-18, cổng PASS — candidate `c74f7ede…` chưa deploy, chờ user duyệt) | user 2026-12-18 "vẫn cứ đẩy lên và training"; AI-38 |
+| AI-39 | T1.4 | ASR chưng cất v5 = v3 + 99 đoạn bóng đá AI-38 (AI chép nháp + người sửa, train only); cổng = AI-36 | DONE (2026-12-18, cổng PASS) — ASR active `c74f7ede` (AI-API v3.5) | user 2026-12-18 "vẫn cứ đẩy lên và training"; AI-38 |
 | AI-12 | T1.7 | D18-B: Two-Tower v2 cho sản phẩm (dữ liệu thật → train → quality gate → API) | BLOCKED ⇐ bundle INT-13 (phần độc lập xong 2026-10-26) | dữ liệu tương tác thật từ Codex (đề xuất INT-13) |
 | AI-09 | T1.7 | Two-Tower phía AI: embedding, schema, export, version, kiểm thử dữ liệu; chỉ sandbox (D14) | DONE (2026-10-26; sandbox + artifact; product → AI-12 theo D18) | HC-04 (sandbox READY) |
 | AI-02 | T1.4 | ASR domain: 02a đề xuất 53 clip · 02b người duyệt · 02c intake/train | DONE (02a 2026-10-27 · 02b user duyệt 51/60 2026-10-28 · 02c guard loại, không promote) · D23 dừng cho MVP | — |
@@ -250,6 +250,12 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
   realworld_v1 giảm CER ở cả 6 thể loại. Chẩn đoán phụ (không thuộc cổng, `drop_diag.json`): 24 đoạn AI-38 "Bỏ" — ký tự sinh ra active 292 →
   v5 120 (v5 ít hơn ở 18 đoạn, nhiều hơn ở 3) → không thấy chữ rác như AI-37. **Chưa deploy**: cần user duyệt; deploy theo quy trình AI-34
   (contract + image + parity). Giới hạn: bóng đá v3 lần 3, CI bóng đá vẫn chứa +1 điểm (cổng chỉ xét điểm ước lượng), 99 đoạn nhãn neo chữ máy.
+- **Thay active (user 2026-12-18 "đồng ý thay model đang chạy") — VERIFIED-NOW:** image `ai-v3.4-5c544f9` biết sẵn field `block_style`/
+  `pos_encoding` → thử nạp checkpoint đã chấm trong container (`All keys matched`) rồi lắp thẳng (không cần bản phục vụ). Cũ chép sang
+  `ai-core/checkpoints/_archive/asr_ctc_a0e54b66/` (sha khớp), `asr_ctc/best.pt` = `c74f7ede…`, `docker restart` → healthy, 6 model thật,
+  `/health.models` asr_ctc = `c74f7ede…`, image + env hash trước = sau. Parity (`parity.py`, `parity.json`): `/v2/asr` container = decode host
+  57/57, CER container 63,68 % = điểm cổng. Contract AI-API v3.5 + REL HANDOFF_OUT + `examples/v2_asr.response.json` (cùng `clip.wav`, gọi trong
+  container) + SHA trong `e2e/cms_ai_models_live.spec.ts`. Rollback: chép `_archive/asr_ctc_a0e54b66/best.pt` về + `docker restart`.
 
 ### AI-38 — Test ASR bóng đá v4 (người chép) + tái thẩm định ứng viên AI-36/AI-37
 - T gốc: T1.4 | Owner: claude | Status: DONE (2026-12-18, test không thành; dữ liệu chuyển AI-39) | user 2026-12-17 "hãy theo hướng bạn đề xuất" (đề xuất sau AI-37: làm test
