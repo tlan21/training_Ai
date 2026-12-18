@@ -41,7 +41,7 @@ Backlog ứng dụng 32 ID INT: `coordination/claude/OPEN_TASKS.md` (tick + evid
 | AI-35 | T1.4 | ASR đo đúng thực tế + giải mã LM: (A) test "video thật" ~50 đoạn người chép (tin tức/nói chuyện/vlog/quay màn hình, kênh chưa từng dùng); (B) chỉnh lại beam + từ điển + bigram AI-26 cho active `a0e54b66` chỉ trên dev; chấm 1 lần theo cổng đăng ký trước | DONE (2026-12-14, âm) — cổng FAIL chỉ ở tốc độ (giải mã max 3,8 s/đoạn 20 s > 2 s); video thật CER 56,1 → 54,4 %, WER 96,8 → 84,0 %; không triển khai; user 2026-12-14 "đợi AI-36" → giữ FAIL, đóng |  user 2026-12-14 "hãy làm theo bạn đề xuất" (đề xuất #2 rồi #1); AI-26, AI-34 |
 | AI-36 | T1.4 | ASR chưng cất vòng 2 trên audio đời thường (~30 h CC BY, 6 thể loại, loại kênh test `realworld_v1`): PhoWhisper + Whisper VAD chép, lọc AI-34 giữ nguyên → train từ `a0e54b66`, cổng trên `realworld_v1` | DONE (2026-12-17, âm) — cổng FAIL ở (2) bóng đá: CER 63,35 → 67,44 % (+4,1 điểm > +1,0); (1) video thật PASS 56,1 → 51,7 % (CI95 [−6,0; −2,3]), (3) VIVOS/FLEURS PASS; không triển khai, active giữ `a0e54b66` | user 2026-12-14 "tự nghe hãy bắt đầu train"; AI-34, AI-35 |
 | AI-37 | T1.4 | ASR chưng cất v4: dữ liệu v3 giữ nguyên, nhãn giả bóng đá lấy mẫu .35, chọn bước thêm điều kiện val bóng đá < active; cổng = AI-36 | DONE (2026-12-17, âm — bóng đá v3 63,4 → 72,7 %, FAIL; active giữ) | user 2026-12-17 "1 làm hướng 1"; AI-36 |
-| AI-38 | T1.4 | Test ASR bóng đá v4 người chép (~120 đoạn, ~30 kênh mới, 1 video/kênh, 4 đoạn/video) thay v3 (mở 2 lần, 57 đoạn/11 video); tái thẩm định ứng viên AI-36/AI-37 trên test mới theo cổng đăng ký trước | IN_PROGRESS (2026-12-17) — đăng ký trước khi tìm video | user 2026-12-17 "hãy theo hướng bạn đề xuất"; AI-37 |
+| AI-38 | T1.4 | Test ASR bóng đá v4 người chép (~120 đoạn, ~30 kênh mới, 1 video/kênh, 4 đoạn/video) thay v3 (mở 2 lần, 57 đoạn/11 video); tái thẩm định ứng viên AI-36/AI-37 trên test mới theo cổng đăng ký trước | BLOCKED (2026-12-18) — export có chữ AI điền sẵn rồi người sửa (`machine_text_shown: true`, user xác nhận) → không phải nhãn người mù, KHÔNG chấm; chờ user chọn | user 2026-12-17 "hãy theo hướng bạn đề xuất"; AI-37 |
 | AI-12 | T1.7 | D18-B: Two-Tower v2 cho sản phẩm (dữ liệu thật → train → quality gate → API) | BLOCKED ⇐ bundle INT-13 (phần độc lập xong 2026-10-26) | dữ liệu tương tác thật từ Codex (đề xuất INT-13) |
 | AI-09 | T1.7 | Two-Tower phía AI: embedding, schema, export, version, kiểm thử dữ liệu; chỉ sandbox (D14) | DONE (2026-10-26; sandbox + artifact; product → AI-12 theo D18) | HC-04 (sandbox READY) |
 | AI-02 | T1.4 | ASR domain: 02a đề xuất 53 clip · 02b người duyệt · 02c intake/train | DONE (02a 2026-10-27 · 02b user duyệt 51/60 2026-10-28 · 02c guard loại, không promote) · D23 dừng cho MVP | — |
@@ -240,6 +240,14 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
   thấp hơn (`9fe01baa`). Có ứng viên đạt → đề xuất user triển khai (contract, image, parity như AI-34). Không đạt → active giữ, v5 "im khi ồn".
 - **Giới hạn ghi trước:** 2 ứng viên so cùng 1 test (so sánh bội, ngưỡng điểm không phải CI); ứng viên đã được chọn trên video thật nên chỉ tiêu chí
   bóng đá là mới. Ứng viên AI-37 trượt v3 +9,4 điểm do chèn chữ rác trên đoạn ồn — nếu test v4 đạt, ghi rõ rủi ro này khi đề xuất.
+- **Thu thập (2026-12-17):** 202 ứng viên / 125 kênh mới → chọn 32 theo tiêu đề, 31 tải được (Q76i5Cal0Gs bị gỡ, không thay) → 124 đoạn
+  (`football_v4_selection.json`), trang `build_page.py` (không chữ máy, export cứng `machine_text_shown:false`). Commit `ff7424d`.
+- **Nhận export (2026-12-18):** `football_v4_received_thanhlan.json` (sha256 `d7672c92…`), rater "Thanh Lan": done 99 / drop 24 / chưa chọn 1,
+  30 kênh. Export ghi **`machine_text_shown: true`** (trang đã bị sửa); user xác nhận 2026-12-18: **"AI điền, người nghe sửa"**. → Nhãn có
+  neo chữ máy: không đạt điều kiện test người mù (đăng ký trên + `.claude/CLAUDE.md`); nếu công cụ AI thuộc họ Whisper, test thiên vị đúng các
+  ứng viên chưng cất cần thẩm định. **Không đóng băng, không chấm** ứng viên nào. Export lưu làm bằng chứng, không dùng làm target.
+  Hệ quả mở: `realworld_v1` (AI-35, rater lannt) cũng có `machine_text_shown: true` → cần user xác nhận cách làm; nếu giống, mức PASS video thật
+  của AI-36/AI-37 (−4,4 / −5,1 điểm) có thể bị thổi phồng.
 
 ### AI-37 — ASR chưng cất v4: giữ dữ liệu v3, kéo lại bóng đá
 - T gốc: T1.4 | Owner: claude | Status: DONE (2026-12-17, âm — cổng (2) bóng đá FAIL; xem Kết quả) | user 2026-12-17 "1 làm hướng 1" (đề xuất sau AI-36: tăng lấy mẫu bóng đá +

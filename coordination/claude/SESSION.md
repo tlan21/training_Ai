@@ -3,6 +3,8 @@
 Cập nhật + commit sau mỗi bước (`chore(claude-progress): ...`). Phiên mới đọc file này trước TASKS.md.
 
 ## Phiên đang chạy
+- **2026-12-18 (AI-38 BLOCKED):** export "Thanh Lan" 99 done / 24 drop nhưng `machine_text_shown: true`; user xác nhận "AI điền, người nghe sửa"
+  → không dùng làm test, không chấm. Hỏi user: chép lại mù (người chưa thấy chữ AI) hay dừng; và realworld_v1 có làm giống không.
 - **2026-12-17 (AI-38 IN_PROGRESS — chờ nhãn người):** đăng ký trước `49e308e`; 31 video CC BY / 31 kênh mới (1 video không còn), 124 đoạn
   (`football_v4_selection.json`, WAV `E:/tmp/ai38/clips`). Trang chép `C:/Users/PC/Downloads/AI-38_chep_bong_da.html` (13,4 MB). Chờ user xuất
   `football_v4_<tên>.json` → intake, đóng băng sha256 → tái thẩm định `9fe01baa`/`1cf37c61` 1 lần. yt-dlp cần `js_runtimes: node` (không thì 403).
