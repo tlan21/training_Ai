@@ -3,6 +3,9 @@
 Cập nhật + commit sau mỗi bước (`chore(claude-progress): ...`). Phiên mới đọc file này trước TASKS.md.
 
 ## Phiên đang chạy
+- **2026-12-18 (AI-40 DONE cổng PASS; AI-42 IN_PROGRESS):** đăng ký `70033f7`. `AI-42/lm_dev.py` (v6, chấm verbalize) chạy nền → xong chạy
+  `served_compare.py` 1 lần (worker.asr local, A = v5+LM đang chạy, B = v6+LM dev) → đạt thì thay model (archive c74f7ede, lm_decoder.json mới,
+  restart, parity với `served_B_football_texts.json`, contract v3.7).
 - **2026-12-18 (AI-41 DONE + TRIỂN KHAI):** beam + LM chạy thật (AI-API v3.6, gateway `ai41-80c71eb` API 0.18.2, inference `ai-v3.6-80c71eb`,
   `asr_ctc/lm_decoder.json`); quality tính trên `draft_text`. E2E `vid_dnnrndi7w12e` OK. AI-40 v6 kernel vẫn RUNNING — xong chấm `gate_score.py`;
   nếu v6 thay active thì chỉnh lại LM trên dev cho acoustic mới (lm_decoder.json ghi `acoustic_checkpoint_sha256`).
