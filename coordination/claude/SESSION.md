@@ -3,6 +3,10 @@
 Cập nhật + commit sau mỗi bước (`chore(claude-progress): ...`). Phiên mới đọc file này trước TASKS.md.
 
 ## Phiên đang chạy
+- **2026-12-18 (AI-40 + AI-41 IN_PROGRESS, song song theo user):** đăng ký `5657234`. AI-40: `vi_numbers.verbalize` + recipe v6 (code `16b2a56`,
+  102 test pass), packet `D:/data_training_ai/asr_pseudo_distill_v6_20261218`, kernel `asr-pseudo-distill-guarded-v6` v1 RUNNING (~2 h) → tải
+  `E:/tmp/ai40/train_v6`, candidate sang `…_v6_20261218/candidate/`, chấm 1 lần `evidence/AI-40_2026-12-18/gate_score.py`. AI-41: `lm_dev.py`
+  chạy nền (log `evidence/AI-41_2026-12-18/lm_dev.log`) → xong chạy `lm_score.py` 1 lần.
 - **2026-12-18 (AI-39 DONE, cổng PASS):** v5 bước 3000, sha `c74f7ede…`; realworld_v1 56,08 → 50,81 (CI95 −7,43; −3,10), bóng đá v3 +0,33,
   VIVOS −0,60, FLEURS −3,50; chữ rác trên 24 đoạn "Bỏ" 292 → 120 ký tự. User "đồng ý thay model đang chạy" → ĐÃ THAY: active ASR
   `c74f7ede` (AI-API v3.5), parity 57/57, rollback `_archive/asr_ctc_a0e54b66/`.
