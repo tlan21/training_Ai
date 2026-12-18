@@ -66,3 +66,20 @@ func TestSubtitleCues(t *testing.T) {
 		t.Fatal("empty input")
 	}
 }
+
+func TestQualityJudgesAcousticDraft(t *testing.T) {
+	// AI-API v3.6: beam + LM output is always valid syllables; quality must read the acoustic-only draft.
+	segs := []Segment{{StartTime: 0, EndTime: 1, Text: "BÀN THẮNG", DraftText: "BÀNH THQZ"}, {StartTime: 1.2, EndTime: 2, Text: "ĐẸP", DraftText: "XKV"}}
+	if q, _ := TranscriptQuality(QualityTranscript("BÀN THẮNG ĐẸP", segs)); q >= MinTranscriptQuality {
+		t.Fatalf("draft ignored: %v", q)
+	}
+	if QualityTranscript("old text", []Segment{{Text: "old text"}}) != "old text" {
+		t.Fatal("pre-LM subtitles must keep their transcript")
+	}
+	if c := SubtitleCues(segs); len(c) != 1 || c[0].Text != "BÀN THẮNG ĐẸP" || c[0].DraftText != "BÀNH THQZ XKV" {
+		t.Fatalf("cue merge lost the draft: %+v", c)
+	}
+	if mixed := SubtitleCues([]Segment{{StartTime: 0, EndTime: 1, Text: "A"}, {StartTime: 1.1, EndTime: 2, Text: "B", DraftText: "BX"}}); mixed[0].DraftText != "A BX" {
+		t.Fatalf("a line without draft contributes its text: %+v", mixed)
+	}
+}

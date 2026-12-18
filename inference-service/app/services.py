@@ -175,5 +175,5 @@ def _read_chunks(audio):
 def _decode_asr(signal):
     """One ≤20 s float32 16 kHz chunk → worker CTC → (text, segments with chunk-relative times)."""
     text, parts = worker_client.call("asr", pcm=signal.numpy().tobytes())
-    return text, [schemas.ASRSegment(id=i, start_time=p["start"], end_time=p["end"], text=p["text"], confidence=p["confidence"])
-                  for i, p in enumerate(parts)]
+    return text, [schemas.ASRSegment(id=i, start_time=p["start"], end_time=p["end"], text=p["text"], confidence=p["confidence"],
+                                     draft_text=p.get("draft_text")) for i, p in enumerate(parts)]

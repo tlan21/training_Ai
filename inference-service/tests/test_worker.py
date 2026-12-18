@@ -143,3 +143,30 @@ def test_attach_refuses_weak_or_shared_keys(monkeypatch, key):
     monkeypatch.setattr(worker_client.settings, "model_worker_key", worker_client.settings.ai_service_key)
     with pytest.raises(RuntimeError, match="MODEL_WORKER_KEY"):
         worker_client.attach()
+
+
+class ASR:
+    """Peaky CTC output over vocab [blank, ' ', 'A', 'B'] → greedy "AB A" with a long silence after "AB"."""
+    def __call__(self, mel, lengths):
+        seq = [2, 3, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0]
+        lp = torch.full((1, len(seq), 4), -20.0)
+        for t, c in enumerate(seq):
+            lp[0, t, c] = 0.0
+        return lp.log_softmax(-1), torch.tensor([len(seq)])
+
+
+def test_asr_lm_redecodes_segment_text_and_keeps_greedy_draft(monkeypatch):
+    from ai_core.models.ctc_lm import SyllableLM
+    monkeypatch.setattr(registry, "models", {"asr_ctc": ASR()})
+    monkeypatch.setattr(registry, "asr_vocab", ["<b>", " ", "A", "B"])
+    monkeypatch.setattr(registry, "device", "cpu")
+    pcm = (torch.ones(16000) * 0.1).numpy().tobytes()
+    monkeypatch.setattr(registry, "asr_lm", None)
+    _, greedy = worker.asr(pcm)
+    assert [p["text"] for p in greedy] == ["AB", "A"] and all("draft_text" not in p for p in greedy)
+    monkeypatch.setattr(registry, "asr_lm", SyllableLM.train([["AB", "A"]] * 3, min_unigram=1, min_bigram=1))
+    monkeypatch.setattr(registry, "asr_lm_settings", {"alpha": .5, "beta": 2.0, "partial": -1.0, "oov": -5.0, "beam": 16})
+    text, beam = worker.asr(pcm)
+    assert [p["draft_text"] for p in beam] == ["AB", "A"]                      # quality checks keep the acoustic text
+    assert [(p["start"], p["end"]) for p in beam] == [(p["start"], p["end"]) for p in greedy]
+    assert text == " ".join(p["text"] for p in beam) == "AB A"

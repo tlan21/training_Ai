@@ -372,7 +372,7 @@ func (h *VideoHandlers) RegenerateSummary(c *gin.Context) {
 	case genre == domain.GenreMatch:
 		handlers.ErrorEnvelope(c, 422, "NO_AI_HIGHLIGHTS", "No AI highlight segments to build match moments")
 		return
-	case !domain.Summarizable(sub.FullTranscript):
+	case !domain.Summarizable(domain.QualityTranscript(sub.FullTranscript, sub.Segments)):
 		handlers.ErrorEnvelope(c, 422, "TRANSCRIPT_INSUFFICIENT", "Subtitles need at least 20 words and 70% Vietnamese syllables to summarize")
 		return
 	default: // subtitles are fine, but no AI line survived the truth checks
@@ -567,6 +567,21 @@ func (h *VideoHandlers) UpdateSubtitles(c *gin.Context) {
 			return
 		}
 		seen[segment.SegmentIndex] = true
+	}
+	// AI-API v3.6: the editor payload carries no draft (json:"-"); a line saved with unchanged time and text keeps its acoustic draft,
+	// so quality is still judged on machine evidence; edited lines are judged on what the editor typed.
+	if old, err := h.subs.Get(c.Request.Context(), id); err == nil {
+		type line struct {
+			start float64
+			text  string
+		}
+		drafts := map[line]string{}
+		for _, s := range old.Segments {
+			drafts[line{s.StartTime, s.Text}] = s.DraftText
+		}
+		for i := range req.Segments {
+			req.Segments[i].DraftText = drafts[line{req.Segments[i].StartTime, req.Segments[i].Text}]
+		}
 	}
 	if err := h.subs.UpdateSegments(c.Request.Context(), id, req.Segments); err != nil {
 		if errors.Is(err, domain.ErrNotFound) {

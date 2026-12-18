@@ -35,6 +35,8 @@ class ModelRegistry:
         self.tokenizer = None                     # BPE cho minigpt (real)
         self.minigpt_metadata: dict = {}
         self.asr_vocab: list[str] | None = None   # char vocab cho ASR (index 0 = blank)
+        self.asr_lm = None                        # AI-41: SyllableLM for beam + LM decoding (None = greedy only)
+        self.asr_lm_settings: dict = {}           # AI-41: asr_ctc/lm_decoder.json (alpha, beta, partial, oov, beam)
         self.vit_classes: list[str] | None = None # tên danh mục ViT (theo class index)
         self.highlight_members: list = []         # AI-16: Fusion seed ensemble (postproc.json); [] = single model
         self.highlight_postproc: dict = {}        # AI-16: evaluated scoring/clip recipe; {} = legacy (no smoothing, threshold 75)
@@ -121,6 +123,13 @@ class ModelRegistry:
             self.models.pop("highlight_fusion", None)
             self.loaded = [n for n in self.loaded if n != "highlight_fusion"]
             self.checkpoints.pop("highlight_fusion", None)
+        try:
+            self._load_asr_lm()
+        except Exception as e:  # noqa: BLE001 — a broken LM recipe must not silently serve greedy text as if it were the gated decoder
+            print(f"[registry] ASR LM lỗi ({e}) → asr_ctc không nạp")
+            self.models.pop("asr_ctc", None)
+            self.loaded = [n for n in self.loaded if n != "asr_ctc"]
+            self.checkpoints.pop("asr_ctc", None)
 
         self.stub_mode = len(self.loaded) < len(_MODEL_FILES)
         if self.stub_mode:
@@ -153,6 +162,22 @@ class ModelRegistry:
             recipe = json.load(f)
         members = [self.models["highlight_fusion"]] + [self._build(os.path.join(root, rel))[1] for rel in recipe.get("extra_members", [])]
         self.highlight_members, self.highlight_postproc = members, recipe
+
+    def _load_asr_lm(self) -> None:
+        """AI-41: optional `asr_ctc/lm_decoder.json` = the gated beam + LM setting (+ sha256 of its LM file). Absent → greedy."""
+        import json
+        self.asr_lm, self.asr_lm_settings = None, {}
+        path = os.path.join(settings.checkpoint_dir, "asr_ctc", "lm_decoder.json")
+        if "asr_ctc" not in self.models or not os.path.exists(path):
+            return
+        from ai_core.models.ctc_lm import SyllableLM
+        with open(path, encoding="utf-8") as f:
+            recipe = json.load(f)
+        lm_path = os.path.join(settings.checkpoint_dir, "asr_ctc", recipe["lm"])
+        if _sha256(lm_path) != recipe["lm_sha256"]:
+            raise ValueError("lm sha256 mismatch")
+        self.asr_lm = SyllableLM.load(lm_path)
+        self.asr_lm_settings = {k: recipe[k] for k in ("alpha", "beta", "partial", "oov", "beam")}
 
     def _load_sidecar(self, model_rel: str, fname: str):
         """Đọc file JSON cạnh checkpoint (vd checkpoints/asr_ctc/vocab.json). None nếu không có."""

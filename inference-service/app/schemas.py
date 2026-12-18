@@ -89,6 +89,9 @@ class ASRSegment(BaseModel):
     text: str
     confidence: float = 1.0           # 0–1 (posterior trung bình)
     warning: str | None = None        # low_confidence|blacklist
+    # AI-API v3.6 (AI-41): when beam + LM decoding is on, `text` is the LM output and `draft_text` the acoustic-only greedy text of
+    # the same span — quality checks (valid-syllable share) must use it, since the LM lexicon makes `text` look valid. None = no LM.
+    draft_text: str | None = None
 
 
 class ASRResponse(BaseModel):

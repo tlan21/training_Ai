@@ -117,12 +117,12 @@ func TestV2ASRSplits600SecondsAndOffsets(t *testing.T) {
 		if h.Size > 64<<20 || r.FormValue("offset_seconds") != fmt.Sprint(calls*600) || r.FormValue("language") != "vi" {
 			t.Error("chunk/offset")
 		}
-		fmt.Fprintf(w, `{"full_transcript":"hello","segments":[{"id":99,"start_time":%d,"end_time":%d,"text":"hello","confidence":0.8}]}`, calls*600, calls*600+1)
+		fmt.Fprintf(w, `{"full_transcript":"hello","segments":[{"id":99,"start_time":%d,"end_time":%d,"text":"hello","confidence":0.8,"draft_text":"helo"}]}`, calls*600, calls*600+1)
 		calls++
 	}))
 	defer s.Close()
 	v, err := aihttp.New(s.URL, "test").ASRV2(context.Background(), file, "vi")
-	if err != nil || calls != 2 || v.FullTranscript != "hello hello" || v.Segments[1].SegmentIndex != 1 || v.Segments[1].StartTime != 600 {
+	if err != nil || calls != 2 || v.FullTranscript != "hello hello" || v.Segments[1].SegmentIndex != 1 || v.Segments[1].StartTime != 600 || v.Segments[0].DraftText != "helo" {
 		t.Fatalf("ASR %+v %v calls=%d", v, err, calls)
 	}
 }

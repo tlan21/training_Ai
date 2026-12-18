@@ -73,7 +73,7 @@ func BuildDigest(genre Genre, transcript string, segments []Segment, clips []AIC
 	case GenreNews:
 		return newsDigest(segments, summarize)
 	}
-	if !Summarizable(transcript) {
+	if !Summarizable(QualityTranscript(transcript, segments)) {
 		return Digest{}, nil
 	}
 	res, err := summarize(transcript, 256)
@@ -132,7 +132,7 @@ func matchDigest(segments []Segment, clips []AIClip) Digest {
 	// mostly invented words, so a low-quality transcript (the transcript_quality editors see) quotes and labels nothing.
 	texts := make([]string, 0, len(segments))
 	for _, s := range segments {
-		texts = append(texts, s.Text)
+		texts = append(texts, s.QualityText())
 	}
 	if q, ok := TranscriptQuality(strings.Join(texts, " ")); !ok || q < MinTranscriptQuality {
 		segments = nil
@@ -422,7 +422,7 @@ func containsAny(text string, phrases []string) bool {
 
 // ponytail: confidence + syllable check per segment; a misheard digit in a confident segment still slips through.
 func trusted(s Segment) bool {
-	q, ok := TranscriptQuality(s.Text)
+	q, ok := TranscriptQuality(s.QualityText())
 	return s.Confidence >= minTrustedConf && ok && q >= MinTranscriptQuality
 }
 
@@ -496,6 +496,7 @@ func videoTime(seconds float64) string {
 type newsItem struct {
 	start            float64
 	text             string
+	draft            string // quality text (AI-API v3.6): acoustic-only draft of the lines, = text without beam + LM
 	confSum, minConf float64
 	n                int
 }
@@ -507,7 +508,7 @@ func newsDigest(segments []Segment, summarize SummarizeFunc) (Digest, error) {
 		if len(moments) == maxNewsItems {
 			break
 		}
-		if item.confSum/float64(item.n) < minTrustedConf || item.minConf < minSegmentConf || !Summarizable(item.text) {
+		if item.confSum/float64(item.n) < minTrustedConf || item.minConf < minSegmentConf || !Summarizable(item.draft) {
 			continue
 		}
 		res, err := summarize(item.text, 64)
@@ -538,6 +539,7 @@ func newsItems(segments []Segment) []newsItem {
 		last := &items[len(items)-1]
 		last.minConf = math.Min(last.minConf, s.Confidence)
 		last.text = strings.TrimSpace(last.text + " " + text)
+		last.draft = strings.TrimSpace(last.draft + " " + s.QualityText())
 		last.confSum += s.Confidence
 		last.n++
 		words += len(strings.Fields(text))

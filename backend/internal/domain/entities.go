@@ -147,6 +147,9 @@ type Segment struct {
 	Text         string  `json:"text" bson:"text"`
 	Confidence   float64 `json:"confidence" bson:"confidence"`
 	Warning      *string `json:"warning" bson:"warning"`
+	// DraftText (AI-API v3.6): acoustic-only ASR text of a machine line decoded with beam + LM; quality checks read it because the LM
+	// lexicon makes Text look like valid Vietnamese. Internal only; "" for editor-changed lines and pre-LM subtitles.
+	DraftText string `json:"-" bson:"draft_text,omitempty"`
 }
 
 type Subtitle struct {

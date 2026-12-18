@@ -300,7 +300,7 @@ func (h *ContentHandlers) GetVideoSubtitles(c *gin.Context) {
 			"segment_index": s.SegmentIndex, "start_time": s.StartTime, "end_time": s.EndTime,
 			"text": s.Text, "confidence": s.Confidence, "warning": s.Warning,
 		})
-		texts = append(texts, s.Text)
+		texts = append(texts, s.QualityText()) // AI-API v3.6: LM-decoded lines are judged on their acoustic draft
 	}
 	resp := gin.H{"segments": segs, "transcript_quality": nil}
 	if q, ok := domain.TranscriptQuality(strings.Join(texts, " ")); ok {

@@ -50,6 +50,27 @@ func TranscriptQuality(text string) (quality float64, ok bool) {
 	return float64(known) / float64(total), true
 }
 
+// QualityText is the text quality checks judge: the acoustic-only draft when the line came from beam + LM decoding, else Text.
+func (s Segment) QualityText() string {
+	if s.DraftText != "" {
+		return s.DraftText
+	}
+	return s.Text
+}
+
+// QualityTranscript: transcript to judge for summarizability — the segments' QualityText when any line carries a draft, else transcript.
+func QualityTranscript(transcript string, segments []Segment) string {
+	texts, drafts := make([]string, 0, len(segments)), false
+	for _, s := range segments {
+		texts = append(texts, s.QualityText())
+		drafts = drafts || s.DraftText != ""
+	}
+	if !drafts {
+		return transcript
+	}
+	return strings.Join(texts, " ")
+}
+
 func Summarizable(transcript string) bool {
 	q, _ := TranscriptQuality(transcript)
 	return len(strings.Fields(transcript)) >= MinSummaryWords && q >= MinTranscriptQuality
@@ -90,6 +111,9 @@ func SubtitleCues(segments []Segment) []Segment {
 		if k := len(out) - 1; k >= 0 && s.StartTime-out[k].EndTime < cueMergeGap &&
 			utf8.RuneCountInString(out[k].Text)+1+int(n) <= cueMaxRunes && s.EndTime-out[k].StartTime <= cueMaxSeconds {
 			c := &out[k]
+			if c.DraftText != "" || s.DraftText != "" {
+				c.DraftText = strings.TrimSpace(c.QualityText() + " " + s.QualityText())
+			}
 			c.Text += " " + s.Text
 			c.EndTime = math.Max(c.EndTime, s.EndTime)
 			if weight+n > 0 {

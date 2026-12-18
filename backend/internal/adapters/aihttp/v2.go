@@ -224,6 +224,7 @@ func (c *Client) asrChunk(ctx context.Context, path, language string, offset flo
 			Text       string  `json:"text"`
 			Confidence float64 `json:"confidence"`
 			Warning    *string `json:"warning"`
+			DraftText  *string `json:"draft_text"` // AI-API v3.6: greedy text when the line was decoded with beam + LM
 		} `json:"segments"`
 	}
 	if err = json.NewDecoder(res.Body).Decode(&raw); err != nil {
@@ -234,7 +235,11 @@ func (c *Client) asrChunk(ctx context.Context, path, language string, offset flo
 		if s.Start < offset || s.End < s.Start || math.IsNaN(s.Start) || math.IsNaN(s.End) {
 			return nil, fmt.Errorf("AI ASR invalid timestamps")
 		}
-		result.Segments = append(result.Segments, domain.Segment{SegmentIndex: s.ID, StartTime: s.Start, EndTime: s.End, Text: s.Text, Confidence: s.Confidence, Warning: s.Warning})
+		seg := domain.Segment{SegmentIndex: s.ID, StartTime: s.Start, EndTime: s.End, Text: s.Text, Confidence: s.Confidence, Warning: s.Warning}
+		if s.DraftText != nil {
+			seg.DraftText = *s.DraftText
+		}
+		result.Segments = append(result.Segments, seg)
 	}
 	return result, nil
 }

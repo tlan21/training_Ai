@@ -13,7 +13,7 @@ func TestCMSPlanAContract(t *testing.T) {
 	if err := spec.Validate(context.Background()); err != nil {
 		t.Fatal(err)
 	}
-	if spec.Info.Version != "0.18.1" {
+	if spec.Info.Version != "0.18.2" {
 		t.Fatalf("version %s", spec.Info.Version)
 	}
 	if h := spec.Paths.Find("/api/users/me/highlights/{highlight_id}/start"); h == nil || h.Post == nil || h.Post.Responses.Status(429) == nil ||

@@ -168,6 +168,13 @@ func TestEditorialWritesValidateSourceAndReportFailures(t *testing.T) {
 	if stored.FullTranscript != "new text" {
 		t.Fatalf("regeneration transcript stale: %+v", stored)
 	}
+	// AI-API v3.6: an unchanged machine line keeps its acoustic draft (the editor payload never carries it); an edited line drops it.
+	_ = subs.UpdateSegments(ctx, "vid_editorial", []domain.Segment{{StartTime: 0, EndTime: 2, Text: "new text", Confidence: 0.9, DraftText: "nwe tx"},
+		{SegmentIndex: 1, StartTime: 3, EndTime: 4, Text: "second", Confidence: 0.9, DraftText: "secnd"}})
+	call("PUT", "/videos/vid_editorial/subtitles", `{"segments":[{"segment_index":0,"start_time":0,"end_time":2,"text":"new text","confidence":0.9},{"segment_index":1,"start_time":3,"end_time":4,"text":"second line fixed","confidence":0.9}]}`, 200)
+	if stored, _ = subs.Get(ctx, "vid_editorial"); stored.Segments[0].DraftText != "nwe tx" || stored.Segments[1].DraftText != "" {
+		t.Fatalf("drafts after editor save: %+v", stored.Segments)
+	}
 	for _, body := range []string{`{"segments":[{"start_time":-1,"end_time":2}]}`, `{"segments":[{"start_time":0,"end_time":9}]}`, `{"segments":[{"start_time":0,"end_time":0}]}`} {
 		call("PUT", "/videos/vid_editorial/subtitles", body, 422)
 	}

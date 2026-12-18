@@ -3496,7 +3496,7 @@ export interface components {
             segments?: components["schemas"]["SubtitleSegment"][];
             /**
              * Format: float
-             * @description Share of words in the current segment text that are known Vietnamese syllables (VIVOS inventory); null when there is no text. Below 0.7 the machine draft is low quality and no AI summary is generated until editors correct the subtitles.
+             * @description Share of words that are known Vietnamese syllables (VIVOS inventory); null when there is no text. Machine lines decoded with the language model are judged on their acoustic-only draft (the language model makes every displayed syllable valid); lines an editor changed are judged on their current text. Below 0.7 the machine draft is low quality and no AI summary is generated until editors correct the subtitles.
              */
             readonly transcript_quality?: number | null;
         };

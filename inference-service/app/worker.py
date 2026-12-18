@@ -163,12 +163,21 @@ def asr(pcm: bytes):
     # frame_sec = hop/sr × subsample; suy subsample từ chính đầu ra model để encoder đổi tỉ lệ thì
     # timestamp không lệch âm thầm.
     subsample = mel.shape[2] / max(valid, 1)
-    parts = ctc_segments(lp[0], valid, vocab, 160 / 16000 * subsample, blank=0)
+    frame_sec = 160 / 16000 * subsample
+    parts = ctc_segments(lp[0], valid, vocab, frame_sec, blank=0)
     dur = round(signal.numel() / 16000, 2)
     if not parts:
         parts = [{"start": 0.0, "end": dur, "text": text}]
-    return [text, [{"start": p["start"], "end": min(p["end"], dur), "text": p["text"], "confidence": round(conf, 3)}
-                   for p in parts]]
+    if registry.asr_lm is not None:
+        # AI-41: same segments and timings (greedy alignment); each span's text re-decoded with beam + LM. The greedy text stays as
+        # draft_text so quality checks still see the acoustic evidence (the LM lexicon makes every output syllable "valid").
+        from ai_core.models.ctc_lm import ctc_lm_decode
+        for p in parts:
+            rows = lp[0, round(p["start"] / frame_sec):min(round(p["end"] / frame_sec), valid)].tolist()
+            p["draft_text"], p["text"] = p["text"], ctc_lm_decode(rows, vocab, registry.asr_lm, **registry.asr_lm_settings)[0]
+        text = " ".join(p["text"] for p in parts if p["text"])
+    return [text, [{"start": p["start"], "end": min(p["end"], dur), "text": p["text"], "confidence": round(conf, 3),
+                    **({"draft_text": p["draft_text"]} if "draft_text" in p else {})} for p in parts]]
 
 
 def summarize(prompt: str, max_tokens: int, temperature: float) -> str:
