@@ -3,6 +3,10 @@
 Cập nhật + commit sau mỗi bước (`chore(claude-progress): ...`). Phiên mới đọc file này trước TASKS.md.
 
 ## Phiên đang chạy
+- **2026-12-18 (AI-39 IN_PROGRESS):** user "vẫn cứ đẩy lên và training" → 99 đoạn AI-38 thành nguồn train `football_corrected`
+  (AI nháp + người sửa). Đăng ký `36a18f7`, code + test 74 pass, packet `D:/data_training_ai/asr_pseudo_distill_v5_20261218`, dataset
+  `asr-pseudo-distill-v5`, kernel `asr-pseudo-distill-guarded-v5` v1 RUNNING (~2 h) — commit `718f3b8`. Xong → tải `E:/tmp/ai39/train_v5`,
+  copy candidate sang D:, `gate_score.py` bản AI-39 (evidence AI-39) chấm 1 lần + báo ký tự sinh trên 24 đoạn AI-38 "Bỏ".
 - **2026-12-18 (AI-38 BLOCKED):** export "Thanh Lan" 99 done / 24 drop nhưng `machine_text_shown: true`; user xác nhận "AI điền, người nghe sửa"
   → không dùng làm test, không chấm. Hỏi user: chép lại mù (người chưa thấy chữ AI) hay dừng; và realworld_v1 có làm giống không.
 - **2026-12-17 (AI-38 IN_PROGRESS — chờ nhãn người):** đăng ký trước `49e308e`; 31 video CC BY / 31 kênh mới (1 video không còn), 124 đoạn
