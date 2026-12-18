@@ -1,0 +1,47 @@
+{
+  "status": "PACKED_NOT_UPLOADED_OR_TRAINED",
+  "recipe": {
+    "id": "asr-pseudo-distill-v6",
+    "seed": 1337,
+    "steps": 4000,
+    "eval_every": 500,
+    "lr": 0.0001,
+    "sampling_probabilities": {
+      "vivos": 0.2,
+      "fleurs": 0.15,
+      "minilibrispeech": 0.05,
+      "real_domain_user_review": 0.1,
+      "teacher_pseudo": 0.2,
+      "teacher_pseudo_everyday": 0.25,
+      "football_corrected": 0.05
+    },
+    "initial_checkpoint_sha256": "c74f7edef4636f20d9d41725cdb84c5a618211eb12318a0c8d294f5f8864c98b",
+    "vocab_sha256": "f6278933f12b9cf9456397d57d367876e88f249f16af1395a39a7e146cd960b7",
+    "manifest_sha256": "6442c8eb0d0870dee2f2a27c2af764726b27bd2572af8c52676590ed0d9f493f",
+    "data_identity_sha256": "9c58c25dad1273e01002d7724872bfef5ba5f12d15dc579900a0d65e8d5abd98",
+    "frozen_validation_sha256": "25b34fb687b01965028cc5b7a796246dcabd8dfc821dbc35fd2fa2e5d605cfa3",
+    "domain_validation_identity_sha256": "6108d9efb8fedaea2489b51e279cde32491088f5bc0ffbdf4011b226a5c87978",
+    "selection": "pooled-news-football-val-cer-improvement-and-vivos-fleurs-val-cer-within-1pt",
+    "reference_normalization": "vi-number-verbalize-v1"
+  },
+  "train_labels_verbalized_by_source": {
+    "vivos": 1,
+    "fleurs": 699,
+    "real_domain_user_review": 46,
+    "teacher_pseudo": 108,
+    "teacher_pseudo_everyday": 62,
+    "football_corrected": 32
+  },
+  "ctc_retained_training_by_source": {
+    "vivos": 10563,
+    "fleurs": 2994,
+    "minilibrispeech": 1519,
+    "real_domain_user_review": 81,
+    "teacher_pseudo": 1740,
+    "teacher_pseudo_everyday": 2371,
+    "football_corrected": 97
+  },
+  "excluded_total": 10,
+  "training_started": false,
+  "checkpoint_deployed": false
+}
