@@ -45,6 +45,7 @@ Backlog ứng dụng 32 ID INT: `coordination/claude/OPEN_TASKS.md` (tick + evid
 | AI-39 | T1.4 | ASR chưng cất v5 = v3 + 99 đoạn bóng đá AI-38 (AI chép nháp + người sửa, train only); cổng = AI-36 | DONE (2026-12-18, cổng PASS) — ASR active `c74f7ede` (AI-API v3.5) | user 2026-12-18 "vẫn cứ đẩy lên và training"; AI-38 |
 | AI-40 | T1.4 | ASR v6: đọc số thành chữ trong nhãn train (sửa chữ số lẫn trong từ "T8M", "B7Y"), khởi tạo active `c74f7ede`; cổng trên đoạn test có số | DONE (2026-12-18, cổng PASS — candidate `4d2c35df` chưa triển khai, chờ user duyệt) | user 2026-12-18 "Hãy làm A và thực hiện B song song"; AI-39 |
 | AI-41 | T1.4 | Giải mã beam + LM (AI-26/AI-35) cho active `c74f7ede`, ngưỡng tốc độ nới cho xử lý nền | DONE (2026-12-18, cổng PASS) — ĐÃ TRIỂN KHAI AI-API v3.6 (beam + LM, quality trên nháp greedy) | user 2026-12-18 "Hãy làm A và thực hiện B song song"; AI-35 |
+| AI-42 | T1.4 | Triển khai ASR v6 `4d2c35df` cùng LM: chỉnh lại LM trên dev cho v6, so v6+LM với v5+LM đang chạy trên đường phục vụ, đạt thì thay | IN_PROGRESS (2026-12-18) — đăng ký trước | user 2026-12-18 "hãy làm"; AI-40, AI-41 |
 | AI-12 | T1.7 | D18-B: Two-Tower v2 cho sản phẩm (dữ liệu thật → train → quality gate → API) | BLOCKED ⇐ bundle INT-13 (phần độc lập xong 2026-10-26) | dữ liệu tương tác thật từ Codex (đề xuất INT-13) |
 | AI-09 | T1.7 | Two-Tower phía AI: embedding, schema, export, version, kiểm thử dữ liệu; chỉ sandbox (D14) | DONE (2026-10-26; sandbox + artifact; product → AI-12 theo D18) | HC-04 (sandbox READY) |
 | AI-02 | T1.4 | ASR domain: 02a đề xuất 53 clip · 02b người duyệt · 02c intake/train | DONE (02a 2026-10-27 · 02b user duyệt 51/60 2026-10-28 · 02c guard loại, không promote) · D23 dừng cho MVP | — |
@@ -225,6 +226,20 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
   Contract touched: yes (v1.2-rc1, chỉ thêm VisionRequest.video_id)
   Next safe task: release #2 (user duyệt push)
   ```
+
+### AI-42 — Triển khai ASR v6 + LM
+- T gốc: T1.4 | Owner: claude | Status: IN_PROGRESS (2026-12-18) | user 2026-12-18 "hãy làm" (đề xuất sau AI-40: chỉnh LM cho v6, so với
+  v5+LM đang chạy, đạt thì thay).
+- **Đăng ký trước (2026-12-18, trước mọi decode v6 + LM):**
+  1. Dev: như AI-41 (`lm_dev.py`: 28 val bóng đá + 10 news val, lưới AI-35 80 điểm, beam 16, LM `f521a3cd…`), acoustic = v6 `4d2c35df`,
+     chấm `lex(verbalize(·))` (v6 nói số bằng chữ). Luật: CER dev nhỏ nhất trong các cấu hình có WER dev ≤ greedy v6; không có → dừng.
+  2. So sánh (1 lần, `evidence/AI-42_2026-12-18/served_compare.py`): đường phục vụ = chính `inference-service/app/worker.asr` (cắt đoạn greedy +
+     LM từng đoạn) chạy local CPU; A = v5 `c74f7ede` + `lm_decoder.json` đang chạy (α .5 β 2 partial −1 oov −5), B = v6 + cấu hình dev; chấm
+     `lex(verbalize(·))` cả hai. Đạt khi: (a) realworld_v1 CER B ≤ A + 0,5 điểm; (b) bóng đá v3 CER B ≤ A + 1,0 điểm; (c) tốc độ B (realworld +
+     bóng đá) TB ≤ 2 s, max ≤ 5 s / đoạn 20 s. Báo thêm: WER, token lẫn chữ + số, CI95 bootstrap ghép cặp.
+  3. Đạt → thay: `_archive/asr_ctc_c74f7ede/`, `best.pt` = v6, `lm_decoder.json` = cấu hình dev + `acoustic_checkpoint_sha256` v6, restart
+     (image `ai-v3.6-80c71eb` giữ nguyên); parity: container = `worker.asr` local trên 57 đoạn bóng đá v3; contract AI-API v3.7 + REL + e2e SHA.
+- **Giới hạn:** realworld_v1/bóng đá v3 dùng nhiều lần; so sánh là không-kém-hơn (non-inferiority), không chứng minh tốt hơn.
 
 ### AI-40 — ASR v6: đọc số thành chữ trong nhãn train
 - T gốc: T1.4 | Owner: claude | Status: IN_PROGRESS (2026-12-18) | user 2026-12-18 "Hãy làm A và thực hiện B song song" (A = đề xuất sau khi
