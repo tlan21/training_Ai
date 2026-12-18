@@ -286,17 +286,20 @@ def distill_bundle():
 
 @pytest.mark.parametrize('change', ['none', 'pseudo_in_val', 'pseudo_excluded_channel', 'pseudo_shares_val_video',
                                     'football_val_not_human', 'pseudo_without_teacher', 'lr', 'v2', 'v2_without_completion',
-                                    'v3', 'v3_everyday_excluded_channel', 'v3_v2_probabilities', 'v4', 'v4_v3_probabilities'])
+                                    'v3', 'v3_everyday_excluded_channel', 'v3_v2_probabilities', 'v4', 'v4_v3_probabilities',
+                                    'v5', 'v5_missing_corrected', 'v5_corrected_in_val', 'v5_corrected_excluded_channel',
+                                    'v5_corrected_unattested', 'v5_v3_probabilities'])
 def test_distill_recipe_keeps_pseudo_labels_train_only_and_away_from_human_val_test(change):
     from ai_core.scripts.finetune_asr_robust import (DISTILL3_PROBABILITIES, DISTILL3_SELECTION, DISTILL4_PROBABILITIES,
-                                                     DISTILL4_SELECTION, EVERYDAY_PSEUDO_SOURCE)
+                                                     DISTILL4_SELECTION, DISTILL5_PROBABILITIES, EVERYDAY_PSEUDO_SOURCE,
+                                                     FOOTBALL_CORRECTED_SOURCE)
     payload, recipe = distill_bundle()
     if change.startswith('v2'):
         recipe['id'] = 'asr-pseudo-distill-v2'
         if change == 'v2':
             payload['meta']['football_val_completion_sha256'] = 'completion'
             change = 'none'
-    if change.startswith(('v3', 'v4')):  # AI-36/37: + everyday-audio pseudo rows, own sampling/selection
+    if change.startswith(('v3', 'v4', 'v5')):  # AI-36/37/39: + everyday-audio pseudo rows, own sampling/selection
         payload['meta']['football_val_completion_sha256'] = 'completion'
         recipe.update(id='asr-pseudo-distill-v3', selection=DISTILL3_SELECTION, sampling_probabilities=DISTILL3_PROBABILITIES)
         if change == 'v4':
@@ -308,11 +311,27 @@ def test_distill_recipe_keeps_pseudo_labels_train_only_and_away_from_human_val_t
         everyday.update(path='windows/e_0.flac', group='pseudo_e')
         everyday['extra'].update(source=EVERYDAY_PSEUDO_SOURCE, audio_sha256='e_0', channel_id='everyday_channel', video_id='e')
         payload['items'].append(everyday)
+        if change.startswith('v5'):  # AI-39: + AI-drafted, human-corrected football clips, train only
+            if change != 'v5_v3_probabilities':
+                recipe['sampling_probabilities'] = DISTILL5_PROBABILITIES
+            recipe['id'] = 'asr-pseudo-distill-v5'
+            news = next(r for r in payload['items'] if r['extra']['source'] == DOMAIN_SOURCE and r['split'] == 'train')
+            corrected = copy.deepcopy(news)
+            corrected.update(path='domain_audio/fbv4/c_0.wav', group='fbv4_c')
+            corrected['extra'].update(source=FOOTBALL_CORRECTED_SOURCE, audio_sha256='c_0', channel_id='fbv4_channel', video_id='c')
+            if change != 'v5_missing_corrected':
+                payload['items'].append(corrected)
+            if change == 'v5_corrected_in_val':
+                corrected['split'] = 'val'
+            elif change == 'v5_corrected_excluded_channel':
+                corrected['extra']['channel_id'] = 'test_channel'
+            elif change == 'v5_corrected_unattested':
+                corrected['extra']['annotator'] = ' '
         if change == 'v3_everyday_excluded_channel':
             everyday['extra']['channel_id'] = 'test_channel'
         elif change == 'v3_v2_probabilities':
             recipe['sampling_probabilities'] = {**DISTILL3_PROBABILITIES, EVERYDAY_PSEUDO_SOURCE: .35}
-        elif change != 'v4_v3_probabilities':
+        elif change in ('v3', 'v4', 'v5'):
             change = 'none'
     pseudo = next(r for r in payload['items'] if r['extra']['source'] == 'teacher_pseudo')
     football = next(r for r in payload['items'] if r['extra']['source'] == 'football_human')
