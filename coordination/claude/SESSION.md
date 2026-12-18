@@ -3,6 +3,9 @@
 Cập nhật + commit sau mỗi bước (`chore(claude-progress): ...`). Phiên mới đọc file này trước TASKS.md.
 
 ## Phiên đang chạy
+- **2026-12-18 (AI-41 DONE + TRIỂN KHAI):** beam + LM chạy thật (AI-API v3.6, gateway `ai41-80c71eb` API 0.18.2, inference `ai-v3.6-80c71eb`,
+  `asr_ctc/lm_decoder.json`); quality tính trên `draft_text`. E2E `vid_dnnrndi7w12e` OK. AI-40 v6 kernel vẫn RUNNING — xong chấm `gate_score.py`;
+  nếu v6 thay active thì chỉnh lại LM trên dev cho acoustic mới (lm_decoder.json ghi `acoustic_checkpoint_sha256`).
 - **2026-12-18 (AI-40 + AI-41 IN_PROGRESS, song song theo user):** đăng ký `5657234`. AI-40: `vi_numbers.verbalize` + recipe v6 (code `16b2a56`,
   102 test pass), packet `D:/data_training_ai/asr_pseudo_distill_v6_20261218`, kernel `asr-pseudo-distill-guarded-v6` v1 RUNNING (~2 h) → tải
   `E:/tmp/ai40/train_v6`, candidate sang `…_v6_20261218/candidate/`, chấm 1 lần `evidence/AI-40_2026-12-18/gate_score.py`. AI-41: `lm_dev.py`
