@@ -1,0 +1,208 @@
+{
+ "active_sha256": "c74f7edef4636f20d9d41725cdb84c5a618211eb12318a0c8d294f5f8864c98b",
+ "candidate_sha256": "4d2c35df0e6ca7bddeaab1431ccafebd5a2512f3c4a6b9519969ab2a2e697392",
+ "decoder": "greedy (both)",
+ "scoring": "lex(verbalize(.)) on reference and output of both models",
+ "sizes": {
+  "realworld_v1": 47,
+  "football_v3": 57,
+  "vivos": 760,
+  "fleurs": 857
+ },
+ "number_clips": {
+  "realworld_v1": 23,
+  "football_v3": 29,
+  "vivos": 0,
+  "fleurs": 171
+ },
+ "realworld_v1": {
+  "active": {
+   "cer": 0.4917,
+   "wer": 0.8588,
+   "cer_lex_plain": 0.5081,
+   "wer_lex_plain": 0.8807,
+   "mixed_letter_digit_tokens": 9,
+   "digit_chars_emitted": 14
+  },
+  "number_examples": [
+   {
+    "ref": "trái phép chất mà túy. Trong tháng 8, thành phố thực hiện công tác cán bộ 4 trường hợp, kết nạp 8 đảng viên. Tại cuộc họp, các đề biểu đã thảo luận, đánh giá, p",
+    "active": "CRÁI KHẾP THỨC MẶN TUÝ TRONG THÁM T8M THÀH HỐ THỰC THIỆN CÔNG TÁC CẮN B BÚNG TRƯỜNG HỢP, KẾT NẠP Ấ ĐẢNH GI TẠI CHUỘC HỢP CÁC TỂ BIỂU ĐÁÃ HÁO LƯỢN ĐÁNH GIÁ PHÂN ",
+    "candidate": "CRÁ KHÉP THỨC MẠY Ý. TRONG THÁM TÁM THÀNH PHỐ THỰC THIỆN CÔNG TÁC CẮN BỘ BỐNG TRƯỜNG HỢP KẾT NẠP TẤM ĐẢNG DIN TÀI CHUỘC HỢP CÁI TỀ BIỂU ĐÃ THẢO LƯỢNG ĐÁNH GIÁ P"
+   },
+   {
+    "ref": "trang bị kiến thức, kỹ năng, thực hiện tốt, dây trò, vị trí, chức trách của cán bộ làm công tác mặt trận trong giai đoạn mới hiện nay. Ban chỉ đạo diễn tập khu ",
+    "active": " BỊ HÍẾN THỨC KỸỶ NĂNG THỰC KIỆN TUỐC DÂY TRÒ GỊ TRÍ CHIỨC TRÁCH CỦA CÁC BỘ LÀ CÔÓN TẮC MẶT RẬN TRONG CHO LỘN MỚI HIỆN NGÀY BANG CHỈ ĐẠO DIỄN TẠP HU DỰI PHÂN TH",
+    "candidate": "M BỊ KIẾN THỨC KỶ NĂG THỰO KIỆM TUỐC DÂY TRÒ DỊ TRÍ CHỨCH TRÁCH CỦA CÁNH BỘ LÀM CÓN TÁC MẶT RẬN TRONG CHÊ LỘN MỚI HIỆN NÀY. BAN CHỈ ĐẠO DIỄN TẬP KHU DỰC PHÂN TH"
+   },
+   {
+    "ref": "Đồng chí Diệp Hoàng Niên được tính nhiệm bầu giữ chức vụ chi hội trưởng. Đồng chí Nguyễn Văn Mới giữ chức vụ chi hội phó. Chi hội của Công an Nhân dân phường 8 ",
+    "active": "ĐÔNG TRÍ NHIỊC QUAN NIÊN ĐƯỢC TÍNH NGHIỆM BẦU CHỮ CHẤC DỤ CHI HỘI TRƯỞNG ĐỒNG CÍ NGUYỄN VĂN MỚI GỮ CHẤC DỤ CHI HỢ PHÁ CHI HỘI CÔ CÔO MANG NHÂNH DÂN PHƯỜN TÁM HO",
+    "candidate": "ĐANG CRÍ HIỊC QUAN NIÊN ĐƯỢC TÍN NHIỆM BẦU CHỮ CHẤC DỤ CHI HỘI TRƯỞNG ĐỒNG CHÍ NGUYỄN VĂN MỚI NIỮ CHẤC DỤ CHI HỢI PHÓ CHI HỘI CÔ COM MAN NHN DÂN PHƯỜN TÁM HOẠT "
+   },
+   {
+    "ref": "Bộ trong vòng 18 tháng đưa vào khai thác phục vụ Tết Nguyên đán. Liên danh nhà thầu xây lắp gồm Tổng Công ty Xây dựng Hàng không, Công ty Cổ phần Phát triển Đầu",
+    "active": "ỘTRONG VÒNG GƯỜI TĂM THÁNG ĐƯỢC VÀO KHẢI TÁC PHỤ VỤ KẾT NGUYN ĐOẢN HIỆN TỆI LYÊN DOÀNH NHÀ THO XÂY LP GUỒN TỔNG CÔNG TY XẼY DỰNG HÀNG KHÔNG CẦU TY CỦA PHẦN PHÁT",
+    "candidate": "Ộ TRONG VÒNG GƯỜI TĂM THÁNG ĐƯỢC VÀO KHẢI THÁC PHỤ VỤ KẾT NGYN ĐẢN. HIỆN TỆI LYÊN DAÀNH NHÀ THOU XÂY LÁP GỒN TỔNG CÔNG TY XẼY DỰNG HÀNG KHÔNG CÔU TY CỦA PHẦN PH"
+   },
+   {
+    "ref": "2 điểm là Sydney và Melbourne để tạo thuận lợi cho công dân di chuyển tới sân bay hỗ trợ trực tiếp quá trình xuất cảnh lên máy bay của công dân được nhanh chóng",
+    "active": " ĐIỂM LÀMSIANI VÀ MANMƠN ĐỂ TÀO THUẬN LỢI CHO CÔN DAN DI HUYỂN TỚI SÂN BAY HUẤ TRỢ TRỰC BIẾT QUÁ TRYỂN XUT CNH LÊ M BAY CỦA CÔNG DÂN ĐƯỢC NHANH TRÓNG VÀN TOÀN N",
+    "candidate": "HAI ĐIỂM LÀ SINNI VÀO MAN MƠN ĐỂ TẠO TUẬN LỢI CHO CÔNG DIAN DỊ CHYỂN TỚI SÂN BAY HỖ TRỢ TRỰC TIẾP QUÁ TRYỂN XUẤT CNH LÊN MẸ BAY CỦA CÔNG DÂN ĐƯỢC NHANH TRÓNG VÀ"
+   }
+  ],
+  "candidate": {
+   "cer": 0.4713,
+   "wer": 0.8098,
+   "cer_lex_plain": 0.5048,
+   "wer_lex_plain": 0.8494,
+   "mixed_letter_digit_tokens": 0,
+   "digit_chars_emitted": 0
+  },
+  "delta_cer": -0.0204,
+  "delta_cer_ci95": [
+   -0.0359,
+   -0.0018
+  ]
+ },
+ "football_v3": {
+  "active": {
+   "cer": 0.6213,
+   "wer": 0.9977,
+   "cer_lex_plain": 0.6368,
+   "wer_lex_plain": 1.0089,
+   "mixed_letter_digit_tokens": 4,
+   "digit_chars_emitted": 6
+  },
+  "number_examples": [
+   {
+    "ref": "ĐIỂM MẠNH GIÚP CÁC CÂU LẠC BỘ(CLB) DUY TRÌ ĐỀU ĐẶN NHIỀU NĂM NAY, VỚI TIÊU CHÍ VUI KHỎE CÁC CLB TRỞ THÀNH ĐIỂM HẸN QUEN THUỘC, CHO NHỮNG NGƯỜI CÙNG ĐAM MÊ BÓNG ",
+    "active": "ĐIỂM MNY H DÚC CÁC CÁC LỘC BỘ VI CRH ĐỀU ĐẠN NHIỀU NĂM NAY VỚI TIỀU CHÍ VU KHỎE CÁC CẤU LUỘC BỘ TRỞ THÀNH ĐIỂM HẸN CAN THUỘC CHÒ NHỮNG NGƯỜI CÙNG ĐAM MÊ BÓNG ĐÁ",
+    "candidate": "ĐIỂM MNY KÍ DÚ CÁC LỘC BỘ H VI CRÌ ĐỀU ĐẠN NHIỀU NĂM NAY VỚI TIÊU CHÍ VU KHOE CÁC CÂU LỘẬT BỘ TRỞ THÀNH ĐIỂM HẸN CAN THUỘC CHÒO NHỮNG NGƯỜI CÙNG ĐAM MÊ BÓNG ĐÁ "
+   },
+   {
+    "ref": "GIẢI U11 TOÀN QUỐC NĂM 2025, THÌ CHÚNG TÔI ĐÃ CÓ NHỮNG CÁI THỜI GIAN CHUẨN BỊ CHO GIẢI ĐẤU THỰC SỰ LÀ KỸ CÀNG, CHÚNG TÔI ĐÃ CHO CÁC CON TẬP NHỮNG BÀI TẤN CÔNG, ",
+    "active": " GIẢI CŨN MỜ MỘT VOÀN QUỐT NÀM AI KHÔNG LI LĂM THÌCHÚNG LƠI CŨNG ĐÃ CÓ NHỮNG CẢI INH HỜI GIAN NA CHẬN BỊN CHO GIẢI ĐẤU THỰC SỰ LÀ LÀKÁI CANG CHÚG VÔI ĐÃ H TONG ",
+    "candidate": "GIÀI CỐN MƯỜI MỘT  VÀN QUỐC NĂN MAI THÔNG LAI LĂM THÌ CHÚNG HƠI CŨNG ĐÃ CÓ NHỮNG CẢI INH PHỜI GIAN NÀ CHUẨN BIẾN CHO GIẢI ĐẤU THỰC SỰ LÀ LÀ KI CÀNG CHÚNG ÔI ĐÃT"
+   },
+   {
+    "ref": "LỨA TUỔI THANH THIẾU NIÊN, TRƯỚC MẮT ƯU TIÊN CHO BÓNG ĐÁ NAM, CHÚ TRỌNG ĐÀO TẠO BÓNG ĐÁ CẤP TỈNH CÁC TUYẾN TỪ U10 ĐẾN U13 THEO ĐÓ, HẰNG NĂM THÔNG QUA CÁC LỚP NĂ",
+    "active": "ĐỨ TUỔI THANH TIỂU NIÊN TRƯỚC MẮT YÊU TIÊN CHO BÓNG ĐÁ NAM CHÚ TRỌNG XÂY DỰNG HỆ THUNG ĐẠO TẠO BÓNG ĐÃ TIẾNG NIÊN DỊ ĐỒNG CÁP TÌNH CÁC TUYẾN TỪ U MƯỜI ĐẾN CŨ 1B",
+    "candidate": "ĐƯỨ TUỔI THANH TIU HIÊN TRƯỚC MẮT YÊU TIÊN CHO BÓNG ĐÁ NAM CHÚ TRỌNG XÂY DỰNG HỆ THỐNG ĐÀO TẠO BÓNG ĐÃ THIẾNG ĐIÊN DỊ ĐỒNG CÁP TÌNH CÁC TUYẾN TỪ U MƯỜI ĐẾN CỦ M"
+   },
+   {
+    "ref": "ĐÓ LÀ PHA DÂNG CAO CỦA HẬU VỆ BÊN PHẢI VĂN THÀNH, NHƯNG CÚ ĐÁ LÀ HƠI LỆCH VÀ KHẢ NĂNG THÀNH CÔNG LÀ CHƯA THỰC SỰ CAO, NHƯNG RẤT ĐÁNG KHEN CHO TÌNH HUỐNG VỪA RỒI",
+    "active": "ĐĐỘ TY BẬNG T CHI LÀ BT ĐI VI BẤT TAN ĐÓ LÀ LẬC LUƠI LẬP VÀ CH ĐNG THÀY CÂN LÀ CHƯÚN THỰN TCỨ CU RT Đ T THÀ BỐNG DRỒI THI À NỐN THY ĐƯI CÓ VÀ Ấ CON ĐÍ ÔN CẦ T N",
+    "candidate": "ĐỘT TÀY BẦN THÂY CHY LÀ BẬT BI VẬY BẤT THANH NH ĐÓ LÀ LẬN NGUÔI LP V CHÁ ĐANG THÀY CÔNG LỜ CHƯNG THẬN TH CỔU  DẬN ĐÓ TÀ THÀ CỐNG RỒI KHI ÀO Ó THAY ĐƯỢC Ó VÀ GAN"
+   },
+   {
+    "ref": "VĂN TOÀN, HAY, PHA CAN THIỆP RẤT KỊP THỜI TỶ SỐ ĐANG LÀ 1 ĐỀU.",
+    "active": "T Ở Ó MN VẤT TÂN VÀ CẢO THỜN SEM KÊ THỜ CƠ THẤT ĐƯỢC    SỐ ĐƠN LO ĐÃ ĐỪ ĐAÔN BÉ ĐAY LÀ CHẦN BÉ YTẤN ĐN",
+    "candidate": "T Ở L NN RẤT THÂN PHỐ TÀ CO THỂN SEM KỸP THỜI CƠI THẤT ĐIỢU NÌ  N  SỚ ĐỢN LO ĐÃ ĐỪ MÔNĐỂ VANÔN BẾ ĐAY LÃ CHON BÉ ÂY N"
+   }
+  ],
+  "candidate": {
+   "cer": 0.6273,
+   "wer": 0.9975,
+   "cer_lex_plain": 0.6463,
+   "wer_lex_plain": 1.015,
+   "mixed_letter_digit_tokens": 0,
+   "digit_chars_emitted": 0
+  },
+  "delta_cer": 0.006,
+  "delta_cer_ci95": [
+   -0.0086,
+   0.0217
+  ]
+ },
+ "vivos": {
+  "active": {
+   "cer": 0.1232,
+   "wer": 0.3329,
+   "cer_lex_plain": 0.1227,
+   "wer_lex_plain": 0.3315,
+   "mixed_letter_digit_tokens": 13,
+   "digit_chars_emitted": 15
+  },
+  "number_examples": [],
+  "candidate": {
+   "cer": 0.1156,
+   "wer": 0.3084,
+   "cer_lex_plain": 0.1156,
+   "wer_lex_plain": 0.3084,
+   "mixed_letter_digit_tokens": 0,
+   "digit_chars_emitted": 0
+  },
+  "delta_cer": -0.0076,
+  "delta_cer_ci95": [
+   -0.0107,
+   -0.0045
+  ]
+ },
+ "fleurs": {
+  "active": {
+   "cer": 0.2365,
+   "wer": 0.5323,
+   "cer_lex_plain": 0.2395,
+   "wer_lex_plain": 0.5382,
+   "mixed_letter_digit_tokens": 144,
+   "digit_chars_emitted": 216
+  },
+  "number_examples": [
+   {
+    "ref": "ĐỐI VỚI SPRINGBOKS TRẬN NÀY ĐÃ GIÚP ĐỘI TUYỂN KẾT THÚC CHUỖI THUA 5 TRẬN LIỀN",
+    "active": "ĐƠIMISRING BÚC TRẬNG NÀ ĐÃ GIÚP ĐỘI TUYỂN KHÁẾ THÚC CHỖI THU NĂM TRỌNG LYN",
+    "candidate": "ĐƠI VISRINBOR TRẬN NÀY ĐÃ GÚP ĐỘI THUYỂN KẾT THÚC CHỖI THUA NĂM TRỌNG LỀN"
+   },
+   {
+    "ref": "HỒ SƠ THEO VỤ RÒ RỈ SẼ NHẮC TỚI XUNG ĐỘT BIÊN GIỚI ĐIỀU PALESTINE MUỐN DỰA TRÊN ĐƯỜNG BIÊN GIỚI TRƯỚC CUỘC CHIẾN TRANH TRUNG ĐÔNG 1967",
+    "active": "ASE THEO DÙ GÀ GĨY SẼ NHẮC TA TRUNG ĐỘ BUAN GIÁI ĐỀBLEP INE NÔ GỰ TRÊN ĐỢC MIN GIỚI CỨ CỦA CHUẾN TRÀNH TRUNG TÂM M7",
+    "candidate": "ASE THEO DÙ GÀO RĨY SHẼ NHẮT TA TRUNG ĐỘI BUAN GIÁI ĐỀ BALEP NE NÔN GỰA TRÊN ĐỢI MIN GIỚI CHỨC CỦA CHIẾN TRANH TRUNG TÂM MỘT NG CHÍC CHĂM SA BẢN"
+   },
+   {
+    "ref": "TUY NHIÊN SAU KHI THUA GÔN CỦA ĐỘI TRƯỞNG ẤN ĐỘ CHỈ THỰC HIỆN ĐƯỢC 36 LẦN CHẠY VÀ THUA 7 GÔN TRƯỚC KHI KẾT THÚC HIỆP THI ĐẤU",
+    "active": "TUY NHIÊN SAUKHI TURON CỔ ĐỘI TRƯỞNG ÔN ĐỘ CHỈ THỰC HUIỆN ĐƯỢC AM6 LẦN DHẠY DÀ THUA BÃY LGÔN CHƯỚC PHI KẾT THÚC HIỆP THI NẤU",
+    "candidate": "TUY NHIÊN SAUPHI TURO CỦA ĐỘI TRƯỞNG ÁN NỘ CHỈ THỰC HIỆN ĐƯỢC MA MƯƠI SÁU LẦN DHẠY DÀ THUA BÃY GUÔN TRƯỚC KHI KẾT THÚC HIP THI ĐẤU"
+   },
+   {
+    "ref": "CUOMO 53 TUỔI BẮT ĐẦU ĐẢM NHIỆM CHỨC VỤ THỐNG ĐỐC TỪ ĐẦU NĂM NAY THÁNG TRƯỚC ÔNG ĐÃ KÝ DỰ LUẬT HỢP PHÁP HÓA HÔN NHÂN ĐỒNG GIỚI",
+    "active": "KHUMO NĂM 3 TUỔI BĂN ĐẦU ĐẢM NHIỆM CHỨC BUỘN SHỐNG LỐC TỪ ĐẦU NĂM NAY THÁNG TRƯỚC ÔNG ĐÃ KÝ DỰ LỰC HỌC PHÁP HÓA HÔNG NHÂN NỒNG GIỚI",
+    "candidate": "KHUMO NĂM MƯƠI BA TUỔI BĂN ĐẦU ĐẢM NHIỆM CHỨC BỤN SHỐNG LỐC TỪ ĐẦU NĂM NAY THÁYG TRƯỚC ÔNG ĐÃ KÝ DỰ LỰC HỌC PHÁP HÓA HÔNG NHÂN NỒNG GIỚI"
+   },
+   {
+    "ref": "NĂM 2002 THÀNH PHỐ GOMA BỊ SAN BẰNG BỞI NÚI LỬA NYIRAGONGO THẢM HỌA NÚI LỬA PHUN TRÀO NÀY ĐÃ CHÔN VÙI PHẦN LỚN THÀNH PHỐ NÀY ĐẶC BIỆT LÀ KHU VỰC TRUNG TÂM THÀNH",
+    "active": "NĂM HAY N LẼI HAI CÀNH SỐ GÔ MA BỊ XEM BẰNG BỞI NỐI LỬA NIGAGONCO THẢM HỌ NÚ LỬA XUNG CHÈO NÀY ĐÃ TRUNG VỪI PHÒN LỚN TÀNH PHỐ NÀY ĐẶC BIỆT LÀ KHÔ VỢT CHÚNG TÂ T",
+    "candidate": "NĂM HAY NGHÌN LẼI HAI CẢNH SỐ GÔMA BỊ XEM BẰN BỞI NÓI LỬA NIGAGONGO THẢM HỌ NÚ LỬA XÔNG CHÀO NÀY ĐÃ TRUNG VỪI PHÒN LỚN TÀNH PHỐ NÀY ĐẶC BIỆT LÀ KHÔ VƯỢT CHUNG T"
+   }
+  ],
+  "candidate": {
+   "cer": 0.2107,
+   "wer": 0.4862,
+   "cer_lex_plain": 0.2381,
+   "wer_lex_plain": 0.5141,
+   "mixed_letter_digit_tokens": 0,
+   "digit_chars_emitted": 0
+  },
+  "delta_cer": -0.0257,
+  "delta_cer_ci95": [
+   -0.0283,
+   -0.0232
+  ]
+ },
+ "number_clips_pooled": {
+  "n": 223,
+  "active_cer": 0.3424,
+  "candidate_cer": 0.2954,
+  "delta_cer": -0.047,
+  "delta_cer_ci95": [
+   -0.0545,
+   -0.0392
+  ]
+ },
+ "gate": {
+  "1_number_clips": true,
+  "2_realworld_noninferior_0.5pt": true,
+  "3_football_vivos_fleurs_1pt": true,
+  "PASS": true
+ }
+}

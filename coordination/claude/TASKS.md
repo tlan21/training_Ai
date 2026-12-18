@@ -43,7 +43,7 @@ Backlog ứng dụng 32 ID INT: `coordination/claude/OPEN_TASKS.md` (tick + evid
 | AI-37 | T1.4 | ASR chưng cất v4: dữ liệu v3 giữ nguyên, nhãn giả bóng đá lấy mẫu .35, chọn bước thêm điều kiện val bóng đá < active; cổng = AI-36 | DONE (2026-12-17, âm — bóng đá v3 63,4 → 72,7 %, FAIL; active giữ) | user 2026-12-17 "1 làm hướng 1"; AI-36 |
 | AI-38 | T1.4 | Test ASR bóng đá v4 người chép (~120 đoạn, ~30 kênh mới, 1 video/kênh, 4 đoạn/video) thay v3 (mở 2 lần, 57 đoạn/11 video); tái thẩm định ứng viên AI-36/AI-37 trên test mới theo cổng đăng ký trước | DONE (2026-12-18, test không thành — export AI điền + người sửa, `machine_text_shown: true`; không chấm; 99 đoạn chuyển làm dữ liệu train AI-39 theo user) | user 2026-12-17 "hãy theo hướng bạn đề xuất"; AI-37 |
 | AI-39 | T1.4 | ASR chưng cất v5 = v3 + 99 đoạn bóng đá AI-38 (AI chép nháp + người sửa, train only); cổng = AI-36 | DONE (2026-12-18, cổng PASS) — ASR active `c74f7ede` (AI-API v3.5) | user 2026-12-18 "vẫn cứ đẩy lên và training"; AI-38 |
-| AI-40 | T1.4 | ASR v6: đọc số thành chữ trong nhãn train (sửa chữ số lẫn trong từ "T8M", "B7Y"), khởi tạo active `c74f7ede`; cổng trên đoạn test có số | IN_PROGRESS (2026-12-18) — đăng ký trước train | user 2026-12-18 "Hãy làm A và thực hiện B song song"; AI-39 |
+| AI-40 | T1.4 | ASR v6: đọc số thành chữ trong nhãn train (sửa chữ số lẫn trong từ "T8M", "B7Y"), khởi tạo active `c74f7ede`; cổng trên đoạn test có số | DONE (2026-12-18, cổng PASS — candidate `4d2c35df` chưa triển khai, chờ user duyệt) | user 2026-12-18 "Hãy làm A và thực hiện B song song"; AI-39 |
 | AI-41 | T1.4 | Giải mã beam + LM (AI-26/AI-35) cho active `c74f7ede`, ngưỡng tốc độ nới cho xử lý nền | DONE (2026-12-18, cổng PASS) — ĐÃ TRIỂN KHAI AI-API v3.6 (beam + LM, quality trên nháp greedy) | user 2026-12-18 "Hãy làm A và thực hiện B song song"; AI-35 |
 | AI-12 | T1.7 | D18-B: Two-Tower v2 cho sản phẩm (dữ liệu thật → train → quality gate → API) | BLOCKED ⇐ bundle INT-13 (phần độc lập xong 2026-10-26) | dữ liệu tương tác thật từ Codex (đề xuất INT-13) |
 | AI-09 | T1.7 | Two-Tower phía AI: embedding, schema, export, version, kiểm thử dữ liệu; chỉ sandbox (D14) | DONE (2026-10-26; sandbox + artifact; product → AI-12 theo D18) | HC-04 (sandbox READY) |
@@ -245,6 +245,14 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
   VIVOS/FLEURS ≤ active + 1,0. Báo thêm (không thuộc cổng): số token lẫn chữ + chữ số trong output trên 4 tập; CER theo `lex` cũ.
 - **Giới hạn ghi trước:** realworld_v1 và bóng đá v3 đã dùng nhiều lần (AI-35→AI-39); thêm phép chuẩn hóa vào chấm (khác AI-36..39) — áp
   đều cho cả hai model; số đọc kiểu số đếm có thể khác cách người nói (ngày tháng, tỉ số "2-1" đọc "hai một").
+- **Kết quả (2026-12-18, VERIFIED-NOW, chấm 1 lần) — CỔNG PASS, chưa triển khai.** Kernel v1 COMPLETE (T4, 7346 s), chọn bước 4000,
+  `baseline_retained:false`, candidate `D:/data_training_ai/asr_pseudo_distill_v6_20261218/candidate/best.pt` sha256
+  `4d2c35df0e6ca7bd…` (khớp report). Gate (`evidence/AI-40_2026-12-18/gate_report.json`, greedy, chấm `lex(verbalize(·))`):
+  (1) đoạn có số (223: realworld 23, bóng đá 29, FLEURS 171): CER 34,24 → **29,54 %**, ΔCER CI95 [−5,45; −3,92] ✔; (2) realworld_v1
+  49,17 → 47,13 % (Δ −2,04, CI95 [−3,59; −0,18]) ✔; (3) bóng đá v3 62,13 → 62,73 (+0,60 ≤ 1) ✔, VIVOS 12,32 → 11,56 ✔, FLEURS 23,65 → 21,07 ✔.
+  Token lẫn chữ + số trong output: active 9/4/13/144 → v6 **0/0/0/0**; ký tự số phát ra active 251 → v6 0. CER `lex` cũ (không chuẩn hóa):
+  realworld 50,81 → 50,48, bóng đá 63,68 → 64,63, FLEURS 23,95 → 23,81. Giới hạn: bóng đá CI95 [−0,86; +2,17] vẫn chứa > +1; realworld/bóng
+  đá dùng nhiều lần. Triển khai cần user duyệt + chỉnh lại LM (AI-41) trên dev cho acoustic v6 (`lm_decoder.json` đang gắn `c74f7ede`).
 
 ### AI-41 — Giải mã beam + LM cho ASR active `c74f7ede`
 - T gốc: T1.4 | Owner: claude | Status: IN_PROGRESS (2026-12-18) | user 2026-12-18 "Hãy làm A và thực hiện B song song" (B = gắn LM vào v5,

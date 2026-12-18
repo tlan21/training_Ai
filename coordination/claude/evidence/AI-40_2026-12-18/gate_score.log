@@ -1,0 +1,9 @@
+active realworld_v1 {"cer": 0.4917, "wer": 0.8588, "cer_lex_plain": 0.5081, "wer_lex_plain": 0.8807, "mixed_letter_digit_tokens": 9, "digit_chars_emitted": 14}
+active football_v3 {"cer": 0.6213, "wer": 0.9977, "cer_lex_plain": 0.6368, "wer_lex_plain": 1.0089, "mixed_letter_digit_tokens": 4, "digit_chars_emitted": 6}
+active vivos {"cer": 0.1232, "wer": 0.3329, "cer_lex_plain": 0.1227, "wer_lex_plain": 0.3315, "mixed_letter_digit_tokens": 13, "digit_chars_emitted": 15}
+active fleurs {"cer": 0.2365, "wer": 0.5323, "cer_lex_plain": 0.2395, "wer_lex_plain": 0.5382, "mixed_letter_digit_tokens": 144, "digit_chars_emitted": 216}
+candidate realworld_v1 {"cer": 0.4713, "wer": 0.8098, "cer_lex_plain": 0.5048, "wer_lex_plain": 0.8494, "mixed_letter_digit_tokens": 0, "digit_chars_emitted": 0}
+candidate football_v3 {"cer": 0.6273, "wer": 0.9975, "cer_lex_plain": 0.6463, "wer_lex_plain": 1.015, "mixed_letter_digit_tokens": 0, "digit_chars_emitted": 0}
+candidate vivos {"cer": 0.1156, "wer": 0.3084, "cer_lex_plain": 0.1156, "wer_lex_plain": 0.3084, "mixed_letter_digit_tokens": 0, "digit_chars_emitted": 0}
+candidate fleurs {"cer": 0.2107, "wer": 0.4862, "cer_lex_plain": 0.2381, "wer_lex_plain": 0.5141, "mixed_letter_digit_tokens": 0, "digit_chars_emitted": 0}
+{"n": 223, "active_cer": 0.3424, "candidate_cer": 0.2954, "delta_cer": -0.047, "delta_cer_ci95": [-0.0545, -0.0392]} {"1_number_clips": true, "2_realworld_noninferior_0.5pt": true, "3_football_vivos_fleurs_1pt": true, "PASS": true}
