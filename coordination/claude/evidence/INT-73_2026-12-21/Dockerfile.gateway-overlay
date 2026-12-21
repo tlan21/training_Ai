@@ -1,0 +1,4 @@
+# INT-73 gateway overlay: host-built linux gateway binary of 5979cff (quote TL;DR for football without clips, stray-letter ASR lines dropped) on AI-41.
+FROM video-ai-gateway:ai41-80c71eb
+COPY gateway /usr/local/bin/gateway
+LABEL org.opencontainers.image.revision="5979cff" overlay.base="video-ai-gateway:ai41-80c71eb" overlay.binaries="gateway"

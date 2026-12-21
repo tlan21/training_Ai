@@ -9,8 +9,9 @@ services:
   # rollback = int66-ed491ac). INT-66 gateway+cms+client int66-ed491ac (API 0.16.0 specific error codes + friendly Vietnamese UI errors; overlays of
   # int64-9c20edf / dc-8aa6534 / int11-843a56e; rollback = int64-9c20edf / dc-8aa6534 / int65-220b5b5).
   gateway:
-    # AI-41 gateway ai41-80c71eb (API 0.18.2: transcript_quality on ASR draft_text; rollback = int72-0aed273).
-    image: video-ai-gateway:ai41-80c71eb
+    # INT-73 gateway int73-5979cff (quote TL;DR for football without clips, stray-letter ASR lines dropped; API 0.18.2
+    # unchanged; rollback = ai41-80c71eb).
+    image: video-ai-gateway:int73-5979cff
   cms:
     image: video-ai-cms:int68-b405c01
   client:

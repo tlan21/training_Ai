@@ -254,6 +254,7 @@ func TestMatchDigestQuotesWithoutClips(t *testing.T) {
 		seg(50, 54, long("qwz xkcd frappe incroyable"), 0.9),     // not Vietnamese
 		seg(60, 64, long("việt nam đã có hai chiến thắng"), 0.5), // low confidence
 		seg(90, 100, long("huấn luyện viên phát biểu"), 0.9),
+		seg(80, 84, long("huấn luyện viên zxq nói rằng đội nhà"), 0.9), // longer, one invented word: loses
 	}
 	var all []string
 	for _, s := range segments {

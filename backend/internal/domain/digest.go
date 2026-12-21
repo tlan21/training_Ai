@@ -150,28 +150,35 @@ const (
 )
 
 // quoteSummary (INT-73): football with no highlight clip (talk show, pre-match analysis) has no moment to confirm, so the
-// draft is up to 4 trusted subtitle lines, the longest of each quarter of the speech, in video order. Quotes only: MiniGPT
-// invented teams and scores on such a video, so no model writes here.
+// draft is up to 4 trusted subtitle lines, one per quarter of the speech (most real syllables, then longest), in video
+// order. Quotes only: MiniGPT invented teams and scores on such a video, so no model writes here.
 func quoteSummary(transcript string, segments []Segment) string {
 	if len(segments) == 0 || !Summarizable(QualityTranscript(transcript, segments)) {
 		return ""
 	}
+	type pick struct {
+		text    string
+		quality float64
+		words   int
+	}
 	start, span := segments[0].StartTime, math.Max(segments[len(segments)-1].EndTime-segments[0].StartTime, 1)
-	picks := make([]string, maxQuoteLines)
+	picks := make([]pick, maxQuoteLines)
 	for _, s := range segments {
-		text := strings.Join(strings.Fields(s.Text), " ")
-		if n := len(strings.Fields(text)); n < minQuoteWords || !trusted(s) {
+		p := pick{text: strings.Join(strings.Fields(s.Text), " ")}
+		p.words = len(strings.Fields(p.text))
+		p.quality, _ = TranscriptQuality(s.QualityText())
+		if p.words < minQuoteWords || !trusted(s) {
 			continue
 		}
 		k := min(maxQuoteLines-1, int(maxQuoteLines*(s.StartTime-start)/span))
-		if len(strings.Fields(text)) > len(strings.Fields(picks[k])) {
-			picks[k] = text
+		if b := picks[k]; p.quality > b.quality || (p.quality == b.quality && p.words > b.words) {
+			picks[k] = p
 		}
 	}
 	var lines []string
 	for _, p := range picks {
-		if p != "" {
-			lines = append(lines, p)
+		if p.text != "" {
+			lines = append(lines, p.text)
 		}
 	}
 	if len(lines) == 0 {
