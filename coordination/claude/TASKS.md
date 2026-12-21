@@ -45,7 +45,7 @@ Backlog ứng dụng 32 ID INT: `coordination/claude/OPEN_TASKS.md` (tick + evid
 | AI-39 | T1.4 | ASR chưng cất v5 = v3 + 99 đoạn bóng đá AI-38 (AI chép nháp + người sửa, train only); cổng = AI-36 | DONE (2026-12-18, cổng PASS) — ASR active `c74f7ede` (AI-API v3.5) | user 2026-12-18 "vẫn cứ đẩy lên và training"; AI-38 |
 | AI-40 | T1.4 | ASR v6: đọc số thành chữ trong nhãn train (sửa chữ số lẫn trong từ "T8M", "B7Y"), khởi tạo active `c74f7ede`; cổng trên đoạn test có số | DONE (2026-12-18, cổng PASS — candidate `4d2c35df` chưa triển khai, chờ user duyệt) | user 2026-12-18 "Hãy làm A và thực hiện B song song"; AI-39 |
 | AI-41 | T1.4 | Giải mã beam + LM (AI-26/AI-35) cho active `c74f7ede`, ngưỡng tốc độ nới cho xử lý nền | DONE (2026-12-18, cổng PASS) — ĐÃ TRIỂN KHAI AI-API v3.6 (beam + LM, quality trên nháp greedy) | user 2026-12-18 "Hãy làm A và thực hiện B song song"; AI-35 |
-| AI-42 | T1.4 | Triển khai ASR v6 `4d2c35df` cùng LM: chỉnh lại LM trên dev cho v6, so v6+LM với v5+LM đang chạy trên đường phục vụ, đạt thì thay | IN_PROGRESS (2026-12-18) — đăng ký trước | user 2026-12-18 "hãy làm"; AI-40, AI-41 |
+| AI-42 | T1.4 | Triển khai ASR v6 `4d2c35df` cùng LM: chỉnh lại LM trên dev cho v6, so v6+LM với v5+LM đang chạy trên đường phục vụ, đạt thì thay | DONE (2026-12-21) — cổng PASS, đã triển khai (AI-API v3.7) | user 2026-12-18 "hãy làm"; AI-40, AI-41 |
 | AI-12 | T1.7 | D18-B: Two-Tower v2 cho sản phẩm (dữ liệu thật → train → quality gate → API) | BLOCKED ⇐ bundle INT-13 (phần độc lập xong 2026-10-26) | dữ liệu tương tác thật từ Codex (đề xuất INT-13) |
 | AI-09 | T1.7 | Two-Tower phía AI: embedding, schema, export, version, kiểm thử dữ liệu; chỉ sandbox (D14) | DONE (2026-10-26; sandbox + artifact; product → AI-12 theo D18) | HC-04 (sandbox READY) |
 | AI-02 | T1.4 | ASR domain: 02a đề xuất 53 clip · 02b người duyệt · 02c intake/train | DONE (02a 2026-10-27 · 02b user duyệt 51/60 2026-10-28 · 02c guard loại, không promote) · D23 dừng cho MVP | — |
@@ -228,7 +228,7 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
   ```
 
 ### AI-42 — Triển khai ASR v6 + LM
-- T gốc: T1.4 | Owner: claude | Status: IN_PROGRESS (2026-12-18) | user 2026-12-18 "hãy làm" (đề xuất sau AI-40: chỉnh LM cho v6, so với
+- T gốc: T1.4 | Owner: claude | Status: DONE (2026-12-21), đã triển khai | user 2026-12-18 "hãy làm" (đề xuất sau AI-40: chỉnh LM cho v6, so với
   v5+LM đang chạy, đạt thì thay).
 - **Đăng ký trước (2026-12-18, trước mọi decode v6 + LM):**
   1. Dev: như AI-41 (`lm_dev.py`: 28 val bóng đá + 10 news val, lưới AI-35 80 điểm, beam 16, LM `f521a3cd…`), acoustic = v6 `4d2c35df`,
@@ -240,6 +240,17 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
   3. Đạt → thay: `_archive/asr_ctc_c74f7ede/`, `best.pt` = v6, `lm_decoder.json` = cấu hình dev + `acoustic_checkpoint_sha256` v6, restart
      (image `ai-v3.6-80c71eb` giữ nguyên); parity: container = `worker.asr` local trên 57 đoạn bóng đá v3; contract AI-API v3.7 + REL + e2e SHA.
 - **Giới hạn:** realworld_v1/bóng đá v3 dùng nhiều lần; so sánh là không-kém-hơn (non-inferiority), không chứng minh tốt hơn.
+- **Kết quả (2026-12-21, VERIFIED-NOW):**
+  1. Dev (`lm_dev_report.json`, 80/80; job nền chết ở 30/80 → chạy tiếp từ report, greedy tính lại khớp): chọn α 0,3 · β 2 · partial −1 · oov −5,
+     dev CER 47,15 % / WER 73,01 % (greedy v6 49,96 / 85,48).
+  2. `served_compare.json` (1 lần) PASS: realworld_v1 CER A 46,24 → B 45,21 % (ΔCER −1,03, CI95 [−4,17; +2,71]); bóng đá v3 60,32 → 59,91 %
+     (−0,41, CI95 [−2,88; +2,01]); token lẫn chữ + số 5+3 → 0; B TB 0,60 s, max 2,16 s / đoạn. WER xấu hơn (realworld 68,43 → 70,79 %,
+     bóng đá 84,58 → 89,90 %) — không thuộc cổng, ghi nhận. Max 31,5 s của A = lần gọi đầu (khởi động), không tính cho cổng (chỉ B).
+  3. Thay: `_archive/asr_ctc_c74f7ede/best.pt` (sha c74f7ede), `asr_ctc/best.pt` = `4d2c35df…`, `lm_decoder.json` α 0,3 + acoustic v6. Docker
+     Desktop đã tắt (C: 3,2 GB trống) → khởi động lại, stack tự lên, inference nạp v6 khi khởi động (image `ai-v3.6-80c71eb` giữ nguyên).
+     `/health.models` asr_ctc = `4d2c35df…`; CMS `/api/cms/system/health` hiện `4d2c35df`. `parity.json`: container = `worker.asr` local 57/57.
+  4. AI-API v3.7 + REL + e2e SHA (`cms_ai_models_live.spec.ts`, chưa chạy vì spec ghi đè ảnh evidence API-0.12.0; kiểm bằng gọi API health).
+     `examples/v2_asr.response.json` sinh lại (3 đoạn, có `draft_text`); `inference_openapi.json` không đổi (schema không đổi).
 
 ### AI-40 — ASR v6: đọc số thành chữ trong nhãn train
 - T gốc: T1.4 | Owner: claude | Status: IN_PROGRESS (2026-12-18) | user 2026-12-18 "Hãy làm A và thực hiện B song song" (A = đề xuất sau khi

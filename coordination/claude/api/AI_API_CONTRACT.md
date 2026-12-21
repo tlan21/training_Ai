@@ -1,6 +1,6 @@
 # AI API Contract — inference-service :8001
 
-**Version: AI-API v3.6 (2026-12-18, AI-41 — ASR giải mã beam + LM, chỉ THÊM `segments[].draft_text` ở `/v2/asr`; checkpoint, path, status code không đổi; xem §3).** Trước đó: **AI-API v3.5 (2026-12-18, AI-39 — chỉ đổi checkpoint `asr_ctc`).** Trước đó: **AI-API v3.4 (2026-12-14, AI-34 — chỉ đổi checkpoint `asr_ctc`).** Trước đó: **AI-API v3.3 (2026-11-13 — chỉ THÊM `GET /health.models[]` = checkpoint + SHA256 từng model đã nạp; checkpoint, path, status code không đổi; §2.7).** Trước đó: **AI-API v3.2 (2026-11-05, AI-25 — chỉ đổi checkpoint `asr_ctc`, path/schema/status code không đổi; xem §3).** Trước đó: v3.1 (2026-11-05, AI-24 — checkpoint `minigpt`). Trước đó: **AI-API v3.0 (2026-11-02, AI-23 — D24 bước 3).** v3.0 = major: **xóa** 4 path `/v1/vision|asr|search|recommendation` (trả 404) và mọi MinIO/Milvus khỏi inference-service; còn `/v1/highlight/completions`, `/v1/completions`, `GET /health` (file này) + `/v2/*` (`AI_API_CONTRACT_V2.md`). `/health.dependencies` = `{}` (chỉ có `model_worker` khi dùng worker từ xa). Compat test: `inference-service/tests/test_contract_compat.py` (snapshot v1.2, v1.3, v1.5; chỉ cho phép xóa đúng 4 path + schema riêng).
+**Version: AI-API v3.7 (2026-12-21, AI-42 — chỉ đổi checkpoint `asr_ctc` sang v6 + cấu hình LM; path, schema, status code không đổi; xem §3).** Trước đó: **AI-API v3.6 (2026-12-18, AI-41 — ASR giải mã beam + LM, chỉ THÊM `segments[].draft_text` ở `/v2/asr`; checkpoint, path, status code không đổi; xem §3).** Trước đó: **AI-API v3.5 (2026-12-18, AI-39 — chỉ đổi checkpoint `asr_ctc`).** Trước đó: **AI-API v3.4 (2026-12-14, AI-34 — chỉ đổi checkpoint `asr_ctc`).** Trước đó: **AI-API v3.3 (2026-11-13 — chỉ THÊM `GET /health.models[]` = checkpoint + SHA256 từng model đã nạp; checkpoint, path, status code không đổi; §2.7).** Trước đó: **AI-API v3.2 (2026-11-05, AI-25 — chỉ đổi checkpoint `asr_ctc`, path/schema/status code không đổi; xem §3).** Trước đó: v3.1 (2026-11-05, AI-24 — checkpoint `minigpt`). Trước đó: **AI-API v3.0 (2026-11-02, AI-23 — D24 bước 3).** v3.0 = major: **xóa** 4 path `/v1/vision|asr|search|recommendation` (trả 404) và mọi MinIO/Milvus khỏi inference-service; còn `/v1/highlight/completions`, `/v1/completions`, `GET /health` (file này) + `/v2/*` (`AI_API_CONTRACT_V2.md`). `/health.dependencies` = `{}` (chỉ có `model_worker` khi dùng worker từ xa). Compat test: `inference-service/tests/test_contract_compat.py` (snapshot v1.2, v1.3, v1.5; chỉ cho phép xóa đúng 4 path + schema riêng).
 **Trước đó — AI-API v1.5 (2026-11-02, release #6):** v1.5 không đổi schema/path: 4 path `/v1/vision|asr|search|recommendation` → `DEPRECATED` (OpenAPI `deprecated: true`), thay bằng `/v2` (`AI_API_CONTRACT_V2.md`, `API_READY`); vẫn phục vụ tới khi Codex xác nhận ngừng gọi (HC-17), sau đó mới gỡ.
 **Trước đó: AI-API v1.4 (2026-10-30) — release #5.** v1.4 chỉ THÊM field (highlight: `asr_segments` tùy chọn, `clip_threshold`) + sửa lỗi `embeddings_256` (backbone Siamese) + model highlight vòng 8 ×10; 6 endpoint `API_READY` không đổi path/field bắt buộc. Tương thích ngược khóa bằng `inference-service/tests/test_contract_compat.py` (snapshot v1.2 + v1.3). v2.0 `DRAFT` song song: `AI_API_CONTRACT_V2.md`. Owner: Claude. Codex chỉ đọc
 (`git show claude/ai-core:coordination/claude/api/AI_API_CONTRACT.md`, hoặc bản trên `master` sau release).
@@ -53,7 +53,7 @@ thành công thật; Codex được dùng mock, chưa được đánh `INTEGRATE
 |---|---|---|---|
 | `vit` | `/v1/vision/completions` | `primitive-vit-classifier` | `192d90e4fad893cec1542c5630715cc3bc22197e8cd8ba22a6fb84a64a88ad7f` |
 | `siamese` | `/v1/search/completions` (+ index frame) | `primitive-siamese-vit` | `b4ded465b8eea134a01652811008656b9e0c59716431136bb161216310bbcebb` |
-| `asr_ctc` | `/v1/asr/completions` | `primitive-asr-transformer` | `c74f7edef4636f20d9d41725cdb84c5a618211eb12318a0c8d294f5f8864c98b` |
+| `asr_ctc` | `/v1/asr/completions` | `primitive-asr-transformer` | `4d2c35df0e6ca7bddeaab1431ccafebd5a2512f3c4a6b9519969ab2a2e697392` |
 | `highlight_fusion` | `/v1/highlight/completions` | `primitive-seq2seq-highlighter` | `5aecd5c4eecd37a25c8c5c2fd515f268700041987ce38df4ffbf01724fbd052e` |
 | `minigpt` | `/v1/completions` | `primitive-gpt-summarizer` | `8a62e953140e601f386322e5a84172ca2e38663bb8316b1b329c2ee4ff4b3282` |
 | `two_tower` | `/v1/recommendation/completions` | `primitive-two-tower-recommender` | `f28c37943ec499d168f43b5281879273af326a97ee47e571100c93dee0c91695` |
@@ -95,7 +95,7 @@ media thật 6/6 + synthetic 6/6; `/health` → `stub_mode=false`, 6 model, `deg
 | Model | DECLARED | CKPT_PRESENT | LOADED | ENDPOINT_OK | API_READY | Ghi chú |
 |---|---|---|---|---|---|---|
 | vit | ✓ | ✓ `192d90e4…` | ✓ | ✓ | ✓ | |
-| asr_ctc | ✓ | ✓ `c74f7ede…` (AI-39 chưng cất v5, 136 ký hiệu; cũ `a0e54b66` ở `_archive/asr_ctc_a0e54b66/`) | ✓ | ✓ | ✓ | vẫn kém trên video thật: video thật CER 50,8% (47 đoạn người chép, realworld_v1), bóng đá CER 63,7% (test v3), transcript_quality thường < 0,7 |
+| asr_ctc | ✓ | ✓ `4d2c35df…` (AI-40 v6 đọc số thành chữ + LM AI-42; cũ `c74f7ede` ở `_archive/asr_ctc_c74f7ede/`) | ✓ | ✓ | ✓ | vẫn kém trên video thật: đường phục vụ realworld_v1 CER 45,2 %, bóng đá v3 59,9 % (chấm verbalize) |
 | highlight_fusion | ✓ | ✓ `5aecd5c4…` (vòng 8 ×10, 3 seed) | ✓ | ✓ | ✓ | |
 | minigpt | ✓ | ✓ `8a62e953…` (AI-24 v2, bóng đá; cũ `cf9cfa71` ở `_archive/minigpt_cf9cfa71/`) | ✓ | ✓ | ✓ | chưa có điểm người chấm cho bản mới (bản cũ 1.6/5, AI-03); vẫn bịa nội dung — chỉ là draft cho admin |
 | siamese | ✓ | ✓ `b4ded465…` | ✓ | ✓ | ✓ | Milvus `video_frame_embeddings` 280 vector, HNSW/COSINE/M16/efC200; index qua `video_id` + data URI (AI-11) |
@@ -238,6 +238,14 @@ Resp: `{"status":"ok","gpu_vram_used": MB,"gpu_util": %,"models_loaded":[...],"d
   `/health` tự thử lại dependency chưa `ok` tối đa mỗi 30 s → trạng thái tự phục hồi khi Milvus/collection được sửa. `FORCE_STUB=1` → `{}`.
 
 ## 3. Changelog
+- **v3.7 (2026-12-21, AI-42, user "hãy làm")** — chỉ đổi checkpoint `asr_ctc` `c74f7ede…` → `4d2c35df…` (AI-40 v6: nhãn train đọc số thành
+  chữ, `ai_core/data/vi_numbers.py`) và `asr_ctc/lm_decoder.json` α 0,5 → 0,3 (β 2 · partial −1 · oov −5 · beam 16; LM `f521a3cd…` không đổi;
+  chọn lại trên dev: CER 47,15 %, WER 73,01 % vs greedy v6 49,96 / 85,48). Path/schema/status code không đổi; image `ai-v3.6-80c71eb` giữ nguyên.
+  Cổng đăng ký trước PASS (`evidence/AI-42_2026-12-18/served_compare.json`, đường phục vụ `worker.asr`, chấm `lex(verbalize(·))` cả hai):
+  realworld_v1 CER 46,24 → 45,21 % (ΔCER CI95 [−4,17; +2,71]), bóng đá v3 60,32 → 59,91 % (CI95 [−2,88; +2,01]); token lẫn chữ + số 8 → 0;
+  tốc độ TB 0,60 s, max 2,16 s / đoạn. WER xấu hơn (realworld 68,4 → 70,8 %, bóng đá 84,6 → 89,9 %; không thuộc cổng). Không-kém-hơn, không
+  chứng minh tốt hơn. Parity (`parity.json`): `/v2/asr` container = `worker.asr` local 57/57. `examples/v2_asr.response.json` sinh lại.
+  Rollback: chép `_archive/asr_ctc_c74f7ede/best.pt` về `asr_ctc/best.pt` + `lm_decoder.json` α 0,5 / acoustic `c74f7ede…` + `docker restart`.
 - **v3.6 (2026-12-18, AI-41, user "Hãy làm A và thực hiện B song song" + chọn "Đo trên bản greedy")** — tương thích ngược, chỉ thêm
   `segments[].draft_text` (`AI_API_CONTRACT_V2.md` §2.3). ASR giải mã beam + LM (decoder AI-26 `ai_core/models/ctc_lm.py`; LM
   `checkpoints/asr_ctc/lm.json` sha256 `f521a3cd…`; cấu hình `asr_ctc/lm_decoder.json`: α 0,5 · β 2 · partial −1 · oov −5 · beam 16, chọn trên dev),

@@ -1,0 +1,304 @@
+{
+ "container": "video-ai-inference-service-1",
+ "active_sha256": "4d2c35df0e6ca7bddeaab1431ccafebd5a2512f3c4a6b9519969ab2a2e697392",
+ "lm_decoder": {
+  "lm": "lm.json",
+  "lm_sha256": "f521a3cdc09240ae0fb9618a6af9fdee5d7447a694f81f1b45699803577ae525",
+  "alpha": 0.3,
+  "beta": 2.0,
+  "partial": -1.0,
+  "oov": -5.0,
+  "beam": 16,
+  "evidence": "AI-42 (coordination/claude/evidence/AI-42_2026-12-18/lm_dev_report.json chosen setting; served-path gate PASS served_compare.json)",
+  "acoustic_checkpoint_sha256": "4d2c35df0e6ca7bddeaab1431ccafebd5a2512f3c4a6b9519969ab2a2e697392"
+ },
+ "identical": 57,
+ "n": 57,
+ "rows": [
+  {
+   "id": "fb_0wj7UbonB3Q_00074",
+   "container": "ĐIỂM MAY ÚC CÁC ĐỘC BỘ VI THÌ ĐỀU ĐẠN NHIỀU NĂM NAY VỚI TIÊU CHÍ VUI KHỎE CÁC CẦU LUẬT BỘ TRỞ THÀNH ĐIỂM HẸN CAN THUỘC CHO NHỮNG NGƯỜI CÙNG ĐAM MÊ BÓNG ĐÁ TRÊN ĐỊA BÀN THỦ MÔN GÒN ĐÁ LÀ MỘT BỘ MÔ THỜI ĐÁ VÔ MÀ NHIÊU THÍCH CÂU CŨNG KHÔNG PHẢI LÀ MỘT KHỎI LỆ NÀO ĐẤY NÓ CŨNG LÀ MỘT BỘ MÔN LÀ ĐẠO ĐAM MÊ TƯỜNG NHỎ TÔ ĐĂNG",
+   "local_served": "ĐIỂM MAY ÚC CÁC ĐỘC BỘ VI THÌ ĐỀU ĐẠN NHIỀU NĂM NAY VỚI TIÊU CHÍ VUI KHỎE CÁC CẦU LUẬT BỘ TRỞ THÀNH ĐIỂM HẸN CAN THUỘC CHO NHỮNG NGƯỜI CÙNG ĐAM MÊ BÓNG ĐÁ TRÊN ĐỊA BÀN THỦ MÔN GÒN ĐÁ LÀ MỘT BỘ MÔ THỜI ĐÁ VÔ MÀ NHIÊU THÍCH CÂU CŨNG KHÔNG PHẢI LÀ MỘT KHỎI LỆ NÀO ĐẤY NÓ CŨNG LÀ MỘT BỘ MÔN LÀ ĐẠO ĐAM MÊ TƯỜNG NHỎ TÔ ĐĂNG"
+  },
+  {
+   "id": "fb_0wj7UbonB3Q_00200",
+   "container": "GIẢI CŨNG MỜI MỘT VÀN QUỐC NĂM MAI KHÔNG LAI LĂM THÌ CHÚNG HƠI CŨNG ĐÃ CÓ NHỮNG CÁI ANH THỜI GIAN LÀ CHUẨN BIẾN CHO GIẢI ĐẤU THỰC SỰ LÀ LÀ KI CÀNG CHÚNG O ĐÃ TRONG CÁC CON TẬP NHỮNG BÀI TẤN CÔNG PHÒNG NGỰ PHỐI HỢP DI CHUYỂN KHÙNG SANG THEO ĐÓ LẠI NHỮNG BÀI TẬP THỂ LỰC SỨC MẠNH SỨC NHANH S MỀN .",
+   "local_served": "GIẢI CŨNG MỜI MỘT VÀN QUỐC NĂM MAI KHÔNG LAI LĂM THÌ CHÚNG HƠI CŨNG ĐÃ CÓ NHỮNG CÁI ANH THỜI GIAN LÀ CHUẨN BIẾN CHO GIẢI ĐẤU THỰC SỰ LÀ LÀ KI CÀNG CHÚNG O ĐÃ TRONG CÁC CON TẬP NHỮNG BÀI TẤN CÔNG PHÒNG NGỰ PHỐI HỢP DI CHUYỂN KHÙNG SANG THEO ĐÓ LẠI NHỮNG BÀI TẬP THỂ LỰC SỨC MẠNH SỨC NHANH S MỀN ."
+  },
+  {
+   "id": "fb_0wj7UbonB3Q_00328",
+   "container": "NỮ TUỔI THANH TIỂU HIÊN TRƯỚC MẮT ƯU TIÊN CHO BÓNG ĐÁ NAM CHÚ TRỌNG XÂY DỰNG HỆ THỐNG ĐÀO TẠO BÓNG ĐÁ THIẾU NIÊN DỊ ĐỒNG CÁC TÌNH CÁC TUYẾN TỪ U MƯỜI ĐẾN CỦA MƯỜI BA THEO ĐÓ HÀNG NĂM MỘT THÔNG QUA CÁC LỚP NĂNG KHIẾU HÈ CÁC GIẢI BÓNG ĐÁ TỪ CẤP TRƯỜNG CÁC CƠ QUAN TRÊN MÔN PHỐI HỢP VỚI NGÀNH GIÁO DỤC VÀ ĐÀO TẠO TUYỀN TRỌNG BỒI DƯỠNG CÁC EM CÓ NĂNG KHIẾU THAM",
+   "local_served": "NỮ TUỔI THANH TIỂU HIÊN TRƯỚC MẮT ƯU TIÊN CHO BÓNG ĐÁ NAM CHÚ TRỌNG XÂY DỰNG HỆ THỐNG ĐÀO TẠO BÓNG ĐÁ THIẾU NIÊN DỊ ĐỒNG CÁC TÌNH CÁC TUYẾN TỪ U MƯỜI ĐẾN CỦA MƯỜI BA THEO ĐÓ HÀNG NĂM MỘT THÔNG QUA CÁC LỚP NĂNG KHIẾU HÈ CÁC GIẢI BÓNG ĐÁ TỪ CẤP TRƯỜNG CÁC CƠ QUAN TRÊN MÔN PHỐI HỢP VỚI NGÀNH GIÁO DỤC VÀ ĐÀO TẠO TUYỀN TRỌNG BỒI DƯỠNG CÁC EM CÓ NĂNG KHIẾU THAM"
+  },
+  {
+   "id": "fb_FT4cHDbbTwo_00086",
+   "container": "ĐỘI TÂY BẬN TAY CHI LÀ VẬT ĐI VẬY BẤT THÀNH H ĐÓ LÀ LỰC NUÔI LẬP VÀ CẢ ĐANG THAY CÔNG LÀ CHÚNG TẬN TỰ CẦU RẬN ĐÓ TA THÀ CỐNG RỒI KHI MÀ MÓN THAY ĐƯỢC CÓ VÀ AN CAN ĐÂY TỪ MÔN CỦ T NÔNG THẤY NHIỀU",
+   "local_served": "ĐỘI TÂY BẬN TAY CHI LÀ VẬT ĐI VẬY BẤT THÀNH H ĐÓ LÀ LỰC NUÔI LẬP VÀ CẢ ĐANG THAY CÔNG LÀ CHÚNG TẬN TỰ CẦU RẬN ĐÓ TA THÀ CỐNG RỒI KHI MÀ MÓN THAY ĐƯỢC CÓ VÀ AN CAN ĐÂY TỪ MÔN CỦ T NÔNG THẤY NHIỀU"
+  },
+  {
+   "id": "fb_FT4cHDbbTwo_00239",
+   "container": "TÂN",
+   "local_served": "TÂN"
+  },
+  {
+   "id": "fb_FT4cHDbbTwo_00392",
+   "container": "T Ở LÔ N RẤT THÂN PHÓ VÀ CA THỂ XEM KỊP THỜI CƠ THẤT ĐƯỢC MÀ N SỐ ĐƠN LÀ ĐÃ ĐI ÔNG ĐỂ A ÔM BÉ ĐÂY LÀ CON BÉ ÂY U",
+   "local_served": "T Ở LÔ N RẤT THÂN PHÓ VÀ CA THỂ XEM KỊP THỜI CƠ THẤT ĐƯỢC MÀ N SỐ ĐƠN LÀ ĐÃ ĐI ÔNG ĐỂ A ÔM BÉ ĐÂY LÀ CON BÉ ÂY U"
+  },
+  {
+   "id": "fb_FT4cHDbbTwo_00544",
+   "container": "ĐÃ RẤT NH KHÔNG MỘT THÔN VỰC TA ĐƯỢC HAI PHA BÊN THẾ CÔ THỂ CẦM VẬT ĐẬP AN THÀNH ĐÉ BÊN GÂY CHO CEO PHI BAMSUBIT",
+   "local_served": "ĐÃ RẤT NH KHÔNG MỘT THÔN VỰC TA ĐƯỢC HAI PHA BÊN THẾ CÔ THỂ CẦM VẬT ĐẬP AN THÀNH ĐÉ BÊN GÂY CHO CEO PHI BAMSUBIT"
+  },
+  {
+   "id": "fb_NuxXieeTQho_00070",
+   "container": "KHI NGƯỜI HƠI MỐT VÀ SÂN XUẤT TH THỦ NHƯ HÈ NÀY HAY LÀ ĐI OAN SẼ SỚM KHĂN GÓI RỜI KHẢ TRN PHÁT VỚI ĐIỂM ĐẾN TIỀM NĂNG LÀ T T HÀM OSE N ĐI GÁI CÓ CÂU HỘ TÁI NGỦ ĐƯỢC THỂ CHÚ HOCMÙI NH DÙ VẬY KHI THAO BÁO THI NH U ĐANG CẦN NHẮC KẾ HOẠT TỀU KHOẢN GIA ĐẦU ĐẦU THỦ MỘT NĂM VỚI DESIGNHC T ĐỂ TẬN M H M A NHÌN KHÔNG RA M I H H ĐI NÀY Y A Đ C H LÀ MỘT TIN TRNGMỚICTLẠH.",
+   "local_served": "KHI NGƯỜI HƠI MỐT VÀ SÂN XUẤT TH THỦ NHƯ HÈ NÀY HAY LÀ ĐI OAN SẼ SỚM KHĂN GÓI RỜI KHẢ TRN PHÁT VỚI ĐIỂM ĐẾN TIỀM NĂNG LÀ T T HÀM OSE N ĐI GÁI CÓ CÂU HỘ TÁI NGỦ ĐƯỢC THỂ CHÚ HOCMÙI NH DÙ VẬY KHI THAO BÁO THI NH U ĐANG CẦN NHẮC KẾ HOẠT TỀU KHOẢN GIA ĐẦU ĐẦU THỦ MỘT NĂM VỚI DESIGNHC T ĐỂ TẬN M H M A NHÌN KHÔNG RA M I H H ĐI NÀY Y A Đ C H LÀ MỘT TIN TRNGMỚICTLẠH."
+  },
+  {
+   "id": "fb_NuxXieeTQho_00192",
+   "container": "S CHÍ SANG TRẬN ĐỒ BỐN HAI VÀO MỘT KHI LUÔN VIỆN THONANKU MÀN QUA LẠI VỚI SƠ ĐỒ BÚN VÀ BÀ ĐI AI CÓ ĐỂ GIAO VÌ CHÍ Ở V KẾ TRÁI O O VARIC KHÔNG CÓ BẠN TRONG TỐNG NHƯ CẦU THỦ HAY NHẤT GUYI PHA QUÝ VỊ VÀ C",
+   "local_served": "S CHÍ SANG TRẬN ĐỒ BỐN HAI VÀO MỘT KHI LUÔN VIỆN THONANKU MÀN QUA LẠI VỚI SƠ ĐỒ BÚN VÀ BÀ ĐI AI CÓ ĐỂ GIAO VÌ CHÍ Ở V KẾ TRÁI O O VARIC KHÔNG CÓ BẠN TRONG TỐNG NHƯ CẦU THỦ HAY NHẤT GUYI PHA QUÝ VỊ VÀ C"
+  },
+  {
+   "id": "fb_dqBu7-cakE4_00088",
+   "container": "TA TÍNH CỦA CALLY CHẮC CHẮN VỢT SA MỘT TRẬN THẮNG HƠN TUẦN NẾU BẢO VỆ NGÔI VƯƠNG HỌ SẼ LÀ ĐỘI ĐẦU TIÊN VÔ ĐỊCH LIÊN TIẾP KỂ TỪ SAO BRAZIL LÀ MỘT CHÍN SÁU HAI MỘT CỘT MỐC VĨ ĐẠI TRONG LỊCH SỬ BÓNG ĐÁ HIỆN ĐẠI KHI CHÚNG TA CÙNG NHÌN VÀO MÀN TRÌNH DIỄN CỦA A B LES TẠI GIẢI ĐẤU NĂM NAY KHÔNG AI CÓ THỂ GẠCH TIỀN HỌ HỌ VẪN ĐANG CHO THẤY SỰ CÂN BẰNG VÀO ỔN ĐỊNH ĐÁNG KINH NGẠC SAU KHI",
+   "local_served": "TA TÍNH CỦA CALLY CHẮC CHẮN VỢT SA MỘT TRẬN THẮNG HƠN TUẦN NẾU BẢO VỆ NGÔI VƯƠNG HỌ SẼ LÀ ĐỘI ĐẦU TIÊN VÔ ĐỊCH LIÊN TIẾP KỂ TỪ SAO BRAZIL LÀ MỘT CHÍN SÁU HAI MỘT CỘT MỐC VĨ ĐẠI TRONG LỊCH SỬ BÓNG ĐÁ HIỆN ĐẠI KHI CHÚNG TA CÙNG NHÌN VÀO MÀN TRÌNH DIỄN CỦA A B LES TẠI GIẢI ĐẤU NĂM NAY KHÔNG AI CÓ THỂ GẠCH TIỀN HỌ HỌ VẪN ĐANG CHO THẤY SỰ CÂN BẰNG VÀO ỔN ĐỊNH ĐÁNG KINH NGẠC SAU KHI"
+  },
+  {
+   "id": "fb_dqBu7-cakE4_00242",
+   "container": "HỌ RẤT ĐÁNG QUÝ NHƯNG KHÔNG ĐỦ ĐỂ KHỎA LẤP KHOẢN CÁCH MINH MÔNG VỀ ĐẢNG CẤP KỊCH BẢN TRẬN ĐẤU NÀY THỰC SỰ RẤT DỄ ĐOÁN KIỂM SOÁT HOÀN TOÀN THẾ TRẬN ADENTINA SẼ CHỦ ĐỘNG IN BIÊN TRƯỚC KHI TUNG RA NHỮNG ĐƯỜNG CHUYỀN SẺ MÁCH TRUNG LỘ HƯỚNG THẲNG VÀO KHU VỰC HOẠT ĐỘNG QUY THÍCH CỦA MAS KẾT ROR NHIỀU KHẢ NĂNG CHƠI LÙI SAU ĐỂ PHONG TOẢN MESSI TRỞ ĐỢI THỜI CƠ PHẢN CÔNG",
+   "local_served": "HỌ RẤT ĐÁNG QUÝ NHƯNG KHÔNG ĐỦ ĐỂ KHỎA LẤP KHOẢN CÁCH MINH MÔNG VỀ ĐẢNG CẤP KỊCH BẢN TRẬN ĐẤU NÀY THỰC SỰ RẤT DỄ ĐOÁN KIỂM SOÁT HOÀN TOÀN THẾ TRẬN ADENTINA SẼ CHỦ ĐỘNG IN BIÊN TRƯỚC KHI TUNG RA NHỮNG ĐƯỜNG CHUYỀN SẺ MÁCH TRUNG LỘ HƯỚNG THẲNG VÀO KHU VỰC HOẠT ĐỘNG QUY THÍCH CỦA MAS KẾT ROR NHIỀU KHẢ NĂNG CHƠI LÙI SAU ĐỂ PHONG TOẢN MESSI TRỞ ĐỢI THỜI CƠ PHẢN CÔNG"
+  },
+  {
+   "id": "fb_o56u9lB-v_s_00078",
+   "container": "CỦ CHI C H I A CHO Á LẠI CUNG QUỐC CÙNG VỚI ĐÓ CÓ LỰC SÂN HƯNG NGƯỜI ĐÃ ĐƯỢC TRƯƠNG TẬP NHƯNG LỚN HỆ A DIỆN CẤP Ở PHÚT CHÓT DO ĐƯỚC GI TRỌNG Ở HAI CÁNH CÓ TRỌNG HOÀNG VÀO VĂN THANH NHƯNG THÂN TƯƠNG CỦA CÁC HỘ VỆ CÁNH ĐÃ TỪNG TIẾN LỢI VIỆN BA HANG VÔ CÙNG ĐAU ĐẦU TRƯỚC KHI BỐ VÀO Y DỰ CÁC TIỀN VỆ TRUNG TÂM CÓ TRỌNG ĐẠI THỜI GIAN LÀ HỌ",
+   "local_served": "CỦ CHI C H I A CHO Á LẠI CUNG QUỐC CÙNG VỚI ĐÓ CÓ LỰC SÂN HƯNG NGƯỜI ĐÃ ĐƯỢC TRƯƠNG TẬP NHƯNG LỚN HỆ A DIỆN CẤP Ở PHÚT CHÓT DO ĐƯỚC GI TRỌNG Ở HAI CÁNH CÓ TRỌNG HOÀNG VÀO VĂN THANH NHƯNG THÂN TƯƠNG CỦA CÁC HỘ VỆ CÁNH ĐÃ TỪNG TIẾN LỢI VIỆN BA HANG VÔ CÙNG ĐAU ĐẦU TRƯỚC KHI BỐ VÀO Y DỰ CÁC TIỀN VỆ TRUNG TÂM CÓ TRỌNG ĐẠI THỜI GIAN LÀ HỌ"
+  },
+  {
+   "id": "fb_o56u9lB-v_s_00215",
+   "container": "ĐÃ KIẾN NHIỀU NGƯỜI THẮNG LÀ VÀ ĐIỀU ĐÁNG SỢ HƠN LÀ SAU KHI TRẢI QUA TẤT CẢ NHỮNG GIAN NAM ĐÓ KẾT ĐẦU HỐI VẪN SẼ CHẲNG BAO GIỜ ĐƯỢC GÌ SƯ KHI NÓI ĐƠN CHẤN THƯƠNG ĐIỀU ĐẦU TIÊN LUÔN LÀ SỰ KHÔNG MẠNH KHÔNG MAI MONG MUỐN CŨNG KHÔNG HÀI BIẾT TRƯỚC ĐƯỢC CẢ NHƯNG KHI MỘT CHÚ NHỮNG SỰ KIỆN KHÔNG MAY GIỐNG NHAU LIÊN TIẾP ĐẾN VỚI NHỮNG CẦU THỦ ĐÃ CHÍNH CHIẾN Ở NHIỀ.",
+   "local_served": "ĐÃ KIẾN NHIỀU NGƯỜI THẮNG LÀ VÀ ĐIỀU ĐÁNG SỢ HƠN LÀ SAU KHI TRẢI QUA TẤT CẢ NHỮNG GIAN NAM ĐÓ KẾT ĐẦU HỐI VẪN SẼ CHẲNG BAO GIỜ ĐƯỢC GÌ SƯ KHI NÓI ĐƠN CHẤN THƯƠNG ĐIỀU ĐẦU TIÊN LUÔN LÀ SỰ KHÔNG MẠNH KHÔNG MAI MONG MUỐN CŨNG KHÔNG HÀI BIẾT TRƯỚC ĐƯỢC CẢ NHƯNG KHI MỘT CHÚ NHỮNG SỰ KIỆN KHÔNG MAY GIỐNG NHAU LIÊN TIẾP ĐẾN VỚI NHỮNG CẦU THỦ ĐÃ CHÍNH CHIẾN Ở NHIỀ."
+  },
+  {
+   "id": "fb_o56u9lB-v_s_00351",
+   "container": "ĐÀO TẠO CHUYÊN MÔN THEO ĐÚNG CÁC KHÓ THỂ CHỈ LÀ CÁI TUỔI HUYÊN CŨNG CÓ THỂ LÀ TRỊNH HÀ BẮC SĨ HỢP ĐỒNG THEO THỜI VỤ TỪ NHỮNG CÁC ĐƠN VỊ KHÁC ĐỂ CHA TA GẠO VỤ PHỤ VÀ HỌ CHƯA QUA NHỮNG CÁI NÀO TẠI TRONG MỘT ĐỘI BÓNG VỀ MẶT CƠ CẤU HIÊN VIÊN TẾ THÌ PHẢI KHÓ CÁI TUY TIỀN PHẦN LÝ THỊ ĐIỆN LÀ BẮT SĨ VÀ ĐI THI ĐỂ ĐIỀU NÀY CÔ CỦA QUAN TRỌNG MỜI VÌ ĐÂY LÀ GỬI CHỨC TẾT.",
+   "local_served": "ĐÀO TẠO CHUYÊN MÔN THEO ĐÚNG CÁC KHÓ THỂ CHỈ LÀ CÁI TUỔI HUYÊN CŨNG CÓ THỂ LÀ TRỊNH HÀ BẮC SĨ HỢP ĐỒNG THEO THỜI VỤ TỪ NHỮNG CÁC ĐƠN VỊ KHÁC ĐỂ CHA TA GẠO VỤ PHỤ VÀ HỌ CHƯA QUA NHỮNG CÁI NÀO TẠI TRONG MỘT ĐỘI BÓNG VỀ MẶT CƠ CẤU HIÊN VIÊN TẾ THÌ PHẢI KHÓ CÁI TUY TIỀN PHẦN LÝ THỊ ĐIỆN LÀ BẮT SĨ VÀ ĐI THI ĐỂ ĐIỀU NÀY CÔ CỦA QUAN TRỌNG MỜI VÌ ĐÂY LÀ GỬI CHỨC TẾT."
+  },
+  {
+   "id": "fb_o56u9lB-v_s_00488",
+   "container": "SỐ TRẬN MAN KHÔNG ĐƯỢC SỬ DỤNG MỘT PHÚT NÀO CHỈ ĐẾM TRÊN ĐẦU NON TAY ĐIỀU NÀY NÓI LÊN RẰNG VỚI HÔN BA SÂN TRUYỀN KHÔNG PHẢI LÀ MẪU TIỀN VỆ LÚC NÀO CŨNG CẦN ĐỨNG TRÊN GAN NHƯ HỒNG DŨNG NHƯNG HỢP PHẦN LỚN CÁC TRẬN ĐẤU SẼ CÓ LÚC KHÔNG CẦN SÂN TRÊN THẾ SÂN ĐƯƠNG BẠN SỐ LIỆU NÀY CŨNG CÓ THỂ THẤY CÁCH ÔNG PAC SỬ DỤNG DOAN TRƯỜNG TRONG HAI NĂM CŨNG CÓ SỰ THẾ ĐỘI",
+   "local_served": "SỐ TRẬN MAN KHÔNG ĐƯỢC SỬ DỤNG MỘT PHÚT NÀO CHỈ ĐẾM TRÊN ĐẦU NON TAY ĐIỀU NÀY NÓI LÊN RẰNG VỚI HÔN BA SÂN TRUYỀN KHÔNG PHẢI LÀ MẪU TIỀN VỆ LÚC NÀO CŨNG CẦN ĐỨNG TRÊN GAN NHƯ HỒNG DŨNG NHƯNG HỢP PHẦN LỚN CÁC TRẬN ĐẤU SẼ CÓ LÚC KHÔNG CẦN SÂN TRÊN THẾ SÂN ĐƯƠNG BẠN SỐ LIỆU NÀY CŨNG CÓ THỂ THẤY CÁCH ÔNG PAC SỬ DỤNG DOAN TRƯỜNG TRONG HAI NĂM CŨNG CÓ SỰ THẾ ĐỘI"
+  },
+  {
+   "id": "fb_o56u9lB-v_s_00897",
+   "container": "LUÔN HÔ HÀO RN TẾ VÙNG H P ĐỂ QUYẾT TÍCH THẾ ĐỂ TRẺ ĐỊNH TRONG THỂ NÓI GÌ VỚI NHỮNG ĐỒNG ĐỘI ĐÃ BỊ TRƠN THƯỜNG GIỐNG NHƯ XUÂN TRƯỜNG NUÔI ĐÂY ĐỂ HỌ CÓ THỂ LÀ QUAN GIỐNG NHƯ LÀ TRỌNG VỚI GẦN CHÚNG GỌI EM THẤY LÀ CÁI THẾ ĐIỂM NÀY EM CN ĐÃ",
+   "local_served": "LUÔN HÔ HÀO RN TẾ VÙNG H P ĐỂ QUYẾT TÍCH THẾ ĐỂ TRẺ ĐỊNH TRONG THỂ NÓI GÌ VỚI NHỮNG ĐỒNG ĐỘI ĐÃ BỊ TRƠN THƯỜNG GIỐNG NHƯ XUÂN TRƯỜNG NUÔI ĐÂY ĐỂ HỌ CÓ THỂ LÀ QUAN GIỐNG NHƯ LÀ TRỌNG VỚI GẦN CHÚNG GỌI EM THẤY LÀ CÁI THẾ ĐIỂM NÀY EM CN ĐÃ"
+  },
+  {
+   "id": "fb_o56u9lB-v_s_01034",
+   "container": "ĐÃ QUA KIỂM CHUYỂN CỦA NƯỚC BẠN CHỨC TÌNH GỪN Đ VÀ CHÚNG TÔI ĐÃ CÓ THỂ RÚT CÁC BẠN HÌNH DUNG KHÁN GIẢ VIỆT NAM ĐÃ XEM TRẬN ĐẤU ĐÓ NHƯ THẾ NÀO",
+   "local_served": "ĐÃ QUA KIỂM CHUYỂN CỦA NƯỚC BẠN CHỨC TÌNH GỪN Đ VÀ CHÚNG TÔI ĐÃ CÓ THỂ RÚT CÁC BẠN HÌNH DUNG KHÁN GIẢ VIỆT NAM ĐÃ XEM TRẬN ĐẤU ĐÓ NHƯ THẾ NÀO"
+  },
+  {
+   "id": "fb_o56u9lB-v_s_01170",
+   "container": "N C ĐỂ CẢ ĐỀU N",
+   "local_served": "N C ĐỂ CẢ ĐỀU N"
+  },
+  {
+   "id": "fb_o56u9lB-v_s_01307",
+   "container": "T TNCNG ĐÂY KHÁC KHAO ĐƯỢC CÓ MẶT TRONG ĐỘI TUYỂN QUỐC GIA TỰ TIN PHẢI NÓ LỰC BẢN THÂN THẾ NHƯNG CHẤN THƯ LÀ KIẾM TIÊN VIỆT NÀY U PHẢI TẬP SAO AN XIN TỪ NGÀY LÊN ĐỘI TUYỂN SỨC MA SINH CHO ỔNG VIỆT HAY HỌC LẠI ĐÔNG THÀNH MỘ VỚI NHỮNG TỪ THỦ TRÊN CÒN CÓ VÀ HY TOÀN ÂN BA NAM ĐỂ LÀ .",
+   "local_served": "T TNCNG ĐÂY KHÁC KHAO ĐƯỢC CÓ MẶT TRONG ĐỘI TUYỂN QUỐC GIA TỰ TIN PHẢI NÓ LỰC BẢN THÂN THẾ NHƯNG CHẤN THƯ LÀ KIẾM TIÊN VIỆT NÀY U PHẢI TẬP SAO AN XIN TỪ NGÀY LÊN ĐỘI TUYỂN SỨC MA SINH CHO ỔNG VIỆT HAY HỌC LẠI ĐÔNG THÀNH MỘ VỚI NHỮNG TỪ THỦ TRÊN CÒN CÓ VÀ HY TOÀN ÂN BA NAM ĐỂ LÀ ."
+  },
+  {
+   "id": "fb_pTgsfjwqzXk_00084",
+   "container": "N TH CỦA HỌ TRONG RNĐẤ N H M I RA Ở ĐÓ THỔ CHƯỚC VÌ C CÁC TÔN THUYỀN CÁC TIN CÓ VÀ NHẤT LÀ CŨNG ĐÃ BÍ TUNG LỰC ĐI LẤY CÓ CHỨNG MINH DÀNH VÀ HỌ KHÔNG PHẢI LÀ ĐÃ HOẶC THIỆT ĐƯỢC TẤT NHIÊN BÓNG ĐÁ LÀ NHỮNG GIỚI KHÔNG CÓ NGHĨA LÀ ĐÁ CẢI THIỆN ĐÃ KÝ BỘ THÌ B",
+   "local_served": "N TH CỦA HỌ TRONG RNĐẤ N H M I RA Ở ĐÓ THỔ CHƯỚC VÌ C CÁC TÔN THUYỀN CÁC TIN CÓ VÀ NHẤT LÀ CŨNG ĐÃ BÍ TUNG LỰC ĐI LẤY CÓ CHỨNG MINH DÀNH VÀ HỌ KHÔNG PHẢI LÀ ĐÃ HOẶC THIỆT ĐƯỢC TẤT NHIÊN BÓNG ĐÁ LÀ NHỮNG GIỚI KHÔNG CÓ NGHĨA LÀ ĐÁ CẢI THIỆN ĐÃ KÝ BỘ THÌ B"
+  },
+  {
+   "id": "fb_pTgsfjwqzXk_00232",
+   "container": "ĐẤY VÀ ĐÂY LÀ ĐIỂM MÀ CHÚNG NHƯ LÀNG ĐỘI BÓNG MUỐN CÁC CĂN ĐỘI BÓNG PHA HÀNG BAO GIỜ CŨNG LÀM TỐT NHẤT ĐÓ LÀ CÁI TÌNH CỦA THỊ CŨNG ĐÚNG CAO RA LÀ ĐƯỢC CHÚ HÀN S N",
+   "local_served": "ĐẤY VÀ ĐÂY LÀ ĐIỂM MÀ CHÚNG NHƯ LÀNG ĐỘI BÓNG MUỐN CÁC CĂN ĐỘI BÓNG PHA HÀNG BAO GIỜ CŨNG LÀM TỐT NHẤT ĐÓ LÀ CÁI TÌNH CỦA THỊ CŨNG ĐÚNG CAO RA LÀ ĐƯỢC CHÚ HÀN S N"
+  },
+  {
+   "id": "fb_pTgsfjwqzXk_00380",
+   "container": "SAU KHI ĐÓ HOÀN THANH NHIỆM VỤ CỦA CÁC BỘ KHÔNG ĐỘI ĐÓ TẤT CẢ N H S N N RA ÔNG CƯ LÀ CHI CÚC THÌ ỨNG N ĐI LÚC LÀ H THÔN CÓ THI TOÀN TÂM TẦN LÝ VỚI CHO ĐẤNG CỦA THỦ ÁC THẾ NÊN Ở TRẬN ĐẤU TỚI ĐÂY THÌ HAI TRÒ CŨ NÀY CÙNG THỦY BỌNG GIẢ ANH SẼ LÀ DI CÓ KHÁ HƠN TRẬN ĐẤU CÁC NHÀ ĐÓ KHÁC CÓ NHƯ NHIỀU Ý DVÀ CÓ",
+   "local_served": "SAU KHI ĐÓ HOÀN THANH NHIỆM VỤ CỦA CÁC BỘ KHÔNG ĐỘI ĐÓ TẤT CẢ N H S N N RA ÔNG CƯ LÀ CHI CÚC THÌ ỨNG N ĐI LÚC LÀ H THÔN CÓ THI TOÀN TÂM TẦN LÝ VỚI CHO ĐẤNG CỦA THỦ ÁC THẾ NÊN Ở TRẬN ĐẤU TỚI ĐÂY THÌ HAI TRÒ CŨ NÀY CÙNG THỦY BỌNG GIẢ ANH SẼ LÀ DI CÓ KHÁ HƠN TRẬN ĐẤU CÁC NHÀ ĐÓ KHÁC CÓ NHƯ NHIỀU Ý DVÀ CÓ"
+  },
+  {
+   "id": "fb_pTgsfjwqzXk_00528",
+   "container": "U HƠN VÀ CÁI NỮA RẰNG CHÚNG TA ĐANG ĐẤU THÌ THẾ CỦA NHA CÚ ĐÌNH MỘT CHẤT ĐỘI BÓNG ÔNG SAO ĐI NỮA LÀ ĐỘI BÓNG Ở CÁI ĐẶT CẤT VÀ Ở MỘT CÁI THU CHỌN THẾ NÓNG NHÌN HƠN SAU NỮ RA THẾ NÀO RẤT",
+   "local_served": "U HƠN VÀ CÁI NỮA RẰNG CHÚNG TA ĐANG ĐẤU THÌ THẾ CỦA NHA CÚ ĐÌNH MỘT CHẤT ĐỘI BÓNG ÔNG SAO ĐI NỮA LÀ ĐỘI BÓNG Ở CÁI ĐẶT CẤT VÀ Ở MỘT CÁI THU CHỌN THẾ NÓNG NHÌN HƠN SAU NỮ RA THẾ NÀO RẤT"
+  },
+  {
+   "id": "fb_pTgsfjwqzXk_00676",
+   "container": "THỂ TẠO RA TỆ CÁC RỐI THÌ TRỊ HÀNH VÀ MÌN THƯỜNG KHI VA NG C CHO ĐƠN C ÔNG NHƯ LÀ TÌNH TRNG VỚI HẢI H ĐỀU CÓ MỖI NGƯỜI ĐỀU CÓ MỘT KẺ HAY DƯ",
+   "local_served": "THỂ TẠO RA TỆ CÁC RỐI THÌ TRỊ HÀNH VÀ MÌN THƯỜNG KHI VA NG C CHO ĐƠN C ÔNG NHƯ LÀ TÌNH TRNG VỚI HẢI H ĐỀU CÓ MỖI NGƯỜI ĐỀU CÓ MỘT KẺ HAY DƯ"
+  },
+  {
+   "id": "fb_uTG9wbjfczo_00086",
+   "container": "HN T N NÀY TRỞ THÀNH HÀ LAN H M A RA SÂN CHO M A HU T T T HAT ĐÃ BỆNH ĐÃ LẬP TỨC ĐÁNH DẤU SỰ KIỆN NÀY BẰNG MỘT LÀN THẮNG HUY NHIÊN TRƯỜNG ĐÓ LÀ KHÔNG ĐỦ ĐỂ MU CÓ ĐƯỢC ĐIỂM CHO TRẬN ĐẤU ĐẦU TIÊN Ở HOÀI AN CỦA C TRONG BỘ ĐIỂM MỚI HAI KHÔNG HAI MƯỜI HAI KHỎI MỐT Ở TRẬN ĐẤU KỂ TRÊN THÌ ĐO NI VÀ ĐA VÍT CHỈ VÀO SÂN TỪ VĂN THẾ VỊ VỚI M THÌ HỆ TỐT TRN HAI MƯƠI BA PHU ĐI ĐI RẤT CÓ THỂ NGÔI SAO NGƯỜI LAN",
+   "local_served": "HN T N NÀY TRỞ THÀNH HÀ LAN H M A RA SÂN CHO M A HU T T T HAT ĐÃ BỆNH ĐÃ LẬP TỨC ĐÁNH DẤU SỰ KIỆN NÀY BẰNG MỘT LÀN THẮNG HUY NHIÊN TRƯỜNG ĐÓ LÀ KHÔNG ĐỦ ĐỂ MU CÓ ĐƯỢC ĐIỂM CHO TRẬN ĐẤU ĐẦU TIÊN Ở HOÀI AN CỦA C TRONG BỘ ĐIỂM MỚI HAI KHÔNG HAI MƯỜI HAI KHỎI MỐT Ở TRẬN ĐẤU KỂ TRÊN THÌ ĐO NI VÀ ĐA VÍT CHỈ VÀO SÂN TỪ VĂN THẾ VỊ VỚI M THÌ HỆ TỐT TRN HAI MƯƠI BA PHU ĐI ĐI RẤT CÓ THỂ NGÔI SAO NGƯỜI LAN"
+  },
+  {
+   "id": "fb_uTG9wbjfczo_00239",
+   "container": "N N N N N N N H H H I N N S S A N HOA TOÀN H M N BÌNH HƯNG HƯNG KHÔNG MÀ CHO DÂN SA N T T Đ C H Ở TRẬN Ở MAN ULIN CỦA GIẢN MỚI TRƯỚC KHÍ CHỦ LÀ THEO TỜ ALISTA TIN CÁC CÁ CẢ THẤY VỤ CÙNG THẤT VỌNG KHI M BAO RƠI VÀ MUỐN RA ĐI ĐỂ TIN KHỔ MỚI LÀ MỘT CẦU THỦ THỬ THANH TƯ DO TẠO CỦA MAI CHE SE TẤT DESINC ĐA GẮN BÓ BA ĐỘI CHỦ",
+   "local_served": "N N N N N N N H H H I N N S S A N HOA TOÀN H M N BÌNH HƯNG HƯNG KHÔNG MÀ CHO DÂN SA N T T Đ C H Ở TRẬN Ở MAN ULIN CỦA GIẢN MỚI TRƯỚC KHÍ CHỦ LÀ THEO TỜ ALISTA TIN CÁC CÁ CẢ THẤY VỤ CÙNG THẤT VỌNG KHI M BAO RƠI VÀ MUỐN RA ĐI ĐỂ TIN KHỔ MỚI LÀ MỘT CẦU THỦ THỬ THANH TƯ DO TẠO CỦA MAI CHE SE TẤT DESINC ĐA GẮN BÓ BA ĐỘI CHỦ"
+  },
+  {
+   "id": "fb_uTG9wbjfczo_00391",
+   "container": "HÀI THU HIỆP RODO CHỈ ĐỂ LẠI ĐÚNG MỘT ĐIỀU TƯỜN CẬP SÚC TRONG HEO Ở PHẦN MÔ TẢ ANH CO LONDO SAU HƠN MƯỜI TIẾNG ĐÃ GŨ ANH THU VỀ HƠN SÁU TRIỆU LƯỢT HẠ TIM MỌI THỨ ĐA RẤT THÀNH CÔNG THAN KHI PHE TÌM ĐƯỢC ĐIỀU BẤT THƯỜNG TRONG PHẦN MB LUẬN THÔNG THƯỜNG TRONG CÓ VÔ NHƯ THẾ NÀY CỦA SENORODO PESE VÀO CAN NGỜI THỂ ĐẢO NGƯỜI BỒ NHA TÂY BIẾN BỞI LẼ SẼ ĐI BẢY NĂM NÀY ĐÃ BAN NHA TÔI VẪN GIỮ ĐƯỢC",
+   "local_served": "HÀI THU HIỆP RODO CHỈ ĐỂ LẠI ĐÚNG MỘT ĐIỀU TƯỜN CẬP SÚC TRONG HEO Ở PHẦN MÔ TẢ ANH CO LONDO SAU HƠN MƯỜI TIẾNG ĐÃ GŨ ANH THU VỀ HƠN SÁU TRIỆU LƯỢT HẠ TIM MỌI THỨ ĐA RẤT THÀNH CÔNG THAN KHI PHE TÌM ĐƯỢC ĐIỀU BẤT THƯỜNG TRONG PHẦN MB LUẬN THÔNG THƯỜNG TRONG CÓ VÔ NHƯ THẾ NÀY CỦA SENORODO PESE VÀO CAN NGỜI THỂ ĐẢO NGƯỜI BỒ NHA TÂY BIẾN BỞI LẼ SẼ ĐI BẢY NĂM NÀY ĐÃ BAN NHA TÔI VẪN GIỮ ĐƯỢC"
+  },
+  {
+   "id": "fb_uTG9wbjfczo_00544",
+   "container": "V AN HAI NHÀ NHỆ C TRONG TRẬN RA CÒN LA ĐNA REM KHÔNG CÓ SỰ VỤ VỤ CỦA HA A LOKSASGE ISCO BA CÙNG HỒ ĐÂY DI KIẾN HƯNG NGAY TỪ KHI TIN CON KHAI CỦA VAN LÊN RESOSEN ĐÁC CHỦ ĐỘNG CHƠI CỦA CỤ ĐỂ NHƯ THẾ TRẬN HOÀN TOÀN CHO EM VÀ D VỚI SƠ ĐỒ BỐN MÔN AI RESO XE ÁT TẠO RA BA LỚP PHÒNG NGỰ TRONG NIỀM MỘT CÓ HỘ THỜ.",
+   "local_served": "V AN HAI NHÀ NHỆ C TRONG TRẬN RA CÒN LA ĐNA REM KHÔNG CÓ SỰ VỤ VỤ CỦA HA A LOKSASGE ISCO BA CÙNG HỒ ĐÂY DI KIẾN HƯNG NGAY TỪ KHI TIN CON KHAI CỦA VAN LÊN RESOSEN ĐÁC CHỦ ĐỘNG CHƠI CỦA CỤ ĐỂ NHƯ THẾ TRẬN HOÀN TOÀN CHO EM VÀ D VỚI SƠ ĐỒ BỐN MÔN AI RESO XE ÁT TẠO RA BA LỚP PHÒNG NGỰ TRONG NIỀM MỘT CÓ HỘ THỜ."
+  },
+  {
+   "id": "fb_3IYKR6FRx_o_00059",
+   "container": "D BÀN BÁN Ô DÂN MÀ N VÀ CÚ CƠ ĐẾN M A CÔNG RỬA PHÁT VẬT DIỄN VÀ NỆP TẤT THÌ ANH ĐÃ LÀ PHÂN ĐƯỜNG CHU NHƯNG VỊ CHÍ TO VẬT DIỄN",
+   "local_served": "D BÀN BÁN Ô DÂN MÀ N VÀ CÚ CƠ ĐẾN M A CÔNG RỬA PHÁT VẬT DIỄN VÀ NỆP TẤT THÌ ANH ĐÃ LÀ PHÂN ĐƯỜNG CHU NHƯNG VỊ CHÍ TO VẬT DIỄN"
+  },
+  {
+   "id": "fb_3IYKR6FRx_o_00158",
+   "container": "ĐỘ DỰ CÚC SỐ MÀ ĐỒNG ĐỘI NÀY BÀN RẤT VÀI CẤU MÔN THÌ SỐ QUY CHÚNG TA TIẾP THÌ LÀ DI HAI CỦA HN T H M THẢ LAM VÚT ĐÀN Q LÀ ĐÓ LÀ TÔI TẠI SỐ RA HƠI SÁU",
+   "local_served": "ĐỘ DỰ CÚC SỐ MÀ ĐỒNG ĐỘI NÀY BÀN RẤT VÀI CẤU MÔN THÌ SỐ QUY CHÚNG TA TIẾP THÌ LÀ DI HAI CỦA HN T H M THẢ LAM VÚT ĐÀN Q LÀ ĐÓ LÀ TÔI TẠI SỐ RA HƠI SÁU"
+  },
+  {
+   "id": "fb_3IYKR6FRx_o_00256",
+   "container": "NHƯNG CẢ THÁNG ĐẾN VỚI CÁC HỦ ẤY SẼ VINH NAM TRONG TRẬN NGAY TRONG CÔ KỂ LÀ TRONG NHƯ CỐ CÁ QUA HÁ ĐÀ GIẢN VÀ THẬT KHÓ CÓ THỂ BỎ LỠ Ở TRONG NHỮNG TÌNH NGỐN GHI BA NHƯ MỘT VA RẤT ĐIỂM VỀ NÓ ĐI LẠI LƯNG CỦA N DỦ TAY ĐNG VN CHO CA THI NHM.",
+   "local_served": "NHƯNG CẢ THÁNG ĐẾN VỚI CÁC HỦ ẤY SẼ VINH NAM TRONG TRẬN NGAY TRONG CÔ KỂ LÀ TRONG NHƯ CỐ CÁ QUA HÁ ĐÀ GIẢN VÀ THẬT KHÓ CÓ THỂ BỎ LỠ Ở TRONG NHỮNG TÌNH NGỐN GHI BA NHƯ MỘT VA RẤT ĐIỂM VỀ NÓ ĐI LẠI LƯNG CỦA N DỦ TAY ĐNG VN CHO CA THI NHM."
+  },
+  {
+   "id": "fb_3IYKR6FRx_o_00354",
+   "container": "TIẾP TỤC CÓ MỘT QUẢ PEN NỘI ĐI THỨ HAI HỞ TRONG TRẬN NÀY DÀNH CHO CÁC THỦ TA ĐEM VIẾT A THI GÓI LÀ NĂM KHÔNG DI CHO EM VÀ BỊ VỜI MỘT PHẢN CÁCH CÓ THỂ NÓI LÀ QUÁ LỚN MÀ CÓ CHỦ NEM ĐÓ TẠO RA",
+   "local_served": "TIẾP TỤC CÓ MỘT QUẢ PEN NỘI ĐI THỨ HAI HỞ TRONG TRẬN NÀY DÀNH CHO CÁC THỦ TA ĐEM VIẾT A THI GÓI LÀ NĂM KHÔNG DI CHO EM VÀ BỊ VỜI MỘT PHẢN CÁCH CÓ THỂ NÓI LÀ QUÁ LỚN MÀ CÓ CHỦ NEM ĐÓ TẠO RA"
+  },
+  {
+   "id": "fb_3IYKR6FRx_o_00452",
+   "container": "XIN CÔ HUY CÁC BẠN VỪA RỒI LÀ TÌNH HUỐNG HY TÀN CỦA THỦ ÁO SỐ HAI MƯƠI THỨC HÈ VÀ NHỮNG SAI LẦM VÀ NHỮNG KHI CHÚNG MẤT TẬP TRUNG NHƯ VẬY LÀ KHÔNG ĐÓNG CÓ HONLM T I CHẮC H TH HIỆN H S",
+   "local_served": "XIN CÔ HUY CÁC BẠN VỪA RỒI LÀ TÌNH HUỐNG HY TÀN CỦA THỦ ÁO SỐ HAI MƯƠI THỨC HÈ VÀ NHỮNG SAI LẦM VÀ NHỮNG KHI CHÚNG MẤT TẬP TRUNG NHƯ VẬY LÀ KHÔNG ĐÓNG CÓ HONLM T I CHẮC H TH HIỆN H S"
+  },
+  {
+   "id": "fb_3IYKR6FRx_o_00551",
+   "container": "A LÀM CA CÁ TH ĐẤT C TH ĐƯỢC CON LÀ THỜI ẤY CÔ CÓ TÁM SN ĐÓ TẠI I C CHỨC MÀN TAN TÊN CHÚNG TẤN TIÊU ĐA KHÔNG AI CÓ THỂ HÀN NAY VÀ CHỊ EM VẾT HẠ T ĐÌNH H T TH ĐỘC ĐẠO T H BA M H M MỘT TRONG BỘ ĐỘI CÓ CHỦ ĐƯỢC CÂU DÙ ĐỘI VÀ ĐÓ RỘNG NIẾP T",
+   "local_served": "A LÀM CA CÁ TH ĐẤT C TH ĐƯỢC CON LÀ THỜI ẤY CÔ CÓ TÁM SN ĐÓ TẠI I C CHỨC MÀN TAN TÊN CHÚNG TẤN TIÊU ĐA KHÔNG AI CÓ THỂ HÀN NAY VÀ CHỊ EM VẾT HẠ T ĐÌNH H T TH ĐỘC ĐẠO T H BA M H M MỘT TRONG BỘ ĐỘI CÓ CHỦ ĐƯỢC CÂU DÙ ĐỘI VÀ ĐÓ RỘNG NIẾP T"
+  },
+  {
+   "id": "fb_4VpmnSBcwD8_00064",
+   "container": "CỦA THỦ NÀY THỂ ĐẦU TRNG RẤT HÔM ĐẾN MỜI THÌ SỐ ĐÔNG MỞ CHU X AN H VÀ NGƯỜI ĐI BẠN VỪA RỒI ĐÓ LÀ THÀNH HÔM BÓNG MỘ RỒI THAM SNGĂNG RA LÓ ĐẨY RA ĐÚNG VỊ CHÍ VÀ TÌNH LẪN RT TRỢ CÓ ĐÁNH ĐẦU NHÀ HÀN NHƯ ĐẨY SAN CỦA THÀNH LUÂN ĐÃ ĐEM VỀ BẠN BỞI THÌ SỐ TRẬN SÂN BÓNG ĐI ĐÂY.",
+   "local_served": "CỦA THỦ NÀY THỂ ĐẦU TRNG RẤT HÔM ĐẾN MỜI THÌ SỐ ĐÔNG MỞ CHU X AN H VÀ NGƯỜI ĐI BẠN VỪA RỒI ĐÓ LÀ THÀNH HÔM BÓNG MỘ RỒI THAM SNGĂNG RA LÓ ĐẨY RA ĐÚNG VỊ CHÍ VÀ TÌNH LẪN RT TRỢ CÓ ĐÁNH ĐẦU NHÀ HÀN NHƯ ĐẨY SAN CỦA THÀNH LUÂN ĐÃ ĐEM VỀ BẠN BỞI THÌ SỐ TRẬN SÂN BÓNG ĐI ĐÂY."
+  },
+  {
+   "id": "fb_4VpmnSBcwD8_00172",
+   "container": "TIẾN MINH CỘT TRẠNG QUẢ CÓ HỒI DÕI LÀ VẬY LÀ TỶ SỐ LÀ ĐẸP NÊN LỆ LÀ HAI KHÔNG CẠNH RO ĐỂ CHÚ GÀ SAI LẦM CỦA THỦ TANH VĂN CÔNG BÍ KHÔNG RÀ VĂN VƯƠNG MỘT BAN SÁU MỘT MÓN QUÀ ĐỒ",
+   "local_served": "TIẾN MINH CỘT TRẠNG QUẢ CÓ HỒI DÕI LÀ VẬY LÀ TỶ SỐ LÀ ĐẸP NÊN LỆ LÀ HAI KHÔNG CẠNH RO ĐỂ CHÚ GÀ SAI LẦM CỦA THỦ TANH VĂN CÔNG BÍ KHÔNG RÀ VĂN VƯƠNG MỘT BAN SÁU MỘT MÓN QUÀ ĐỒ"
+  },
+  {
+   "id": "fb_4VpmnSBcwD8_00280",
+   "container": "ĐỊCH CHƠI Ở LÀ ĐỘC CH H VỆ THỂ CÁ PHẢI VÀ VÀI CƠ CHO ÔNG BAY P BAN KHÔNG BỎ HÔN DÙ LÀ CÓ HỘI ĐẾN TỪ HƠN ĐỘI TRƯỞNG ANH SIN VÀ DỮ ĐIỆN BẰNG THÂN KHÔNG N ĐÓNG CHAI VÀ THỦ",
+   "local_served": "ĐỊCH CHƠI Ở LÀ ĐỘC CH H VỆ THỂ CÁ PHẢI VÀ VÀI CƠ CHO ÔNG BAY P BAN KHÔNG BỎ HÔN DÙ LÀ CÓ HỘI ĐẾN TỪ HƠN ĐỘI TRƯỞNG ANH SIN VÀ DỮ ĐIỆN BẰNG THÂN KHÔNG N ĐÓNG CHAI VÀ THỦ"
+  },
+  {
+   "id": "fb_4VpmnSBcwD8_00388",
+   "container": "GAN A MỌI DUNG TRUYỂN HỔ ĐÀ HAY LẦN TRONG LÀM NÀY BÓNG TIỀN ĐẾN SA AN KHÔNG TỊCH CỦA CỦA ÔN VĂN CHUNG ĐÌNH NHÌN N N RẤT VN ĐÁNH CÁ THEO CHÍNH A A S N CHO AI SẼ CÓ SỰ T N .",
+   "local_served": "GAN A MỌI DUNG TRUYỂN HỔ ĐÀ HAY LẦN TRONG LÀM NÀY BÓNG TIỀN ĐẾN SA AN KHÔNG TỊCH CỦA CỦA ÔN VĂN CHUNG ĐÌNH NHÌN N N RẤT VN ĐÁNH CÁ THEO CHÍNH A A S N CHO AI SẼ CÓ SỰ T N ."
+  },
+  {
+   "id": "fb_4VpmnSBcwD8_00496",
+   "container": "ANH VIỆT ĐÃ LÀ HAI BÀN AN SAU KHI ĐỘI CỬA VĂN ANH RỜI SÂN MÌ ĐÓ RẤT BÀI ĐÃ VẢI NHẬT BÀN THUA THỨ VÀ H M TÂY CỦA HUẤN LUYỆN VIÊN VĂN NAM ĐÃ LÀ I THN Ụ HÀNG VIỆC ĐƯA CÓ THỰC Ở THU TRẺ RA SÂN VÀ LÍT.",
+   "local_served": "ANH VIỆT ĐÃ LÀ HAI BÀN AN SAU KHI ĐỘI CỬA VĂN ANH RỜI SÂN MÌ ĐÓ RẤT BÀI ĐÃ VẢI NHẬT BÀN THUA THỨ VÀ H M TÂY CỦA HUẤN LUYỆN VIÊN VĂN NAM ĐÃ LÀ I THN Ụ HÀNG VIỆC ĐƯA CÓ THỰC Ở THU TRẺ RA SÂN VÀ LÍT."
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00067",
+   "container": "ĐỒNG ĐỒ BẤT CỜ QUÊ LÀ ÂN INH",
+   "local_served": "ĐỒNG ĐỒ BẤT CỜ QUÊ LÀ ÂN INH"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00180",
+   "container": "N CHÚNG VỚI CÁC BẠN TÁN GIA ĐÃ ĐẤT S CHÚNG TA SẼ AN MẤT CHÚT KIA ĐÚC LÀ T ĐẤN T",
+   "local_served": "N CHÚNG VỚI CÁC BẠN TÁN GIA ĐÃ ĐẤT S CHÚNG TA SẼ AN MẤT CHÚT KIA ĐÚC LÀ T ĐẤN T"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00520",
+   "container": "T NAY ĐỂ ĐẦU TRONG TIẾP HAY THÌ CÁC CA ĐẦU MÀ HƠN TRONG VÀ SÂN GIEO LA ĐEN VÀ TẤM HỮU DÀN BÊN TRÁI LÀ N MÀ LAN SỐC CHO M CẦN CHO DỰNG DÀNH LÊN TỪ PHẢI LÀ NỮ THÌ SỐ THÌ BÓNG LÀ NĂM BỌC TIN VỀ BÀN HƠN CÁCH ĐÓ LÀM BẤT LỜ TẤT CẢ CHÚNG TA THÌ BÀ LÀM XỐC.",
+   "local_served": "T NAY ĐỂ ĐẦU TRONG TIẾP HAY THÌ CÁC CA ĐẦU MÀ HƠN TRONG VÀ SÂN GIEO LA ĐEN VÀ TẤM HỮU DÀN BÊN TRÁI LÀ N MÀ LAN SỐC CHO M CẦN CHO DỰNG DÀNH LÊN TỪ PHẢI LÀ NỮ THÌ SỐ THÌ BÓNG LÀ NĂM BỌC TIN VỀ BÀN HƠN CÁCH ĐÓ LÀM BẤT LỜ TẤT CẢ CHÚNG TA THÌ BÀ LÀM XỐC."
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00634",
+   "container": "THẬT NỰC N LÂM N L SN Ê TRONG TÂN CHA C L LÀ LÊ LÀ THẾ HẮN LÀ SINH .",
+   "local_served": "THẬT NỰC N LÂM N L SN Ê TRONG TÂN CHA C L LÀ LÊ LÀ THẾ HẮN LÀ SINH ."
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00747",
+   "container": "H KHAI GIÁ ĐAN ĐẠN VIÊN CHO LÀM SOÁT T CHÂU ĐÓNG NÀY HÃY SỚM DI LNG CHỨ THỰC BÁ LÀ NHƯNG TIẾP THEO SẼ LÀ N H ĐÃ ĐANG NGƯỜI BÂY GIỜ THÌ LÀM SÁT CHÂN CÔNG",
+   "local_served": "H KHAI GIÁ ĐAN ĐẠN VIÊN CHO LÀM SOÁT T CHÂU ĐÓNG NÀY HÃY SỚM DI LNG CHỨ THỰC BÁ LÀ NHƯNG TIẾP THEO SẼ LÀ N H ĐÃ ĐANG NGƯỜI BÂY GIỜ THÌ LÀM SÁT CHÂN CÔNG"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00861",
+   "container": "VẪN NHÂN CAO CŨNG VỀ SẼ THEO HƠN KHÔNG ĐƯỢC ĐẤU THỨ VỚI DÀN TRAI LƠI BẮN HƠN AN QUY ĐÓ THẮNG MỤN D M",
+   "local_served": "VẪN NHÂN CAO CŨNG VỀ SẼ THEO HƠN KHÔNG ĐƯỢC ĐẤU THỨ VỚI DÀN TRAI LƠI BẮN HƠN AN QUY ĐÓ THẮNG MỤN D M"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_00974",
+   "container": "N T VỀ CHO LÀ SỐT KHÔNG CÓ LẼ CỦA KHÔNG ĐÊM CÁ ĐƯỢC P TẦM MÀ NÓ LÊN CHO LAN HƯƠNG LÀ CẢ BÀN CÁI CÁI GIA VẤN ĐA GIỜ TRẬN ĐẤU NÀY",
+   "local_served": "N T VỀ CHO LÀ SỐT KHÔNG CÓ LẼ CỦA KHÔNG ĐÊM CÁ ĐƯỢC P TẦM MÀ NÓ LÊN CHO LAN HƯƠNG LÀ CẢ BÀN CÁI CÁI GIA VẤN ĐA GIỜ TRẬN ĐẤU NÀY"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01087",
+   "container": "ĐẾN ĐỨC TÂN ĐỨC CHIA VỚI MÀ TẤN CHƠI CÁ T XUẤT",
+   "local_served": "ĐẾN ĐỨC TÂN ĐỨC CHIA VỚI MÀ TẤN CHƠI CÁ T XUẤT"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01201",
+   "container": "BÁN DÀNH CHO CÁC CÓ THỨ LÀM TIẾP TỤC ĐÁ NĂM RỒI LI VẪN ĐẸP CHAY ĐÚNG THỜI TRAO THỐNG NÀO NHƯNG BÂY GIỜ VỚI CÁC THÔN LÀM SỐT THÌ M V ĐÁ V",
+   "local_served": "BÁN DÀNH CHO CÁC CÓ THỨ LÀM TIẾP TỤC ĐÁ NĂM RỒI LI VẪN ĐẸP CHAY ĐÚNG THỜI TRAO THỐNG NÀO NHƯNG BÂY GIỜ VỚI CÁC THÔN LÀM SỐT THÌ M V ĐÁ V"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01314",
+   "container": "VÌ CÁC BAN VỀ TIẾP TỤC SẼ ĐÂY LÀ THẬN ĐẤU ĐƯỢC PHÁT SỐNG LÀ MÌNH LÔNG TRỰC TIẾP ĐI ĐỂ TIẾP ELOMA CHỈ THAN THẾ NHÀ VÀ CHÚNG THẦN CHÍNH LÀ ĐƯƠNG HUY ĐANG HÀN ĐÔNG TÂY CHO TRỜI GIA ĐẤU LÀ NÀY CÙNG VỚI CÁC SANG CÓ LINÀY VÀ ĐI VỀ THÔI CHỨC LÀ CÔNG ĐỒNG BÓNG ĐÓ HƠI RẤT THẦN THẾ CÁC Ở H",
+   "local_served": "VÌ CÁC BAN VỀ TIẾP TỤC SẼ ĐÂY LÀ THẬN ĐẤU ĐƯỢC PHÁT SỐNG LÀ MÌNH LÔNG TRỰC TIẾP ĐI ĐỂ TIẾP ELOMA CHỈ THAN THẾ NHÀ VÀ CHÚNG THẦN CHÍNH LÀ ĐƯƠNG HUY ĐANG HÀN ĐÔNG TÂY CHO TRỜI GIA ĐẤU LÀ NÀY CÙNG VỚI CÁC SANG CÓ LINÀY VÀ ĐI VỀ THÔI CHỨC LÀ CÔNG ĐỒNG BÓNG ĐÓ HƠI RẤT THẦN THẾ CÁC Ở H"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01428",
+   "container": "NHÌN MÌNH VÌ ÁN SÚNG TÊSEM MEN SAM LÀ HÁT THỂ NÓNG ĐƯỢC CHIÊN MỜI CHÍNH LÀ",
+   "local_served": "NHÌN MÌNH VÌ ÁN SÚNG TÊSEM MEN SAM LÀ HÁT THỂ NÓNG ĐƯỢC CHIÊN MỜI CHÍNH LÀ"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01541",
+   "container": "VÂN NH CÁC ANH N M SẼ HIỂM MƯỜI L C N CÁC KHÁI GIÀ AN SINH CHÀO CHỈ BÀY THẾ THƯƠNG ĐÃ LÀ HAI ĐẦY SINH THÁI CHÍ TƯỜNG MỘT CẦU CỦA THẤU CỐ LÀNH HƯƠNG ÔNG CHÚNG SỐ PHÁN SẼ TRĂM.",
+   "local_served": "VÂN NH CÁC ANH N M SẼ HIỂM MƯỜI L C N CÁC KHÁI GIÀ AN SINH CHÀO CHỈ BÀY THẾ THƯƠNG ĐÃ LÀ HAI ĐẦY SINH THÁI CHÍ TƯỜNG MỘT CẦU CỦA THẤU CỐ LÀNH HƯƠNG ÔNG CHÚNG SỐ PHÁN SẼ TRĂM."
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01654",
+   "container": "KỆ BÁN NỀ THI ĐẤU ĐÂY NÓ LỰC VÀ RẤT XÚC RẤT TRONG CÔNG THẦN CỦA MÀ HƠN S RƯỚC ÂN NG CHO CÁ THÁI GIAO HUẾ TAY ĐỨC KỲ HÔM TẤT",
+   "local_served": "KỆ BÁN NỀ THI ĐẤU ĐÂY NÓ LỰC VÀ RẤT XÚC RẤT TRONG CÔNG THẦN CỦA MÀ HƠN S RƯỚC ÂN NG CHO CÁ THÁI GIAO HUẾ TAY ĐỨC KỲ HÔM TẤT"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01768",
+   "container": "V H HEN RA XE HAY HẤP NHẤT V N LẦN LÂM ĐỠ ĐỚI T N T TH THÊM HA HẠT NÀY CỦA CÁC CỔ TÚ BÀ HƯỜNG LÀ MƯỜI THỰ KIẾN HIỀU KHÁC LAN SẼ LÀ CÉ N",
+   "local_served": "V H HEN RA XE HAY HẤP NHẤT V N LẦN LÂM ĐỠ ĐỚI T N T TH THÊM HA HẠT NÀY CỦA CÁC CỔ TÚ BÀ HƯỜNG LÀ MƯỜI THỰ KIẾN HIỀU KHÁC LAN SẼ LÀ CÉ N"
+  },
+  {
+   "id": "fb_vLB4Dj_V4ss_01881",
+   "container": "TẾT LÀ ĐI ĐÂU ĐÂY THÔNG T LÀ ẤY THỜI CÁ TÚC TRONG MÁU ĐI",
+   "local_served": "TẾT LÀ ĐI ĐÂU ĐÂY THÔNG T LÀ ẤY THỜI CÁ TÚC TRONG MÁU ĐI"
+  },
+  {
+   "id": "fb_yBXgFoqbh9w_00069",
+   "container": "M CÙNG SẼ KHÉP BÀI VỚI ĐƯỢC TẬP CHỈ ĐẢM VÀ ĐIỆN LÀ CHIẾC SA KHÔNG VẢO VẤN ĐẠO ĐIỂN NAM ĐÂY LÀ DUNG ĐÃ HƠN NHẸ N BA SIM HƯNG CÔNG ĐANG TRANH CHẤP ĐỚI.",
+   "local_served": "M CÙNG SẼ KHÉP BÀI VỚI ĐƯỢC TẬP CHỈ ĐẢM VÀ ĐIỆN LÀ CHIẾC SA KHÔNG VẢO VẤN ĐẠO ĐIỂN NAM ĐÂY LÀ DUNG ĐÃ HƠN NHẸ N BA SIM HƯNG CÔNG ĐANG TRANH CHẤP ĐỚI."
+  },
+  {
+   "id": "fb_yBXgFoqbh9w_00186",
+   "container": "ĐÓ NÊN HAY MÌNH VẬY ĐỎ ĐANG CỰC KỲ ĐẶC CÁN THẲNG ĐẤY ĐẤT Ở BẠN LẦN NGỜ ĐÌ ĐỐC Y KHÔNG TP SẢN CÔNG ĐÂY DÂN MAN HÀNH HẬU CHỨC GIẢI ĐẦU DANH CHỐNG TÁC CẢ CN NƯỚC LẬN",
+   "local_served": "ĐÓ NÊN HAY MÌNH VẬY ĐỎ ĐANG CỰC KỲ ĐẶC CÁN THẲNG ĐẤY ĐẤT Ở BẠN LẦN NGỜ ĐÌ ĐỐC Y KHÔNG TP SẢN CÔNG ĐÂY DÂN MAN HÀNH HẬU CHỨC GIẢI ĐẦU DANH CHỐNG TÁC CẢ CN NƯỚC LẬN"
+  },
+  {
+   "id": "fb_yBXgFoqbh9w_00303",
+   "container": "S Y BÀN TÁN CHÚNG TA ĐÁNH ĐƯỢC MỘT HAI DANH CHO LÀ KẾT NHƯNG KHI ĐANG",
+   "local_served": "S Y BÀN TÁN CHÚNG TA ĐÁNH ĐƯỢC MỘT HAI DANH CHO LÀ KẾT NHƯNG KHI ĐANG"
+  }
+ ]
+}

@@ -1,38 +1,38 @@
 {
  "http_status": 200,
  "body": {
-  "id": "asr-primitive-206f063eafe9",
+  "id": "asr-primitive-1c62d4dffc50",
   "object": "asr_completion",
-  "created": 1797587783,
+  "created": 1797836525,
   "model": "primitive-asr-transformer",
-  "full_transcript": "SUẤT TỪ ĐỐI ỘIG ĐỊNH TẠO RA CHO SẢN XUẤT XUẤT KHẨU CÓ ĐIỀU TỪ PHÁT TRIỂN DÙ PHẢI CHỐNG HẠN VỚI ÌH THÁI TIN TAI ĐỊCH SỰ Ở MIỀN TRUNG SỨC MÙA SUYYẾU VÀ TẮT ĐỘC CỦA CÁC CŨNG SỐT ĐẦU NĂM",
+  "full_transcript": "SUẤT T Ớ ỦI ĐÍCH TẠO ĐA CHO SẢN XUẤT XUẤT KHẨU VÀ ĐIỀU TƯ PHÁT TRIỂN DÙNG PHẢI CHỐNG CHỌN VỚI ÌNH THÁI TIN TAI ĐỊCH SỰ Ở MIỀN TRUNG SỨC MÙA SUY YẾU VÀ TẮT ĐỘNG CỦA CÁC CÚ SỐC ĐẦU NĂM",
   "segments": [
    {
     "id": 0,
     "start_time": 0.0,
-    "end_time": 3.273,
-    "text": "SUẤT TỪ ĐỐI ỘIG ĐỊNH TẠO RA CHO SẢN XUẤT XUẤT KHẨU CÓ ĐIỀU TỪ",
-    "confidence": 0.725,
+    "end_time": 3.553,
+    "text": "SUẤT T Ớ ỦI ĐÍCH TẠO ĐA CHO SẢN XUẤT XUẤT KHẨU VÀ ĐIỀU TƯ PHÁT",
+    "confidence": 0.757,
     "warning": null,
-    "draft_text": "SUẤT TƯ ĐỮI ỘI ĐÍNH TẠO ĐA CHO SẢN SUỐT SUẤT KHẨU CÓ ĐIỀU TƯ"
+    "draft_text": "SUT T ĐỨ ỦI ĐÍNH TẠO ĐA CHO SẢN SUỐT SUẤT KHẨU CÀ ĐIỀU TƯ PHÁT"
    },
    {
     "id": 1,
-    "start_time": 3.353,
-    "end_time": 6.267,
-    "text": "PHÁT TRIỂN DÙ PHẢI CHỐNG HẠN VỚI ÌH THÁI TIN TAI ĐỊCH SỰ",
-    "confidence": 0.725,
+    "start_time": 3.593,
+    "end_time": 6.746,
+    "text": "TRIỂN DÙNG PHẢI CHỐNG CHỌN VỚI ÌNH THÁI TIN TAI ĐỊCH SỰ Ở MIỀN",
+    "confidence": 0.757,
     "warning": null,
-    "draft_text": "PHÁT TRIỂN DÙN PHÀẢI CHỐNG CHỌẠN VỚI ÌNH THÁI TIÊN TAY ĐỊH SỬỰ"
+    "draft_text": "TRUIỂN DÙNG PHẢI CHỐNG CHỌẠN VỚI ÌNH THÁI THINTA ĐỊCH SỬỰ Ở BIỀN"
    },
    {
     "id": 2,
-    "start_time": 6.347,
-    "end_time": 9.9,
-    "text": "Ở MIỀN TRUNG SỨC MÙA SUYYẾU VÀ TẮT ĐỘC CỦA CÁC CŨNG SỐT ĐẦU NĂM",
-    "confidence": 0.725,
+    "start_time": 6.786,
+    "end_time": 9.98,
+    "text": "TRUNG SỨC MÙA SUY YẾU VÀ TẮT ĐỘNG CỦA CÁC CÚ SỐC ĐẦU NĂM",
+    "confidence": 0.757,
     "warning": null,
-    "draft_text": "Ở BIỀN TRUNG SỨC MÙ SUYYẾU VÀ TẮT ĐỘC CUA CÁC CŨNG SUỐT ĐỦU NĂM"
+    "draft_text": "TRUNG SỨC MÙA SUY YẾU VÀ TẮT ĐỘNC CỦA CÁC ŨNG SỐT ĐẦU NĂM A."
    }
   ]
  }

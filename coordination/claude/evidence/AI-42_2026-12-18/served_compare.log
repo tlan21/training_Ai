@@ -1,0 +1,5 @@
+A realworld_v1 {"cer": 0.4624, "wer": 0.6843, "mixed_letter_digit_tokens": 5, "secs_mean": 1.633, "secs_max": 31.526}
+A football_v3 {"cer": 0.6032, "wer": 0.8458, "mixed_letter_digit_tokens": 3, "secs_mean": 0.597, "secs_max": 2.39}
+B realworld_v1 {"cer": 0.4521, "wer": 0.7079, "mixed_letter_digit_tokens": 0, "secs_mean": 0.689, "secs_max": 2.058}
+B football_v3 {"cer": 0.5991, "wer": 0.899, "mixed_letter_digit_tokens": 0, "secs_mean": 0.531, "secs_max": 2.161}
+{"a_realworld_noninferior_0.5pt": true, "b_football_noninferior_1pt": true, "c_speed_mean2_max5": true, "PASS": true}

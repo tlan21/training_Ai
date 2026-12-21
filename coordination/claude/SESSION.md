@@ -3,6 +3,8 @@
 Cập nhật + commit sau mỗi bước (`chore(claude-progress): ...`). Phiên mới đọc file này trước TASKS.md.
 
 ## Phiên đang chạy
+- **2026-12-21 (AI-42 DONE + TRIỂN KHAI):** v6 `4d2c35df` + LM α 0,3 chạy thật (AI-API v3.7). Cổng served PASS (realworld 46,24 → 45,21 %, bóng
+  đá 60,32 → 59,91 %, WER xấu hơn), parity 57/57. Rollback `_archive/asr_ctc_c74f7ede/`. Không task IN_PROGRESS. Commit sau 9d5a577 chưa push.
 - **2026-12-18 (AI-40 DONE cổng PASS; AI-42 IN_PROGRESS):** đăng ký `70033f7`. `AI-42/lm_dev.py` (v6, chấm verbalize) chạy nền → xong chạy
   `served_compare.py` 1 lần (worker.asr local, A = v5+LM đang chạy, B = v6+LM dev) → đạt thì thay model (archive c74f7ede, lm_decoder.json mới,
   restart, parity với `served_B_football_texts.json`, contract v3.7).

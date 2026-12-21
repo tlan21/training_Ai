@@ -1,3 +1,3 @@
-{"lm": "lm.json", "lm_sha256": "f521a3cdc09240ae0fb9618a6af9fdee5d7447a694f81f1b45699803577ae525", "alpha": 0.5, "beta": 2.0, "partial": -1.0, "oov": -5.0, "beam": 16,
- "evidence": "AI-41 (coordination/claude/evidence/AI-41_2026-12-18/lm_dev_report.json chosen setting; gate PASS lm_test_report.json)",
- "acoustic_checkpoint_sha256": "c74f7edef4636f20d9d41725cdb84c5a618211eb12318a0c8d294f5f8864c98b"}
+{"lm": "lm.json", "lm_sha256": "f521a3cdc09240ae0fb9618a6af9fdee5d7447a694f81f1b45699803577ae525", "alpha": 0.3, "beta": 2.0, "partial": -1.0, "oov": -5.0, "beam": 16,
+ "evidence": "AI-42 (coordination/claude/evidence/AI-42_2026-12-18/lm_dev_report.json chosen setting; served-path gate PASS served_compare.json)",
+ "acoustic_checkpoint_sha256": "4d2c35df0e6ca7bddeaab1431ccafebd5a2512f3c4a6b9519969ab2a2e697392"}
