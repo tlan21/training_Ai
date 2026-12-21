@@ -3,6 +3,7 @@
 Cập nhật + commit sau mỗi bước (`chore(claude-progress): ...`). Phiên mới đọc file này trước TASKS.md.
 
 ## Phiên đang chạy
+- **2026-12-21 (AI-43):** audio A 74 video 15,2 h + B 38 video 4,7 h → dataset `asr-pseudo-audio-v3`; kernel `asr-pseudo-label-v3` push CLI rồi gắn secret HF_TOKEN + Save & Run All qua UI (~8 h, ~8 s/cửa sổ; video 1: 30 cửa sổ, giữ 1, im lặng 29). Xong: tải output → D:/tmp/ai43/kout, `pl_v3_review.py`, gửi trang nghe user.
 - **2026-12-21 (AI-43 IN_PROGRESS):** đăng ký trước v7 (nguồn A thể thao ~30 h + nguồn B im lặng ~5 h, kernel nhãn giả v3 + cửa sổ nhãn rỗng). Tiếp: candidates.py (yt-dlp CC BY), loại kênh đã dùng.
 - **2026-12-21 (INT-73 DONE):** TL;DR trích câu cho bóng đá không clip + bỏ dòng ASR chỉ chữ cái lẻ; gateway `int73-5a030dc`. Tiếp: AI-43 LM có tên riêng (user chọn "LM có tên riêng").
 - **2026-12-21 (AI-42 DONE + TRIỂN KHAI):** v6 `4d2c35df` + LM α 0,3 chạy thật (AI-API v3.7). Cổng served PASS (realworld 46,24 → 45,21 %, bóng
