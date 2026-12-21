@@ -243,6 +243,32 @@ func TestMatchDigestEdges(t *testing.T) {
 	}
 }
 
+// INT-73: football without highlight clips (pre-match analysis) → up to 4 trusted lines, longest per quarter, video order.
+func TestMatchDigestQuotesWithoutClips(t *testing.T) {
+	never := func(string, int) (*SummaryResult, error) { t.Fatal("unexpected MiniGPT call"); return nil, nil }
+	long := func(s string) string { return s + " trước trận đấu giữa hai đội tuyển" }
+	segments := []Segment{
+		seg(0, 4, long("đánh giá tương quan lực lượng"), 0.9),
+		seg(5, 9, long("hai đội"), 0.9),                          // shorter, same quarter
+		seg(30, 34, "ngắn quá", 0.9),                             // < 8 words
+		seg(50, 54, long("qwz xkcd frappe incroyable"), 0.9),     // not Vietnamese
+		seg(60, 64, long("việt nam đã có hai chiến thắng"), 0.5), // low confidence
+		seg(90, 100, long("huấn luyện viên phát biểu"), 0.9),
+	}
+	var all []string
+	for _, s := range segments {
+		all = append(all, s.Text)
+	}
+	d, err := BuildDigest(GenreMatch, strings.Join(all, " "), segments, nil, never)
+	want := "Trích phụ đề:\n• " + long("đánh giá tương quan lực lượng") + "\n• " + long("huấn luyện viên phát biểu")
+	if err != nil || d.Summary != want || len(d.Moments) != 0 || !IsQuoteSummary(d.Summary) {
+		t.Fatalf("%v %q %+v", err, d.Summary, d.Moments)
+	}
+	if d, _ := BuildDigest(GenreMatch, "", []Segment{seg(0, 4, long("qwz xkcd frappe incroyable quelle"), 0.9)}, nil, never); d.Summary != "" {
+		t.Fatalf("low-quality transcript quoted: %q", d.Summary)
+	}
+}
+
 // B. A replay or recap of the same goal is one goal; two goals with different stated minutes stay two.
 func TestMatchDigestCollapse(t *testing.T) {
 	for _, tc := range []struct {

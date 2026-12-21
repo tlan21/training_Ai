@@ -395,6 +395,9 @@ func summaryMatchesMoments(a *domain.VideoAnalysis) any {
 	if a.Summary != nil {
 		summary = *a.Summary
 	}
+	if a.DigestGenre == domain.GenreMatch && len(a.KeyMoments) == 0 && domain.IsQuoteSummary(summary) {
+		return nil // INT-73 quote draft: no moments to compare with
+	}
 	return summary == domain.RenderSummary(a.DigestGenre, a.KeyMoments)
 }
 

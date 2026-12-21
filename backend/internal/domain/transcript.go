@@ -76,18 +76,29 @@ func Summarizable(transcript string) bool {
 	return len(strings.Fields(transcript)) >= MinSummaryWords && q >= MinTranscriptQuality
 }
 
-// SpokenSegments drops ASR chunks without text (silence/crowd) and renumbers the rest, so editors see no empty rows
-// carrying a confidence score.
+// SpokenSegments drops ASR chunks without speech and renumbers the rest, so editors see no empty rows carrying a
+// confidence score. No speech = empty (silence/crowd) or only stray single letters ("N", "Y C": the Vietnamese-only ASR
+// on crowd noise or foreign commentary, INT-73).
 func SpokenSegments(segments []Segment) []Segment {
 	out := make([]Segment, 0, len(segments))
 	for _, s := range segments {
-		if strings.TrimSpace(s.Text) == "" {
+		if strayLetters(s.Text) {
 			continue
 		}
 		s.SegmentIndex = len(out)
 		out = append(out, s)
 	}
 	return out
+}
+
+// strayLetters: no word longer than one letter or digit (empty text included).
+func strayLetters(text string) bool {
+	for _, w := range strings.Fields(text) {
+		if utf8.RuneCountInString(strings.TrimFunc(w, func(r rune) bool { return !unicode.IsLetter(r) && !unicode.IsDigit(r) })) > 1 {
+			return false
+		}
+	}
+	return true
 }
 
 // Subtitle cue rules (INT-72): CTC splits at every 200 ms pause and ends a piece on its last letter, so half the pieces flashed

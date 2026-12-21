@@ -65,10 +65,13 @@ type SummarizeFunc func(text string, maxTokens int) (*SummaryResult, error)
 
 // BuildDigest never invents facts: suggested labels, minutes and quotes come only from trusted segments; a match minute
 // only when the segment naming the event says "phút N". Football: moments only, summary "" until an editor confirms labels
-// (RenderSummary). News/general: empty summary = nothing worth drafting, and then no moments either.
+// (RenderSummary); football without highlight clips: a quote draft (quoteSummary). News/general: empty summary = nothing worth drafting, and then no moments either.
 func BuildDigest(genre Genre, transcript string, segments []Segment, clips []AIClip, summarize SummarizeFunc) (Digest, error) {
 	switch genre {
 	case GenreMatch:
+		if len(clips) == 0 {
+			return Digest{Summary: quoteSummary(transcript, segments)}, nil
+		}
 		return matchDigest(segments, clips), nil
 	case GenreNews:
 		return newsDigest(segments, summarize)
@@ -139,6 +142,46 @@ func matchDigest(segments []Segment, clips []AIClip) Digest {
 	}
 	return Digest{Moments: renderMoments(highlightMoments(segments, clips, true), true)}
 }
+
+const (
+	quotePrefix   = "Trích phụ đề:\n• "
+	maxQuoteLines = 4
+	minQuoteWords = 8
+)
+
+// quoteSummary (INT-73): football with no highlight clip (talk show, pre-match analysis) has no moment to confirm, so the
+// draft is up to 4 trusted subtitle lines, the longest of each quarter of the speech, in video order. Quotes only: MiniGPT
+// invented teams and scores on such a video, so no model writes here.
+func quoteSummary(transcript string, segments []Segment) string {
+	if len(segments) == 0 || !Summarizable(QualityTranscript(transcript, segments)) {
+		return ""
+	}
+	start, span := segments[0].StartTime, math.Max(segments[len(segments)-1].EndTime-segments[0].StartTime, 1)
+	picks := make([]string, maxQuoteLines)
+	for _, s := range segments {
+		text := strings.Join(strings.Fields(s.Text), " ")
+		if n := len(strings.Fields(text)); n < minQuoteWords || !trusted(s) {
+			continue
+		}
+		k := min(maxQuoteLines-1, int(maxQuoteLines*(s.StartTime-start)/span))
+		if len(strings.Fields(text)) > len(strings.Fields(picks[k])) {
+			picks[k] = text
+		}
+	}
+	var lines []string
+	for _, p := range picks {
+		if p != "" {
+			lines = append(lines, p)
+		}
+	}
+	if len(lines) == 0 {
+		return ""
+	}
+	return quotePrefix + strings.Join(lines, "\n• ")
+}
+
+// IsQuoteSummary: the summary is a quote draft (football without moments), so there are no moments to rebuild it from.
+func IsQuoteSummary(summary string) bool { return strings.HasPrefix(summary, quotePrefix) }
 
 // highlightMoments: merged clips, top by score, in video order, read with the trusted commentary around each one.
 func highlightMoments(segments []Segment, clips []AIClip, match bool) []moment {
