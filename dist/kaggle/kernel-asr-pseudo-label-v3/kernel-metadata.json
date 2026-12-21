@@ -1,0 +1,15 @@
+{
+  "id": "traininghighlight/asr-pseudo-label-v3",
+  "title": "ASR pseudo label v3",
+  "code_file": "pseudo_label.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "traininghighlight/asr-pseudo-audio-v3"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

@@ -1,0 +1,944 @@
+{
+ "rules": {
+  "A": {
+   "seed": 43,
+   "vi": true,
+   "channel_cap_s": 2400,
+   "total_cap_s": 108000
+  },
+  "B": {
+   "seed": 4343,
+   "vi": false,
+   "channel_cap_s": 1200,
+   "total_cap_s": 18000
+  }
+ },
+ "items": [
+  {
+   "id": "9Kz_JlQU-Po",
+   "source": "A",
+   "channel": "Cường VLOG CHỤP HÌNH, QUAY PHIM",
+   "title": "BÓNG CHUYỀN",
+   "duration_s": 300,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "3f7365955ed999588ff5e98378223ae3869e289e66f81974fce6a7f0b982d365"
+  },
+  {
+   "id": "D3peF6QAVec",
+   "source": "A",
+   "channel": "chaochao",
+   "title": "Bóng Đá Việt Nam - UAE (10/01/2020) | Bình Luận Trước Giờ Đấu | Lịch Thi Đấu bảng D U23 Châu Á 2020",
+   "duration_s": 1379,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "30cd949d46ae1c6e94e6b990c1d701edd2c6a5c5ec4ff346c29d8282a68eaac1"
+  },
+  {
+   "id": "71qPrTZAiAc",
+   "source": "A",
+   "channel": "Cường VLOG CHỤP HÌNH, QUAY PHIM",
+   "title": "CƯỜNG VLOG - BÓNG CHUYỀN NAM TAM QUAN VS  HOÀI THANH TRANH TỶ SỐ VÀ KẾT QUẢ LÀ...",
+   "duration_s": 1581,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "014974b7d11ce1e9904f230f5c3151551b9b00378fe1156e77f84dcc358748e9"
+  },
+  {
+   "id": "WiOvuJXDd2w",
+   "source": "A",
+   "channel": "New Duy Thắng",
+   "title": "Sa Pa Nơi Gặp Gỡ Đất Trời Karaoke Tone Nữ Duy Thắng",
+   "duration_s": 279,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "283f7cdbb300b4c4f1ba173163ee49d5f88a971a4b87d863cc1216fc4df8a96b"
+  },
+  {
+   "id": "O8I-EhsYFVo",
+   "source": "A",
+   "channel": "Lê T T Uyênn💝",
+   "title": "nhận định trước trận đấu giữa u23 việt nam vs u23 jordan(vòng chung kết u23 châu á)",
+   "duration_s": 516,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "c8a3736df83b580df3eff1f86b9d0c5aff3018fb058fbb9886b84f7df2f45627"
+  },
+  {
+   "id": "9T-I9LmNtEk",
+   "source": "A",
+   "channel": "Bạch Công Khanh Official",
+   "title": "TỰ TA ĐA TÌNH TỰ TA ĐAU - Bạch Công Khanh x Đông Thiên Đức | Live at Bến Thành",
+   "duration_s": 315,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "a807bd196c108a86f82ec1b3816c6ade6b01c98fe0cc1b4e7347e2ed0c68ebe9"
+  },
+  {
+   "id": "9XZ3-4kUm6Y",
+   "source": "A",
+   "channel": "Yun Chinese Stories",
+   "title": "🎧 HSK 2–4 | Một Ngày Trong Cuộc Sống Của Người Trung Quốc | 中国人的一天是怎么过的？ | Podcast hàng ngày",
+   "duration_s": 2366,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "e58c0651d9b0447c1952fbfcca8b06458bba21b1299585b376e20cbf39de24a0"
+  },
+  {
+   "id": "tbXEcnITWkE",
+   "source": "A",
+   "channel": "Thích Thiện Tài Đạo Tràng Bát Nhã",
+   "title": "Luận Đàm P2 29-06-2022 - Sự Kiện Xét Xử Lê Tùng Vân - Thích Thiện Tài Đạo Tràng Bát Nhã",
+   "duration_s": 1660,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "abdd114ad2925c04e5eabd7fcf14e6df981271a789016cd41053d756072b5b2f"
+  },
+  {
+   "id": "Mc7JJQBL_OY",
+   "source": "A",
+   "channel": "Hello VN",
+   "title": "🔴TRỰC TIẾP  VIỆT NAM   INDONESIA   NHẬN ĐỊNH TRƯỚC TRẬN ĐẤU, ĐIỀU MÀ  THẦY PARK LO LẮNG NHẤT",
+   "duration_s": 523,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "5112e996e07a0f78f28c53d0ae519260e43a31e6bf83b3312928d779a5ddac0e"
+  },
+  {
+   "id": "GTApOq-6QWI",
+   "source": "A",
+   "channel": "Lê Văn Thắng - Chứng Khoán",
+   "title": "BẤT ĐỘNG SẢN NGUY CƠ VỠ TRẬN VÀ NHẬN ĐỊNH \"HÃY CỨ ĐỂ CHO NÓ NGÕM ĐI\" NGHE HÀI QUÁ ĐI THÔI MẤY ÔNG Ạ.",
+   "duration_s": 1215,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "aa0392e99493b790d3186f815eea642e94e71a6241410861d4ccd47e4a8290cb"
+  },
+  {
+   "id": "FgNQTv02_Pw",
+   "source": "A",
+   "channel": "BẢN TIN BÓNG ĐÁ VN",
+   "title": "Dàn Sao Châu Âu-HLV Hàn Nói Lời Đanh Thép-NHM Việt Nam Lo Lắng",
+   "duration_s": 578,
+   "status": "ok",
+   "license_at_download": "Creative Commons Attribution license (reuse allowed)",
+   "sha256": "f541711386100deaa5f56b11c99f5b3e0be88ebbd9b693055523bd9e11db481b"
+  },
+  {
+   "id": "1n9NhjlQptU",
+   "source": "A",
+   "channel": "GIA SƯ BÓNG ĐÁ ",
+   "title": "Nhận Định Tây Ban Nha Vs Ả Rập Xê Út - Vòng 2 Bảng H World Cup _ Cơn Thịnh Nộ Của Nhà Vua",
+   "duration_s": 714,
+   "status": "todo"
+  },
+  {
+   "id": "a5f_sC2lsV0",
+   "source": "A",
+   "channel": "Dongdadalat Truong",
+   "title": "BÓNG ĐÁ.ĐÓNG ĐA_ NGUYỄN ĐÌNH CHIỂU h2",
+   "duration_s": 818,
+   "status": "todo"
+  },
+  {
+   "id": "B3nF05kVvJs",
+   "source": "A",
+   "channel": "VNDIRECT Official ",
+   "title": "LẠM PHÁT LỐI SỐNG | DTALK#3",
+   "duration_s": 333,
+   "status": "todo"
+  },
+  {
+   "id": "5Mtop8vIrKY",
+   "source": "A",
+   "channel": "Hoành khánh Vlog",
+   "title": "TRƯỚC TRẬN ĐẤU NHẬN ĐỊNH VIỆT NAM VS NHẬT BẢN 19H 11/11| VL WORLD CUP 2022 CHÂU Á",
+   "duration_s": 693,
+   "status": "todo"
+  },
+  {
+   "id": "Lgjr2LQZzw4",
+   "source": "A",
+   "channel": "JB Nguyễn Hùng",
+   "title": "Phân tích chiến thuật World Cup 2026 Tại sao Tây Ban Nha đánh bại Argentina",
+   "duration_s": 1015,
+   "status": "todo"
+  },
+  {
+   "id": "ZLIzjU9tDYM",
+   "source": "A",
+   "channel": "Công Ty Lê Gia",
+   "title": "Barca - Juve | 09-12-2020 | Bóng Đá Trực Tiếp | Live Football",
+   "duration_s": 601,
+   "status": "todo"
+  },
+  {
+   "id": "kVPwG0Qe6bE",
+   "source": "A",
+   "channel": "Khám phá TV",
+   "title": "🔥Trực Tiếp 🔥Nhận Định Trước Trận Đấu U22 Việt Nam vs U22 Trung Quốc 08/09/2019",
+   "duration_s": 601,
+   "status": "todo"
+  },
+  {
+   "id": "1NG1lFmE9oQ",
+   "source": "A",
+   "channel": "hiện tượng lạ",
+   "title": "Trực tiếp  | Manchester United vs Brighton| 2-0 |Extended- Highlights | Ronaldo and F. BRUNO Goals",
+   "duration_s": 256,
+   "status": "todo"
+  },
+  {
+   "id": "X65AlA9Tn3Y",
+   "source": "A",
+   "channel": "Liên Minh Siêu Cấp Trung",
+   "title": "XIAOCHAOMENG MORDEKAISER KHÔNG CHO CAO THỦ YONE CHƠI GAME CÙNG VÁN ĐẤU QUẨY CỰC SUNG",
+   "duration_s": 1805,
+   "status": "todo"
+  },
+  {
+   "id": "gcuc9phQyug",
+   "source": "A",
+   "channel": "Kênh âm nhạc trữ tình - Romantic Music Channel",
+   "title": "🔴 NHẬN ĐỊNH l ANH VS ITALIA l TRƯỚC TRẬN ĐẤU CHUNG KẾT EURO 2021",
+   "duration_s": 337,
+   "status": "todo"
+  },
+  {
+   "id": "4XaDmnF3HQU",
+   "source": "A",
+   "channel": "Miền Núi Phía Bắc",
+   "title": "Nhà hàng Diamond Tuyên Quang  điểm đến của người hâm mộ bóng đá phố núi",
+   "duration_s": 291,
+   "status": "todo"
+  },
+  {
+   "id": "nqZAPlg1P-8",
+   "source": "A",
+   "channel": "Chuyện Chưa Được Kể",
+   "title": "Hậu Hoàng: Từ Nhân Viên Văn Phòng Đến \"Nữ Hoàng Nhạc Chế\"",
+   "duration_s": 941,
+   "status": "todo"
+  },
+  {
+   "id": "vZWSRT-O0d0",
+   "source": "A",
+   "channel": "tổng hợp giải trí",
+   "title": "Trực tiếp bóng đá HAGL với Nam Định ngày 12-4-2020( Bình luận trước trận đấu)",
+   "duration_s": 1072,
+   "status": "todo"
+  },
+  {
+   "id": "EunuCdidJVA",
+   "source": "A",
+   "channel": "News Live News",
+   "title": "NEWS LIVE NEWS- BẢN TIN THể THAO MỚI NHẤT- AUDIDO CẬP NHẬT",
+   "duration_s": 260,
+   "status": "todo"
+  },
+  {
+   "id": "QUJvb_WpOmI",
+   "source": "A",
+   "channel": "Chua Ba Vang",
+   "title": "Sám Nguyện | Chùa Ba Vàng",
+   "duration_s": 432,
+   "status": "todo"
+  },
+  {
+   "id": "aBtj6xChyLE",
+   "source": "A",
+   "channel": "Phê bánh đa",
+   "title": "Highlight Mu vs Barcelona UCL 98/99- Bình luận Tiếng Việt. Vietnamese contents.",
+   "duration_s": 672,
+   "status": "todo"
+  },
+  {
+   "id": "m5GzQ4De6zU",
+   "source": "A",
+   "channel": "MINH THIỆN NGUYỄN HOÀNG",
+   "title": "Tình hình nhân sự Vleague 2016 của CLB Bóng Đá Đồng Tháp",
+   "duration_s": 470,
+   "status": "todo"
+  },
+  {
+   "id": "AhvK5YTQqU0",
+   "source": "A",
+   "channel": "TIN NÓNG SÂN CỎ",
+   "title": "BẢN TIN BÓNG ĐÁ TỐI 3- 11   NÓNG  MU đã được bán cho ông chủ Ả Rập, Mafia ngăn CR7 giành bóng vàng",
+   "duration_s": 701,
+   "status": "todo"
+  },
+  {
+   "id": "P48vY8-Tl5A",
+   "source": "A",
+   "channel": "phucnguyentv",
+   "title": "Nhận định tỷ số kết quả trước trận đấu.u20 Việt Nam quyết tâm giành ngôi đầu bảng B",
+   "duration_s": 183,
+   "status": "todo"
+  },
+  {
+   "id": "GFkMBlz43C0",
+   "source": "A",
+   "channel": "Pháp Nhiệm",
+   "title": "Vì Sao Chùa Việt Thờ Cả Phật Thích Ca Và Phật A Di Đà? Ngộ Nhận Về Chữ Vạn Trước Ngực",
+   "duration_s": 1980,
+   "status": "todo"
+  },
+  {
+   "id": "tzoDma2nXG0",
+   "source": "A",
+   "channel": "Kho Di Sản",
+   "title": "Chầu Văn Cổ || MẪU ĐẦM ĐA",
+   "duration_s": 1688,
+   "status": "todo"
+  },
+  {
+   "id": "0L2To9vlIbk",
+   "source": "A",
+   "channel": "Tín Biker",
+   "title": "🔴 Nhận Định Trước Trận Đấu - Việt Nam vs Thái Lan - ĐTVN có cơ hội rất lớn để dự World Cup 2022",
+   "duration_s": 456,
+   "status": "todo"
+  },
+  {
+   "id": "Ubn03u_3-X8",
+   "source": "A",
+   "channel": "Game Bình Thuận",
+   "title": "Game BT | Dream League Soccer | Đội hình Việt Nam vs Việt Nam cực hài #5",
+   "duration_s": 488,
+   "status": "todo"
+  },
+  {
+   "id": "cqbnG5GlftQ",
+   "source": "A",
+   "channel": "Kịch Nghệ Sài Gòn",
+   "title": "Bông sen / NSƯT. Thanh Nga / Lời: Trần Nam Dân",
+   "duration_s": 474,
+   "status": "todo"
+  },
+  {
+   "id": "rzTNA19Lt30",
+   "source": "A",
+   "channel": "KIẾN THỨC CẦN BIẾT",
+   "title": "30 CẶP MÓN ĂN KỴ NHAU BẠN NHẤT ĐỊNH PHẢI NHỚ - Kiến Thức Cần Biết | Kienthuccanbiet.com",
+   "duration_s": 519,
+   "status": "todo"
+  },
+  {
+   "id": "XcB9-4pdqXs",
+   "source": "A",
+   "channel": "LêMinh LêMinh",
+   "title": "Đài phát thanh   truyền hình Yên Bái   Văn nghệ  Thầy giáo Lê Minh và niềm đam mê âm nhạc",
+   "duration_s": 1152,
+   "status": "todo"
+  },
+  {
+   "id": "NhtYW8hVtWo",
+   "source": "A",
+   "channel": "Cường VLOG CHỤP HÌNH, QUAY PHIM",
+   "title": "20-11 TỔNG HỢP CÁC HOẠT ĐỘNG THẬT Ý NGHĨA ĐỂ CHÀO MỪNG NGÀY NHÀ GIÁO VIỆT NAM  (CẮM HOA, TỌA ĐÀM...)",
+   "duration_s": 506,
+   "status": "todo"
+  },
+  {
+   "id": "dGtERzQcW60",
+   "source": "A",
+   "channel": "XEM KÈO BÓNG LÀ CÓ $",
+   "title": "Nhận Định - Phân Tích Argentina vs Croatia | 02h, Ngày 14/12/2022 | Bán Kết World Cup | Soi Kèo Bóng",
+   "duration_s": 1113,
+   "status": "todo"
+  },
+  {
+   "id": "WsMablxEL9s",
+   "source": "A",
+   "channel": "Sao Bóng Đá",
+   "title": "Hội thảo Báo chí với việc xây dựng, bảo vệ và phát triển thương hiệu của doanh nghiệp",
+   "duration_s": 1183,
+   "status": "todo"
+  },
+  {
+   "id": "tlRCA-CVMr8",
+   "source": "A",
+   "channel": "NAM THIỆN PHÁT",
+   "title": "NTP | Nhận Định Liverpool vs Real Madrid | Đại Chiến Anfield – Champions League",
+   "duration_s": 499,
+   "status": "todo"
+  },
+  {
+   "id": "abUgphOatF0",
+   "source": "A",
+   "channel": "Đời Sống Express",
+   "title": "Ronaldo bất mãn khi bị thay ra ? Tin Juventus và Inter // Kênh Bóng Đá HD",
+   "duration_s": 296,
+   "status": "todo"
+  },
+  {
+   "id": "BLbadNYVGyE",
+   "source": "A",
+   "channel": "PI Channel",
+   "title": "Tin Bóng Đá Trưa 17/06 | Đã Có Thầy Park Ở Đây Rồi !!!",
+   "duration_s": 357,
+   "status": "todo"
+  },
+  {
+   "id": "MALQggaNWPY",
+   "source": "A",
+   "channel": "VTV sports",
+   "title": "VTV Sports News 27/02/2020 ManChesterCity giành chiến thắng trên sân Real Madrid.",
+   "duration_s": 1501,
+   "status": "todo"
+  },
+  {
+   "id": "PmOcSf4Y1js",
+   "source": "A",
+   "channel": "ĐĂNG QUANGJSGO",
+   "title": "Bản Tin Thể Thao 24/7 Tin mới",
+   "duration_s": 347,
+   "status": "todo"
+  },
+  {
+   "id": "5ncY3KbqO6g",
+   "source": "A",
+   "channel": "TÂM CHƯƠNG",
+   "title": "Thầy Định Thành -《BÁT THẬP CỬU PHẬT HỒNG DANH SÁM LỄ NHƯ LAI 》",
+   "duration_s": 1383,
+   "status": "todo"
+  },
+  {
+   "id": "PBiH4yArtvQ",
+   "source": "A",
+   "channel": "Kênh tổng hợp TK",
+   "title": "Bình luận trước trận trung kết C1 giữa Man City - Chelsea/Kênh tổng hợp TK",
+   "duration_s": 476,
+   "status": "todo"
+  },
+  {
+   "id": "0_XCXfcMZms",
+   "source": "A",
+   "channel": "Truyền Thông Phật Giáo",
+   "title": "✔ Bài chia sẻ GIÁ TRỊ của Tiến sĩ BÙI HỮU DƯỢC (Vụ trưởng Vụ Phật Giáo - Ban tôn giáo Chính phủ)",
+   "duration_s": 2209,
+   "status": "todo"
+  },
+  {
+   "id": "NS0OKxra1zs",
+   "source": "A",
+   "channel": "Nhạc Chánh Niệm",
+   "title": "Đình Bắc Ơi - Bài Hát Rất Hào Hùng Và Ý Nghĩa",
+   "duration_s": 238,
+   "status": "todo"
+  },
+  {
+   "id": "fO8WCfRhmCw",
+   "source": "A",
+   "channel": "Phê Bóng",
+   "title": "Kết Qủa Những Trận Đấu Đáng Xem Vòng 29 Ngoại Hạng Anh",
+   "duration_s": 446,
+   "status": "todo"
+  },
+  {
+   "id": "i47oWtBqweE",
+   "source": "A",
+   "channel": "XEM KÈO BÓNG LÀ CÓ $",
+   "title": "Nhận Định Pháp vs Ma Rốc | 02h,Ngày 15/12/2022 | Bán Kết World Cup | Phân Tích - Soi Kèo Bóng Đá |WC",
+   "duration_s": 457,
+   "status": "todo"
+  },
+  {
+   "id": "Q3ZPELCsGps",
+   "source": "A",
+   "channel": "Lướt Ytube",
+   "title": "Bình luận thể thao - Trọng tài V League",
+   "duration_s": 1185,
+   "status": "todo"
+  },
+  {
+   "id": "KP9z3-oRapQ",
+   "source": "A",
+   "channel": "Adam TV",
+   "title": "Tây Bắc Gửi Về Anh | Đặng Hồng Nhung - Lê Anh Dũng | Ca Khúc Mùa Xuân Tây Bắc Mới Nhất [Mv Official]",
+   "duration_s": 313,
+   "status": "todo"
+  },
+  {
+   "id": "bzs6ozwto18",
+   "source": "A",
+   "channel": "Tin bóng đá Vũ",
+   "title": "Tin bóng đá Vũ 13/4( HLV Park có thể gọi Filip Nguyễn thay thế Văn Lâm ở AFF cup 2020)",
+   "duration_s": 617,
+   "status": "todo"
+  },
+  {
+   "id": "PafLkMMQsnA",
+   "source": "A",
+   "channel": "Allgrams TC and Sharegrams TC",
+   "title": "Pháo Chung Dũng và Thiện TNT (Hội trai làng) | Trận đấu bóng chuyền/Volleyball match - Tập 2/Ep 2",
+   "duration_s": 404,
+   "status": "todo"
+  },
+  {
+   "id": "si5gkFemlkw",
+   "source": "A",
+   "channel": "JCB official",
+   "title": "Nhận định vui trước giờ bóng lăn - Trận đấu giữa ĐTQG Việt Nam và Thái Lan tại FIFA Asean Cup 2026",
+   "duration_s": 678,
+   "status": "todo"
+  },
+  {
+   "id": "jfKPYYUGX3Q",
+   "source": "A",
+   "channel": "Allgrams TC and Sharegrams TC",
+   "title": "Đại Trần và Quân \"vàng xám\" (thanh niên) | Trận đấu bóng lưới/Netball match - Tập 1/Episode 1",
+   "duration_s": 366,
+   "status": "todo"
+  },
+  {
+   "id": "u9xfcaBE6fk",
+   "source": "A",
+   "channel": "Vlog Mạnh Phiêu",
+   "title": "Nhận định trước trận bóng: Việt Nam đấu Saudi Arabia | Tinh thần chiến binh rực lửa",
+   "duration_s": 246,
+   "status": "todo"
+  },
+  {
+   "id": "anAs8eWhtWk",
+   "source": "A",
+   "channel": "thoi trang shop",
+   "title": "TIN TỨC BÓNG ĐÁ VÒNG LOẠI CUP C1( Tin Champions League)",
+   "duration_s": 198,
+   "status": "todo"
+  },
+  {
+   "id": "8RRPitSvVYo",
+   "source": "A",
+   "channel": "Huy Su",
+   "title": "Bản tin thể thao 12/1/2018 : Arsenal mất 2 sao lớn",
+   "duration_s": 272,
+   "status": "todo"
+  },
+  {
+   "id": "DQkW-o5Tmwg",
+   "source": "A",
+   "channel": "LONG FOOTBALL",
+   "title": "Trực tiếp MU vs ASTON VILLA ,2-1All-goals & Extended- highlights 2021",
+   "duration_s": 550,
+   "status": "todo"
+  },
+  {
+   "id": "5SiTZUVAnqE",
+   "source": "A",
+   "channel": "BÓNG ĐÁ VIỆT TV",
+   "title": "Trực tiếp - HAGL VS SLNA | Nhận định trước trận đấu-VLEAGUE 2019- HD",
+   "duration_s": 341,
+   "status": "todo"
+  },
+  {
+   "id": "kgF4kVvQTbE",
+   "source": "A",
+   "channel": "JINDO",
+   "title": "BẢN TIN CHUYỂN NHƯỢNG NGÀY 22/4/2020. MESSI RA TỐI HẬU THƯ CHO BARSELONA VỀ VỤ NAYMAR",
+   "duration_s": 547,
+   "status": "todo"
+  },
+  {
+   "id": "jzw4WPFPdIE",
+   "source": "A",
+   "channel": "Prince34 GamePS",
+   "title": "TRỰC TIẾP trận đấu Pháp vs Bồ Đào Nha, UEFA Nations League 01h45 ngày 12/10(và bình luận trước trận)",
+   "duration_s": 751,
+   "status": "todo"
+  },
+  {
+   "id": "byC1UaCBj0s",
+   "source": "A",
+   "channel": "Dat Volley",
+   "title": "VĐQG 2024 | Ninh Bình vs Thông Tin: 2 LẦN DẪN TRƯỚC, KỊCH TÍNH TỘT ĐỈNH, THÓT TIM ĐẾN CUỐI!",
+   "duration_s": 2389,
+   "status": "todo"
+  },
+  {
+   "id": "7dVwoVUBsLQ",
+   "source": "A",
+   "channel": "HOT TV",
+   "title": "Tin Mới Bóng Đá 22/4: Văn Hậu trở về V.League - Binh luận",
+   "duration_s": 620,
+   "status": "todo"
+  },
+  {
+   "id": "Jby4AGweM8I",
+   "source": "A",
+   "channel": "Kênh tổng hợp TK",
+   "title": "Bình luận trước trận đấu Việt Nam - Malaysia / Kênh tổng hợp TK",
+   "duration_s": 416,
+   "status": "todo"
+  },
+  {
+   "id": "YPc2geW7DRA",
+   "source": "A",
+   "channel": "thoibao.de",
+   "title": "\"Tự hào quá Việt Nam ơi\"! Sân Mỹ Đình bị so sánh như ruộng khoai",
+   "duration_s": 658,
+   "status": "todo"
+  },
+  {
+   "id": "uKxSjFJVhNU",
+   "source": "A",
+   "channel": "LAND ĐÔ THỊ OFFICIAL",
+   "title": "BẮC NHA TRANG ĐANG THAY ĐỔI RA SAO? TOÀN CẢNH HẠ TẦNG, QUY HOẠCH VÀ BẤT ĐỘNG SẢN 2026",
+   "duration_s": 510,
+   "status": "todo"
+  },
+  {
+   "id": "exVFodbBWHM",
+   "source": "A",
+   "channel": "DQ-TV",
+   "title": "thể thao buổi sáng  vtv 26/7",
+   "duration_s": 340,
+   "status": "todo"
+  },
+  {
+   "id": "mTINdFxpu4A",
+   "source": "A",
+   "channel": "Quế Chi Vlogs",
+   "title": "Tin mới bóng da HLV Park hang seo là hi vọng của người hâm mộ Việt Nam",
+   "duration_s": 321,
+   "status": "todo"
+  },
+  {
+   "id": "ejlMSu1QxMc",
+   "source": "A",
+   "channel": "Ngọc Hoàn Official",
+   "title": "QUAN LỚN ĐỆ TAM BEAT KARAOKE | CHẦU VĂN KARAOKE",
+   "duration_s": 1320,
+   "status": "todo"
+  },
+  {
+   "id": "lC1JiGJrnuE",
+   "source": "A",
+   "channel": "Hoàng Trí Công",
+   "title": "Nhận định trước trận U23 Việt Nam - U23 Brunei (20h00 ngày 22/3 - Vòng loại U23 châu Á 2020)",
+   "duration_s": 463,
+   "status": "todo"
+  },
+  {
+   "id": "lVu9cIZrqcw",
+   "source": "A",
+   "channel": "Phê Bóng",
+   "title": "Liverpool vs Manchester United 1 - 2 Highlight 2018: Clip bàn thắng ngày 10/3/2018",
+   "duration_s": 621,
+   "status": "todo"
+  },
+  {
+   "id": "WL6LGDzO0Gc",
+   "source": "B",
+   "channel": "Sydney Everyday",
+   "title": "INSANE Atmosphere! Tonga vs Samoa at CommBank Stadium - Rugby League World Cup 2026 #rlwc2026",
+   "duration_s": 600,
+   "status": "todo"
+  },
+  {
+   "id": "woKyNgCcto0",
+   "source": "B",
+   "channel": "RED LDN",
+   "title": "Bruno Guimarães is UNREAL! 🤯🔥",
+   "duration_s": 236,
+   "status": "todo"
+  },
+  {
+   "id": "-IkV0qnrXbM",
+   "source": "B",
+   "channel": "Samson Adewale",
+   "title": "How To Add Stadium Chants And Background Music To PES PPSSPP",
+   "duration_s": 599,
+   "status": "todo"
+  },
+  {
+   "id": "5hexp8J-Bmc",
+   "source": "B",
+   "channel": "Played N Faved - Sound Effects & Stock Footage",
+   "title": "Football Crowd Sound Effect | Soccer Sports Stadium Cheering Crowds Sounds | Royalty Free",
+   "duration_s": 481,
+   "status": "todo"
+  },
+  {
+   "id": "NE43eHbBYI0",
+   "source": "B",
+   "channel": "FIFA SPORTS HIGHLIGHT",
+   "title": "Manchester City vs Manchester United 1 - 2 all Goals  | Game Highlights Extended 15th December, 2024",
+   "duration_s": 472,
+   "status": "todo"
+  },
+  {
+   "id": "fpHvnVpn9xQ",
+   "source": "B",
+   "channel": "Bradford City AFC",
+   "title": "MATCH HIGHLIGHTS: Bradford City v Nottingham Forest U21s",
+   "duration_s": 140,
+   "status": "todo"
+  },
+  {
+   "id": "IpqRDCDkwAY",
+   "source": "B",
+   "channel": "Only Football",
+   "title": "Liverpool vs Manchester City 4 3   All Goals & Highlights   Premier League 2017 18",
+   "duration_s": 604,
+   "status": "todo"
+  },
+  {
+   "id": "FzrfKetbZ_I",
+   "source": "B",
+   "channel": "Bradford City AFC",
+   "title": "MATCH HIGHLIGHTS: Bradford City v Mansfield Town",
+   "duration_s": 142,
+   "status": "todo"
+  },
+  {
+   "id": "CxKZTTPW8Og",
+   "source": "B",
+   "channel": "RED LDN",
+   "title": "Ezri Konsa England’s BEST Defender Right Now 🏴󠁧󠁢󠁥󠁮󠁧󠁿🔥",
+   "duration_s": 286,
+   "status": "todo"
+  },
+  {
+   "id": "xxvGKCmA41E",
+   "source": "B",
+   "channel": "CRICKETAINMENT",
+   "title": "Australia vs Pakistan 1st ODI Match 2002 | Highlights",
+   "duration_s": 1140,
+   "status": "todo"
+  },
+  {
+   "id": "gXm50H1GuuY",
+   "source": "B",
+   "channel": "Liverpool FC YNWA",
+   "title": "Liverpool vs Leicester City, English Premier League BIG MATCH  - All Goals and Highlights",
+   "duration_s": 267,
+   "status": "todo"
+  },
+  {
+   "id": "K6bYrRYXRBM",
+   "source": "B",
+   "channel": "FUN HUB",
+   "title": "Liverpool vs Man City Match Today Highlight (3-1) | Extended Football Highlights and All Goals 2022",
+   "duration_s": 216,
+   "status": "todo"
+  },
+  {
+   "id": "AKbhTvHbrrw",
+   "source": "B",
+   "channel": "Bradford City AFC",
+   "title": "EXTENDED HIGHLIGHTS: Bromley v Bradford City",
+   "duration_s": 556,
+   "status": "todo"
+  },
+  {
+   "id": "JoFaS8pc2C8",
+   "source": "B",
+   "channel": "XtraTime Bangla",
+   "title": "EastBengal 1-1 Mohun Bagan SG| Highlights & All Goals| CFL 2026",
+   "duration_s": 835,
+   "status": "todo"
+  },
+  {
+   "id": "xWKfj_CD-Dg",
+   "source": "B",
+   "channel": "Woodpecker TV",
+   "title": "Woodbridge Town vs Haverhill Rovers (5-2) | Thurlow Nunn Premier League Match Highlights",
+   "duration_s": 668,
+   "status": "todo"
+  },
+  {
+   "id": "CPoLiFBZOvI",
+   "source": "B",
+   "channel": "Bradford City AFC",
+   "title": "MATCH HIGHLIGHTS: Bradford City v SV Gmunden",
+   "duration_s": 143,
+   "status": "todo"
+  },
+  {
+   "id": "fYozDV6sE3Q",
+   "source": "B",
+   "channel": "Woodpecker TV",
+   "title": "Norwich United v Woodbridge Town  (7-0) | Thurlow Nunn Premier League Match Highlights",
+   "duration_s": 337,
+   "status": "todo"
+  },
+  {
+   "id": "TyvKY7eJJEU",
+   "source": "B",
+   "channel": "Bradford City AFC",
+   "title": "MATCH HIGHLIGHTS: Luton Town v Bradford City",
+   "duration_s": 141,
+   "status": "todo"
+  },
+  {
+   "id": "wwCP2598Tc8",
+   "source": "B",
+   "channel": "⭐ Company of Friends 🌟 Newdmf",
+   "title": "Let's dance together - Music Video Tribute Football World Cup 2026 - Soundtrack - Vocal Sinty Trance",
+   "duration_s": 822,
+   "status": "todo"
+  },
+  {
+   "id": "WTgq2rNFK30",
+   "source": "B",
+   "channel": "Fan First Matchday",
+   "title": "NETHERLANDS DESTROYS GREECE 7-0 | NATIONS LEAGUE HIGHLIGHTS | STADIONVLOG",
+   "duration_s": 523,
+   "status": "todo"
+  },
+  {
+   "id": "68zd5tvd3dY",
+   "source": "B",
+   "channel": "FLASH PLAYER",
+   "title": "FC 27 | TOP 20 GOALS | PS5 PRO™",
+   "duration_s": 502,
+   "status": "todo"
+  },
+  {
+   "id": "korL4khOHxg",
+   "source": "B",
+   "channel": "King Demi Reacts",
+   "title": "AMERICAN REACTS TO Football fans and Atmosphere USA vs Europe | FOOTBALL ULTRA",
+   "duration_s": 655,
+   "status": "todo"
+  },
+  {
+   "id": "FEXrihppejE",
+   "source": "B",
+   "channel": "Red United TV",
+   "title": "Manchester United 3-0 Nottingham Forest Highlights Premier League - Ivorian Spice Reacts",
+   "duration_s": 235,
+   "status": "todo"
+  },
+  {
+   "id": "QGKeH92Vj3Y",
+   "source": "B",
+   "channel": "المتنوعة ML channel",
+   "title": "Liverpool vs Crystal Palace | WSL 2026/27 | FULL MATCH HIGHLIGHTS",
+   "duration_s": 604,
+   "status": "todo"
+  },
+  {
+   "id": "bLetbO77KjY",
+   "source": "B",
+   "channel": "Kofi Mole",
+   "title": "Kofi Mole - Balotelli (Supa) Official Audio",
+   "duration_s": 177,
+   "status": "todo"
+  },
+  {
+   "id": "tkjd90Z-hbg",
+   "source": "B",
+   "channel": "Kara Kurt",
+   "title": "King of the Pitch (Ronaldo Song) #ronaldo #football #soccer #song #music #shorts",
+   "duration_s": 163,
+   "status": "todo"
+  },
+  {
+   "id": "O0BrlUrUMoo",
+   "source": "B",
+   "channel": "Tom Rouse",
+   "title": "Barnsley V Wolves | Pre Match Atmosphere",
+   "duration_s": 439,
+   "status": "todo"
+  },
+  {
+   "id": "YH2zRAelUOo",
+   "source": "B",
+   "channel": "Humanoid",
+   "title": "Reaction To Funniest Football Chants In English Football History w/Lyrics | Part 5",
+   "duration_s": 727,
+   "status": "todo"
+  },
+  {
+   "id": "NUsED5sDKJQ",
+   "source": "B",
+   "channel": "KK FIFA GAMERZ",
+   "title": "TOTTENHAM SPURS VS CRYSTAL PALACE FULL MATCH HIGHLIGHTS PREMIER LEAGUE",
+   "duration_s": 1075,
+   "status": "todo"
+  },
+  {
+   "id": "84idjtronU4",
+   "source": "B",
+   "channel": "Sobji Kolpolok 3D   1.2M • Views 2 Day ",
+   "title": "Portugal vs Chile 2-1 | All Goals & Extended Highlights | Thrilling Match 2026 [4K 60FPS] ⚽🔥",
+   "duration_s": 565,
+   "status": "todo"
+  },
+  {
+   "id": "SXulz-tL1iA",
+   "source": "B",
+   "channel": "RED LDN",
+   "title": "Christos Tzolis is AMAZING!🇬🇷",
+   "duration_s": 531,
+   "status": "todo"
+  },
+  {
+   "id": "KLpLAq7oIgM",
+   "source": "B",
+   "channel": "juninho NINO",
+   "title": "Best funny English football  chants",
+   "duration_s": 162,
+   "status": "todo"
+  },
+  {
+   "id": "_7_yIgNTvaE",
+   "source": "B",
+   "channel": "TheeLitOne",
+   "title": "AMERICAN VS ENGLISH FOOTBALL CHANTS… THERE’S LEVELS TO THIS 💀",
+   "duration_s": 1132,
+   "status": "todo"
+  },
+  {
+   "id": "kQnZHmhg_w8",
+   "source": "B",
+   "channel": "Red United TV",
+   "title": "Manchester United 2-0 Everton REACTION Premier League - Ivorian Spice Reacts",
+   "duration_s": 282,
+   "status": "todo"
+  },
+  {
+   "id": "fdpGDj9gXnQ",
+   "source": "B",
+   "channel": "Tennessee Titans",
+   "title": "Get Loud (Titan Up)",
+   "duration_s": 151,
+   "status": "todo"
+  },
+  {
+   "id": "FCZUSOnau1w",
+   "source": "B",
+   "channel": "Mixtape Madness",
+   "title": "Mad About Ball Ft Jude Bellingham x Phil Foden x Cole Palmer x Saka x Harry Kane | Mixtape Madness",
+   "duration_s": 144,
+   "status": "todo"
+  },
+  {
+   "id": "0b9TSAvBVDw",
+   "source": "B",
+   "channel": "Narendra Modi",
+   "title": "‘Maadi': Garba Song penned by PM Modi | Navratri 2023 | Navratri Song",
+   "duration_s": 281,
+   "status": "todo"
+  },
+  {
+   "id": "L5mKssdugJw",
+   "source": "B",
+   "channel": "Fan First Matchday",
+   "title": "BELGIUM VS FRANCE HIGHLIGHTS | OLISÉ SCORES LATE WINNER! | NATIONS LEAGUE | STADIONVLOG",
+   "duration_s": 495,
+   "status": "todo"
+  },
+  {
+   "id": "pdiq4FCNmyM",
+   "source": "B",
+   "channel": "Red United TV",
+   "title": "Chelsea 1-1 Manchester United Premier League - Ivorian Spice Reacts",
+   "duration_s": 385,
+   "status": "todo"
+  }
+ ]
+}

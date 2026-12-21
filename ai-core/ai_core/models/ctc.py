@@ -86,7 +86,9 @@ def ctc_loss(
     end1 = alpha.gather(1, last.unsqueeze(1)).squeeze(1)
     end2 = alpha.gather(1, (last - 1).clamp(min=0).unsqueeze(1)).squeeze(1)
     ll = torch.where(tgt_len > 0, torch.logaddexp(end1, end2), end1)
-    loss = -ll / tgt_len.clamp(min=1).to(dtype)
+    # AI-43: an empty target (quiet window) is normalised per output frame — divided by 1 (torch's rule) a 20 s all-blank window
+    # weighed ~250× a normal line. Non-empty targets keep torch's per-label normalisation (parity tests).
+    loss = -ll / torch.where(tgt_len > 0, tgt_len, inp_len).clamp(min=1).to(dtype)
     if reduction == "mean":
         return loss.mean()
     if reduction == "sum":

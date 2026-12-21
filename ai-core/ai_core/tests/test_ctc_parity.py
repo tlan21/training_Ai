@@ -47,6 +47,19 @@ def test_ctc_loss_parity_and_speed_at_real_size():
     assert elapsed < 5.0, f"ctc_loss mất {elapsed:.1f}s ở kích thước thật — không train nổi"
 
 
+def test_ctc_loss_empty_target_is_per_frame():
+    """AI-43 quiet windows: empty target = all-blank path, normalised by input frames; mixed batches keep torch parity for the rest."""
+    torch.manual_seed(0)
+    T, C = 30, 6
+    log_probs = F.log_softmax(torch.randn(T, 2, C, dtype=torch.float64), dim=-1)
+    targets = torch.tensor([[0, 0, 0], [1, 2, 3]])
+    input_lengths, target_lengths = torch.tensor([30, 25]), torch.tensor([0, 3])
+    per = ctc_loss(log_probs, targets, input_lengths, target_lengths, blank=0, reduction="none")
+    assert torch.allclose(per[0], -log_probs[:30, 0, 0].sum() / 30)
+    ref = F.ctc_loss(log_probs[:, 1:], targets[1:], input_lengths[1:], target_lengths[1:], blank=0, reduction="mean")
+    assert torch.allclose(per[1], ref, atol=1e-4)
+
+
 def _peaky(frames: list[int], n_classes: int = 4) -> torch.Tensor:
     """(T, C) log_softmax với argmax mỗi frame đúng bằng `frames`."""
     lp = torch.full((len(frames), n_classes), -12.0)
