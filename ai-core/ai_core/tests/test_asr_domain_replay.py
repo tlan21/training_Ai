@@ -365,6 +365,60 @@ def test_distill_recipe_keeps_pseudo_labels_train_only_and_away_from_human_val_t
             validate_recipe(recipe, payload, 'vocab', 'parent', 4000)
 
 
+@pytest.mark.parametrize('change', ['none', 'quiet_in_val', 'quiet_not_empty', 'quiet_excluded_channel', 'quiet_shares_val_video',
+                                    'quiet_without_teacher', 'missing_quiet', 'missing_sport', 'sport_excluded_channel',
+                                    'v6_probabilities', 'no_normalization'])
+def test_distill7_quiet_windows_train_only_empty_and_away_from_val_test(change):
+    """AI-43: v6 packet + sports pseudo rows + quiet windows (empty label, source 'nonspeech'), v7 sampling, v6 normalisation."""
+    from ai_core.scripts.finetune_asr_robust import (DISTILL3_SELECTION, DISTILL5_PROBABILITIES, DISTILL7_PROBABILITIES, DISTILL7_RECIPE,
+                                                     EVERYDAY_PSEUDO_SOURCE, FOOTBALL_CORRECTED_SOURCE, QUIET_SOURCE, SPORT_PSEUDO_SOURCE)
+    payload, recipe = distill_bundle()
+    payload['meta']['football_val_completion_sha256'] = 'completion'
+    recipe.update(id=DISTILL7_RECIPE, selection=DISTILL3_SELECTION, sampling_probabilities=DISTILL7_PROBABILITIES,
+                  reference_normalization='vi-number-verbalize-v1')
+    pseudo = next(r for r in payload['items'] if r['extra']['source'] == 'teacher_pseudo')
+    news = next(r for r in payload['items'] if r['extra']['source'] == DOMAIN_SOURCE and r['split'] == 'train')
+
+    def add(template, source, name, **extra):
+        row = copy.deepcopy(template)
+        row.update(path=f'windows/{name}.flac', group=f'g_{name}')
+        row['extra'].update(source=source, audio_sha256=name, channel_id=f'{name}_channel', video_id=name, **extra)
+        payload['items'].append(row)
+        return row
+    add(pseudo, EVERYDAY_PSEUDO_SOURCE, 'e')
+    add(news, FOOTBALL_CORRECTED_SOURCE, 'c')
+    sport = add(pseudo, SPORT_PSEUDO_SOURCE, 's') if change != 'missing_sport' else None
+    quiet = None
+    if change != 'missing_quiet':
+        quiet = add(pseudo, QUIET_SOURCE, 'q', transcript='', label_origin='TEACHER_QUIET_WINDOW')
+    if change == 'quiet_in_val':
+        quiet['split'] = 'val'
+    elif change == 'quiet_not_empty':
+        quiet['extra']['transcript'] = 'VÀO'
+    elif change == 'quiet_excluded_channel':
+        quiet['extra']['channel_id'] = 'test_channel'
+    elif change == 'quiet_shares_val_video':
+        quiet['extra']['video_id'] = 'fb_video'
+    elif change == 'quiet_without_teacher':
+        quiet['extra']['teacher'] = ''
+    elif change == 'sport_excluded_channel':
+        sport['extra']['channel_id'] = 'test_channel'
+    elif change == 'v6_probabilities':
+        recipe['sampling_probabilities'] = DISTILL5_PROBABILITIES
+    elif change == 'no_normalization':
+        del recipe['reference_normalization']
+    from ai_core.data.vi_numbers import verbalize  # packer: digits read as words in every train label (as v6)
+    for r in payload['items']:
+        if r['split'] == 'train' and verbalize(r['extra']['transcript']) != r['extra']['transcript']:
+            r['extra'].update(transcript_digits=r['extra']['transcript'], transcript=verbalize(r['extra']['transcript']))
+    recipe['data_identity_sha256'] = data_identity(payload)
+    if change == 'none':
+        validate_recipe(recipe, payload, 'vocab', 'parent', 4000)
+    else:
+        with pytest.raises(AssertionError):
+            validate_recipe(recipe, payload, 'vocab', 'parent', 4000)
+
+
 def test_distill_selection_needs_football_gain_and_caps_vivos_fleurs_news_cer_loss_at_1pt():
     from ai_core.scripts.finetune_asr_robust import FOOTBALL_VAL_SOURCE, distill_selection
     baseline = {s: {'wer': .5, 'cer': .2} for s in (*THREE_SOURCES, DOMAIN_SOURCE, FOOTBALL_VAL_SOURCE)}

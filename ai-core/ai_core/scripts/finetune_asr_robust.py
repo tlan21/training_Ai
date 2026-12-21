@@ -49,7 +49,11 @@ DISTILL4_RECIPE = 'asr-pseudo-distill-v4'  # AI-37: v3 packet, football pseudo w
 DISTILL5_RECIPE, FOOTBALL_CORRECTED_SOURCE = 'asr-pseudo-distill-v5', 'football_corrected'
 # AI-40: v5 packet with every train label's digits read as words; val scored on verbalize(ref) vs verbalize(hyp); init = active.
 DISTILL6_RECIPE, NUMBER_NORMALIZATION = 'asr-pseudo-distill-v6', 'vi-number-verbalize-v1'
-CORRECTED_RECIPES = (DISTILL5_RECIPE, DISTILL6_RECIPE)
+# AI-43: v6 packet + sports-speech pseudo labels + quiet windows (empty label; 'nonspeech' is the dataset's empty-label source), kernel
+# asr-pseudo-label-v3, init = v6; v6 normalisation and selection rule.
+DISTILL7_RECIPE, SPORT_PSEUDO_SOURCE, QUIET_SOURCE = 'asr-pseudo-distill-v7', 'teacher_pseudo_sport', 'nonspeech'
+CORRECTED_RECIPES = (DISTILL5_RECIPE, DISTILL6_RECIPE, DISTILL7_RECIPE)
+VERBALIZED_RECIPES = (DISTILL6_RECIPE, DISTILL7_RECIPE)
 EVERYDAY_RECIPES = (DISTILL3_RECIPE, DISTILL4_RECIPE) + CORRECTED_RECIPES
 DISTILL_RECIPES = (DISTILL_RECIPE, DISTILL2_RECIPE) + EVERYDAY_RECIPES
 DISTILL_PROBABILITIES = {'vivos': .25, 'fleurs': .2, 'minilibrispeech': .1, DOMAIN_SOURCE: .1, PSEUDO_SOURCE: .35}
@@ -65,6 +69,9 @@ DISTILL4_SELECTION = 'pooled-news-football-val-cer-and-football-val-cer-improvem
 DISTILL5_PROBABILITIES = {**DISTILL3_PROBABILITIES, 'minilibrispeech': .05, FOOTBALL_CORRECTED_SOURCE: .05}
 DISTILL_RULES = {DISTILL3_RECIPE: (DISTILL3_PROBABILITIES, DISTILL3_SELECTION), DISTILL4_RECIPE: (DISTILL4_PROBABILITIES, DISTILL4_SELECTION),
                  DISTILL5_RECIPE: (DISTILL5_PROBABILITIES, DISTILL3_SELECTION), DISTILL6_RECIPE: (DISTILL5_PROBABILITIES, DISTILL3_SELECTION)}
+DISTILL7_PROBABILITIES = {'vivos': .15, 'fleurs': .1, 'minilibrispeech': .05, DOMAIN_SOURCE: .1, PSEUDO_SOURCE: .15, EVERYDAY_PSEUDO_SOURCE: .2,
+                          FOOTBALL_CORRECTED_SOURCE: .05, SPORT_PSEUDO_SOURCE: .15, QUIET_SOURCE: .05}
+DISTILL_RULES[DISTILL7_RECIPE] = (DISTILL7_PROBABILITIES, DISTILL3_SELECTION)
 DOMAIN_TRAIN_CLIPS.update(dict.fromkeys(DISTILL_RECIPES, 81))
 PARENT_VOCAB = {FOOTBALL_RECIPE: ACTIVE_VOCAB, PUBLIC_RECIPE: 136, FOOTBALL2_RECIPE: 136, FOOTBALL3_RECIPE: 136,
                 **dict.fromkeys(DISTILL_RECIPES, 136)}
@@ -72,7 +79,8 @@ PARENT_VOCAB = {FOOTBALL_RECIPE: ACTIVE_VOCAB, PUBLIC_RECIPE: 136, FOOTBALL2_REC
 
 def distill_splits(recipe_id):
     if recipe_id in EVERYDAY_RECIPES:
-        extra = (EVERYDAY_PSEUDO_SOURCE,) + ((FOOTBALL_CORRECTED_SOURCE,) if recipe_id in CORRECTED_RECIPES else ())
+        extra = ((EVERYDAY_PSEUDO_SOURCE,) + ((FOOTBALL_CORRECTED_SOURCE,) if recipe_id in CORRECTED_RECIPES else ())
+                 + ((SPORT_PSEUDO_SOURCE, QUIET_SOURCE) if recipe_id == DISTILL7_RECIPE else ()))
         return {**DISTILL_SPLITS, 'train': DISTILL_SPLITS['train'] + extra}
     return DISTILL_SPLITS
 
@@ -121,7 +129,11 @@ def validate_distill(recipe, payload, vocab_sha, initial_sha, steps):
     for split, sources in distill_splits(recipe['id']).items():
         assert {r['extra']['source'] for r in rows if r['split'] == split} == set(sources), f'{split} sources'
     of = lambda source: [r for r in rows if r['extra']['source'] == source]  # noqa: E731
-    news, football, pseudo = of(DOMAIN_SOURCE), of(FOOTBALL_VAL_SOURCE), of(PSEUDO_SOURCE) + of(EVERYDAY_PSEUDO_SOURCE)
+    news, football = of(DOMAIN_SOURCE), of(FOOTBALL_VAL_SOURCE)
+    pseudo, quiet = of(PSEUDO_SOURCE) + of(EVERYDAY_PSEUDO_SOURCE) + of(SPORT_PSEUDO_SOURCE), of(QUIET_SOURCE)
+    assert (recipe['id'] == DISTILL7_RECIPE) == bool(quiet) == bool(of(SPORT_PSEUDO_SOURCE))
+    assert all(r['split'] == 'train' and r['extra']['transcript'] == '' and r['extra']['label_origin'] == 'TEACHER_QUIET_WINDOW'
+               and r['extra']['teacher'] and r['extra']['filter'] for r in quiet), 'quiet windows: train only, empty label, provenance'
     assert collections.Counter(r['split'] for r in news) == {'train': 81, 'val': 10}
     assert all((r['extra']['label_origin'], r['extra']['draft_origin']) == ('human_reviewed_external_asr', 'EXTERNAL_ASR_DRAFT_UNVERIFIED')
                and r['extra']['annotator'].strip() for r in news), 'missing news attestation'
@@ -136,7 +148,7 @@ def validate_distill(recipe, payload, vocab_sha, initial_sha, steps):
     assert {r['extra']['channel_id'] for r in football} <= excluded
     corrected = of(FOOTBALL_CORRECTED_SOURCE)
     assert (recipe['id'] in CORRECTED_RECIPES) == bool(corrected)
-    verbalized = recipe['id'] == DISTILL6_RECIPE
+    verbalized = recipe['id'] in VERBALIZED_RECIPES
     assert recipe.get('reference_normalization') == (NUMBER_NORMALIZATION if verbalized else None)
     if verbalized:  # AI-40: digits read as words in every train label; the original text is kept, val/test refs untouched
         train = [r for r in rows if r['split'] == 'train']
@@ -148,9 +160,9 @@ def validate_distill(recipe, payload, vocab_sha, initial_sha, steps):
     assert not {r['extra']['channel_id'] for r in corrected} & excluded, 'channel_id corrected-football leakage'
     held_out = football + [r for r in news if r['split'] == 'val']
     for key in ('video_id', 'channel_id'):
-        trained = {r['extra'][key] for r in pseudo + news + corrected if r['split'] == 'train' and r['extra'].get(key)}
+        trained = {r['extra'][key] for r in pseudo + quiet + news + corrected if r['split'] == 'train' and r['extra'].get(key)}
         assert not trained & {r['extra'][key] for r in held_out if r['extra'].get(key)}, f'{key} domain leakage'
-    assert not {r['extra']['channel_id'] for r in pseudo} & excluded, 'channel_id pseudo-label leakage'
+    assert not {r['extra']['channel_id'] for r in pseudo + quiet} & excluded, 'channel_id pseudo-label leakage'
     assert_no_split_leakage(rows)
 
 
