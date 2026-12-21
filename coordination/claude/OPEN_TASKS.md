@@ -283,7 +283,7 @@ Acceptance: Go vet/test + Client tsc/lint/build + fixture e2e liên quan PASS; d
 | Trường | Giá trị |
 |---|---|
 | Owner | CLAUDE |
-| Status | [ ] **IN_PROGRESS** (Claude 2026-12-21) |
+| Status | [x] **DONE** (Claude 2026-12-21, VERIFIED-NOW) — code `5979cff` + `5a030dc`, gateway `int73-5a030dc`; live: `vid_dnq8w1zbldiw` có tóm tắt 4 câu trích, 0 mốc, `summary_matches_moments` null. Lọc chữ cái lẻ chỉ áp cho video tải mới. Bằng chứng `coordination/claude/evidence/INT-73_2026-12-21/README.md` |
 | Yêu cầu user | Sau thử ASR v6 (AI-42): "phần Tóm tắt AI (TL;DR) cũng chưa tạo được" → chọn "Trích câu từ phụ đề (Recommended)"; video highlight bình luận tiếng Anh ra dòng "N", "T", "Đ" 92–99 % tin cậy: "đa phần tiếng anh sẽ bị như thế này". |
 | Chẩn đoán | `vid_dnq8w1zbldiw` (phân tích trước trận, quality 0,855): thể loại Bóng đá → `matchDigest` tóm tắt "" tới khi biên tập xác nhận mốc; 0 clip nổi bật → 0 mốc → không bao giờ có tóm tắt. MiniGPT thử 3 lần trên transcript này bịa "Thái Lan", "U23", "Nigeria" → không dùng MiniGPT. `vid_dnq956dfubda`: 14 dòng 1,5 s chỉ chữ cái lẻ — ASR chỉ tiếng Việt nhặt vài ký tự trên tiếng Anh/tiếng ồn; confidence tính cả khung blank nên cao. |
 | Phạm vi | (1) `SpokenSegments`: bỏ dòng mà mọi từ ≤ 1 chữ cái (chỉ phụ đề máy mới lưu; video cũ không xử lý lại). (2) `matchDigest` không có clip nổi bật + cả bài `Summarizable` → tóm tắt nháp = tối đa 4 dòng phụ đề tin cậy (`trusted`, ≥ 8 từ), mỗi phần tư thời lượng một dòng dài nhất, theo thứ tự video, "Trích phụ đề:\n• …"; không mốc; `summary_matches_moments` = null khi bóng đá không có mốc (không cảnh báo "đã sửa tay"). Không đổi OpenAPI. |
