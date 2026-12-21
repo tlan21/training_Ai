@@ -40,8 +40,15 @@ cache = [rows_of(i['audio']) for i in items]
 lm = SyllableLM.load(str(LM))
 greedy = score(items, [lex(g) for _, g in cache])[:2]
 report = {'dev_size': len(items), 'greedy': greedy, 'grid': {}}
-print('greedy', greedy, flush=True)
+saved = HERE / 'lm_dev_report.json'
+if saved.exists():  # resume after the background job was killed (2026-12-18, 30/80); decodes are deterministic
+    old = json.loads(saved.read_text(encoding='utf-8'))
+    if old['dev_size'] == len(items) and old['greedy'] == list(greedy):
+        report['grid'] = old['grid']
+print('greedy', greedy, 'resumed', len(report['grid']), flush=True)
 for a, b, p, o in GRID:
+    if f'{a},{b},{p},{o}' in report['grid']:
+        continue
     t0 = time.time()
     hyps = [lex(ctc_lm_decode(r, vocab, lm, alpha=a, beta=b, partial=p, oov=o)[0]) for r, _ in cache]
     report['grid'][f'{a},{b},{p},{o}'] = c, w = score(items, hyps)[:2]
