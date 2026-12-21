@@ -46,6 +46,7 @@ Backlog ứng dụng 32 ID INT: `coordination/claude/OPEN_TASKS.md` (tick + evid
 | AI-40 | T1.4 | ASR v6: đọc số thành chữ trong nhãn train (sửa chữ số lẫn trong từ "T8M", "B7Y"), khởi tạo active `c74f7ede`; cổng trên đoạn test có số | DONE (2026-12-18, cổng PASS — candidate `4d2c35df` chưa triển khai, chờ user duyệt) | user 2026-12-18 "Hãy làm A và thực hiện B song song"; AI-39 |
 | AI-41 | T1.4 | Giải mã beam + LM (AI-26/AI-35) cho active `c74f7ede`, ngưỡng tốc độ nới cho xử lý nền | DONE (2026-12-18, cổng PASS) — ĐÃ TRIỂN KHAI AI-API v3.6 (beam + LM, quality trên nháp greedy) | user 2026-12-18 "Hãy làm A và thực hiện B song song"; AI-35 |
 | AI-42 | T1.4 | Triển khai ASR v6 `4d2c35df` cùng LM: chỉnh lại LM trên dev cho v6, so v6+LM với v5+LM đang chạy trên đường phục vụ, đạt thì thay | DONE (2026-12-21) — cổng PASS, đã triển khai (AI-API v3.7) | user 2026-12-18 "hãy làm"; AI-40, AI-41 |
+| AI-43 | T1.4 | ASR chưng cất v7: thêm ~30 h lời nói thể thao tiếng Việt (nhãn giả thầy) + cửa sổ "im lặng" nhãn rỗng (không phải tiếng Việt / không lời) → train từ v6 `4d2c35df` | IN_PROGRESS (2026-12-21) — đăng ký trước | user 2026-12-21 chọn "Chưng cất v7 thêm dữ liệu (Recommended)"; AI-34, AI-36, AI-40, AI-42 |
 | AI-12 | T1.7 | D18-B: Two-Tower v2 cho sản phẩm (dữ liệu thật → train → quality gate → API) | BLOCKED ⇐ bundle INT-13 (phần độc lập xong 2026-10-26) | dữ liệu tương tác thật từ Codex (đề xuất INT-13) |
 | AI-09 | T1.7 | Two-Tower phía AI: embedding, schema, export, version, kiểm thử dữ liệu; chỉ sandbox (D14) | DONE (2026-10-26; sandbox + artifact; product → AI-12 theo D18) | HC-04 (sandbox READY) |
 | AI-02 | T1.4 | ASR domain: 02a đề xuất 53 clip · 02b người duyệt · 02c intake/train | DONE (02a 2026-10-27 · 02b user duyệt 51/60 2026-10-28 · 02c guard loại, không promote) · D23 dừng cho MVP | — |
@@ -226,6 +227,40 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
   Contract touched: yes (v1.2-rc1, chỉ thêm VisionRequest.video_id)
   Next safe task: release #2 (user duyệt push)
   ```
+
+### AI-43 — ASR chưng cất v7: lời nói thể thao + cửa sổ im lặng
+- T gốc: T1.4 | Owner: claude | Status: IN_PROGRESS (2026-12-21) | user 2026-12-21 (sau thử v6 + LM trên video Việt Nam – Jordan và
+  một highlight bình luận tiếng Anh: "các từ tiếng anh còn sai nhiều hãy tiếp tục cải tiến"; đo: LM đã biết tên (JORDAN 300, FIFA 851…), từ
+  nước ngoài chỉ 2,4 % / 4,5 % số từ realworld_v1 / bóng đá v3, v6+LM khôi phục 3/110) → chọn "Chưng cất v7 thêm dữ liệu (Recommended)".
+  Ngoại lệ nhãn giả ASR AI-34 (`.claude/CLAUDE.md`) áp dụng nguyên điều kiện; nhãn rỗng do thầy quyết định cũng là nhãn giả, chỉ train.
+- **Giả thuyết:** (a) thêm lời nói thể thao (bình luận, bản tin, tọa đàm) có tên riêng viết đúng → giảm lỗi bóng đá + tên; (b) AI-37 cho thấy
+  nhãn giả chỉ giữ đoạn nói rõ nên model không học "im khi không có tiếng Việt" → chữ rác trên ồn / tiếng Anh (INT-73 `vid_dnq956dfubda`);
+  thêm cửa sổ nhãn rỗng dạy model im lặng.
+- **Đăng ký trước (2026-12-21, trước khi tìm/tải/giải mã bất kỳ video nào):**
+  1. Nguồn A (lời nói thể thao tiếng Việt, ~30 h): YouTube CC BY (kiểm giấy phép khi tải), video 3–60 phút, ≤ 40 phút/kênh, tiêu đề có chữ
+     tiếng Việt, xáo seed 43, ≤ 30 h. Truy vấn: bình luận bóng đá, highlight bóng đá bình luận, bản tin thể thao, tin bóng đá, nhận định
+     trước trận, phân tích chiến thuật bóng đá, tọa đàm bóng đá, bình luận V-League, bóng đá phủi bình luận, futsal bình luận, bình luận bóng
+     chuyền, bản tin thể thao tối.
+  2. Nguồn B (không phải tiếng Việt / không lời, ~5 h): YouTube CC BY, video 2–30 phút, ≤ 20 phút/kênh, tiêu đề KHÔNG có chữ tiếng Việt;
+     truy vấn: football highlights commentary, premier league highlights, match highlights extended, football crowd atmosphere, stadium
+     chants. Xáo seed 4343, ≤ 5 h.
+  3. Kênh LOẠI (assert): 13 kênh `realworld_v1`, pool bóng đá AI-25/28/34, `phase2_selection.json` AI-34, `selection.json` AI-36,
+     `football_v4_selection.json` AI-38, nguồn news AI-02.
+  4. Nhãn giả: kernel MỚI `asr-pseudo-label-v3` = `pseudo_label.py` v2 giữ nguyên thầy, cửa sổ 20 s và MỌI ngưỡng giữ nhãn; chỉ thêm (i)
+     Whisper large-v3 `detect_language` trên từng cửa sổ, (ii) cửa sổ **im lặng** = P(vi) < 0,05 HOẶC (checker VAD rỗng VÀ max no_speech_prob
+     của thầy ≥ 0,8) → lưu FLAC, nhãn "" (provenance `QUIET_WINDOW` + đặc trưng). Nghe kiểm 30 cửa sổ giữ + 20 cửa sổ im lặng (seed 4343):
+     sang train khi giữ sai nhiều/không lời ≤ 6/30 và im lặng có tiếng Việt rõ ≤ 2/20.
+  5. Giữ riêng: kênh B xếp theo tên, mỗi kênh thứ 5 (≈ 20 %) không bao giờ train → tập `quiet_holdout` (mọi cửa sổ im lặng của các kênh đó).
+  6. Train recipe `asr-pseudo-distill-v7` = packet v6 nguyên vẹn + `sport_pseudo` (nhãn giả A, qua `verbalize`, bỏ dòng ký tự ngoài vocab
+     136 — đếm) + `quiet` (cửa sổ im lặng A + B trừ holdout, nhãn ""). Khởi tạo v6 `4d2c35df`, seed 1337, 4000 bước, eval 500, lr 1e-4, batch
+     4 × accum 4. Lấy mẫu: vivos .15 / fleurs .1 / mls .05 / news .1 / nhãn giả bóng đá .15 / nhãn giả đời thường .2 / football_corrected .05 /
+     **sport_pseudo .15 / quiet .05**. Loss CTC nhãn rỗng chia cho số khung đầu ra (hiện chia cho max(độ dài nhãn, 1) = 1 → một cửa sổ 20 s
+     nặng ~250× dòng thường); nhãn ≥ 1 ký tự không đổi. Chọn bước = luật v3 với chấm `lex(verbalize(·))` như v6.
+- **Cổng (chấm 1 lần, greedy cả hai, `lex(verbalize(·))`, bootstrap ghép cặp 2000 seed 1337):** (1) realworld_v1 CER v7 < v6, cận trên CI95
+  ΔCER < 0; (2) bóng đá v3 ≤ v6 + 1,0 điểm; (3) VIVOS/FLEURS ≤ v6 + 1,0; (4) `quiet_holdout`: tổng ký tự phát ra v7 ≤ 0,5 × v6. Báo thêm: WER,
+  số từ nước ngoài trong ref được khôi phục. Đạt → triển khai theo AI-42 (chỉnh LM trên dev, so đường phục vụ với v6 + LM, parity, contract).
+- **Giới hạn ghi trước:** realworld_v1 / bóng đá v3 dùng nhiều lần; không có test bóng đá mới người chép (v4 hỏng AI-38); nhãn rỗng do thầy
+  quyết định có thể nuốt lời nói nhỏ; cổng (1) có thể trượt dù bóng đá tốt hơn.
 
 ### AI-42 — Triển khai ASR v6 + LM
 - T gốc: T1.4 | Owner: claude | Status: DONE (2026-12-21), đã triển khai | user 2026-12-18 "hãy làm" (đề xuất sau AI-40: chỉnh LM cho v6, so với

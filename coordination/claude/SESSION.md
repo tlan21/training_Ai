@@ -3,6 +3,7 @@
 Cập nhật + commit sau mỗi bước (`chore(claude-progress): ...`). Phiên mới đọc file này trước TASKS.md.
 
 ## Phiên đang chạy
+- **2026-12-21 (AI-43 IN_PROGRESS):** đăng ký trước v7 (nguồn A thể thao ~30 h + nguồn B im lặng ~5 h, kernel nhãn giả v3 + cửa sổ nhãn rỗng). Tiếp: candidates.py (yt-dlp CC BY), loại kênh đã dùng.
 - **2026-12-21 (INT-73 DONE):** TL;DR trích câu cho bóng đá không clip + bỏ dòng ASR chỉ chữ cái lẻ; gateway `int73-5a030dc`. Tiếp: AI-43 LM có tên riêng (user chọn "LM có tên riêng").
 - **2026-12-21 (AI-42 DONE + TRIỂN KHAI):** v6 `4d2c35df` + LM α 0,3 chạy thật (AI-API v3.7). Cổng served PASS (realworld 46,24 → 45,21 %, bóng
   đá 60,32 → 59,91 %, WER xấu hơn), parity 57/57. Rollback `_archive/asr_ctc_c74f7ede/`. Không task IN_PROGRESS. Commit sau 9d5a577 chưa push.
