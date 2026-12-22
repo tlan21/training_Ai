@@ -261,6 +261,14 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
   số từ nước ngoài trong ref được khôi phục. Đạt → triển khai theo AI-42 (chỉnh LM trên dev, so đường phục vụ với v6 + LM, parity, contract).
 - **Giới hạn ghi trước:** realworld_v1 / bóng đá v3 dùng nhiều lần; không có test bóng đá mới người chép (v4 hỏng AI-38); nhãn rỗng do thầy
   quyết định có thể nuốt lời nói nhỏ; cổng (1) có thể trượt dù bóng đá tốt hơn.
+- **Tiến độ (2026-12-22, VERIFIED-NOW):** tải A 74 video 15,2 h / 68 kênh (luật kênh ≤ 40 phút + pool nhỏ → dưới mức ~30 h; không mở rộng
+  truy vấn sau đăng ký), B 38 video 4,7 h / 28 kênh (1 video công chiếu không tải được). Kernel `asr-pseudo-label-v3` (UI, 4,8 h): 3630 cửa
+  sổ → giữ 1037 (5,75 h, 56 kênh), im lặng 1434 (A 3,12 h + B 4,7 h; mọi cửa sổ qua luật P(vi) < 0,05). Nghe kiểm (Thanh Lan, trang hiện chữ
+  máy): giữ đúng 22 / nhẹ 7 / nhiều 1 / không lời 0; im lặng 20/20 không có tiếng Việt → ĐẠT. Ghi chú người nghe: thầy chép tên nước ngoài
+  theo âm Việt ("pa hằng sơ", "in đô nê si a") → v7 không học được chính tả Latin của tên. Đóng gói: sport 987 dòng 5,47 h, im lặng 1280 dòng
+  6,98 h, holdout 154 cửa sổ (5 kênh B); bỏ 43 cửa sổ video `Lgjr2LQZzw4` đã là nhãn giả AI-34 (kênh đổi tên "JB.Nguyễn Hùng" → "JB Nguyễn
+  Hùng" lọt lọc tên; không kênh test/val nào trùng theo id/tên/tên chuẩn hoá). Kernel `asr-pseudo-distill-guarded-v7` đang train.
+  `gate_score.py` chốt trước khi có checkpoint.
 
 ### AI-42 — Triển khai ASR v6 + LM
 - T gốc: T1.4 | Owner: claude | Status: DONE (2026-12-21), đã triển khai | user 2026-12-18 "hãy làm" (đề xuất sau AI-40: chỉnh LM cho v6, so với
