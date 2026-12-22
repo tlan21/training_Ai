@@ -1,0 +1,75 @@
+{
+  "status": "PACKED_NOT_UPLOADED_OR_TRAINED",
+  "recipe": {
+    "id": "asr-pseudo-distill-v7",
+    "seed": 1337,
+    "steps": 4000,
+    "eval_every": 500,
+    "lr": 0.0001,
+    "sampling_probabilities": {
+      "vivos": 0.15,
+      "fleurs": 0.1,
+      "minilibrispeech": 0.05,
+      "real_domain_user_review": 0.1,
+      "teacher_pseudo": 0.15,
+      "teacher_pseudo_everyday": 0.2,
+      "football_corrected": 0.05,
+      "teacher_pseudo_sport": 0.15,
+      "nonspeech": 0.05
+    },
+    "initial_checkpoint_sha256": "4d2c35df0e6ca7bddeaab1431ccafebd5a2512f3c4a6b9519969ab2a2e697392",
+    "vocab_sha256": "f6278933f12b9cf9456397d57d367876e88f249f16af1395a39a7e146cd960b7",
+    "manifest_sha256": "8f6008efd274f7d4875006e8427594edfdad826bbbcdcb2a38f7d08096335e74",
+    "data_identity_sha256": "3e235fc256880c7cfd69633aad4ed511aa37ede34e3cd34db18bc6694397c9f8",
+    "frozen_validation_sha256": "25b34fb687b01965028cc5b7a796246dcabd8dfc821dbc35fd2fa2e5d605cfa3",
+    "domain_validation_identity_sha256": "6108d9efb8fedaea2489b51e279cde32491088f5bc0ffbdf4011b226a5c87978",
+    "selection": "pooled-news-football-val-cer-improvement-and-vivos-fleurs-val-cer-within-1pt",
+    "reference_normalization": "vi-number-verbalize-v1"
+  },
+  "spot_check": {
+    "kept": {
+      "correct": 22,
+      "minor": 7,
+      "major": 1
+    },
+    "quiet": {
+      "no_vietnamese": 20
+    }
+  },
+  "rows_dropped": {
+    "kept window of source B (not sports speech)": 5,
+    "video already in the v6 packet": 43,
+    "symbol outside vocab 135+blank": 1
+  },
+  "quiet_holdout_windows": 154,
+  "ctc_retained_training_by_source": {
+    "vivos": 10563,
+    "fleurs": 2994,
+    "minilibrispeech": 1519,
+    "real_domain_user_review": 81,
+    "teacher_pseudo": 1740,
+    "teacher_pseudo_everyday": 2371,
+    "football_corrected": 97,
+    "teacher_pseudo_sport": 987,
+    "nonspeech": 1280
+  },
+  "training_hours_by_source": {
+    "vivos": 12.93,
+    "fleurs": 9.08,
+    "minilibrispeech": 5.31,
+    "real_domain_user_review": 0.53,
+    "teacher_pseudo": 9.59,
+    "teacher_pseudo_everyday": 13.11,
+    "football_corrected": 0.54,
+    "teacher_pseudo_sport": 5.47,
+    "nonspeech": 6.98
+  },
+  "excluded_total": 11,
+  "training_started": false,
+  "checkpoint_deployed": false,
+  "limitations": [
+    "Initial checkpoint v6 4d2c35df was itself selected on the same football/news val.",
+    "Teacher writes foreign names phonetically (spot notes: \"pa hằng sơ\", \"in đô nê si a\") — no Latin-spelling gain expected.",
+    "realworld_v1, football test v3, VIVOS/FLEURS test and quiet_holdout are scored once outside the kernel, after selection."
+  ]
+}

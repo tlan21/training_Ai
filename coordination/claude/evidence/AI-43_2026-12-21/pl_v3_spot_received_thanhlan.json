@@ -1,0 +1,308 @@
+{
+ "schema": "ai43-pseudo-spot-v1",
+ "rater": "ThanhLan",
+ "machine_text_shown": true,
+ "exported_at": "2026-12-22T03:24:48.365Z",
+ "answers": [
+  {
+   "id": "tbXEcnITWkE_0028",
+   "kind": "kept",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "L5mKssdugJw_0021",
+   "kind": "quiet",
+   "answer": "no_vietnamese",
+   "note": ""
+  },
+  {
+   "id": "BLbadNYVGyE_0009",
+   "kind": "kept",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "si5gkFemlkw_0029",
+   "kind": "kept",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "byC1UaCBj0s_0101",
+   "kind": "kept",
+   "answer": "minor",
+   "note": "sec đấu bị chép thành xem đấu"
+  },
+  {
+   "id": "5ncY3KbqO6g_0005",
+   "kind": "quiet",
+   "answer": "no_vietnamese",
+   "note": ""
+  },
+  {
+   "id": "K6bYrRYXRBM_0003",
+   "kind": "quiet",
+   "answer": "no_vietnamese",
+   "note": "có tiếng nước ngoài"
+  },
+  {
+   "id": "0_XCXfcMZms_0026",
+   "kind": "kept",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "GTApOq-6QWI_0026",
+   "kind": "kept",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "4XaDmnF3HQU_0013",
+   "kind": "kept",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "0L2To9vlIbk_0003",
+   "kind": "kept",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "9XZ3-4kUm6Y_0100",
+   "kind": "quiet",
+   "answer": "no_vietnamese",
+   "note": "tiếng nước ngoài"
+  },
+  {
+   "id": "MALQggaNWPY_0060",
+   "kind": "kept",
+   "answer": "major",
+   "note": "tiền đạo bị viết thành tỉ đạo, tập luyện bị chép thành thủ luyện, Tuchel bị chép thành thu khởi, thừa urugi"
+  },
+  {
+   "id": "X65AlA9Tn3Y_0061",
+   "kind": "quiet",
+   "answer": "no_vietnamese",
+   "note": "có tiếng nước ngoài"
+  },
+  {
+   "id": "si5gkFemlkw_0004",
+   "kind": "kept",
+   "answer": "minor",
+   "note": "Kim Sang Sik bị viết thành kim sang sích"
+  },
+  {
+   "id": "jzw4WPFPdIE_0002",
+   "kind": "kept",
+   "answer": "minor",
+   "note": "De Charm bị chép thành de sam"
+  },
+  {
+   "id": "IpqRDCDkwAY_0013",
+   "kind": "quiet",
+   "answer": "no_vietnamese",
+   "note": "có tiếng anh"
+  },
+  {
+   "id": "korL4khOHxg_0015",
+   "kind": "quiet",
+   "answer": "no_vietnamese",
+   "note": "có tiếng nước ngoài"
+  },
+  {
+   "id": "ZLIzjU9tDYM_0005",
+   "kind": "quiet",
+   "answer": "no_vietnamese",
+   "note": "có tiếng nước ngoài"
+  },
+  {
+   "id": "GFkMBlz43C0_0086",
+   "kind": "kept",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "1n9NhjlQptU_0033",
+   "kind": "kept",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "nqZAPlg1P-8_0042",
+   "kind": "kept",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "X65AlA9Tn3Y_0033",
+   "kind": "quiet",
+   "answer": "no_vietnamese",
+   "note": ""
+  },
+  {
+   "id": "IpqRDCDkwAY_0003",
+   "kind": "quiet",
+   "answer": "no_vietnamese",
+   "note": "có bình luận nước ngoài"
+  },
+  {
+   "id": "nqZAPlg1P-8_0012",
+   "kind": "kept",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "68zd5tvd3dY_0005",
+   "kind": "quiet",
+   "answer": "no_vietnamese",
+   "note": "bình luận tiếng nước ngoài"
+  },
+  {
+   "id": "ZLIzjU9tDYM_0003",
+   "kind": "quiet",
+   "answer": "no_vietnamese",
+   "note": ""
+  },
+  {
+   "id": "rzTNA19Lt30_0023",
+   "kind": "kept",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "nqZAPlg1P-8_0004",
+   "kind": "kept",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "BLbadNYVGyE_0001",
+   "kind": "kept",
+   "answer": "minor",
+   "note": "Park Hang Seo bị chép thành pa hằng sơ"
+  },
+  {
+   "id": "i47oWtBqweE_0017",
+   "kind": "kept",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "lC1JiGJrnuE_0009",
+   "kind": "kept",
+   "answer": "minor",
+   "note": "Bruney bị chép thành bờ ru nây, Indonesia bị chép thành in đô nê si a"
+  },
+  {
+   "id": "xWKfj_CD-Dg_0024",
+   "kind": "quiet",
+   "answer": "no_vietnamese",
+   "note": ""
+  },
+  {
+   "id": "jzw4WPFPdIE_0023",
+   "kind": "quiet",
+   "answer": "no_vietnamese",
+   "note": ""
+  },
+  {
+   "id": "JoFaS8pc2C8_0005",
+   "kind": "quiet",
+   "answer": "no_vietnamese",
+   "note": "bình luận tiếng nước ngoài"
+  },
+  {
+   "id": "0_XCXfcMZms_0101",
+   "kind": "kept",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "GFkMBlz43C0_0037",
+   "kind": "kept",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "rzTNA19Lt30_0013",
+   "kind": "kept",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "ejlMSu1QxMc_0016",
+   "kind": "quiet",
+   "answer": "no_vietnamese",
+   "note": ""
+  },
+  {
+   "id": "7dVwoVUBsLQ_0015",
+   "kind": "kept",
+   "answer": "minor",
+   "note": "Park bị chép thành Pháp"
+  },
+  {
+   "id": "m5GzQ4De6zU_0008",
+   "kind": "kept",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "PmOcSf4Y1js_0009",
+   "kind": "kept",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "NUsED5sDKJQ_0041",
+   "kind": "quiet",
+   "answer": "no_vietnamese",
+   "note": "Bình luận tiếng nước ngoài"
+  },
+  {
+   "id": "FgNQTv02_Pw_0010",
+   "kind": "kept",
+   "answer": "correct",
+   "note": ""
+  },
+  {
+   "id": "YPc2geW7DRA_0029",
+   "kind": "kept",
+   "answer": "correct",
+   "note": "SCB bị chép thành ét xê bê"
+  },
+  {
+   "id": "jzw4WPFPdIE_0017",
+   "kind": "quiet",
+   "answer": "no_vietnamese",
+   "note": ""
+  },
+  {
+   "id": "korL4khOHxg_0001",
+   "kind": "quiet",
+   "answer": "no_vietnamese",
+   "note": "Bình luận nước ngoài"
+  },
+  {
+   "id": "xWKfj_CD-Dg_0023",
+   "kind": "quiet",
+   "answer": "no_vietnamese",
+   "note": ""
+  },
+  {
+   "id": "GFkMBlz43C0_0066",
+   "kind": "kept",
+   "answer": "minor",
+   "note": "Bị thừa unk ở đầu đoạn"
+  },
+  {
+   "id": "1n9NhjlQptU_0032",
+   "kind": "kept",
+   "answer": "correct",
+   "note": ""
+  }
+ ]
+}
