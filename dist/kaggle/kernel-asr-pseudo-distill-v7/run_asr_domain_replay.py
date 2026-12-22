@@ -47,7 +47,8 @@ def stage_audio(root, data, payload, staging):
         archives.append((data, 'domain_audio', 'domain_archive_sha256'))
     if any(i['extra']['source'] in ('fosd', 'commonvoice') for i in payload['items']):  # AI-27 public read speech
         archives.append((data, 'public_audio', 'public_archive_sha256'))
-    if any(i['extra']['source'] == 'nonspeech' for i in payload['items']):  # AI-29 session 3 empty-target clips
+    # AI-29 session 3 empty-target clips live in nonspeech_audio; AI-43 quiet windows ('nonspeech' too) live in windows/ (staged below)
+    if any(i['extra']['source'] == 'nonspeech' and i['path'].startswith('nonspeech_audio/') for i in payload['items']):
         archives.append((data, 'nonspeech_audio', 'nonspeech_archive_sha256'))
     if any(i['extra']['source'].startswith('teacher_pseudo') for i in payload['items']):
         # AI-34/36: windows/ of kernels asr-pseudo-label-v1 (+ v2) merged, no archive; every file is checked against its audio_sha256 below
