@@ -1,0 +1,147 @@
+{
+ "active_sha256": "4d2c35df0e6ca7bddeaab1431ccafebd5a2512f3c4a6b9519969ab2a2e697392",
+ "candidate_sha256": "96529365d1d6d277714d8ff81aa7934ee142e3166a6c76d91c06c3076ecf95d0",
+ "decoder": "greedy (both)",
+ "scoring": "lex(verbalize(.)) on reference and output of both models",
+ "sizes": {
+  "realworld_v1": 47,
+  "football_v3": 57,
+  "vivos": 760,
+  "fleurs": 857,
+  "quiet_holdout": 154
+ },
+ "realworld_v1": {
+  "active": {
+   "cer": 0.4713,
+   "wer": 0.8098,
+   "foreign_ref_words": 65,
+   "foreign_ref_words_recovered": 1
+  },
+  "candidate": {
+   "cer": 0.4721,
+   "wer": 0.7946,
+   "foreign_ref_words": 65,
+   "foreign_ref_words_recovered": 2
+  },
+  "delta_cer": 0.0008,
+  "delta_cer_ci95": [
+   -0.014,
+   0.02
+  ]
+ },
+ "football_v3": {
+  "active": {
+   "cer": 0.6273,
+   "wer": 0.9975,
+   "foreign_ref_words": 88,
+   "foreign_ref_words_recovered": 0
+  },
+  "examples": [
+   {
+    "ref": "ĐIỂM MẠNH GIÚP CÁC CÂU LẠC BỘ(CLB) DUY TRÌ ĐỀU ĐẶN NHIỀU NĂM NAY, VỚI TIÊU CHÍ VUI KHỎE CÁC CLB TRỞ THÀNH ĐIỂM HẸN QUEN THUỘC, CHO NHỮNG NGƯ",
+    "active": "ĐIỂM MNY KÍ DÚ CÁC LỘC BỘ H VI CRÌ ĐỀU ĐẠN NHIỀU NĂM NAY VỚI TIÊU CHÍ VU KHOE CÁC CÂU LỘẬT BỘ TRỞ THÀNH ĐIỂM HẸN CAN THUỘC CHÒO NHỮNG NGƯỜI ",
+    "candidate": "ĐIỂM MẠNY GIÚC CÁC CÁU ĐỘC BỘ NH VI TRỈ ĐỀU ĐẠNG NHIỀU NĂM NAY VỚI TIÊU CHÍ VUN HE CÁC CẤU LỘCT ĐỘ TRỞ THÀNH ĐIỂM HẸ CAN THUỘC CHO NHỮNG NGƯ"
+   },
+   {
+    "ref": "GIẢI U11 TOÀN QUỐC NĂM 2025, THÌ CHÚNG TÔI ĐÃ CÓ NHỮNG CÁI THỜI GIAN CHUẨN BỊ CHO GIẢI ĐẤU THỰC SỰ LÀ KỸ CÀNG, CHÚNG TÔI ĐÃ CHO CÁC CON TẬP ",
+    "active": "GIÀI CỐN MƯỜI MỘT  VÀN QUỐC NĂN MAI THÔNG LAI LĂM THÌ CHÚNG HƠI CŨNG ĐÃ CÓ NHỮNG CẢI INH PHỜI GIAN NÀ CHUẨN BIẾN CHO GIẢI ĐẤU THỰC SỰ LÀ LÀ ",
+    "candidate": "GIÀI CŨNG ƯỜI MỘT VOÀN QUỐC ĂM MAI THÔNG LAI LĂM THÌ CHÚNG HÔI CŨNG ĐÃ CÓ NHỮNGCI ANH PHỜI GIAN N CHẨN BỊN CHO GIẢI ĐẤU THỰC SỰ LÀ LÀ KI CÀN"
+   },
+   {
+    "ref": "LỨA TUỔI THANH THIẾU NIÊN, TRƯỚC MẮT ƯU TIÊN CHO BÓNG ĐÁ NAM, CHÚ TRỌNG ĐÀO TẠO BÓNG ĐÁ CẤP TỈNH CÁC TUYẾN TỪ U10 ĐẾN U13 THEO ĐÓ, HẰNG NĂM ",
+    "active": "ĐƯỨ TUỔI THANH TIU HIÊN TRƯỚC MẮT YÊU TIÊN CHO BÓNG ĐÁ NAM CHÚ TRỌNG XÂY DỰNG HỆ THỐNG ĐÀO TẠO BÓNG ĐÃ THIẾNG ĐIÊN DỊ ĐỒNG CÁP TÌNH CÁC TUYẾ",
+    "candidate": "ĐỨ TUỔỂ THANH THIỂU NHIÊN TRƯỚC MẮT YÊU TIÊN CHO BÓNG ĐÁ NAM CHÚ TRỌNG XÂY DỰNG HỆY THỐNG ĐÀO TẠO BÓNG ĐÁ TIẾNG ĐIÊN DỊ ĐỒNG CẤP TÌNH CÁC TU"
+   },
+   {
+    "ref": "ĐÓ LÀ PHA DÂNG CAO CỦA HẬU VỆ BÊN PHẢI VĂN THÀNH, NHƯNG CÚ ĐÁ LÀ HƠI LỆCH VÀ KHẢ NĂNG THÀNH CÔNG LÀ CHƯA THỰC SỰ CAO, NHƯNG RẤT ĐÁNG KHEN CH",
+    "active": "ĐỘT TÀY BẦN THÂY CHY LÀ BẬT BI VẬY BẤT THANH NH ĐÓ LÀ LẬN NGUÔI LP V CHÁ ĐANG THÀY CÔNG LỜ CHƯNG THẬN TH CỔU  DẬN ĐÓ TÀ THÀ CỐNG RỒI KHI ÀO ",
+    "candidate": "ĐỘ TA SÂN CÂ T CHÔ LÀ BẬ BIẾTV VẤT THNH NHG Đ LÀ LỢN NÔI LẬP VÀ CHO ĐANG THAY CÔNG LÀ CHO T TỰ CU G RẬN ĐÓ THA THÀN BỐNG RỒI THI BO ÓN THAY "
+   },
+   {
+    "ref": "KHÔNG ĐƯỢC,",
+    "active": "TÂN ",
+    "candidate": "ÊN"
+   }
+  ],
+  "candidate": {
+   "cer": 0.6146,
+   "wer": 0.9691,
+   "foreign_ref_words": 88,
+   "foreign_ref_words_recovered": 1
+  },
+  "delta_cer": -0.0127,
+  "delta_cer_ci95": [
+   -0.0207,
+   -0.0045
+  ]
+ },
+ "vivos": {
+  "active": {
+   "cer": 0.1156,
+   "wer": 0.3084,
+   "foreign_ref_words": 83,
+   "foreign_ref_words_recovered": 17
+  },
+  "candidate": {
+   "cer": 0.1161,
+   "wer": 0.3095,
+   "foreign_ref_words": 83,
+   "foreign_ref_words_recovered": 20
+  },
+  "delta_cer": 0.0005,
+  "delta_cer_ci95": [
+   -0.0021,
+   0.0031
+  ]
+ },
+ "fleurs": {
+  "active": {
+   "cer": 0.2107,
+   "wer": 0.4862,
+   "foreign_ref_words": 941,
+   "foreign_ref_words_recovered": 17
+  },
+  "candidate": {
+   "cer": 0.2101,
+   "wer": 0.4871,
+   "foreign_ref_words": 941,
+   "foreign_ref_words_recovered": 24
+  },
+  "delta_cer": -0.0007,
+  "delta_cer_ci95": [
+   -0.0025,
+   0.0011
+  ]
+ },
+ "quiet_holdout": {
+  "active": {
+   "chars_emitted": 6209,
+   "windows_with_output": 138,
+   "examples": [
+    "NHVỢ MASISIT SDSÉ RĐỢC TH VHA VO TAL V SÂN SỐ I XẾP TIẾT K ",
+    "Đ ĐỘ N PẠYAN HƯN CIỆP CHO ĐẾN E ĐẾT TÌ VAN E SĨ CÔ VÚ HU TÂ T VIỀUO CRAI T ÔASI ",
+    "COB HN VENTA SẼ AN TRAN TEPHECN SSO. SA OT A RDEH ON.",
+    "KHIN ĐÌN T VEIO VO RA NPES ĐẤT TRN CH VT PT S CAO POO SO HM.",
+    "C R EO R HO TỐ SESAO. THỤP T LNT HÌ ĐÂYÊN AN DIN Ô ĐUGT CAN PHÚ ISEN ĐƯỢC LÔN NẤ"
+   ]
+  },
+  "candidate": {
+   "chars_emitted": 404,
+   "windows_with_output": 49,
+   "examples": [
+    " L",
+    " TÁI LÀGỒÀ TÍ N TỮ",
+    " ĐÂ C CỔ S TỊ LO",
+    " KNNG",
+    "AY SẼ THAM VA SU VÔ TO CTÀMCỢPN"
+   ]
+  }
+ },
+ "gate": {
+  "1_realworld_better_ci": false,
+  "2_football_1pt": true,
+  "3_vivos_fleurs_1pt": true,
+  "4_quiet_half_chars": true,
+  "PASS": false
+ }
+}

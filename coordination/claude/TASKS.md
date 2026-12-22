@@ -46,7 +46,7 @@ Backlog ứng dụng 32 ID INT: `coordination/claude/OPEN_TASKS.md` (tick + evid
 | AI-40 | T1.4 | ASR v6: đọc số thành chữ trong nhãn train (sửa chữ số lẫn trong từ "T8M", "B7Y"), khởi tạo active `c74f7ede`; cổng trên đoạn test có số | DONE (2026-12-18, cổng PASS — candidate `4d2c35df` chưa triển khai, chờ user duyệt) | user 2026-12-18 "Hãy làm A và thực hiện B song song"; AI-39 |
 | AI-41 | T1.4 | Giải mã beam + LM (AI-26/AI-35) cho active `c74f7ede`, ngưỡng tốc độ nới cho xử lý nền | DONE (2026-12-18, cổng PASS) — ĐÃ TRIỂN KHAI AI-API v3.6 (beam + LM, quality trên nháp greedy) | user 2026-12-18 "Hãy làm A và thực hiện B song song"; AI-35 |
 | AI-42 | T1.4 | Triển khai ASR v6 `4d2c35df` cùng LM: chỉnh lại LM trên dev cho v6, so v6+LM với v5+LM đang chạy trên đường phục vụ, đạt thì thay | DONE (2026-12-21) — cổng PASS, đã triển khai (AI-API v3.7) | user 2026-12-18 "hãy làm"; AI-40, AI-41 |
-| AI-43 | T1.4 | ASR chưng cất v7: thêm ~30 h lời nói thể thao tiếng Việt (nhãn giả thầy) + cửa sổ "im lặng" nhãn rỗng (không phải tiếng Việt / không lời) → train từ v6 `4d2c35df` | IN_PROGRESS (2026-12-21) — đăng ký trước | user 2026-12-21 chọn "Chưng cất v7 thêm dữ liệu (Recommended)"; AI-34, AI-36, AI-40, AI-42 |
+| AI-43 | T1.4 | ASR chưng cất v7: thêm ~30 h lời nói thể thao tiếng Việt (nhãn giả thầy) + cửa sổ "im lặng" nhãn rỗng (không phải tiếng Việt / không lời) → train từ v6 `4d2c35df` | DONE (2026-12-22, âm) — cổng FAIL ở (1) video thật: CER 47,13 → 47,21 % (CI95 ΔCER [−1,4; +2,0]); (2) bóng đá 62,73 → 61,46 % PASS, (3) VIVOS/FLEURS PASS, (4) ký tự rác im lặng 6209 → 404 (−93 %) PASS; không triển khai, active giữ v6 `4d2c35df` | user 2026-12-21 chọn "Chưng cất v7 thêm dữ liệu (Recommended)"; AI-34, AI-36, AI-40, AI-42 |
 | AI-12 | T1.7 | D18-B: Two-Tower v2 cho sản phẩm (dữ liệu thật → train → quality gate → API) | BLOCKED ⇐ bundle INT-13 (phần độc lập xong 2026-10-26) | dữ liệu tương tác thật từ Codex (đề xuất INT-13) |
 | AI-09 | T1.7 | Two-Tower phía AI: embedding, schema, export, version, kiểm thử dữ liệu; chỉ sandbox (D14) | DONE (2026-10-26; sandbox + artifact; product → AI-12 theo D18) | HC-04 (sandbox READY) |
 | AI-02 | T1.4 | ASR domain: 02a đề xuất 53 clip · 02b người duyệt · 02c intake/train | DONE (02a 2026-10-27 · 02b user duyệt 51/60 2026-10-28 · 02c guard loại, không promote) · D23 dừng cho MVP | — |
@@ -229,7 +229,7 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
   ```
 
 ### AI-43 — ASR chưng cất v7: lời nói thể thao + cửa sổ im lặng
-- T gốc: T1.4 | Owner: claude | Status: IN_PROGRESS (2026-12-21) | user 2026-12-21 (sau thử v6 + LM trên video Việt Nam – Jordan và
+- T gốc: T1.4 | Owner: claude | Status: DONE (2026-12-22, âm — cổng FAIL ở (1), không triển khai) | user 2026-12-21 (sau thử v6 + LM trên video Việt Nam – Jordan và
   một highlight bình luận tiếng Anh: "các từ tiếng anh còn sai nhiều hãy tiếp tục cải tiến"; đo: LM đã biết tên (JORDAN 300, FIFA 851…), từ
   nước ngoài chỉ 2,4 % / 4,5 % số từ realworld_v1 / bóng đá v3, v6+LM khôi phục 3/110) → chọn "Chưng cất v7 thêm dữ liệu (Recommended)".
   Ngoại lệ nhãn giả ASR AI-34 (`.claude/CLAUDE.md`) áp dụng nguyên điều kiện; nhãn rỗng do thầy quyết định cũng là nhãn giả, chỉ train.
@@ -269,6 +269,16 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
   6,98 h, holdout 154 cửa sổ (5 kênh B); bỏ 43 cửa sổ video `Lgjr2LQZzw4` đã là nhãn giả AI-34 (kênh đổi tên "JB.Nguyễn Hùng" → "JB Nguyễn
   Hùng" lọt lọc tên; không kênh test/val nào trùng theo id/tên/tên chuẩn hoá). Kernel `asr-pseudo-distill-guarded-v7` đang train.
   `gate_score.py` chốt trước khi có checkpoint.
+- **Kết quả (2026-12-22, VERIFIED-NOW) — cổng FAIL, không triển khai:**
+  1. Kernel v7: version 1 lỗi tìm `nonspeech_audio` (bd146a5), version 3 lỗi sha khi gộp `windows/` (v3 cắt lại 43 cửa sổ video v1/v2 cùng tên
+     → ghi đè; f9fae72 chọn bản khớp `audio_sha256`), version 4 COMPLETE: 7941 s T4, VRAM 1,21 GB, chọn bước 3000 (val sel WER 0,5067 →
+     0,4965), candidate `96529365d1d6d277714d8ff81aa7934ee142e3166a6c76d91c06c3076ecf95d0` (ngoài git, `D:/tmp/ai43/v7out`).
+  2. `gate_report.json` (1 lần, greedy cả hai): realworld_v1 CER 47,13 → 47,21 % (ΔCER +0,08, CI95 [−1,40; +2,00]) **FAIL (1)**, WER 80,98
+     → 79,46 %; bóng đá v3 62,73 → 61,46 % (ΔCER −1,27, CI95 [−2,07; −0,45]) PASS, WER 99,75 → 96,91 %; VIVOS 11,56 → 11,61 %, FLEURS 21,07 →
+     21,01 % PASS; `quiet_holdout` 154 cửa sổ: ký tự phát ra 6209 → 404 (−93 %), cửa sổ có chữ 138 → 49 PASS. Từ nước ngoài trong ref khôi
+     phục: realworld 1 → 2/65, bóng đá 0 → 1/88.
+  3. Đọc: nhãn rỗng dạy được im lặng trên ồn / không phải tiếng Việt (mục tiêu (b) đạt rõ); lời thể thao giúp bóng đá có ý nghĩa nhưng
+     nhỏ; video thật không đổi → theo luật đăng ký trước không thay active. Tên nước ngoài không cải thiện (đúng giới hạn ghi trước).
 
 ### AI-42 — Triển khai ASR v6 + LM
 - T gốc: T1.4 | Owner: claude | Status: DONE (2026-12-21), đã triển khai | user 2026-12-18 "hãy làm" (đề xuất sau AI-40: chỉnh LM cho v6, so với
