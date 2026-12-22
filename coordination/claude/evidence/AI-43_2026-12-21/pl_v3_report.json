@@ -1,0 +1,104 @@
+{
+ "summary": {
+  "videos": 112,
+  "windows": 3630,
+  "kept": 1037,
+  "kept_seconds": 20681.7136875,
+  "quiet": 1434,
+  "quiet_seconds": 28153.7708125,
+  "reasons": {
+   "disagree": 2557,
+   "outro": 1298,
+   "rate": 769,
+   "logprob": 49,
+   "compression": 10
+  },
+  "elapsed_s": 17282
+ },
+ "kept_hours_by_source": {
+  "A": 5.72,
+  "B": 0.03
+ },
+ "quiet_hours_by_source": {
+  "A": 3.12,
+  "B": 4.7
+ },
+ "quiet_holdout_channels": [
+  "FUN HUB",
+  "King Demi Reacts",
+  "Only Football",
+  "Sobji Kolpolok 3D   1.2M • Views 2 Day ",
+  "Woodpecker TV"
+ ],
+ "quiet_holdout_windows": 154,
+ "quiet_by_rule": {
+  "p_vi": 1434
+ },
+ "keep_rate": 0.286,
+ "reject_combos_top": [
+  [
+   [
+    "disagree"
+   ],
+   931
+  ],
+  [
+   [
+    "outro",
+    "disagree"
+   ],
+   839
+  ],
+  [
+   [
+    "rate",
+    "outro",
+    "disagree"
+   ],
+   416
+  ],
+  [
+   [
+    "rate",
+    "disagree"
+   ],
+   312
+  ],
+  [
+   [
+    "outro"
+   ],
+   23
+  ],
+  [
+   [
+    "logprob",
+    "disagree"
+   ],
+   16
+  ],
+  [
+   [
+    "logprob",
+    "rate",
+    "disagree"
+   ],
+   15
+  ],
+  [
+   [
+    "rate"
+   ],
+   13
+  ]
+ ],
+ "kept_teacher_cer_median": 0.0613,
+ "channels_kept": 56,
+ "videos": 112,
+ "sha256": {
+  "summary.json": "5df1952e746fed0120cca6c6ac0ce1a38685f8b06e848af2efb734783d4b5efe",
+  "all_windows.jsonl": "251e7bd396b8ed9b56e90a1353eb6381b714d1f43b4d92581580ede9487871d6",
+  "pseudo_labels.jsonl": "c5ae19ebba278ec10efa588d49ec17fe465367c8d6ddafcfa90f0bf6f8e7a3bd",
+  "quiet_labels.jsonl": "5a950f18112e53cc0e01a1ab214ee15cfd41779efd2a3890962ea49a1d52e3be"
+ }
+}

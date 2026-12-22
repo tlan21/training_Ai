@@ -1,0 +1,306 @@
+{
+ "seed": 4343,
+ "rule": "go to training iff kept major + not_speech <= 6/30 and quiet vi_speech <= 2/20",
+ "windows": [
+  {
+   "window_id": "tbXEcnITWkE_0028",
+   "kind": "kept",
+   "channel": "Thích Thiện Tài Đạo Tràng Bát Nhã",
+   "source": "A"
+  },
+  {
+   "window_id": "L5mKssdugJw_0021",
+   "kind": "quiet",
+   "channel": "Fan First Matchday",
+   "source": "B"
+  },
+  {
+   "window_id": "BLbadNYVGyE_0009",
+   "kind": "kept",
+   "channel": "PI Channel",
+   "source": "A"
+  },
+  {
+   "window_id": "si5gkFemlkw_0029",
+   "kind": "kept",
+   "channel": "JCB official",
+   "source": "A"
+  },
+  {
+   "window_id": "byC1UaCBj0s_0101",
+   "kind": "kept",
+   "channel": "Dat Volley",
+   "source": "A"
+  },
+  {
+   "window_id": "5ncY3KbqO6g_0005",
+   "kind": "quiet",
+   "channel": "TÂM CHƯƠNG",
+   "source": "A"
+  },
+  {
+   "window_id": "K6bYrRYXRBM_0003",
+   "kind": "quiet",
+   "channel": "FUN HUB",
+   "source": "B"
+  },
+  {
+   "window_id": "0_XCXfcMZms_0026",
+   "kind": "kept",
+   "channel": "Truyền Thông Phật Giáo",
+   "source": "A"
+  },
+  {
+   "window_id": "GTApOq-6QWI_0026",
+   "kind": "kept",
+   "channel": "Lê Văn Thắng - Chứng Khoán",
+   "source": "A"
+  },
+  {
+   "window_id": "4XaDmnF3HQU_0013",
+   "kind": "kept",
+   "channel": "Miền Núi Phía Bắc",
+   "source": "A"
+  },
+  {
+   "window_id": "0L2To9vlIbk_0003",
+   "kind": "kept",
+   "channel": "Tín Biker",
+   "source": "A"
+  },
+  {
+   "window_id": "9XZ3-4kUm6Y_0100",
+   "kind": "quiet",
+   "channel": "Yun Chinese Stories",
+   "source": "A"
+  },
+  {
+   "window_id": "MALQggaNWPY_0060",
+   "kind": "kept",
+   "channel": "VTV sports",
+   "source": "A"
+  },
+  {
+   "window_id": "X65AlA9Tn3Y_0061",
+   "kind": "quiet",
+   "channel": "Liên Minh Siêu Cấp Trung",
+   "source": "A"
+  },
+  {
+   "window_id": "si5gkFemlkw_0004",
+   "kind": "kept",
+   "channel": "JCB official",
+   "source": "A"
+  },
+  {
+   "window_id": "jzw4WPFPdIE_0002",
+   "kind": "kept",
+   "channel": "Prince34 GamePS",
+   "source": "A"
+  },
+  {
+   "window_id": "IpqRDCDkwAY_0013",
+   "kind": "quiet",
+   "channel": "Only Football",
+   "source": "B"
+  },
+  {
+   "window_id": "korL4khOHxg_0015",
+   "kind": "quiet",
+   "channel": "King Demi Reacts",
+   "source": "B"
+  },
+  {
+   "window_id": "ZLIzjU9tDYM_0005",
+   "kind": "quiet",
+   "channel": "Công Ty Lê Gia",
+   "source": "A"
+  },
+  {
+   "window_id": "GFkMBlz43C0_0086",
+   "kind": "kept",
+   "channel": "Pháp Nhiệm",
+   "source": "A"
+  },
+  {
+   "window_id": "1n9NhjlQptU_0033",
+   "kind": "kept",
+   "channel": "GIA SƯ BÓNG ĐÁ ",
+   "source": "A"
+  },
+  {
+   "window_id": "nqZAPlg1P-8_0042",
+   "kind": "kept",
+   "channel": "Chuyện Chưa Được Kể",
+   "source": "A"
+  },
+  {
+   "window_id": "X65AlA9Tn3Y_0033",
+   "kind": "quiet",
+   "channel": "Liên Minh Siêu Cấp Trung",
+   "source": "A"
+  },
+  {
+   "window_id": "IpqRDCDkwAY_0003",
+   "kind": "quiet",
+   "channel": "Only Football",
+   "source": "B"
+  },
+  {
+   "window_id": "nqZAPlg1P-8_0012",
+   "kind": "kept",
+   "channel": "Chuyện Chưa Được Kể",
+   "source": "A"
+  },
+  {
+   "window_id": "68zd5tvd3dY_0005",
+   "kind": "quiet",
+   "channel": "FLASH PLAYER",
+   "source": "B"
+  },
+  {
+   "window_id": "ZLIzjU9tDYM_0003",
+   "kind": "quiet",
+   "channel": "Công Ty Lê Gia",
+   "source": "A"
+  },
+  {
+   "window_id": "rzTNA19Lt30_0023",
+   "kind": "kept",
+   "channel": "KIẾN THỨC CẦN BIẾT",
+   "source": "A"
+  },
+  {
+   "window_id": "nqZAPlg1P-8_0004",
+   "kind": "kept",
+   "channel": "Chuyện Chưa Được Kể",
+   "source": "A"
+  },
+  {
+   "window_id": "BLbadNYVGyE_0001",
+   "kind": "kept",
+   "channel": "PI Channel",
+   "source": "A"
+  },
+  {
+   "window_id": "i47oWtBqweE_0017",
+   "kind": "kept",
+   "channel": "XEM KÈO BÓNG LÀ CÓ $",
+   "source": "A"
+  },
+  {
+   "window_id": "lC1JiGJrnuE_0009",
+   "kind": "kept",
+   "channel": "Hoàng Trí Công",
+   "source": "A"
+  },
+  {
+   "window_id": "xWKfj_CD-Dg_0024",
+   "kind": "quiet",
+   "channel": "Woodpecker TV",
+   "source": "B"
+  },
+  {
+   "window_id": "jzw4WPFPdIE_0023",
+   "kind": "quiet",
+   "channel": "Prince34 GamePS",
+   "source": "A"
+  },
+  {
+   "window_id": "JoFaS8pc2C8_0005",
+   "kind": "quiet",
+   "channel": "XtraTime Bangla",
+   "source": "B"
+  },
+  {
+   "window_id": "0_XCXfcMZms_0101",
+   "kind": "kept",
+   "channel": "Truyền Thông Phật Giáo",
+   "source": "A"
+  },
+  {
+   "window_id": "GFkMBlz43C0_0037",
+   "kind": "kept",
+   "channel": "Pháp Nhiệm",
+   "source": "A"
+  },
+  {
+   "window_id": "rzTNA19Lt30_0013",
+   "kind": "kept",
+   "channel": "KIẾN THỨC CẦN BIẾT",
+   "source": "A"
+  },
+  {
+   "window_id": "ejlMSu1QxMc_0016",
+   "kind": "quiet",
+   "channel": "Ngọc Hoàn Official",
+   "source": "A"
+  },
+  {
+   "window_id": "7dVwoVUBsLQ_0015",
+   "kind": "kept",
+   "channel": "HOT TV",
+   "source": "A"
+  },
+  {
+   "window_id": "m5GzQ4De6zU_0008",
+   "kind": "kept",
+   "channel": "MINH THIỆN NGUYỄN HOÀNG",
+   "source": "A"
+  },
+  {
+   "window_id": "PmOcSf4Y1js_0009",
+   "kind": "kept",
+   "channel": "ĐĂNG QUANGJSGO",
+   "source": "A"
+  },
+  {
+   "window_id": "NUsED5sDKJQ_0041",
+   "kind": "quiet",
+   "channel": "KK FIFA GAMERZ",
+   "source": "B"
+  },
+  {
+   "window_id": "FgNQTv02_Pw_0010",
+   "kind": "kept",
+   "channel": "BẢN TIN BÓNG ĐÁ VN",
+   "source": "A"
+  },
+  {
+   "window_id": "YPc2geW7DRA_0029",
+   "kind": "kept",
+   "channel": "thoibao.de",
+   "source": "A"
+  },
+  {
+   "window_id": "jzw4WPFPdIE_0017",
+   "kind": "quiet",
+   "channel": "Prince34 GamePS",
+   "source": "A"
+  },
+  {
+   "window_id": "korL4khOHxg_0001",
+   "kind": "quiet",
+   "channel": "King Demi Reacts",
+   "source": "B"
+  },
+  {
+   "window_id": "xWKfj_CD-Dg_0023",
+   "kind": "quiet",
+   "channel": "Woodpecker TV",
+   "source": "B"
+  },
+  {
+   "window_id": "GFkMBlz43C0_0066",
+   "kind": "kept",
+   "channel": "Pháp Nhiệm",
+   "source": "A"
+  },
+  {
+   "window_id": "1n9NhjlQptU_0032",
+   "kind": "kept",
+   "channel": "GIA SƯ BÓNG ĐÁ ",
+   "source": "A"
+  }
+ ]
+}
