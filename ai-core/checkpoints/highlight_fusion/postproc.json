@@ -1,0 +1,11 @@
+{
+ "source": "AI-20/AI-21 round 8 x10 (SoccerNet + human-labelled news x10, 3 seeds); confirmed on independent news test (coordination/claude/evidence/AI-21_2026-10-30)",
+ "extra_members": ["seed1338.pt", "seed1339.pt"],
+ "feature_norm": "per_video",
+ "stride": 30,
+ "smooth_k": 9,
+ "tau": 0.51,
+ "merge_gap_seconds": 1,
+ "min_clip_seconds": 3,
+ "min_video_seconds": 120
+}
