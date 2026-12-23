@@ -47,6 +47,7 @@ Backlog ứng dụng 32 ID INT: `coordination/claude/OPEN_TASKS.md` (tick + evid
 | AI-41 | T1.4 | Giải mã beam + LM (AI-26/AI-35) cho active `c74f7ede`, ngưỡng tốc độ nới cho xử lý nền | DONE (2026-12-18, cổng PASS) — ĐÃ TRIỂN KHAI AI-API v3.6 (beam + LM, quality trên nháp greedy) | user 2026-12-18 "Hãy làm A và thực hiện B song song"; AI-35 |
 | AI-42 | T1.4 | Triển khai ASR v6 `4d2c35df` cùng LM: chỉnh lại LM trên dev cho v6, so v6+LM với v5+LM đang chạy trên đường phục vụ, đạt thì thay | DONE (2026-12-21) — cổng PASS, đã triển khai (AI-API v3.7) | user 2026-12-18 "hãy làm"; AI-40, AI-41 |
 | AI-43 | T1.4 | ASR chưng cất v7: thêm ~30 h lời nói thể thao tiếng Việt (nhãn giả thầy) + cửa sổ "im lặng" nhãn rỗng (không phải tiếng Việt / không lời) → train từ v6 `4d2c35df` | DONE (2026-12-22, âm) — cổng FAIL ở (1) video thật: CER 47,13 → 47,21 % (CI95 ΔCER [−1,4; +2,0]); (2) bóng đá 62,73 → 61,46 % PASS, (3) VIVOS/FLEURS PASS, (4) ký tự rác im lặng 6209 → 404 (−93 %) PASS; không triển khai, active giữ v6 `4d2c35df` | user 2026-12-21 chọn "Chưng cất v7 thêm dữ liệu (Recommended)"; AI-34, AI-36, AI-40, AI-42 |
+| AI-44 | T1.4 | Test video thật mới `realworld_v2` (người chép, 30 kênh mới, 60 đoạn: highlight/bình luận, đời thường, ồn/tiếng nước ngoài) + tái thẩm định v7 `96529365` so v6 `4d2c35df` (không kém hơn + giảm chữ rác) | IN_PROGRESS (2026-12-23) — đăng ký trước | user 2026-12-23 "hãy làm theo bạn đề xuất" (hướng 1); AI-43 |
 | AI-12 | T1.7 | D18-B: Two-Tower v2 cho sản phẩm (dữ liệu thật → train → quality gate → API) | BLOCKED ⇐ bundle INT-13 (phần độc lập xong 2026-10-26) | dữ liệu tương tác thật từ Codex (đề xuất INT-13) |
 | AI-09 | T1.7 | Two-Tower phía AI: embedding, schema, export, version, kiểm thử dữ liệu; chỉ sandbox (D14) | DONE (2026-10-26; sandbox + artifact; product → AI-12 theo D18) | HC-04 (sandbox READY) |
 | AI-02 | T1.4 | ASR domain: 02a đề xuất 53 clip · 02b người duyệt · 02c intake/train | DONE (02a 2026-10-27 · 02b user duyệt 51/60 2026-10-28 · 02c guard loại, không promote) · D23 dừng cho MVP | — |
@@ -227,6 +228,28 @@ Nhãn kiểm duyệt dữ liệu (AI-02/AI-03): `MACHINE_DRAFT` (máy sinh: Whis
   Contract touched: yes (v1.2-rc1, chỉ thêm VisionRequest.video_id)
   Next safe task: release #2 (user duyệt push)
   ```
+
+### AI-44 — Test `realworld_v2` (người chép) + tái thẩm định v7
+- T gốc: T1.4 | Owner: claude | Status: IN_PROGRESS (2026-12-23) | user 2026-12-23 "hãy làm theo bạn đề xuất" (hướng 1 sau AI-43: test mới, cổng
+  "v7 không kém v6 trên video thật, và chữ rác giảm", đạt thì triển khai).
+- **Vì sao là cổng mới, không phải nới cổng cũ:** AI-43 FAIL giữ nguyên. Kết luận chỉ dựa trên dữ liệu mới, chưa ai nghe/giải mã. Câu hỏi đổi từ
+  "tốt hơn" sang "không kém hơn" SAU khi đã thấy kết quả AI-43 (realworld_v1 +0,08; im lặng −93 %) — ghi rõ khi báo cáo.
+- **Đăng ký trước (2026-12-23, trước khi tìm/nghe/giải mã bất kỳ video nào):**
+  1. Nguồn: YouTube CC BY (kiểm giấy phép khi tải), 1 video/kênh, 2 đoạn × 20 s tại 1/3 và 2/3 độ dài. 30 video = 60 đoạn: **S** 10 video highlight /
+     bình luận / bản tin thể thao tiếng Việt; **D** 12 video đời thường (tin tức, nói chuyện, vlog, review, bài giảng); **N** 8 video ồn / bình
+     luận tiếng nước ngoài. S, D: 3–60 phút, tiêu đề có chữ tiếng Việt; N: 2–30 phút, tiêu đề không có chữ tiếng Việt.
+  2. Chọn máy móc: xáo seed 44 theo nhóm, lấy lần lượt tới đủ số; video lỗi tải / sai giấy phép → video kế trong thứ tự đó. Không nghe để chọn.
+  3. Kênh LOẠI (assert, tên chuẩn hóa + id video): realworld_v1, pool bóng đá AI-25/28/34, AI-34 phase 2, AI-36, AI-38, AI-43 (gồm quiet_holdout), news AI-02.
+  4. Chép: trang ô trống, không chữ máy; người chép xác nhận không dùng AI / phụ đề tự động. Ba lựa chọn: "đã chép" / "không có lời tiếng Việt" /
+     "có lời tiếng Việt nhưng không nghe rõ" (loại khỏi mọi phép chấm). Nếu export hoặc người chép cho biết đã dùng chữ máy → không chấm.
+  5. Đóng băng `realworld_v2_test.json` (sha256) trước khi chấm. Chỉ test, không bao giờ train/val/tinh chỉnh.
+- **Hiệu lực:** ≥ 36 đoạn "đã chép" từ ≥ 18 kênh VÀ ≥ 8 đoạn "không có lời tiếng Việt". Thiếu → không kết luận, không triển khai.
+- **Cổng (chấm 1 lần, greedy cả hai, `lex(verbalize(·))`, bootstrap ghép cặp theo VIDEO 2000 lần seed 1337):** (1) đoạn đã chép: cận trên CI95
+  ΔCER (v7 − v6) ≤ +2,0 điểm; (2) đoạn không có lời tiếng Việt: tổng ký tự v7 ≤ 0,5 × v6. Báo thêm: ước lượng điểm, WER, từng nhóm S/D/N.
+  Biên 2,0 chọn theo cỡ mẫu: CI AI-43 trên 47 đoạn rộng khoảng ±1,7 điểm; đây là ~4 % tương đối của CER ~47 %.
+- **Đạt cả hai →** quy trình AI-42 (chỉnh LM trên dev, `served_compare` v7+LM so v6+LM theo ngưỡng AI-42, parity, contract v3.8) rồi triển khai.
+  Không đạt → giữ v6, v7 đóng.
+- **Giới hạn ghi trước:** không kém hơn ≠ tốt hơn; v7 không sửa chính tả tên tiếng Anh; 1 người chép.
 
 ### AI-43 — ASR chưng cất v7: lời nói thể thao + cửa sổ im lặng
 - T gốc: T1.4 | Owner: claude | Status: DONE (2026-12-22, âm — cổng FAIL ở (1), không triển khai) | user 2026-12-21 (sau thử v6 + LM trên video Việt Nam – Jordan và
